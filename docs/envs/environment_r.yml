@@ -1,0 +1,52 @@
+# environment_r.yml — R environment for the own-data Talapas workflow
+# Leaner than the workshop env: the human-only stack (Azimuth + its imports,
+# org.Hs.eg.db, clusterProfiler/ReactomePA) is omitted — non-model species
+# can't use it. See RUN_GUIDE "Species notes" for enrichment alternatives.
+#
+# Build (one-time, login node):
+#   module load miniconda3/20260319
+#   conda env create --solver=libmamba -f environment_r.yml
+#   conda activate scrnaseq-wf-r-20261207
+#   Rscript -e 'remotes::install_github("cellgeni/sceasy")'
+#   Rscript -e 'remotes::install_github("immunogenomics/presto")'  # fast FindAllMarkers
+#
+# r-base pinned: bioconda's Bioconductor builds target R 4.5 (Dec 2026).
+
+name: scrnaseq-wf-r-20261207
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.5
+  # core single-cell
+  - r-seurat
+  - r-tidyverse
+  - r-patchwork
+  - r-harmony
+  - r-hdf5r
+  - r-data.table
+  - bioconductor-singlecellexperiment
+  - bioconductor-scater
+  # pseudobulk DE + differential abundance
+  - bioconductor-deseq2
+  - bioconductor-milor
+  # QC additions
+  - bioconductor-scdblfinder   # doublet calling (04)
+  - r-soupx                    # ambient-RNA correction (03, SOUPX=1)
+  # downstream
+  - r-wgcna
+  - bioconductor-slingshot
+  - r-reticulate          # sceasy -> Python/anndata hand-off
+  # enrichment with custom (eggNOG) annotations (14)
+  - bioconductor-clusterprofiler
+  - bioconductor-enrichplot
+  # run report
+  - quarto
+  - r-rmarkdown
+  # build tooling for the two GitHub installs
+  - r-remotes
+  - r-rcpparmadillo
+  - c-compiler
+  - cxx-compiler
+  - fortran-compiler
+  - make

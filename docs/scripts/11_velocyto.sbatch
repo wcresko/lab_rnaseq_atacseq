@@ -1,0 +1,39 @@
+#!/bin/bash
+#SBATCH --account=creskolab
+#SBATCH --partition=compute
+#SBATCH --job-name=velocyto
+#SBATCH --output=../logs/%x_%A_%a.out
+#SBATCH --error=../logs/%x_%A_%a.err
+#SBATCH --time=12:00:00
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --array=1-4
+# -----------------------------------------------------------------------------
+# Step 11 (workshop Module 15) — velocyto: spliced/unspliced counting from
+# each sample's Cell Ranger output. Produces counts/<sample>/velocyto/*.loom,
+# which the scVelo step (12) merges with the analyzed object.
+#
+# One array task per sample, same --array convention as 02.
+# Submit FROM scripts/ AFTER 02 completes.
+# -----------------------------------------------------------------------------
+set -euo pipefail
+source "${SLURM_SUBMIT_DIR}/../config/config.sh"
+
+module purge
+module load "${CONDA_MODULE}"
+eval "$(conda shell.bash hook)" 2>/dev/null || true
+conda activate "${PY_ENV}"
+
+line=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "${SAMPLES_TSV}" | tr -d '\r')
+sample_id=$(echo "${line}" | cut -f1)
+[ -n "${sample_id}" ] || { echo "No row ${SLURM_ARRAY_TASK_ID} in ${SAMPLES_TSV}"; exit 1; }
+
+echo "==== velocyto run10x: ${sample_id} ===="
+mask_opt=()
+[ -n "${REPEATS_GTF:-}" ] && [ -s "${REPEATS_GTF}" ] && mask_opt=(-m "${REPEATS_GTF}")
+velocyto run10x --samtools-threads "${SLURM_CPUS_PER_TASK}" "${mask_opt[@]}" \
+  "${COUNTS}/${sample_id}" \
+  "${GENOME_GTF}"
+
+echo "==== done: ${COUNTS}/${sample_id}/velocyto/ ===="

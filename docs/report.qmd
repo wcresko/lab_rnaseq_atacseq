@@ -1,0 +1,111 @@
+---
+title: "scRNA-seq run report"
+date: today
+params:
+  workdir: "."
+format:
+  html:
+    toc: true
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+W   <- params$workdir
+OUT <- file.path(W, "analysis", "output")
+CTS <- file.path(W, "counts")
+library(knitr)
+tsv <- function(p) if (file.exists(p)) read.delim(p, check.names = FALSE) else NULL
+img <- function(p) if (file.exists(p)) include_graphics(p)
+first_img <- function(dir, pat) {
+  f <- list.files(dir, pattern = pat, full.names = TRUE)
+  if (length(f)) include_graphics(f[1])
+}
+```
+
+Run directory: `` `r W` `` · config and environment snapshots:
+`analysis/provenance/`
+
+## Cell Ranger metrics
+
+```{r cellranger}
+ms <- list.files(CTS, pattern = "metrics_summary.csv", recursive = TRUE,
+                 full.names = TRUE)
+if (length(ms)) {
+  m <- do.call(rbind, lapply(ms, function(f) {
+    d <- read.csv(f, check.names = FALSE)
+    cbind(sample = basename(dirname(dirname(f))), d)
+  }))
+  keep <- intersect(c("sample", "Estimated Number of Cells",
+                      "Mean Reads per Cell", "Median Genes per Cell",
+                      "Sequencing Saturation", "Reads Mapped Confidently to Transcriptome"),
+                    colnames(m))
+  kable(m[, keep])
+} else cat("no metrics_summary.csv found - has script 02 (cellranger count) finished?")
+```
+
+## QC and doublets
+
+```{r qc}
+q <- tsv(file.path(OUT, "03_qc", "qc_summary.tsv")); if (!is.null(q)) kable(q)
+d <- tsv(file.path(OUT, "04_doublets", "doublet_summary.tsv")); if (!is.null(d)) kable(d)
+```
+
+```{r qcfig, out.width="100%"}
+img(file.path(OUT, "03_qc", "qc_violin_by_sample.png"))
+```
+
+## Clustering
+
+```{r cluster, out.width="49%", fig.show="hold"}
+img(file.path(OUT, "05_cluster", "umap_clusters.png"))
+img(file.path(OUT, "05_cluster", "umap_by_condition.png"))
+```
+
+```{r celltype, out.width="60%"}
+img(file.path(OUT, "06_markers", "umap_celltype.png"))
+```
+
+Marker tables: `output/06_markers/markers_top20_per_cluster.tsv`
+(+ `markerset_scores_by_cluster.tsv` when marker sets were supplied).
+
+## Pseudobulk differential expression
+
+```{r de}
+de <- tsv(file.path(OUT, "07_de", "de_summary.tsv"))
+if (!is.null(de)) kable(de) else cat("per-celltype DE skipped (design) - see the script 07 log")
+```
+
+## Differential abundance (miloR)
+
+```{r da, out.width="60%"}
+da <- tsv(file.path(OUT, "08_da", "da_results.tsv"))
+if (!is.null(da)) cat(sum(da$SpatialFDR < 0.1, na.rm = TRUE),
+                      "neighborhoods at SpatialFDR < 0.1\n")
+img(file.path(OUT, "08_da", "da_beeswarm_by_celltype.png"))
+```
+
+## WGCNA
+
+```{r wgcna}
+mt <- tsv(file.path(OUT, "09_wgcna", "module_trait.tsv"))
+if (!is.null(mt)) kable(head(mt[order(mt$p), ], 10))
+```
+
+## Trajectory & RNA velocity
+
+```{r traj, out.width="49%", fig.show="hold"}
+img(file.path(OUT, "10_trajectory", "slingshot_umap.png"))
+first_img(file.path(OUT, "12_velocity"), "velocity_stream.*png$")
+```
+
+## Enrichment (eggNOG GO)
+
+```{r enrich}
+ef <- list.files(file.path(OUT, "14_enrichment"), pattern = "^enrich_.*tsv$")
+if (length(ef)) kable(data.frame(enrichment_table = ef)) else
+  cat("enrichment (script 14) not run - EGGNOG_ANNOTATIONS unset")
+```

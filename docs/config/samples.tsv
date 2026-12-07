@@ -1,0 +1,5 @@
+sample_id	fastq_sample	condition	replicate
+Dlum_ctrl_1	Dlum-ctrl-1	control	1
+Dlum_ctrl_2	Dlum-ctrl-2	control	2
+Dlum_trt_1	Dlum-trt-1	treatment	1
+Dlum_trt_2	Dlum-trt-2	treatment	2

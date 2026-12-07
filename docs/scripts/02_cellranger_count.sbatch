@@ -1,0 +1,43 @@
+#!/bin/bash
+#SBATCH --account=creskolab
+#SBATCH --partition=compute
+#SBATCH --job-name=cr_count
+#SBATCH --output=../logs/%x_%A_%a.out
+#SBATCH --error=../logs/%x_%A_%a.err
+#SBATCH --time=24:00:00
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=24
+#SBATCH --mem=128G
+#SBATCH --array=1-4
+# -----------------------------------------------------------------------------
+# Step 02 (workshop Module 12) — cellranger count, ONE ARRAY TASK PER SAMPLE.
+#
+# Set --array=1-N to match the number of data rows in config/samples.tsv.
+# Each task reads its row (sample_id = output name, fastq_sample = the sample
+# prefix GC3F used in the FASTQ filenames) and runs cellranger count.
+#
+# Submit FROM scripts/:  sbatch --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 02_cellranger_count.sbatch
+# -----------------------------------------------------------------------------
+set -euo pipefail
+source "${SLURM_SUBMIT_DIR}/../config/config.sh"
+
+line=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "${SAMPLES_TSV}" | tr -d '\r')
+sample_id=$(echo "${line}"   | cut -f1)
+fastq_sample=$(echo "${line}" | cut -f2)
+[ -n "${sample_id}" ] || { echo "No row ${SLURM_ARRAY_TASK_ID} in ${SAMPLES_TSV}"; exit 1; }
+
+echo "==== cellranger count: ${sample_id} (FASTQ prefix: ${fastq_sample}) ===="
+cd "${COUNTS}"
+
+"${CELLRANGER}" count \
+  --id="${sample_id}" \
+  --transcriptome="${CR_REF}" \
+  --fastqs="${FASTQ_DIR}" \
+  --sample="${fastq_sample}" \
+  --expect-cells="${EXPECT_CELLS}" \
+  --create-bam=true \
+  --localcores="${SLURM_CPUS_PER_TASK}" \
+  --localmem=120
+
+echo "==== done: ${COUNTS}/${sample_id}/outs/ ===="
+# --create-bam=true is REQUIRED: velocyto (step 11) reads the BAM.
