@@ -1,0 +1,35 @@
+/*-- scss:defaults --*/
+
+// Cresko Lab accent palette layered over the cerulean base theme.
+// Tweak these four variables to re-skin the whole site.
+$primary:   #1b6e63;          // deep teal — navbar, links, buttons
+$secondary: #4a7c59;          // moss green — secondary accents
+$link-color: #156058;
+$code-color: #0a5c6b;
+
+$navbar-bg: $primary;
+$font-size-root: 16px;
+
+/*-- scss:rules --*/
+
+// Step tables: keep script names on one line
+table code {
+  white-space: nowrap;
+}
+
+// Download links in the Steps tables read as actions
+a[download] {
+  font-weight: 600;
+}
+
+// Pipeline-stage badges used on the Steps page
+.stage-badge {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  border-radius: 0.6em;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: #fff;
+  background: $secondary;
+  vertical-align: middle;
+}

@@ -1,0 +1,74 @@
+---
+title: "Cresko Lab scRNA-seq Pipeline"
+subtitle: "One Illumina lane of 10x FASTQs → counts → annotated clusters → DE, differential abundance, networks, trajectories, and RNA velocity — on Talapas2"
+---
+
+This site documents the Cresko Laboratory's production single-cell RNA-seq
+pipeline for **our own data** on the University of Oregon's **Talapas2**
+cluster, starting from raw FASTQs delivered by
+[GC3F](https://gc3f.uoregon.edu/). It is the lab-hardened descendant of our
+[scRNA-seq workshop](https://github.com/wcresko/scRNAseq_tutorial): the same
+analytical backbone, re-engineered for **non-model species** — *Daphnia
+lumholtzi* first, with *Gasterosteus aculeatus* (threespine stickleback) and
+*Syngnathus scovelli* (Gulf pipefish) to follow — and wrapped in the
+plumbing a real pipeline needs: one config file, checkpointed steps,
+dependency-chained submission, provenance capture, and a per-run HTML report.
+
+## The pipeline at a glance
+
+| Stage | Scripts | What happens |
+|---|---|---|
+| **Stage & verify** | `00` | md5-check the GC3F delivery; match sample sheet to FASTQs |
+| **Reference** | `01` | `cellranger mkref` from the species' FASTA + GTF (once per species) |
+| **Counts** | `02` | `cellranger count`, one SLURM array task per sample |
+| **Core analysis** | `03`–`08` | QC (+SoupX) → doublets → Harmony integration & clustering → markers & annotation → pseudobulk DESeq2 → miloR differential abundance |
+| **Downstream** | `09`–`12` | WGCNA networks → Slingshot trajectories → velocyto → scVelo RNA velocity |
+| **Function** | `13`–`14` | eggNOG-mapper GO annotation → enrichment on DE lists & modules |
+| **Orchestration** | `submit_all.sh` | The whole chain, dependency-ordered, in one command |
+| **Report** | `report.qmd` | Self-contained HTML summary rendered on-cluster per run |
+
+Every analysis step is **checkpointed** — reruns skip finished work — and
+every run ends with a **provenance folder** (config used, sample sheet,
+`sessionInfo`, environment snapshot + lockfile): the methods-section receipt,
+automated.
+
+## Quickstart
+
+```bash
+git clone https://github.com/wcresko/scrnaseq_pipeline
+# stage it on Talapas, then:
+#  1. edit config/config.sh  (PIRG, run dir, species FASTA/GTF, FASTQ path)
+#  2. fill  config/samples.tsv
+#  3. build the conda environments (envs/ — see the Run Guide)
+cd scripts
+./00_stage_check.sh     # verify the FASTQ delivery
+./submit_all.sh         # launch the dependency-ordered chain
+# ...and open analysis/run_report.html when it finishes
+```
+
+The **[Run Guide](RUN_GUIDE.qmd)** is the complete manual — setup, the
+two-pass QC loop, SLURM resources per job, species notes, and
+troubleshooting (also available as a PDF from that page). **[Steps &
+Scripts](Steps.qmd)** describes each step and serves every script for
+download.
+
+## Design principles
+
+- **One config file.** Species, paths, QC thresholds, and toggles all live in
+  `config/config.sh`; switching species is a four-line edit plus one
+  reference build.
+- **Non-model first.** No human-only shortcuts: references are built from
+  FASTA+GTF, mitochondrial QC is pattern- or list-driven, annotation is
+  marker-based (with ortholog marker-set scoring), and functional enrichment
+  runs on eggNOG GO terms rather than org.Hs databases.
+- **Environments are recipes.** Two conda environments (R and Python) built
+  from versioned `environment_*.yml` files; the recipe, snapshot, and
+  lockfile travel with every run.
+- **Fail loudly, resume cheaply.** `set -euo pipefail` everywhere, SLURM
+  dependency chaining, and per-step checkpoints.
+
+------------------------------------------------------------------------
+
+*Questions or improvements: open an issue on
+[GitHub](https://github.com/wcresko/scrnaseq_pipeline), or find us at the
+[Cresko Lab](https://creskolab.uoregon.edu).*

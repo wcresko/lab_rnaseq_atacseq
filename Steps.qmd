@@ -1,0 +1,82 @@
+---
+title: "Steps & Scripts"
+subtitle: "What each step does, and the script that does it — every file downloads directly"
+---
+
+The pipeline runs in the numbered order below. In practice you rarely submit
+steps one-by-one: [`submit_all.sh`](scripts/submit_all.sh) launches the whole
+chain with SLURM dependencies (see [Orchestration](#orchestration-report)).
+The *Workshop module* column maps each step back to the teaching version in
+the [scRNA-seq workshop](https://github.com/wcresko/scRNAseq_tutorial), where
+every method is explained at tutorial depth.
+
+::: callout-tip
+**Downloading:** every link below serves the file directly. To deploy the
+whole pipeline at once, clone the repo instead — the `scripts/`, `envs/`,
+and `config/` folders are exactly what you stage on Talapas.
+:::
+
+## [Setup]{.stage-badge} Environments & configuration
+
+| File | Workshop module | Description |
+|---|:--:|---|
+| <a href="config/config.sh" download>`config.sh`</a> | — | **Edit first.** The one file that defines a run: PIRG, work directory, species FASTA/GTF, FASTQ path, QC thresholds, and every toggle (SoupX, doublets, test mode, marker sets, eggNOG). |
+| <a href="config/samples.tsv" download>`samples.tsv`</a> | — | Sample sheet template: one row per sample — `sample_id`, the GC3F FASTQ prefix, condition, replicate. |
+| <a href="envs/environment_r.yml" download>`environment_r.yml`</a> | 11 | Conda recipe for the R environment (`scrnaseq-wf-r-*`): Seurat, DESeq2, miloR, WGCNA, slingshot, scDblFinder, SoupX, clusterProfiler, quarto, + build tooling. |
+| <a href="envs/environment_python.yml" download>`environment_python.yml`</a> | 11 | Conda recipe for the Python environment (`scrnaseq-wf-py-*`): scanpy, scVelo, anndata, velocyto. |
+| <a href="envs/environment_eggnog.yml" download>`environment_eggnog.yml`</a> | — | Conda recipe for eggNOG-mapper (step 13 only). |
+
+## [Stage 0–2]{.stage-badge} Staging, reference, and counts
+
+| Step | Workshop module | Description |
+|---|:--:|---|
+| <a href="scripts/00_stage_check.sh" download>`00_stage_check.sh`</a> | — | Verify the GC3F delivery: md5 checksums, our own manifest, and a prefix-match between `samples.tsv` and the actual FASTQ filenames. Login node, seconds. |
+| <a href="scripts/01_build_reference.sbatch" download>`01_build_reference.sbatch`</a> | 12 | Build the Cell Ranger reference from the species' FASTA + GTF (`mkgtf` biotype filter applied only when the GTF supports it). Once per species. |
+| <a href="scripts/02_cellranger_count.sbatch" download>`02_cellranger_count.sbatch`</a> | 12 | `cellranger count` per sample as a SLURM array; writes `counts/<sample>/outs/` with the BAM kept for velocity. |
+
+## [Stage 3–8]{.stage-badge} Core analysis (R)
+
+These run in sequence inside one job,
+<a href="scripts/run_R_steps.sbatch" download>`run_R_steps.sbatch`</a>, each
+checkpointed to `analysis/data/` so reruns skip finished steps.
+
+| Step | Workshop module | Description |
+|---|:--:|---|
+| <a href="scripts/03_qc_merge.R" download>`03_qc_merge.R`</a> | 01 | Load each sample's counts; optional **SoupX** ambient-RNA correction; per-sample QC plots and thresholds (pattern- or list-based mito QC for non-model genomes); merge. |
+| <a href="scripts/04_doublets.R" download>`04_doublets.R`</a> | — | **scDblFinder** doublet calling per sample; drop or annotate-only. |
+| <a href="scripts/05_integrate_cluster.R" download>`05_integrate_cluster.R`</a> | 05 + 02 | Normalize, **Harmony** integration across samples, PCA/UMAP, graph clustering. |
+| <a href="scripts/06_markers_annotate.R" download>`06_markers_annotate.R`</a> | 03/04 | Per-cluster markers (presto-accelerated), optional ortholog **marker-set module scores**, and cluster→cell-type labels from your reviewed map. |
+| <a href="scripts/07_pseudobulk_de.R" download>`07_pseudobulk_de.R`</a> | 06 | Pseudobulk per cell type × sample; **DESeq2** condition contrasts with replicate-aware guards. |
+| <a href="scripts/08_diff_abundance.R" download>`08_diff_abundance.R`</a> | 08 | **miloR** neighborhood differential abundance (graph-refined nhoods, graph-overlap FDR). |
+| <a href="scripts/wf_common.R" download>`wf_common.R`</a> | — | Shared helper sourced by every R step (config, paths, plotting). |
+
+## [Stage 9–12]{.stage-badge} Downstream: networks, trajectories, velocity
+
+| Step | Workshop module | Description |
+|---|:--:|---|
+| <a href="scripts/09_wgcna.R" download>`09_wgcna.R`</a> | 14 | **WGCNA** co-expression modules on sample-level pseudobulk; module–condition correlations (exploratory at small n). |
+| <a href="scripts/10_trajectory_export.R" download>`10_trajectory_export.R`</a> | 15 | **Slingshot** lineages in Harmony space (curves re-embedded into UMAP for plotting); exports the `.h5ad` hand-off for velocity. |
+| <a href="scripts/11_velocyto.sbatch" download>`11_velocyto.sbatch`</a> | 15 | **velocyto** spliced/unspliced counting from each sample's Cell Ranger BAM (array job; optional repeat mask). |
+| <a href="scripts/12_velocity.py" download>`12_velocity.py`</a> · <a href="scripts/12_velocity.sbatch" download>`.sbatch`</a> | 15 | **scVelo** RNA velocity: merge looms with the analyzed object, stochastic model, stream/grid plots on the UMAP. |
+
+## [Stage 13–14]{.stage-badge} Functional annotation & enrichment
+
+| Step | Workshop module | Description |
+|---|:--:|---|
+| <a href="scripts/13_eggnog_mapper.sbatch" download>`13_eggnog_mapper.sbatch`</a> | — | **eggNOG-mapper** on the species' proteome → GO/KEGG annotations. Once per species; databases live in shared PIRG space. |
+| <a href="scripts/14_enrichment.R" download>`14_enrichment.R`</a> | 07 (non-model remake) | `clusterProfiler::enricher()` with the eggNOG GO TERM2GENE table, run over every per-celltype DE list and every WGCNA module. Auto-runs when `EGGNOG_ANNOTATIONS` is set. |
+
+## [Run]{.stage-badge} Orchestration & report {#orchestration-report}
+
+| File | Description |
+|---|---|
+| <a href="scripts/submit_all.sh" download>`submit_all.sh`</a> | One command for the whole chain: 01 → 02 → \[R steps ∥ velocyto\] → velocity → report, via SLURM `--dependency` — plus a config/sample-sheet snapshot per submission. `SKIP_REF=1` for reruns. |
+| <a href="scripts/run_R_steps.sbatch" download>`run_R_steps.sbatch`</a> | Runs steps 03–10 (+14 when enabled) with checkpoints; ends by writing the provenance folder (sessionInfo, env snapshot + lockfile). |
+| <a href="scripts/render_report.sbatch" download>`render_report.sbatch`</a> | Renders the run report on-cluster (Quarto ships inside the R env). |
+| <a href="report.qmd" download>`report.qmd`</a> | The report template: Cell Ranger metrics, QC and doublet tables, UMAPs, DE/DA/WGCNA summaries, trajectory and velocity figures — one self-contained HTML per run. |
+
+------------------------------------------------------------------------
+
+Next: the **[Run Guide](RUN_GUIDE.qmd)** walks the full procedure — one-time
+setup, the two-pass QC loop, SLURM resources per job, and species-specific
+notes for *Daphnia*, stickleback, and pipefish.

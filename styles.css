@@ -1,0 +1,45 @@
+/* css styles */
+
+/* Keep the floating "back to top" button above the site footer so the
+   centered CBDS logo sits under it rather than overlapping it. */
+#quarto-back-to-top {
+  z-index: 1055;
+}
+.nav-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* House-style callouts for the book chapters.                         */
+/* Authored as a native callout plus a marker class so they keep the   */
+/* Quarto callout chrome (collapse, body styling) but get a distinct   */
+/* colour and a custom emoji label:                                    */
+/*   ::: {.callout-note .key-concept title="🔑 Key concept — ..."}     */
+/*   ::: {.callout-note .key-parameter title="⚙️ Key parameter — ..."} */
+/* "Key concept" = a core idea the student must understand;            */
+/* "Key parameter" = a tunable knob in the software, its default, and  */
+/* how changing it moves the result (e.g. KNN size, resolution, dims). */
+/* ------------------------------------------------------------------ */
+
+/* Key concept — violet */
+div.callout.key-concept {
+  border-left-color: #6f42c1 !important;
+}
+div.callout.key-concept > .callout-header {
+  background-color: rgba(111, 66, 193, 0.12) !important;
+}
+div.callout.key-concept > .callout-header .callout-icon-container {
+  display: none;   /* the 🔑 emoji in the title is the visual cue */
+}
+
+/* Key parameter — teal */
+div.callout.key-parameter {
+  border-left-color: #0aa2b8 !important;
+}
+div.callout.key-parameter > .callout-header {
+  background-color: rgba(10, 162, 184, 0.12) !important;
+}
+div.callout.key-parameter > .callout-header .callout-icon-container {
+  display: none;   /* the ⚙️ emoji in the title is the visual cue */
+}

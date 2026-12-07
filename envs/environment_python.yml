@@ -1,0 +1,24 @@
+# environment_python.yml — Python environment for the own-data workflow
+# scVelo RNA velocity + velocyto (generates the spliced/unspliced loom files
+# from Cell Ranger output that velocity requires).
+#
+# Build (one-time, login node):
+#   module load miniconda3/20260319
+#   conda env create --solver=libmamba -f environment_python.yml
+#   conda activate scrnaseq-wf-py-20261207
+
+name: scrnaseq-wf-py-20261207
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - scanpy
+  - scvelo
+  - anndata
+  - velocyto.py        # spliced/unspliced counting from cellranger BAMs
+  - samtools           # velocyto dependency
+  - python-igraph
+  - leidenalg
+  - matplotlib
+  - ipykernel

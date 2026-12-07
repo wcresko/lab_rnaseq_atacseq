@@ -1,0 +1,261 @@
+---
+title: "Run Guide — raw FASTQs to downstream analysis on Talapas2"
+subtitle: "The complete manual for the Cresko Lab scRNA-seq pipeline (Daphnia / stickleback / pipefish)"
+date: 2026-12-07
+format-links: true
+format:
+  html: default
+  pdf:
+    toc: true
+    toc-depth: 2
+    colorlinks: true
+    geometry: margin=1in
+---
+
+<!-- The site-wide `quarto render` builds this page as html AND pdf; the
+     "Other Formats" link in the page margin serves the pdf. -->
+
+## What this is
+
+A streamlined, production version of the workshop pipeline
+([scRNAseq_tutorial](https://github.com/wcresko/scRNAseq_tutorial)) for
+running **our own data** on Talapas2, starting from one Illumina lane of 10x
+RNA FASTQs delivered by GC3F. Everything is driven by one config file; the
+analysis steps are checkpointed so re-runs skip finished work.
+
+| Workflow piece | Workshop module | What it does |
+|---|---|---|
+| `envs/*.yml` | 11 | The conda environments (R, Python, eggNOG) |
+| `00_stage_check.sh` | — | Verify GC3F FASTQ checksums + samples.tsv prefixes |
+| `01_build_reference.sbatch` | 12 | `cellranger mkref` from FASTA + GTF (non-model species) |
+| `02_cellranger_count.sbatch` | 12 | FASTQs → counts matrix, one array task per sample |
+| `03_qc_merge.R` | 01 | QC per sample, optional SoupX ambient-RNA correction, merge |
+| `04_doublets.R` | — (lab addition) | scDblFinder doublet calling |
+| `05_integrate_cluster.R` | 05 + 02 | Harmony integration, PCA/UMAP, clustering |
+| `06_markers_annotate.R` | 03/04 | Markers, marker-set scores, cell-type labels |
+| `07_pseudobulk_de.R` | 06 | Pseudobulk DESeq2 per cell type |
+| `08_diff_abundance.R` | 08 | miloR differential abundance |
+| `09_wgcna.R` | 14 | Co-expression networks on pseudobulk |
+| `10_trajectory_export.R` | 15 | Slingshot trajectories + `.h5ad` export |
+| `11_velocyto.sbatch` | 15 | Spliced/unspliced looms from Cell Ranger BAMs |
+| `12_velocity.py` / `.sbatch` | 15 | scVelo RNA velocity |
+| `13_eggnog_mapper.sbatch` + `14_enrichment.R` | 07 (non-model remake) | eggNOG GO annotation → `enricher()` on DE lists + WGCNA modules |
+| `report.qmd` + `render_report.sbatch` | — | One self-contained HTML run report |
+| `submit_all.sh` | — | One-command run: the whole chain, dependency-ordered |
+
+Deliberately **absent** relative to the workshop: Azimuth reference
+annotation (human-only) and CellChat (its ligand–receptor databases cover
+human, mouse, and zebrafish only — a zebrafish-ortholog CellChat is a
+sensible add-on *for the fish datasets*; see *Species notes*).
+
+## 0 · One-time setup
+
+**Stage this folder on Talapas** (e.g. into `/projects/<pirg>/<duckid>/`),
+then edit **`config/config.sh`** top to bottom — PIRG, run directory, species
+FASTA/GTF paths, FASTQ location — and fill **`config/samples.tsv`**: one row
+per sample with `sample_id` (your name for it), `fastq_sample` (the sample
+prefix GC3F used in the FASTQ filenames, i.e. the `S` in
+`S_S1_L001_R1_001.fastq.gz`), `condition`, `replicate`.
+
+Other config.sh switches worth knowing before the first run: `SOUPX=1`
+(ambient-RNA correction via each sample's raw matrix — recommended for tissue
+dissociations; off by default so the first pass is simple),
+`DOUBLETS_REMOVE` (scDblFinder drop vs annotate-only), `MARKER_SETS_TSV`
+(annotation assist — see *Species notes*), `REPEATS_GTF` (velocyto repeat
+mask; worth sourcing for stickleback), and `TEST_MODE` (below).
+
+**Build the environments** (login node; `tmux` recommended for the R one):
+
+```bash
+module load miniconda3/20260319
+conda config --set channel_priority strict        # first time on Talapas only
+cd envs/
+conda env create --solver=libmamba -f environment_r.yml       # ~15-25 min
+conda env create --solver=libmamba -f environment_python.yml  # ~5 min
+conda activate scrnaseq-wf-r-20261207
+Rscript -e 'remotes::install_github("cellgeni/sceasy")'
+Rscript -e 'remotes::install_github("immunogenomics/presto")'
+```
+
+**Install Cell Ranger** (manual — Talapas's cellranger module is from 2019):
+get the current tarball from the 10x download page (requires a fresh signed
+URL), untar under `/projects/<pirg>/<duckid>/software/`, and point
+`CELLRANGER` in config.sh at the binary. Full walkthrough: workshop Module 12.
+
+**Stage the raw data**: copy the GC3F FASTQ delivery into `${FASTQ_DIR}`.
+GC3F delivers demultiplexed `*_S*_L00*_R[12]_001.fastq.gz` — exactly what
+`cellranger count --fastqs` expects; no `mkfastq` step needed. Verify every
+`fastq_sample` prefix in samples.tsv matches filenames in the folder.
+
+**Stage the genome**: FASTA + GTF for the species into `${WORK}/ref/` (see
+*Species notes* for sources). Two sanity checks that save hours:
+`grep -c '	gene	' genes.gtf` should be nonzero, and chromosome names must
+match between FASTA headers and GTF column 1.
+
+## 1 · Run order
+
+All submissions happen **from the `scripts/` directory** (the scripts locate
+config.sh relative to the submit directory).
+
+**The one-command way** (recommended): verify the delivery, then launch the
+whole dependency-ordered chain —
+
+```bash
+cd ${WF}/scripts
+./00_stage_check.sh      # md5 verification + samples.tsv prefix match
+./submit_all.sh          # 01 → 02 → [R steps ∥ velocyto] → scVelo → report
+# reruns / second species pass, reference already built:
+SKIP_REF=1 ./submit_all.sh
+```
+
+A failed stage cancels its dependents (`DependencyNeverSatisfied` in squeue);
+fix the problem and rerun `submit_all.sh` — checkpoints make every finished
+stage a no-op.
+
+**Stage by stage** (equivalent, for manual control):
+
+```bash
+sbatch 01_build_reference.sbatch                       # reference (once/species)
+sbatch --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 02_cellranger_count.sbatch
+sbatch run_R_steps.sbatch                               # steps 01-09, checkpointed
+sbatch --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 11_velocyto.sbatch
+sbatch 12_velocity.sbatch                              # after both lines above
+sbatch render_report.sbatch                             # the HTML run report
+```
+
+**First time with real data?** Set `TEST_MODE=1` in config.sh and run the
+chain once with `SKIP_REF=1` after 02 has finished — every R/Python step
+executes on ~500 cells/sample in minutes, proving the wiring before you
+spend a day of compute. Then `TEST_MODE=0`, `rm ${DATA}/*`, rerun.
+
+Monitor with `squeue -u $USER`; after completion, `seff <jobid>` confirms
+`COMPLETED` and shows actual memory use. Logs land in `${WORK}/logs/`.
+
+### Resources (what each job requests, and when to change it)
+
+| Job | Partition | CPUs | Mem | Time | Notes |
+|---|---|---|---|---|---|
+| 01 mkref | `compute` | 16 | 96G | 8h | Scales with genome size; fine for all three species |
+| 02 count | `compute` | 24 | 128G | 24h | Per sample. A deep lane share may need `computelong` (14-day max) |
+| run_R_steps | `compute` | 16 | 128G | 24h | Memory scales with cell number; >100k cells → `memory` partition |
+| 11 velocyto | `compute` | 8 | 64G | 12h | Per sample; mostly BAM-bound I/O |
+| 12 scVelo | `compute` | 8 | 64G | 6h | Stochastic mode; no GPU needed |
+| 13 eggNOG | `compute` | 24 | 96G | 24h | Once per species; needs the ~50 GB shared database staged first |
+| report | `compute` | 2 | 16G | 1h | Renders report.qmd inside the R env (quarto ships in it) |
+
+Rule of thumb from the workshop (Module 09): request a little more than you
+expect, check `seff` afterward, and tighten next time. For debugging any
+step interactively: `srun --account=<pirg> --partition=interactive
+--cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash`, then load the module,
+activate the env, and run the script by hand.
+
+## 2 · The two-pass QC loop (expected, not a failure)
+
+For a new species you cannot set QC thresholds before seeing the data, so
+the config defaults are deliberately loose. The intended loop:
+
+1. Submit `run_R_steps.sbatch`; let 03 finish (later steps run on the
+   loose thresholds — that's fine, this pass is exploratory).
+2. Inspect `${OUT}/03_qc/` (violin + scatter plots, `qc_summary.tsv`).
+3. Set `QC_MIN_FEATURES`, `QC_MAX_FEATURES`, `QC_MAX_MT`, and the mito
+   definition in config.sh.
+4. `rm ${DATA}/03_merged_qc.rds` (and everything downstream:
+   `rm ${DATA}/0[1-7]_*`), resubmit.
+
+The same pattern applies to annotation: after reviewing
+`${OUT}/06_markers/markers_top20_per_cluster.tsv`, write a
+`cluster<TAB>celltype` tsv, point `CELLTYPE_MAP` at it, delete
+`${DATA}/06_annotated.rds` onward, resubmit. Everything downstream
+(DE, DA, trajectories, velocity) then reports per cell type instead of per
+cluster number.
+
+## 3 · Species & design notes
+
+**Mitochondrial QC.** Non-model GTFs rarely name mito genes `MT-...`. Either
+find the pattern your annotation uses and set `MITO_PATTERN`, or extract the
+gene IDs on the mitochondrial scaffold into a file and set
+`MITO_GENES_FILE`:
+`awk '$1=="<mito_scaffold>" && $3=="gene"' genes.gtf | sed -n 's/.*gene_id "\([^"]*\)".*/\1/p' | sort -u > mito_genes.txt`.
+If the assembly has no mito scaffold, leave both unset — QC runs on
+features/counts only.
+
+**Genome sources.** *Daphnia lumholtzi*: NCBI assembly (download FASTA +
+GTF via `datasets download genome accession <GCA_...> --include genome,gtf`
+on a login node). *Gasterosteus aculeatus* and *Syngnathus scovelli*: Ensembl
+or NCBI builds. For each new species: update the four `SPECIES/GENOME_*`
+lines in config.sh, rerun script 01, and use a fresh `WORK` directory per run.
+
+**Functional enrichment is built in** (step 09, the non-model remake of
+workshop Module 07): run eggNOG-mapper once per species on its proteome
+(`13_eggnog_mapper.sbatch`; databases live once in shared PIRG space), set
+`EGGNOG_ANNOTATIONS` in config.sh, and `run_R_steps` automatically runs GO
+enrichment on every per-celltype DE list and every WGCNA module. If the
+proteome's protein IDs differ from the GTF's gene IDs, drop a
+`protein2gene.tsv` next to the annotations file (see 14 header).
+
+**Cell-type annotation — Daphnia vs. the fish.** The three species sit in
+very different annotation landscapes, and the workflow exposes a hook for
+each (`MARKER_SETS_TSV` → per-cluster module scores in 06):
+
+- ***Daphnia lumholtzi*** — no reference atlas exists. Annotation is de novo:
+  06's marker tables + eggNOG functional descriptions of top markers +
+  the *D. pulex*/*D. magna* single-cell literature (early atlases exist for
+  both congeners — their marker genes, mapped by orthology/BLAST, make a
+  serviceable first `MARKER_SETS_TSV`). Expect cluster labels like
+  "epipodite-like" with honest uncertainty.
+- ***Gasterosteus aculeatus* / *Syngnathus scovelli*** — the zebrafish atlas
+  ecosystem is close enough to work through orthologs. Practical ladder:
+  (1) zebrafish marker sets via Ensembl orthology → `MARKER_SETS_TSV` (cheap,
+  built in); (2) **SAMap** cross-species mapping against a zebrafish atlas
+  (the proper tool for cross-species cell-type transfer — a natural future script
+  when the fish data arrive); (3) a zebrafish-ortholog **CellChat** run for
+  cell–cell communication, defensible for fish, impossible for *Daphnia*.
+
+**WGCNA power.** With one lane (≈4 samples) module-trait correlations are
+exploratory sketches. The modules themselves are still useful for marker
+discovery; treat the condition correlations seriously only when the design
+reaches ~8+ samples.
+
+**Velocity for non-model species** works unchanged — velocyto needs only the
+GTF — but interpretation leans on the annotation quality: a sparse GTF means
+fewer genes with usable intron signal.
+
+## 4 · What comes out
+
+```
+${WORK}/analysis/
+  run_report.html           the one-page summary (open this first)
+  provenance/               config + samples used, sessionInfo, env snapshot/lock
+  data/                     checkpointed .rds / .h5ad hand-offs between steps
+  output/
+    03_qc/              QC plots, qc_summary.tsv
+    04_doublets/       scDblFinder summary + score violins
+    05_cluster/         UMAPs (clusters, sample, condition), elbow
+    06_markers/         markers tables, heatmap/dotplot, marker-set scores
+    07_de/              per-celltype DESeq2 tables, de_summary.tsv, vst matrix
+    08_da/              miloR neighborhood graph, beeswarm, da_results.tsv
+    09_wgcna/           soft-threshold, gene_modules.tsv, module-trait heatmap
+    10_trajectory/      slingshot curves on UMAP, pseudotime.tsv
+    12_velocity/        velocity stream/grid on UMAP, adata_velocity.h5ad
+    14_enrichment/      GO enrichment per DE list and WGCNA module
+```
+
+(Nothing on Talapas is backed up by RACS — after a milestone run, pull
+`analysis/` somewhere safe.)
+
+Each table is the raw material for figures; each `.rds`/`.h5ad` reloads into
+an interactive session (`srun` + the env, or locally) for deeper digging.
+
+## 5 · Troubleshooting quick hits
+
+| Symptom | Fix |
+|---|---|
+| `conda: command not found` in a job | The script sources config.sh and loads `${CONDA_MODULE}` — check config.sh made it to Talapas unedited |
+| mkref dies parsing GTF | Run the `mkgtf` filter (script 01 does), check chromosome-name match with FASTA |
+| cellranger: "no reads for sample" | `fastq_sample` in samples.tsv doesn't match the FASTQ filename prefix |
+| 03 keeps ~0 cells | QC thresholds vs this species' distributions — loosen, inspect plots |
+| sceasy/h5ad export fails | `RETICULATE_PYTHON` must point at the Python env (run_R_steps.sbatch sets it; rebuilt env with new name → update config.sh) |
+| scv.utils.merge keeps 0 cells | Loom barcode naming — check a few `adata.obs_names` vs loom names; conventions documented at top of 12_velocity.py |
+| Job OUT_OF_MEMORY | `seff <jobid>` for actual usage; bump `--mem`, or `memory` partition for >100k cells |
+
+Deeper background on any step: the matching workshop module (table at top).
