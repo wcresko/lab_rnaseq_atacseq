@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --account=creskolab
+# (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=velocyto
 #SBATCH --output=../logs/%x_%A_%a.out
@@ -28,6 +29,13 @@ conda activate "${PY_ENV}"
 line=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "${SAMPLES_TSV}" | tr -d '\r')
 sample_id=$(echo "${line}" | cut -f1)
 [ -n "${sample_id}" ] || { echo "No row ${SLURM_ARRAY_TASK_ID} in ${SAMPLES_TSV}"; exit 1; }
+
+# Checkpoint: skip samples that already have a loom. To redo one (e.g. after
+# adding REPEATS_GTF), delete ${COUNTS}/<sample_id>/velocyto/.
+if compgen -G "${COUNTS}/${sample_id}/velocyto/*.loom" > /dev/null; then
+  echo "==== SKIP ${sample_id} (loom exists in ${COUNTS}/${sample_id}/velocyto/) ===="
+  exit 0
+fi
 
 echo "==== velocyto run10x: ${sample_id} ===="
 mask_opt=()

@@ -1,0 +1,4 @@
+metric	min	max	note
+cells_after_qc	1200	1700	two copies of PBMC 1k after TEST_CELLS=800 subsample and QC
+n_clusters	6	14	PBMC at CLUSTER_RES=0.5 gives ~8-10 clusters
+atac_n_clusters	3	10	500-nucleus ATAC set, few clusters

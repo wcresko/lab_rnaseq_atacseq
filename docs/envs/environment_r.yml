@@ -1,15 +1,24 @@
-# environment_r.yml — R environment for the own-data Talapas workflow
+# environment_r.yml - R environment for the own-data Talapas workflow
 # Leaner than the workshop env: the human-only stack (Azimuth + its imports,
-# org.Hs.eg.db, clusterProfiler/ReactomePA) is omitted — non-model species
-# can't use it. See RUN_GUIDE "Species notes" for enrichment alternatives.
+# org.Hs.eg.db, ReactomePA) is omitted - non-model species can't use it.
+# clusterProfiler IS included: step 14 runs its enricher() on a custom
+# eggNOG GO table instead of an org.*.eg.db database.
 #
 # Build (one-time, login node):
 #   module load miniconda3/20260319
 #   conda env create --solver=libmamba -f environment_r.yml
 #   conda activate scrnaseq-wf-r-20261207
 #   Rscript -e 'remotes::install_github("cellgeni/sceasy")'
-#   Rscript -e 'remotes::install_github("immunogenomics/presto")'  # fast FindAllMarkers
+#   Rscript -e 'remotes::install_github("immunogenomics/presto")'   # fast FindAllMarkers
+#   # optional extras (config.sh switches):
+#   Rscript -e 'remotes::install_github("smorabit/hdWGCNA")'          # HDWGCNA=1 (09b)
+#   Rscript -e 'remotes::install_github("immunogenomics/lisi")'      # LISI mixing metric (05)
+#   Rscript -e 'remotes::install_github("SGDDNB/ShinyCell")'         # SHINYCELL=1
 #
+# Then freeze what you got:  bash make_lockfiles.sh   (writes *.lock.txt, commit them)
+#
+# Version pins: major versions are pinned so a rebuild in a year gets the same
+# API (Seurat 5 layers, Signac 1.x). Exact builds live in the lock files.
 # r-base pinned: bioconda's Bioconductor builds target R 4.5 (Dec 2026).
 
 name: scrnaseq-wf-r-20261207
@@ -19,31 +28,43 @@ channels:
 dependencies:
   - r-base=4.5
   # core single-cell
-  - r-seurat
+  - r-seurat>=5.2,<6
   - r-tidyverse
   - r-patchwork
-  - r-harmony
+  - r-harmony>=1.2
   - r-hdf5r
   - r-data.table
+  - r-matrix
   - bioconductor-singlecellexperiment
   - bioconductor-scater
+  # QC additions
+  - bioconductor-dropletutils    # knee plots + emptyDrops (03)
+  - bioconductor-scdblfinder     # doublet calling (04)
+  - r-soupx                      # ambient-RNA correction (03, SOUPX=1)
+  - bioconductor-glmgampoi       # SCTransform v2 speed-up (NORM_METHOD=sct)
+  # clustering diagnostics (05)
+  - r-clustree
+  - r-cluster                    # silhouette
+  - r-rann                       # kNN for the mixing metric
   # pseudobulk DE + differential abundance
   - bioconductor-deseq2
+  - bioconductor-apeglm          # LFC shrinkage (07, LFC_SHRINK=1)
   - bioconductor-milor
-  # QC additions
-  - bioconductor-scdblfinder   # doublet calling (04)
-  - r-soupx                    # ambient-RNA correction (03, SOUPX=1)
+  - bioconductor-speckle         # propeller (08)
   # downstream
   - r-wgcna
   - bioconductor-slingshot
-  - r-reticulate          # sceasy -> Python/anndata hand-off
+  - bioconductor-tradeseq        # 10b (TRADESEQ=1)
+  - r-reticulate                 # sceasy -> Python/anndata hand-off
   # enrichment with custom (eggNOG) annotations (14)
   - bioconductor-clusterprofiler
   - bioconductor-enrichplot
+  - bioconductor-fgsea           # GSEA (14, GSEA=1)
+  - bioconductor-go.db           # GO term names
   # run report
   - quarto
   - r-rmarkdown
-  # build tooling for the two GitHub installs
+  # build tooling for the GitHub installs
   - r-remotes
   - r-rcpparmadillo
   - c-compiler

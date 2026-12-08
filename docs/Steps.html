@@ -4225,14 +4225,301 @@ display: none;
     <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./RUN_GUIDE.html"> 
-<span class="menu-text">Run Guide</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Run</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
+        <li>
+    <a class="dropdown-item" href="./RUN_GUIDE.html">
+ <span class="dropdown-text">Run Guide</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./Steps.html" aria-current="page"> 
-<span class="menu-text">Steps &amp; Scripts</span></a>
+        <li>
+    <a class="dropdown-item" href="./Steps.html">
+ <span class="dropdown-text">Steps &amp; Scripts</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./Reference.html">
+ <span class="dropdown-text">Step Reference</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Config.html">
+ <span class="dropdown-text">Config Reference</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Guides</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+        <li>
+    <a class="dropdown-item" href="./guides/index.html">
+ <span class="dropdown-text">All guides</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">scRNA-seq</li>
+        <li>
+    <a class="dropdown-item" href="./guides/submit_all.html">
+ <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/00_stage_check.html">
+ <span class="dropdown-text">00 · Checking the FASTQ delivery</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/01_build_reference.html">
+ <span class="dropdown-text">01 · Building the reference</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/02_cellranger_count.html">
+ <span class="dropdown-text">02 · Cell Ranger count</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/run_R_steps.html">
+ <span class="dropdown-text">run_R_steps · the R job</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/03_qc_merge.html">
+ <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/04_doublets.html">
+ <span class="dropdown-text">04 · Doublets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/05_integrate_cluster.html">
+ <span class="dropdown-text">05 · Integration and clustering</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/06_markers_annotate.html">
+ <span class="dropdown-text">06 · Markers and annotation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/07_pseudobulk_de.html">
+ <span class="dropdown-text">07 · Pseudobulk DE</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/08_diff_abundance.html">
+ <span class="dropdown-text">08 · Differential abundance</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/09_wgcna.html">
+ <span class="dropdown-text">09 · WGCNA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/09b_hdwgcna.html">
+ <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/10_trajectory_export.html">
+ <span class="dropdown-text">10 · Trajectories</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/10b_tradeseq.html">
+ <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/11_velocyto.html">
+ <span class="dropdown-text">11 · velocyto</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/12_velocity.html">
+ <span class="dropdown-text">12 · scVelo</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/13_eggnog_mapper.html">
+ <span class="dropdown-text">13 · eggNOG-mapper</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/14_enrichment.html">
+ <span class="dropdown-text">14 · GO enrichment and GSEA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/15_cell_communication.html">
+ <span class="dropdown-text">15 · LIANA (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/16_samap.html">
+ <span class="dropdown-text">16 · SAMap (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/render_report.html">
+ <span class="dropdown-text">The run report</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/tools.html">
+ <span class="dropdown-text">Tools you run by hand</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">scATAC-seq</li>
+        <li>
+    <a class="dropdown-item" href="./guides/submit_atac.html">
+ <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/A01_build_reference_atac.html">
+ <span class="dropdown-text">A01 · ATAC reference</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/A02_cellranger_atac_count.html">
+ <span class="dropdown-text">A02 · cellranger-atac count</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/run_ATAC_steps.html">
+ <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/A03_atac_qc_merge.html">
+ <span class="dropdown-text">A03 · ATAC QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/A04_atac_doublets.html">
+ <span class="dropdown-text">A04 · ATAC doublets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/A05_atac_integrate_cluster.html">
+ <span class="dropdown-text">A05 · LSI and clustering</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/A06_atac_gene_activity.html">
+ <span class="dropdown-text">A06 · Gene activity and annotation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/A07_atac_pseudobulk_da.html">
+ <span class="dropdown-text">A07 · Differential accessibility</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/A08_atac_motifs.html">
+ <span class="dropdown-text">A08 · Motifs and chromVAR</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/A09_links_footprints.html">
+ <span class="dropdown-text">A09 · Peak-gene links and footprints</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/J01_join_rna_atac.html">
+ <span class="dropdown-text">J01 · Joining RNA and ATAC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/J02_multiome_wnn.html">
+ <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Learn</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li class="dropdown-header">Getting set up</li>
+        <li>
+    <a class="dropdown-item" href="./learn/onboarding.html">
+ <span class="dropdown-text">Onboarding: your first two weeks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/talapas.html">
+ <span class="dropdown-text">Getting started on Talapas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/conda.html">
+ <span class="dropdown-text">Conda environments</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/git.html">
+ <span class="dropdown-text">Git for the lab pipeline</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/practice.html">
+ <span class="dropdown-text">Practice on a small dataset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/containers.html">
+ <span class="dropdown-text">Containers (Apptainer)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Planning</li>
+        <li>
+    <a class="dropdown-item" href="./learn/design.html">
+ <span class="dropdown-text">Designing an experiment</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/which_analysis.html">
+ <span class="dropdown-text">Which analysis answers my question?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/data_management.html">
+ <span class="dropdown-text">Data management</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Understanding</li>
+        <li>
+    <a class="dropdown-item" href="./learn/concepts.html">
+ <span class="dropdown-text">Core concepts, biology and statistics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/worked_example.html">
+ <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/atac_alternatives.html">
+ <span class="dropdown-text">scATAC alternatives</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Publishing</li>
+        <li>
+    <a class="dropdown-item" href="./learn/sample_sheet.html">
+ <span class="dropdown-text">The lab sample sheet</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/methods.html">
+ <span class="dropdown-text">Writing the methods</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/geo.html">
+ <span class="dropdown-text">Depositing data in GEO</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/help.html">
+ <span class="dropdown-text">Getting help</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">The project</li>
+        <li>
+    <a class="dropdown-item" href="./learn/validated_runs.html">
+ <span class="dropdown-text">Validated runs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/contributing.html">
+ <span class="dropdown-text">Contributing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -4261,7 +4548,10 @@ display: none;
   <li><a href="#stage-38-core-analysis-r" id="toc-stage-38-core-analysis-r" class="nav-link" data-scroll-target="#stage-38-core-analysis-r"><span class="stage-badge">Stage 3–8</span> Core analysis (R)</a></li>
   <li><a href="#stage-912-downstream-networks-trajectories-velocity" id="toc-stage-912-downstream-networks-trajectories-velocity" class="nav-link" data-scroll-target="#stage-912-downstream-networks-trajectories-velocity"><span class="stage-badge">Stage 9–12</span> Downstream: networks, trajectories, velocity</a></li>
   <li><a href="#stage-1314-functional-annotation-enrichment" id="toc-stage-1314-functional-annotation-enrichment" class="nav-link" data-scroll-target="#stage-1314-functional-annotation-enrichment"><span class="stage-badge">Stage 13–14</span> Functional annotation &amp; enrichment</a></li>
+  <li><a href="#stage-1516-optional-communication-and-cross-species" id="toc-stage-1516-optional-communication-and-cross-species" class="nav-link" data-scroll-target="#stage-1516-optional-communication-and-cross-species"><span class="stage-badge">Stage 15–16</span> Optional: communication and cross-species</a></li>
   <li><a href="#orchestration-report" id="toc-orchestration-report" class="nav-link" data-scroll-target="#orchestration-report"><span class="stage-badge">Run</span> Orchestration &amp; report</a></li>
+  <li><a href="#tools" id="toc-tools" class="nav-link" data-scroll-target="#tools"><span class="stage-badge">Tools</span> Helpers you run by hand</a></li>
+  <li><a href="#atac" id="toc-atac" class="nav-link" data-scroll-target="#atac"><span class="stage-badge">scATAC</span> The scATAC-seq track</a></li>
   </ul>
 </nav>
 </nav>
@@ -4293,7 +4583,7 @@ display: none;
 </header>
 
 
-<p>The pipeline runs in the numbered order below. In practice you rarely submit steps one-by-one: <a href="scripts/submit_all.sh"><code>submit_all.sh</code></a> launches the whole chain with SLURM dependencies (see <a href="#orchestration-report">Orchestration</a>). The <em>Workshop module</em> column maps each step back to the teaching version in the <a href="https://github.com/wcresko/scRNAseq_tutorial">scRNA-seq workshop</a>, where every method is explained at tutorial depth.</p>
+<p>The pipeline runs in the numbered order below. In practice you rarely submit steps one-by-one: <a href="scripts/submit_all.sh"><code>submit_all.sh</code></a> launches the whole chain with SLURM dependencies (see <a href="#orchestration-report">Orchestration</a>). Each row’s <em>Guide</em> link opens a plain-language <a href="./guides/index.html">Script Guide</a>; <em>Details</em> opens that script’s entry in the <a href="./Reference.html#all-scripts">Step Reference</a> (inputs, outputs, checkpoint, config variables). The <em>Workshop module</em> column maps each step back to the teaching version in the <a href="https://github.com/wcresko/scRNAseq_tutorial">scRNA-seq workshop</a>, where every method is explained at tutorial depth.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -4310,11 +4600,6 @@ Tip
 <section id="setup-environments-configuration" class="level2">
 <h2 class="anchored" data-anchor-id="setup-environments-configuration"><span class="stage-badge">Setup</span> Environments &amp; configuration</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 30%">
-<col style="width: 40%">
-<col style="width: 30%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>File</th>
@@ -4326,7 +4611,7 @@ Tip
 <tr class="odd">
 <td><a href="config/config.sh" download><code>config.sh</code></a></td>
 <td style="text-align: center;">—</td>
-<td><strong>Edit first.</strong> The one file that defines a run: PIRG, work directory, species FASTA/GTF, FASTQ path, QC thresholds, and every toggle (SoupX, doublets, test mode, marker sets, eggNOG).</td>
+<td><strong>Edit first.</strong> Every variable is explained in the <a href="./Config.html">Config Reference</a>. The one file that defines a run: PIRG, work directory, species FASTA/GTF, FASTQ path, QC thresholds, and every toggle (SoupX, doublets, test mode, marker sets, eggNOG).</td>
 </tr>
 <tr class="even">
 <td><a href="config/samples.tsv" download><code>samples.tsv</code></a></td>
@@ -4348,17 +4633,32 @@ Tip
 <td style="text-align: center;">—</td>
 <td>Conda recipe for eggNOG-mapper (step 13 only).</td>
 </tr>
+<tr class="even">
+<td><a href="envs/environment_samap.yml" download><code>environment_samap.yml</code></a></td>
+<td style="text-align: center;">—</td>
+<td>Conda recipe for SAMap (step 16 only; pins an older scanpy).</td>
+</tr>
+<tr class="odd">
+<td><a href="envs/make_lockfiles.sh" download><code>make_lockfiles.sh</code></a></td>
+<td style="text-align: center;">11</td>
+<td>Freezes every built env to <code>*.lock.txt</code> (commit them; see <a href="./learn/containers.html">Containers</a>).</td>
+</tr>
+<tr class="even">
+<td><a href="config/annotation_log_template.tsv" download><code>annotation_log_template.tsv</code></a></td>
+<td style="text-align: center;">—</td>
+<td>The annotation log: cluster, cell type, evidence, who, when. Step 06 prefills one; the filled file is <code>CELLTYPE_MAP</code>.</td>
+</tr>
+<tr class="odd">
+<td><a href="VERSION" download><code>VERSION</code></a> · <a href="./learn/changelog.html">CHANGELOG</a></td>
+<td style="text-align: center;">—</td>
+<td>Pipeline version 0.9.0, written into every run’s provenance.</td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="stage-02-staging-reference-and-counts" class="level2">
 <h2 class="anchored" data-anchor-id="stage-02-staging-reference-and-counts"><span class="stage-badge">Stage 0–2</span> Staging, reference, and counts</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 30%">
-<col style="width: 40%">
-<col style="width: 30%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Step</th>
@@ -4370,17 +4670,17 @@ Tip
 <tr class="odd">
 <td><a href="scripts/00_stage_check.sh" download><code>00_stage_check.sh</code></a></td>
 <td style="text-align: center;">—</td>
-<td>Verify the GC3F delivery: md5 checksums, our own manifest, and a prefix-match between <code>samples.tsv</code> and the actual FASTQ filenames. Login node, seconds.</td>
+<td>Verify the GC3F delivery: md5 checksums, our own manifest, and a prefix-match between <code>samples.tsv</code> and the actual FASTQ filenames. Login node, seconds. <code>./00_stage_check.sh atac</code> checks the scATAC delivery. <a href="./guides/00_stage_check.html">Guide</a> · <a href="./Reference.html#s00">Details</a></td>
 </tr>
 <tr class="even">
 <td><a href="scripts/01_build_reference.sbatch" download><code>01_build_reference.sbatch</code></a></td>
 <td style="text-align: center;">12</td>
-<td>Build the Cell Ranger reference from the species’ FASTA + GTF (<code>mkgtf</code> biotype filter applied only when the GTF supports it). Once per species.</td>
+<td>Build the Cell Ranger reference from the species’ FASTA + GTF (<code>mkgtf</code> biotype filter applied only when the GTF supports it). Once per species. <a href="./guides/01_build_reference.html">Guide</a> · <a href="./Reference.html#s01">Details</a></td>
 </tr>
 <tr class="odd">
 <td><a href="scripts/02_cellranger_count.sbatch" download><code>02_cellranger_count.sbatch</code></a></td>
 <td style="text-align: center;">12</td>
-<td><code>cellranger count</code> per sample as a SLURM array; writes <code>counts/&lt;sample&gt;/outs/</code> with the BAM kept for velocity.</td>
+<td><code>cellranger count</code> per sample as a SLURM array; writes <code>counts/&lt;sample&gt;/outs/</code> with the BAM kept for velocity. <a href="./guides/02_cellranger_count.html">Guide</a> · <a href="./Reference.html#s02">Details</a></td>
 </tr>
 </tbody>
 </table>
@@ -4389,11 +4689,6 @@ Tip
 <h2 class="anchored" data-anchor-id="stage-38-core-analysis-r"><span class="stage-badge">Stage 3–8</span> Core analysis (R)</h2>
 <p>These run in sequence inside one job, <a href="scripts/run_R_steps.sbatch" download><code>run_R_steps.sbatch</code></a>, each checkpointed to <code>analysis/data/</code> so reruns skip finished steps.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 30%">
-<col style="width: 40%">
-<col style="width: 30%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Step</th>
@@ -4405,37 +4700,37 @@ Tip
 <tr class="odd">
 <td><a href="scripts/03_qc_merge.R" download><code>03_qc_merge.R</code></a></td>
 <td style="text-align: center;">01</td>
-<td>Load each sample’s counts; optional <strong>SoupX</strong> ambient-RNA correction; per-sample QC plots and thresholds (pattern- or list-based mito QC for non-model genomes); merge.</td>
+<td>Knee plots and optional <strong>emptyDrops</strong> cell calling; optional <strong>SoupX</strong> ambient-RNA correction (with a manual fallback); per-sample QC with fixed and/or <strong>MAD-adaptive</strong> thresholds (mito, ribo, complexity; pattern- or list-based mito genes for non-model genomes); merge. <a href="./guides/03_qc_merge.html">Guide</a> · <a href="./Reference.html#s03">Details</a></td>
 </tr>
 <tr class="even">
 <td><a href="scripts/04_doublets.R" download><code>04_doublets.R</code></a></td>
 <td style="text-align: center;">—</td>
-<td><strong>scDblFinder</strong> doublet calling per sample; drop or annotate-only.</td>
+<td><strong>scDblFinder</strong> doublet calling per sample; drop or annotate-only. <a href="./guides/04_doublets.html">Guide</a> · <a href="./Reference.html#s04">Details</a></td>
 </tr>
 <tr class="odd">
 <td><a href="scripts/05_integrate_cluster.R" download><code>05_integrate_cluster.R</code></a></td>
 <td style="text-align: center;">05 + 02</td>
-<td>Normalize, <strong>Harmony</strong> integration across samples, PCA/UMAP, graph clustering.</td>
+<td>Cell-cycle scores via orthologs, LogNormalize or <strong>SCTransform</strong>, <strong>Harmony</strong> integration with a mixing metric, a <strong>resolution sweep</strong> (silhouette + clustree), PCA/UMAP, graph clustering. <a href="./guides/05_integrate_cluster.html">Guide</a> · <a href="./Reference.html#s05">Details</a></td>
 </tr>
 <tr class="even">
 <td><a href="scripts/06_markers_annotate.R" download><code>06_markers_annotate.R</code></a></td>
 <td style="text-align: center;">03/04</td>
-<td>Per-cluster markers (presto-accelerated), optional ortholog <strong>marker-set module scores</strong>, and cluster→cell-type labels from your reviewed map.</td>
+<td>Per-cluster markers (presto-accelerated), optional ortholog <strong>marker-set module scores</strong>, a prefilled <strong>annotation log</strong>, and cluster→cell-type labels from your reviewed log. <a href="./guides/06_markers_annotate.html">Guide</a> · <a href="./Reference.html#s06">Details</a></td>
 </tr>
 <tr class="odd">
 <td><a href="scripts/07_pseudobulk_de.R" download><code>07_pseudobulk_de.R</code></a></td>
 <td style="text-align: center;">06</td>
-<td>Pseudobulk per cell type × sample; <strong>DESeq2</strong> condition contrasts with replicate-aware guards.</td>
+<td>Pseudobulk per cell type × sample (small aggregates dropped, sample PCA); <strong>DESeq2</strong> with a configurable design and contrasts, <code>apeglm</code> shrinkage, replicate-aware guards. <a href="./guides/07_pseudobulk_de.html">Guide</a> · <a href="./Reference.html#s07">Details</a></td>
 </tr>
 <tr class="even">
 <td><a href="scripts/08_diff_abundance.R" download><code>08_diff_abundance.R</code></a></td>
 <td style="text-align: center;">08</td>
-<td><strong>miloR</strong> neighborhood differential abundance (graph-refined nhoods, graph-overlap FDR).</td>
+<td>Cell-type proportions with <strong>propeller</strong>, and <strong>miloR</strong> neighborhood differential abundance per contrast (graph-refined nhoods, graph-overlap FDR). <a href="./guides/08_diff_abundance.html">Guide</a> · <a href="./Reference.html#s08">Details</a></td>
 </tr>
 <tr class="odd">
 <td><a href="scripts/wf_common.R" download><code>wf_common.R</code></a></td>
 <td style="text-align: center;">—</td>
-<td>Shared helper sourced by every R step (config, paths, plotting).</td>
+<td>Shared helper sourced by every R step (config, paths, plotting). <a href="./guides/run_R_steps.html">Guide</a> · <a href="./Reference.html#wf-common">Details</a></td>
 </tr>
 </tbody>
 </table>
@@ -4443,11 +4738,6 @@ Tip
 <section id="stage-912-downstream-networks-trajectories-velocity" class="level2">
 <h2 class="anchored" data-anchor-id="stage-912-downstream-networks-trajectories-velocity"><span class="stage-badge">Stage 9–12</span> Downstream: networks, trajectories, velocity</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 30%">
-<col style="width: 40%">
-<col style="width: 30%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Step</th>
@@ -4459,22 +4749,37 @@ Tip
 <tr class="odd">
 <td><a href="scripts/09_wgcna.R" download><code>09_wgcna.R</code></a></td>
 <td style="text-align: center;">14</td>
-<td><strong>WGCNA</strong> co-expression modules on sample-level pseudobulk; module–condition correlations (exploratory at small n).</td>
+<td><strong>WGCNA</strong> co-expression modules on sample-level pseudobulk; module–condition correlations (exploratory at small n). <a href="./guides/09_wgcna.html">Guide</a> · <a href="./Reference.html#s09">Details</a></td>
 </tr>
 <tr class="even">
+<td><a href="scripts/09b_hdwgcna.R" download><code>09b_hdwgcna.R</code></a></td>
+<td style="text-align: center;">14</td>
+<td>Optional (<code>HDWGCNA=1</code>): <strong>hdWGCNA</strong> metacell modules and hub genes per cell type. <a href="./guides/09b_hdwgcna.html">Guide</a> · <a href="./Reference.html#s09b">Details</a></td>
+</tr>
+<tr class="odd">
 <td><a href="scripts/10_trajectory_export.R" download><code>10_trajectory_export.R</code></a></td>
 <td style="text-align: center;">15</td>
-<td><strong>Slingshot</strong> lineages in Harmony space (curves re-embedded into UMAP for plotting); exports the <code>.h5ad</code> hand-off for velocity.</td>
+<td><strong>Slingshot</strong> lineages in Harmony space (curves re-embedded into UMAP for plotting); exports the <code>.h5ad</code> hand-off for velocity. <a href="./guides/10_trajectory_export.html">Guide</a> · <a href="./Reference.html#s10">Details</a></td>
+</tr>
+<tr class="even">
+<td><a href="scripts/10b_tradeseq.R" download><code>10b_tradeseq.R</code></a></td>
+<td style="text-align: center;">15</td>
+<td>Optional (<code>TRADESEQ=1</code>): <strong>tradeSeq</strong> genes that change along each slingshot lineage. <a href="./guides/10b_tradeseq.html">Guide</a> · <a href="./Reference.html#s10b">Details</a></td>
 </tr>
 <tr class="odd">
 <td><a href="scripts/11_velocyto.sbatch" download><code>11_velocyto.sbatch</code></a></td>
 <td style="text-align: center;">15</td>
-<td><strong>velocyto</strong> spliced/unspliced counting from each sample’s Cell Ranger BAM (array job; optional repeat mask).</td>
+<td><strong>velocyto</strong> spliced/unspliced counting from each sample’s Cell Ranger BAM (array job; optional repeat mask). <a href="./guides/11_velocyto.html">Guide</a> · <a href="./Reference.html#s11">Details</a></td>
 </tr>
 <tr class="even">
-<td><a href="scripts/12_velocity.py" download><code>12_velocity.py</code></a> · <a href="scripts/12_velocity.sbatch" download><code>.sbatch</code></a></td>
+<td><a href="scripts/12_velocity.sbatch" download><code>12_velocity.sbatch</code></a></td>
 <td style="text-align: center;">15</td>
-<td><strong>scVelo</strong> RNA velocity: merge looms with the analyzed object, stochastic model, stream/grid plots on the UMAP.</td>
+<td>SLURM wrapper for step 12: activates the Python env and runs <code>12_velocity.py</code>. Submit after 10 and 11 finish. <a href="./guides/12_velocity.html">Guide</a> · <a href="./Reference.html#s12">Details</a></td>
+</tr>
+<tr class="odd">
+<td><a href="scripts/12_velocity.py" download><code>12_velocity.py</code></a></td>
+<td style="text-align: center;">15</td>
+<td><strong>scVelo</strong> RNA velocity: merge looms with the analyzed object, stochastic or dynamical model (<code>VELOCITY_MODE</code>), stream/grid plots on the UMAP, per-cell-type summary. <a href="./guides/12_velocity.html">Guide</a> · <a href="./Reference.html#s12">Details</a></td>
 </tr>
 </tbody>
 </table>
@@ -4482,11 +4787,6 @@ Tip
 <section id="stage-1314-functional-annotation-enrichment" class="level2">
 <h2 class="anchored" data-anchor-id="stage-1314-functional-annotation-enrichment"><span class="stage-badge">Stage 13–14</span> Functional annotation &amp; enrichment</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 30%">
-<col style="width: 40%">
-<col style="width: 30%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Step</th>
@@ -4498,12 +4798,36 @@ Tip
 <tr class="odd">
 <td><a href="scripts/13_eggnog_mapper.sbatch" download><code>13_eggnog_mapper.sbatch</code></a></td>
 <td style="text-align: center;">—</td>
-<td><strong>eggNOG-mapper</strong> on the species’ proteome → GO/KEGG annotations. Once per species; databases live in shared PIRG space.</td>
+<td><strong>eggNOG-mapper</strong> on the species’ proteome → GO/KEGG annotations. Once per species; databases live in shared PIRG space. <a href="./guides/13_eggnog_mapper.html">Guide</a> · <a href="./Reference.html#s13">Details</a></td>
 </tr>
 <tr class="even">
 <td><a href="scripts/14_enrichment.R" download><code>14_enrichment.R</code></a></td>
 <td style="text-align: center;">07 (non-model remake)</td>
-<td><code>clusterProfiler::enricher()</code> with the eggNOG GO TERM2GENE table, run over every per-celltype DE list and every WGCNA module. Auto-runs when <code>EGGNOG_ANNOTATIONS</code> is set.</td>
+<td><code>clusterProfiler::enricher()</code> with the eggNOG GO TERM2GENE table over every DE list and every (hd)WGCNA module, plus <strong>fgsea</strong> on the ranked lists. Auto-runs when <code>EGGNOG_ANNOTATIONS</code> is set. <a href="./guides/14_enrichment.html">Guide</a> · <a href="./Reference.html#s14">Details</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="stage-1516-optional-communication-and-cross-species" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1516-optional-communication-and-cross-species"><span class="stage-badge">Stage 15–16</span> Optional: communication and cross-species</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Step</th>
+<th style="text-align: center;">Workshop module</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="scripts/15_cell_communication.sbatch" download><code>15_cell_communication.sbatch</code></a> + <a href="scripts/15_cell_communication.py" download><code>15_cell_communication.py</code></a></td>
+<td style="text-align: center;">—</td>
+<td><strong>LIANA+</strong> ligand–receptor communication between cell types through human orthologs (<code>LIANA=1</code>; <code>submit_all.sh</code> chains it). <a href="./guides/15_cell_communication.html">Guide</a> · <a href="./Reference.html#s15">Details</a></td>
+</tr>
+<tr class="even">
+<td><a href="scripts/16_samap.sbatch" download><code>16_samap.sbatch</code></a> + <a href="scripts/16_samap.py" download><code>16_samap.py</code></a></td>
+<td style="text-align: center;">—</td>
+<td><strong>SAMap</strong> cell-type mapping between two species without an ortholog table (own env; BLAST maps from <code>tools/samap_blast.sh</code>). <a href="./guides/16_samap.html">Guide</a> · <a href="./Reference.html#s16">Details</a></td>
 </tr>
 </tbody>
 </table>
@@ -4511,10 +4835,6 @@ Tip
 <section id="orchestration-report" class="level2">
 <h2 class="anchored" data-anchor-id="orchestration-report"><span class="stage-badge">Run</span> Orchestration &amp; report</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>File</th>
@@ -4524,24 +4844,193 @@ Tip
 <tbody>
 <tr class="odd">
 <td><a href="scripts/submit_all.sh" download><code>submit_all.sh</code></a></td>
-<td>One command for the whole chain: 01 → 02 → [R steps ∥ velocyto] → velocity → report, via SLURM <code>--dependency</code> — plus a config/sample-sheet snapshot per submission. <code>SKIP_REF=1</code> for reruns.</td>
+<td>One command for the whole chain: 01 → 02 → [R steps ∥ velocyto] → velocity → report, via SLURM <code>--dependency</code> — plus a config/sample-sheet snapshot per submission. <code>SKIP_REF=1</code> for reruns. <a href="./guides/submit_all.html">Guide</a> · <a href="./Reference.html#submit-all">Details</a></td>
 </tr>
 <tr class="even">
 <td><a href="scripts/run_R_steps.sbatch" download><code>run_R_steps.sbatch</code></a></td>
-<td>Runs steps 03–10 (+14 when enabled) with checkpoints; ends by writing the provenance folder (sessionInfo, env snapshot + lockfile).</td>
+<td>Runs steps 03–10 (+09b, 10b, 14 when enabled) with checkpoints, in the conda env or an Apptainer image; ends by writing the provenance folder (sessionInfo, env snapshot + lockfile, pipeline version + commit). <a href="./guides/run_R_steps.html">Guide</a> · <a href="./Reference.html#run-r-steps">Details</a></td>
 </tr>
 <tr class="odd">
 <td><a href="scripts/render_report.sbatch" download><code>render_report.sbatch</code></a></td>
-<td>Renders the run report on-cluster (Quarto ships inside the R env).</td>
+<td>Renders the run report on-cluster (Quarto ships inside the R env). <a href="./guides/render_report.html">Guide</a> · <a href="./Reference.html#report">Details</a></td>
 </tr>
 <tr class="even">
 <td><a href="report.qmd" download><code>report.qmd</code></a></td>
-<td>The report template: Cell Ranger metrics, QC and doublet tables, UMAPs, DE/DA/WGCNA summaries, trajectory and velocity figures — one self-contained HTML per run.</td>
+<td>The report template: version and settings, Cell Ranger metrics, knee/QC/doublet tables, integration metrics and resolution sweep, annotation, DE/composition/DA/WGCNA summaries, trajectory, tradeSeq, velocity, enrichment and LIANA — one self-contained HTML per run. <a href="./guides/render_report.html">Guide</a> · <a href="./Reference.html#report">Details</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tools" class="level2">
+<h2 class="anchored" data-anchor-id="tools"><span class="stage-badge">Tools</span> Helpers you run by hand</h2>
+<p>One guide covers them all: <strong><a href="./guides/tools.html">Tools</a></strong>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="tools/make_ortholog_table.R" download><code>make_ortholog_table.R</code></a></td>
+<td>Species → human ortholog table from eggNOG or OrthoFinder (<code>ORTHOLOG_TABLE</code>; used by cell-cycle, LIANA, CIS-BP).</td>
+</tr>
+<tr class="even">
+<td><a href="tools/make_cc_genes.R" download><code>make_cc_genes.R</code></a></td>
+<td>Species cell-cycle gene list from Seurat’s human sets via orthologs (<code>CC_GENES_TSV</code>).</td>
+</tr>
+<tr class="odd">
+<td><a href="tools/find_mito_genes.sh" download><code>find_mito_genes.sh</code></a></td>
+<td>Finds the mito contig / genes in a GTF and prints the <code>MITO_*</code> config lines.</td>
+</tr>
+<tr class="even">
+<td><a href="tools/subcluster.R" download><code>subcluster.R</code></a></td>
+<td>Re-clusters one cell type on its own.</td>
+</tr>
+<tr class="odd">
+<td><a href="tools/export_shinycell.R" download><code>export_shinycell.R</code></a></td>
+<td>Interactive ShinyCell app from the annotated object.</td>
+</tr>
+<tr class="even">
+<td><a href="tools/extend_gene_ends.sbatch" download><code>extend_gene_ends.sbatch</code></a></td>
+<td><strong>GeneExt</strong> 3′-UTR extension of the GTF from a first Cell Ranger BAM.</td>
+</tr>
+<tr class="odd">
+<td><a href="tools/cisbp_to_pfm.R" download><code>cisbp_to_pfm.R</code></a></td>
+<td>CIS-BP motifs for the species (<code>ATAC_MOTIF_SOURCE=cisbp</code>).</td>
+</tr>
+<tr class="even">
+<td><a href="tools/samap_blast.sh" download><code>samap_blast.sh</code></a></td>
+<td>Reciprocal BLAST maps for SAMap.</td>
+</tr>
+<tr class="odd">
+<td><a href="tools/cross_species_integrate.R" download><code>cross_species_integrate.R</code></a></td>
+<td>Harmony merge of two runs on shared genes.</td>
+</tr>
+<tr class="even">
+<td><a href="tools/new_project.sh" download><code>new_project.sh</code></a></td>
+<td>Creates a new analysis folder from the workflow, with git history.</td>
+</tr>
+<tr class="odd">
+<td><a href="tools/compare_runs.R" download><code>compare_runs.R</code></a></td>
+<td>Config differences and headline numbers of two runs, side by side.</td>
+</tr>
+<tr class="even">
+<td><code>config/presets/*.sh</code></td>
+<td>Species presets (<code>SPECIES_PRESET</code>): Daphnia, stickleback, pipefish.</td>
+</tr>
+<tr class="odd">
+<td><a href="scripts/preflight.sh" download><code>preflight.sh</code></a></td>
+<td>Static checks of the workflow itself (syntax, config variables, rerun recipes, links).</td>
+</tr>
+<tr class="even">
+<td><code>validate/</code> (<a href="./learn/validated_runs.html">Validated runs</a>)</td>
+<td>Test data download, test config and the acceptance check.</td>
+</tr>
+<tr class="odd">
+<td><code>containers/</code> (<a href="./learn/containers.html">Containers</a>)</td>
+<td>Apptainer definitions for the three environments.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="atac" class="level2">
+<h2 class="anchored" data-anchor-id="atac"><span class="stage-badge">scATAC</span> The scATAC-seq track</h2>
+<p>A parallel track for 10x scATAC-seq (and the ATAC half of Multiome). It shares the genome, <code>config.sh</code>, <code>wf_common.R</code> and the SLURM pattern with the RNA track, and has its own A-numbered scripts, conda env and sample sheet. The optional <strong>J01</strong> step joins the two tracks. Start with <a href="./guides/submit_atac.html">submit_atac.sh</a>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Step</th>
+<th style="text-align: center;">Workshop module</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="config/samples_atac.tsv" download><code>samples_atac.tsv</code></a></td>
+<td style="text-align: center;">—</td>
+<td>ATAC sample sheet, same four columns as <code>samples.tsv</code>. <a href="./Config.html#cfg-atac">Config</a></td>
+</tr>
+<tr class="even">
+<td><a href="envs/environment_atac.yml" download><code>environment_atac.yml</code></a></td>
+<td style="text-align: center;">11</td>
+<td>Conda recipe for the ATAC env (<code>scrnaseq-wf-atac-*</code>): Signac, Harmony, scDblFinder, DESeq2, chromVAR, motifmatchr, JASPAR2020, MACS3. <a href="./learn/conda.html">Guide</a></td>
+</tr>
+<tr class="odd">
+<td><a href="scripts/A01_build_reference_atac.sbatch" download><code>A01_build_reference_atac.sbatch</code></a></td>
+<td style="text-align: center;">13</td>
+<td><code>cellranger-atac mkref</code> from the same FASTA + GTF, with checks for contig names and transcript rows. Once per species. <a href="./guides/A01_build_reference_atac.html">Guide</a> · <a href="./Reference.html#a01">Details</a></td>
+</tr>
+<tr class="even">
+<td><a href="scripts/A02_cellranger_atac_count.sbatch" download><code>A02_cellranger_atac_count.sbatch</code></a></td>
+<td style="text-align: center;">13</td>
+<td><code>cellranger-atac count</code> per sample (array); fragments, peaks, cell barcodes. <a href="./guides/A02_cellranger_atac_count.html">Guide</a> · <a href="./Reference.html#a02">Details</a></td>
+</tr>
+<tr class="odd">
+<td><a href="scripts/A03_atac_qc_merge.R" download><code>A03_atac_qc_merge.R</code></a></td>
+<td style="text-align: center;">13/16</td>
+<td>Union peak set, per-sample counting, <strong>TSS enrichment</strong>, nucleosome signal, FRiP; filter and merge. <a href="./guides/A03_atac_qc_merge.html">Guide</a> · <a href="./Reference.html#a03">Details</a></td>
+</tr>
+<tr class="even">
+<td><a href="scripts/A04_atac_doublets.R" download><code>A04_atac_doublets.R</code></a></td>
+<td style="text-align: center;">—</td>
+<td><strong>scDblFinder</strong> in ATAC mode and/or <strong>AMULET</strong>, per sample. <a href="./guides/A04_atac_doublets.html">Guide</a> · <a href="./Reference.html#a04">Details</a></td>
+</tr>
+<tr class="odd">
+<td><a href="scripts/A05_atac_integrate_cluster.R" download><code>A05_atac_integrate_cluster.R</code></a></td>
+<td style="text-align: center;">13/16</td>
+<td>TF-IDF, <strong>LSI</strong> (component 1 dropped), Harmony, clustering, UMAP; optional per-cluster <strong>MACS3</strong> peak re-calling (<code>ATAC_PEAKS=macs3</code>). <a href="./guides/A05_atac_integrate_cluster.html">Guide</a> · <a href="./Reference.html#a05">Details</a></td>
+</tr>
+<tr class="even">
+<td><a href="scripts/A06_atac_gene_activity.R" download><code>A06_atac_gene_activity.R</code></a></td>
+<td style="text-align: center;">13</td>
+<td>Gene activity scores, marker genes and marker peaks (with closest gene), cluster labels. <a href="./guides/A06_atac_gene_activity.html">Guide</a> · <a href="./Reference.html#a06">Details</a></td>
+</tr>
+<tr class="odd">
+<td><a href="scripts/A07_atac_pseudobulk_da.R" download><code>A07_atac_pseudobulk_da.R</code></a></td>
+<td style="text-align: center;">06 pattern</td>
+<td>Pseudobulk <strong>differential accessibility</strong> per cell type with DESeq2, same design and contrasts as 07. <a href="./guides/A07_atac_pseudobulk_da.html">Guide</a> · <a href="./Reference.html#a07">Details</a></td>
+</tr>
+<tr class="even">
+<td><a href="scripts/A08_atac_motifs.R" download><code>A08_atac_motifs.R</code></a></td>
+<td style="text-align: center;">16</td>
+<td><strong>JASPAR</strong> or <strong>CIS-BP</strong> motif enrichment in marker peaks and <strong>chromVAR</strong> motif activity. <a href="./guides/A08_atac_motifs.html">Guide</a> · <a href="./Reference.html#a08">Details</a></td>
+</tr>
+<tr class="odd">
+<td><a href="scripts/A09_links_footprints.R" download><code>A09_links_footprints.R</code></a></td>
+<td style="text-align: center;">16</td>
+<td><strong>Peak–gene links</strong> (LinkPeaks) and <strong>TF footprints</strong> for the top motifs per cluster; uses Multiome RNA when J02 has run. <a href="./guides/A09_links_footprints.html">Guide</a> · <a href="./Reference.html#a09">Details</a></td>
+</tr>
+<tr class="even">
+<td><a href="scripts/wf_atac.R" download><code>wf_atac.R</code></a></td>
+<td style="text-align: center;">—</td>
+<td>ATAC helpers (annotation from the GTF, genome FASTA, mito contigs), sourced after <code>wf_common.R</code>. <a href="./Reference.html#wf-atac">Details</a></td>
+</tr>
+<tr class="odd">
+<td><a href="scripts/run_ATAC_steps.sbatch" download><code>run_ATAC_steps.sbatch</code></a></td>
+<td style="text-align: center;">—</td>
+<td>Runs A03–A09 with checkpoints in <code>${ATAC_DATA}</code>. <a href="./guides/run_ATAC_steps.html">Guide</a> · <a href="./Reference.html#run-atac-steps">Details</a></td>
+</tr>
+<tr class="even">
+<td><a href="scripts/submit_atac.sh" download><code>submit_atac.sh</code></a></td>
+<td style="text-align: center;">—</td>
+<td>One command for A01 → A02 → A03–A09. <a href="./guides/submit_atac.html">Guide</a> · <a href="./Reference.html#submit-atac">Details</a></td>
+</tr>
+<tr class="odd">
+<td><a href="scripts/join_rna_atac.sbatch" download><code>join_rna_atac.sbatch</code></a> + <a href="scripts/J01_join_rna_atac.R" download><code>J01_join_rna_atac.R</code></a></td>
+<td style="text-align: center;">13</td>
+<td>Optional: transfer RNA cell-type labels to ATAC cells via gene activity. Submit by hand after both tracks. <a href="./guides/J01_join_rna_atac.html">Guide</a> · <a href="./Reference.html#j01">Details</a></td>
+</tr>
+<tr class="even">
+<td><a href="scripts/join_multiome.sbatch" download><code>join_multiome.sbatch</code></a> + <a href="scripts/J02_multiome_wnn.R" download><code>J02_multiome_wnn.R</code></a> + <a href="config/samples_multiome.tsv" download><code>samples_multiome.tsv</code></a></td>
+<td style="text-align: center;">—</td>
+<td>10x <strong>Multiome</strong>: both modalities from the same nucleus joined with <strong>WNN</strong>. Submit by hand after <code>cellranger-arc</code>. <a href="./guides/J02_multiome_wnn.html">Guide</a> · <a href="./Reference.html#j02">Details</a></td>
 </tr>
 </tbody>
 </table>
 <hr>
-<p>Next: the <strong><a href="./RUN_GUIDE.html">Run Guide</a></strong> walks the full procedure — one-time setup, the two-pass QC loop, SLURM resources per job, and species-specific notes for <em>Daphnia</em>, stickleback, and pipefish.</p>
+<p>Next: the <strong><a href="./RUN_GUIDE.html">Run Guide</a></strong> walks the full procedure — one-time setup, the two-pass QC loop, SLURM resources per job, and species-specific notes for <em>Daphnia</em>, stickleback, and pipefish. For exact inputs, outputs, and checkpoints per step, see the <strong><a href="./Reference.html">Step Reference</a></strong>.</p>
 
 
 </section>
@@ -4964,7 +5453,7 @@ Tip
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.9.0</p>
 </div>   
     <div class="nav-footer-center">
        
