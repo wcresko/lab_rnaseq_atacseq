@@ -1,0 +1,38 @@
+# environment_atac.yml — R environment for the scATAC-seq track (A03–A08, J01).
+# Separate from environment_r.yml so the RNA environment stays lean; Signac,
+# chromVAR and the motif stack are only needed here.
+#
+# Build (one-time, login node):
+#   module load miniconda3/20260319
+#   conda env create --solver=libmamba -f environment_atac.yml
+#   conda activate scrnaseq-wf-atac-20261207
+#
+# Non-model note: no BSgenome or EnsDb packages are needed. The ATAC scripts
+# read the genome FASTA (Rsamtools::FaFile) and build gene annotation from the
+# GTF (rtracklayer), so the same recipe works for all three species.
+
+name: scrnaseq-wf-atac-20261207
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.5
+  - r-seurat
+  - r-signac
+  - r-tidyverse
+  - r-patchwork
+  - r-harmony
+  - r-hdf5r
+  - bioconductor-genomicranges
+  - bioconductor-rtracklayer
+  - bioconductor-rsamtools
+  - bioconductor-singlecellexperiment
+  - bioconductor-scdblfinder      # A04, ATAC mode
+  - bioconductor-deseq2           # A07 pseudobulk differential accessibility
+  - bioconductor-chromvar         # A08 motif activity
+  - bioconductor-motifmatchr
+  - bioconductor-tfbstools
+  - bioconductor-jaspar2020       # A08 motif database
+  - r-ggseqlogo
+  - macs3                         # optional peak re-calling (see A03 guide)
+  - samtools

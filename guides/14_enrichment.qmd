@@ -1,0 +1,79 @@
+---
+title: "14 · GO enrichment"
+subtitle: "scripts/14_enrichment.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/14_enrichment.R" download>`14_enrichment.R`</a> ·
+**Runs:** inside [run_R_steps](run_R_steps.qmd), only when `EGGNOG_ANNOTATIONS` is set ·
+**Reference:** [Step 14](../Reference.qmd#s14) ·
+**Settings:** [`EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function) ·
+**Checkpoint:** `${DATA}/14_enrichment.rds`
+:::
+
+## What it does
+
+It asks, for each gene list the pipeline produced: **are some GO terms
+over-represented in this list compared to the background?** This is
+over-representation analysis (a hypergeometric test) with clusterProfiler's
+`enricher()`, using the eggNOG table from [step 13](13_eggnog_mapper.qmd) as
+the gene-to-GO map. Gene lists tested:
+
+- each cell type's significant DE genes from [step 07](07_pseudobulk_de.qmd)
+  (adjusted p < 0.05), against all genes tested in that cell type;
+- each WGCNA module from [step 09](09_wgcna.qmd) (except M0), against all
+  module genes.
+
+Lists with fewer than 10 genes are skipped.
+
+## Why the background matters
+
+Enrichment is always relative to a **universe**: the genes that could have
+appeared in the list. Using the whole genome as background when only
+expressed genes could be tested inflates enrichment for "generic" expressed
+functions. The script uses the genes actually tested, which is the correct
+choice.
+
+## Matching protein IDs to gene IDs
+
+eggNOG annotates **proteins**; the count matrix has **genes**. If a file
+`${WORK}/ref/eggnog/protein2gene.tsv` exists (tab-separated, header row,
+protein then gene), it is used. Otherwise the script strips a trailing
+version (`XP_123.1` → `XP_123`), which works only when protein and gene IDs
+are otherwise identical. The log line `N GO-gene pairs; M genes annotated`
+tells you whether the match worked: if M is a tiny fraction of your genes,
+build the mapping file (NCBI's `feature_table` or the GTF's `protein_id`
+attributes provide it).
+
+## What to check
+
+In `${OUT}/14_enrichment/`:
+
+- `enrich_DE_<celltype>.tsv` / `.pdf` and `enrich_WGCNA_<module>.tsv` / `.pdf`.
+  Use the `p.adjust` column, never raw `pvalue`.
+- Expect redundancy: GO is a hierarchy, so parent and child terms are often
+  both enriched. Read clusters of related terms as one theme.
+
+## Settings you might change (in the script)
+
+| Setting | Our default | When to change |
+|---|---|---|
+| `pvalueCutoff`, `qvalueCutoff` | 0.05, 0.2 | Tighten (0.01, 0.05) when lists return hundreds of terms. |
+| Minimum list size | 10 genes | Rarely. |
+| Up vs down genes | combined | Splitting up- and down-regulated genes often gives clearer themes. |
+| Gene set size limits | `enricher()` defaults (10–500) | Lower the maximum (e.g. 200) to drop vague giant terms. |
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| `no enriched terms` everywhere | Lists too short, or the ID matching failed (check the annotated-genes count). |
+| Very generic terms only ("cellular process") | Lower the maximum gene-set size; split up/down lists. |
+| 14 did not run | `EGGNOG_ANNOTATIONS` unset, or points at an empty or missing file (the log says so). |
+
+## Go deeper
+
+- Workshop: [Chapter 7, functional analysis]({{< var workshop >}}/Resources_Folder/Chapter_07_FunctionalAnalysis.html) (§7.2 ORA vs GSEA, §7.3 the hypergeometric test, §7.6 redundancy, §7.9 pitfalls) and [Tutorial 07]({{< var workshop >}}/Exercise_Folder/Tutorial_07_FunctionalAnalysis.html). Skip its ENTREZ ID sections; they are human-specific.
+- Papers: [Wu *et al.* 2021, *The Innovation*](https://doi.org/10.1016/j.xinn.2021.100141) (clusterProfiler 4); [Khatri *et al.* 2012, *PLoS Comput Biol*](https://doi.org/10.1371/journal.pcbi.1002375) (pathway analysis review).
+- Glossary: [Over-representation analysis](../learn/glossary.qmd#o), [Gene Ontology](../learn/glossary.qmd#g), [GSEA](../learn/glossary.qmd#g).

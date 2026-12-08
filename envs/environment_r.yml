@@ -1,7 +1,8 @@
 # environment_r.yml — R environment for the own-data Talapas workflow
 # Leaner than the workshop env: the human-only stack (Azimuth + its imports,
-# org.Hs.eg.db, clusterProfiler/ReactomePA) is omitted — non-model species
-# can't use it. See RUN_GUIDE "Species notes" for enrichment alternatives.
+# org.Hs.eg.db, ReactomePA) is omitted — non-model species can't use it.
+# clusterProfiler IS included: step 14 runs its enricher() on a custom
+# eggNOG GO table instead of an org.*.eg.db database.
 #
 # Build (one-time, login node):
 #   module load miniconda3/20260319

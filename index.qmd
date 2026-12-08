@@ -46,11 +46,27 @@ cd scripts
 # ...and open analysis/run_report.html when it finishes
 ```
 
-The **[Run Guide](RUN_GUIDE.qmd)** is the complete manual — setup, the
-two-pass QC loop, SLURM resources per job, species notes, and
-troubleshooting (also available as a PDF from that page). **[Steps &
-Scripts](Steps.qmd)** describes each step and serves every script for
-download.
+## Find your way around
+
+The site has three menus:
+
+- **Run**: the [Run Guide](RUN_GUIDE.qmd) (the complete manual, also as a
+  PDF), [Steps & Scripts](Steps.qmd) (every script, downloadable), the
+  [Step Reference](Reference.qmd) (inputs, outputs, checkpoints and a
+  data-flow diagram), the [Config Reference](Config.qmd) (every `config.sh`
+  setting), and [Troubleshooting & Reruns](Troubleshooting.qmd).
+- **Guides**: a plain-language [guide for every script](guides/index.qmd):
+  what it does, what to check in its output, which settings to change, and
+  where to learn more in the lab workshop. The menu has a section for the
+  scRNA-seq track and one for the [scATAC-seq track](Steps.qmd#atac).
+- **Learn**: [Getting started on Talapas](learn/talapas.qmd),
+  [Conda environments](learn/conda.qmd), [Core concepts](learn/concepts.qmd),
+  the [Glossary](learn/glossary.qmd), [Writing the methods](learn/methods.qmd),
+  [Depositing data in GEO](learn/geo.qmd), and [Cheat sheets](learn/cheatsheets.qmd).
+
+**New to the lab's pipeline?** Read [Core concepts](learn/concepts.qmd),
+set up with [Getting started on Talapas](learn/talapas.qmd), then follow the
+[Run Guide](RUN_GUIDE.qmd), opening each step's guide as you reach it.
 
 ## Design principles
 

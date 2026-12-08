@@ -1,0 +1,85 @@
+---
+title: "07 · Pseudobulk differential expression"
+subtitle: "scripts/07_pseudobulk_de.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/07_pseudobulk_de.R" download>`07_pseudobulk_de.R`</a> ·
+**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
+**Reference:** [Step 07](../Reference.qmd#s07) ·
+**Settings:** `condition` and `replicate` columns of [`samples.tsv`](../Config.qmd#cfg-rawdata) ·
+**Checkpoint:** `${DATA}/07_dds.rds`
+:::
+
+## What it does
+
+For every cell type, it adds up the counts of all cells from the same
+sample, producing one "pseudo-bulk" profile per sample per cell type. Then
+it tests each gene for a difference between the two conditions with
+**DESeq2**, exactly as in bulk RNA-seq, treating each **sample** (not each
+cell) as a replicate. It also always makes a sample-level pseudobulk matrix
+(all cells together), variance-stabilized, which feeds WGCNA in step 09.
+
+## Why it matters: cells are not replicates
+
+The workshop calls this "the cardinal sin": testing thousands of cells as if
+they were independent replicates. Cells from one animal share that animal's
+genotype, environment and handling, so they are not independent. Tests that
+treat them as independent give tiny p-values and long lists of false
+positives. Pseudobulk keeps the honest unit of replication, the biological
+sample, which is why it is the recommended default.
+
+The flip side: **your power comes from the number of samples**, not cells.
+With two samples per condition, only large, consistent changes will be
+detected.
+
+## Design rules built into the script
+
+- Per-cell-type DE runs only with **exactly two conditions** and at least
+  **two replicates in each**. Otherwise it is skipped with a message (the
+  sample-level matrix for WGCNA is still made).
+- A cell type is skipped individually if, after aggregation, either
+  condition has fewer than two samples containing it.
+- The **reference level is the alphabetically first condition**. Results are
+  second vs first: with `control` and `treatment`, a positive log2 fold
+  change means higher in treatment.
+- Genes with fewer than 10 total counts are dropped before testing.
+
+## What to check
+
+In `${OUT}/07_de/`:
+
+- `de_summary.tsv`: number of genes at adjusted p < 0.05 per cell type. Big
+  cell types will tend to have more (more counts, more power); that alone
+  is not biology.
+- `de_<celltype>_<alt>_vs_<ref>.tsv`: one table per cell type, sorted by
+  adjusted p-value. Use `padj`, never `pvalue`. `padj = NA` means DESeq2's
+  independent filtering judged the gene too lowly expressed to test.
+- `pseudobulk_vst_by_sample.tsv`: a quick PCA of this matrix (in R) shows
+  whether samples separate by condition or by something else.
+
+## Settings you might change
+
+| Setting | Our default | When to change |
+|---|---|---|
+| Design formula (in the script) | `~ condition` | If samples are paired (e.g. the same clone or family in both conditions) or processed in batches, a blocking term (`~ batch + condition`) adds power. Add the column to `samples.tsv` and edit the script. |
+| Minimum cells per pseudobulk sample | none | The workshop recommends dropping pseudobulk samples built from fewer than ~10 cells, which are mostly noise. Worth adding for rare cell types. |
+| Log fold change shrinkage | not applied | For ranking genes or plotting, run `lfcShrink(type = "apeglm")` on the saved object; it tames noisy fold changes of low-count genes. |
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| `SKIPPING per-celltype DE` | You don't have exactly 2 conditions × ≥ 2 replicates. Check `samples.tsv`. |
+| `skip <celltype> - not enough samples per condition` | That cell type is missing or very rare in some samples. |
+| Very few significant genes anywhere | Expected with few replicates; look at effect sizes and consistency, and plan more replicates. |
+| Thousands of significant genes in one cell type | Check that samples don't separate by a batch that is confounded with condition. |
+
+## Go deeper
+
+- Workshop: [Chapter 6, DESeq2 and pseudobulk]({{< var workshop >}}/Resources_Folder/Chapter_06_DESeq2_DE.html) (§6.5 design and contrasts, §6.9 what `padj = NA` means, §6.11 the cardinal sin, §6.12 aggregation) and [Tutorial 06]({{< var workshop >}}/Exercise_Folder/Tutorial_06_DESeq2_DE.html).
+- Background: [Core concepts](../learn/concepts.qmd) (replicates, p-values).
+- Papers: [Love, Huber & Anders 2014, *Genome Biology*](https://doi.org/10.1186/s13059-014-0550-8) (DESeq2); [Squair *et al.* 2021, *Nat Commun*](https://doi.org/10.1038/s41467-021-25960-2) (why pseudobulk); [Crowell *et al.* 2020, *Nat Commun*](https://doi.org/10.1038/s41467-020-19894-4) (muscat).
+- Glossary: [Pseudobulk](../learn/glossary.qmd#p), [Pseudoreplication](../learn/glossary.qmd#p), [Adjusted p-value](../learn/glossary.qmd#a), [Log fold change](../learn/glossary.qmd#l).
+- Next: [09 · WGCNA](09_wgcna.qmd) and [14 · GO enrichment](14_enrichment.qmd) use these results.

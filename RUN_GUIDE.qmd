@@ -23,25 +23,31 @@ running **our own data** on Talapas2, starting from one Illumina lane of 10x
 RNA FASTQs delivered by GC3F. Everything is driven by one config file; the
 analysis steps are checkpointed so re-runs skip finished work.
 
-| Workflow piece | Workshop module | What it does |
-|---|---|---|
-| `envs/*.yml` | 11 | The conda environments (R, Python, eggNOG) |
-| `00_stage_check.sh` | — | Verify GC3F FASTQ checksums + samples.tsv prefixes |
-| `01_build_reference.sbatch` | 12 | `cellranger mkref` from FASTA + GTF (non-model species) |
-| `02_cellranger_count.sbatch` | 12 | FASTQs → counts matrix, one array task per sample |
-| `03_qc_merge.R` | 01 | QC per sample, optional SoupX ambient-RNA correction, merge |
-| `04_doublets.R` | — (lab addition) | scDblFinder doublet calling |
-| `05_integrate_cluster.R` | 05 + 02 | Harmony integration, PCA/UMAP, clustering |
-| `06_markers_annotate.R` | 03/04 | Markers, marker-set scores, cell-type labels |
-| `07_pseudobulk_de.R` | 06 | Pseudobulk DESeq2 per cell type |
-| `08_diff_abundance.R` | 08 | miloR differential abundance |
-| `09_wgcna.R` | 14 | Co-expression networks on pseudobulk |
-| `10_trajectory_export.R` | 15 | Slingshot trajectories + `.h5ad` export |
-| `11_velocyto.sbatch` | 15 | Spliced/unspliced looms from Cell Ranger BAMs |
-| `12_velocity.py` / `.sbatch` | 15 | scVelo RNA velocity |
-| `13_eggnog_mapper.sbatch` + `14_enrichment.R` | 07 (non-model remake) | eggNOG GO annotation → `enricher()` on DE lists + WGCNA modules |
-| `report.qmd` + `render_report.sbatch` | — | One self-contained HTML run report |
-| `submit_all.sh` | — | One-command run: the whole chain, dependency-ordered |
+| Workflow piece | Workshop module | What it does | Guide |
+|---|---|---|---|
+| `envs/*.yml` | 11 | The conda environments (R, Python, eggNOG) | [conda](learn/conda.qmd) |
+| `config/config.sh` | — | Every run setting; see the [Config Reference](Config.qmd) | [config](Config.qmd) |
+| [`00_stage_check.sh`](Reference.qmd#s00) | — | Verify GC3F FASTQ checksums + samples.tsv prefixes | [guide](guides/00_stage_check.qmd) |
+| [`01_build_reference.sbatch`](Reference.qmd#s01) | 12 | `cellranger mkref` from FASTA + GTF (non-model species) | [guide](guides/01_build_reference.qmd) |
+| [`02_cellranger_count.sbatch`](Reference.qmd#s02) | 12 | FASTQs → counts matrix, one array task per sample | [guide](guides/02_cellranger_count.qmd) |
+| [`run_R_steps.sbatch`](Reference.qmd#run-r-steps) | 09–10 | Runs 03–10 (+14) in one job, with checkpoints and provenance | [guide](guides/run_R_steps.qmd) |
+| [`wf_common.R`](Reference.qmd#wf-common) | — | Shared paths and helpers sourced by every R step | [guide](guides/run_R_steps.qmd) |
+| [`03_qc_merge.R`](Reference.qmd#s03) | 01 | QC per sample, optional SoupX ambient-RNA correction, merge | [guide](guides/03_qc_merge.qmd) |
+| [`04_doublets.R`](Reference.qmd#s04) | — (lab addition) | scDblFinder doublet calling | [guide](guides/04_doublets.qmd) |
+| [`05_integrate_cluster.R`](Reference.qmd#s05) | 05 + 02 | Harmony integration, PCA/UMAP, clustering | [guide](guides/05_integrate_cluster.qmd) |
+| [`06_markers_annotate.R`](Reference.qmd#s06) | 03/04 | Markers, marker-set scores, cell-type labels | [guide](guides/06_markers_annotate.qmd) |
+| [`07_pseudobulk_de.R`](Reference.qmd#s07) | 06 | Pseudobulk DESeq2 per cell type | [guide](guides/07_pseudobulk_de.qmd) |
+| [`08_diff_abundance.R`](Reference.qmd#s08) | 08 | miloR differential abundance | [guide](guides/08_diff_abundance.qmd) |
+| [`09_wgcna.R`](Reference.qmd#s09) | 14 | Co-expression networks on pseudobulk | [guide](guides/09_wgcna.qmd) |
+| [`10_trajectory_export.R`](Reference.qmd#s10) | 15 | Slingshot trajectories + `.h5ad` export | [guide](guides/10_trajectory_export.qmd) |
+| [`11_velocyto.sbatch`](Reference.qmd#s11) | 15 | Spliced/unspliced looms from Cell Ranger BAMs | [guide](guides/11_velocyto.qmd) |
+| [`12_velocity.sbatch`](Reference.qmd#s12) | 15 | SLURM wrapper that runs `12_velocity.py` | [guide](guides/12_velocity.qmd) |
+| [`12_velocity.py`](Reference.qmd#s12) | 15 | scVelo RNA velocity | [guide](guides/12_velocity.qmd) |
+| [`13_eggnog_mapper.sbatch`](Reference.qmd#s13) | — | eggNOG-mapper GO annotation of the proteome (once per species) | [guide](guides/13_eggnog_mapper.qmd) |
+| [`14_enrichment.R`](Reference.qmd#s14) | 07 (non-model remake) | `enricher()` GO enrichment on DE lists + WGCNA modules | [guide](guides/14_enrichment.qmd) |
+| [`submit_all.sh`](Reference.qmd#submit-all) | — | One-command run: the whole chain, dependency-ordered | [guide](guides/submit_all.qmd) |
+| [`render_report.sbatch`](Reference.qmd#report) | — | Renders the run report on Talapas | [guide](guides/render_report.qmd) |
+| [`report.qmd`](Reference.qmd#report) | — | The run report template: one self-contained HTML per run | [guide](guides/render_report.qmd) |
 
 Deliberately **absent** relative to the workshop: Azimuth reference
 annotation (human-only) and CellChat (its ligand–receptor databases cover
@@ -109,15 +115,17 @@ SKIP_REF=1 ./submit_all.sh
 ```
 
 A failed stage cancels its dependents (`DependencyNeverSatisfied` in squeue);
-fix the problem and rerun `submit_all.sh` — checkpoints make every finished
-stage a no-op.
+fix the problem and rerun `submit_all.sh` (with `SKIP_REF=1` once the
+reference exists). Checkpoints make finished R steps, finished Cell Ranger
+samples, and finished velocyto samples a no-op; mkref (unless skipped),
+scVelo, and the report always run again.
 
 **Stage by stage** (equivalent, for manual control):
 
 ```bash
 sbatch 01_build_reference.sbatch                       # reference (once/species)
 sbatch --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 02_cellranger_count.sbatch
-sbatch run_R_steps.sbatch                               # steps 01-09, checkpointed
+sbatch run_R_steps.sbatch                               # steps 03-10 (+14), checkpointed
 sbatch --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 11_velocyto.sbatch
 sbatch 12_velocity.sbatch                              # after both lines above
 sbatch render_report.sbatch                             # the HTML run report
@@ -129,7 +137,9 @@ executes on ~500 cells/sample in minutes, proving the wiring before you
 spend a day of compute. Then `TEST_MODE=0`, `rm ${DATA}/*`, rerun.
 
 Monitor with `squeue -u $USER`; after completion, `seff <jobid>` confirms
-`COMPLETED` and shows actual memory use. Logs land in `${WORK}/logs/`.
+`COMPLETED` and shows actual memory use. Job logs land in the workflow's own
+`logs/` folder (`${WF}/logs/`, next to `scripts/`); `submit_all.sh` writes its
+config snapshots to `${WORK}/logs/`.
 
 ### Resources (what each job requests, and when to change it)
 
@@ -159,13 +169,15 @@ the config defaults are deliberately loose. The intended loop:
 2. Inspect `${OUT}/03_qc/` (violin + scatter plots, `qc_summary.tsv`).
 3. Set `QC_MIN_FEATURES`, `QC_MAX_FEATURES`, `QC_MAX_MT`, and the mito
    definition in config.sh.
-4. `rm ${DATA}/03_merged_qc.rds` (and everything downstream:
-   `rm ${DATA}/0[1-7]_*`), resubmit.
+4. Delete the 03 checkpoint and everything downstream of it
+   (`rm -f ${DATA}/0[3-9]_* ${DATA}/1[04]_*`), then resubmit. The
+   [rerun recipes](Troubleshooting.qmd#rerun-recipes) list the command for
+   every other step.
 
 The same pattern applies to annotation: after reviewing
 `${OUT}/06_markers/markers_top20_per_cluster.tsv`, write a
-`cluster<TAB>celltype` tsv, point `CELLTYPE_MAP` at it, delete
-`${DATA}/06_annotated.rds` onward, resubmit. Everything downstream
+`cluster<TAB>celltype` tsv (with a header row), point `CELLTYPE_MAP` at it,
+delete 06 onward (`rm -f ${DATA}/0[6-9]_* ${DATA}/1[04]_*`), resubmit. Everything downstream
 (DE, DA, trajectories, velocity) then reports per cell type instead of per
 cluster number.
 
@@ -185,7 +197,7 @@ on a login node). *Gasterosteus aculeatus* and *Syngnathus scovelli*: Ensembl
 or NCBI builds. For each new species: update the four `SPECIES/GENOME_*`
 lines in config.sh, rerun script 01, and use a fresh `WORK` directory per run.
 
-**Functional enrichment is built in** (step 09, the non-model remake of
+**Functional enrichment is built in** (steps 13-14, the non-model remake of
 workshop Module 07): run eggNOG-mapper once per species on its proteome
 (`13_eggnog_mapper.sbatch`; databases live once in shared PIRG space), set
 `EGGNOG_ANNOTATIONS` in config.sh, and `run_R_steps` automatically runs GO
@@ -245,6 +257,37 @@ ${WORK}/analysis/
 
 Each table is the raw material for figures; each `.rds`/`.h5ad` reloads into
 an interactive session (`srun` + the env, or locally) for deeper digging.
+
+## 4b · Running the scATAC-seq track {#atac}
+
+The scATAC track runs alongside the RNA track and shares its genome, config
+file and conventions. See the [scATAC steps](Steps.qmd#atac) for the scripts.
+
+**One-time setup**
+
+1. In the ATAC block at the end of `config/config.sh`, fill in `ATAC_FASTQ_DIR`, `CELLRANGER_ATAC` and `ATAC_NON_NUCLEAR`.
+2. Install cellranger-atac 2.2 next to Cell Ranger in your PIRG software folder.
+3. Build the env: `conda env create --solver=libmamba -f envs/environment_atac.yml` (see [Conda on Talapas](learn/conda.qmd)).
+4. Fill in `config/samples_atac.tsv`.
+
+**Run**
+
+```bash
+cd scripts
+./00_stage_check.sh atac                 # check the scATAC FASTQs
+./submit_atac.sh                         # first time, with TEST_MODE=1 in config.sh (500 cells/sample)
+rm -f ${ATAC_DATA}/A0[3-8]_*.rds         # clear test checkpoints, then set TEST_MODE=0
+SKIP_REF=1 ./submit_atac.sh              # the real run
+sbatch join_rna_atac.sbatch              # optional, after RNA step 06 and ATAC A06
+```
+
+**Two-pass QC, again.** As with RNA, look at `${ATAC_OUT}/A03_qc/` after the
+first run, tighten the `ATAC_MIN_*`/`ATAC_MAX_*` thresholds, delete
+`A03`–`A08` checkpoints and rerun. Then fill `ATAC_CELLTYPE_MAP` (or use the
+J01 labels), delete `A06`–`A08` and rerun.
+
+**Outputs** go to `${WORK}/analysis/atac/`: `data/` (checkpoints),
+`output/A03_qc` … `A08_motifs`, `J01_join`, and `provenance/`.
 
 ## 5 · Troubleshooting quick hits
 

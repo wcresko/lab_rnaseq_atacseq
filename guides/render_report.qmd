@@ -1,0 +1,43 @@
+---
+title: "The run report"
+subtitle: "scripts/render_report.sbatch · report.qmd"
+---
+
+::: callout-note
+## At a glance
+**Scripts:** <a href="../scripts/render_report.sbatch" download>`render_report.sbatch`</a> renders the template <a href="../report.qmd" download>`report.qmd`</a> ·
+**Runs:** SLURM job, 2 CPU, 16 GB, up to 1 h, R env (Quarto is inside it), last in the chain ·
+**Reference:** [Run report](../Reference.qmd#report)
+:::
+
+## What it does
+
+It builds one self-contained web page, `${ANALYSIS}/run_report.html`, from
+the outputs of the run: Cell Ranger metrics, QC and doublet tables, UMAPs,
+DE, differential abundance and WGCNA summaries, trajectory and velocity
+figures. Because everything is embedded, it can be emailed or posted in
+Slack and opened anywhere.
+
+`report.qmd` is a template, not a page of this website; it only works
+against a real run's folders.
+
+## How to use it
+
+- Open it first after every run. It is the fastest way to see whether
+  anything looks wrong before digging into individual tables.
+- Re-render after changing anything: `sbatch render_report.sbatch` from
+  `scripts/`. It always reruns.
+- Keep a copy with your lab notebook entry for the run, alongside the
+  `provenance/` folder written by [run_R_steps](run_R_steps.qmd).
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| `quarto: command not found` | The R env was built without Quarto, or didn't activate. Check `R_ENV`. |
+| Sections empty | The step behind it was skipped (e.g. no DE with fewer than two replicates) or failed; check the R log. |
+
+## Go deeper
+
+- [Writing the methods section](../learn/methods.qmd): turning the report and provenance into a methods paragraph.
+- [Depositing data in GEO](../learn/geo.qmd).

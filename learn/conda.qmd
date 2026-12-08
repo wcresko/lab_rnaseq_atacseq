@@ -1,0 +1,110 @@
+---
+title: "Conda environments on Talapas"
+subtitle: "Building, checking, and fixing the pipeline's four software environments"
+---
+
+The pipeline's software lives in four **conda environments**, each built
+from a recipe file in `envs/`. This page is trimmed from the lab's longer
+Talapas conda notes (`notes/Talapas_conda_environments.qmd` in the workshop
+repository) and [workshop Chapter 11]({{< var workshop >}}/Resources_Folder/Chapter_11_Environments.html).
+
+| Environment (name in `config.sh`) | Recipe | Used by |
+|---|---|---|
+| R: `R_ENV` | `envs/environment_r.yml` | [run_R_steps](../guides/run_R_steps.qmd) (03–10, 14), [report](../guides/render_report.qmd) |
+| Python: `PY_ENV` | `envs/environment_python.yml` | [11 velocyto](../guides/11_velocyto.qmd), [12 scVelo](../guides/12_velocity.qmd); also step 10's `.h5ad` export |
+| eggNOG: `EGGNOG_ENV` | `envs/environment_eggnog.yml` | [13 eggNOG-mapper](../guides/13_eggnog_mapper.qmd) |
+| ATAC: `ATAC_ENV` | `envs/environment_atac.yml` | [run_ATAC_steps](../guides/run_ATAC_steps.qmd) (A03–A08), [J01 join](../guides/J01_join_rna_atac.qmd) |
+
+## Why environments
+
+A Talapas module gives you R, but not R *plus* Seurat, DESeq2, miloR and
+WGCNA at versions that work together. An environment is a folder you own
+holding one interpreter and an exact set of packages. Build it from the same
+recipe and you get the same stack, which is what makes a run reproducible.
+**The recipe is the artifact**: keep it in git, and change the recipe rather
+than installing things by hand.
+
+## Build them (once, on a login node)
+
+```bash
+module load miniconda3/20260319
+conda config --set channel_priority strict        # first time only
+cd ${WF}/envs
+conda env create --solver=libmamba -f environment_r.yml        # ~15–25 min; use tmux
+conda env create --solver=libmamba -f environment_python.yml   # ~5 min
+conda env create --solver=libmamba -f environment_eggnog.yml   # only if you'll run step 13
+conda env create --solver=libmamba -f environment_atac.yml     # only for the scATAC track
+
+# two R packages only on GitHub:
+conda activate scrnaseq-wf-r-20261207
+Rscript -e 'remotes::install_github("cellgeni/sceasy")'
+Rscript -e 'remotes::install_github("immunogenomics/presto")'
+```
+
+Then check that the names in `config.sh` (`R_ENV`, `PY_ENV`, `EGGNOG_ENV`, `ATAC_ENV`)
+match the `name:` lines in the recipes, and that `PY_ENV_PATH` points at the
+Python env's folder (`~/.conda/envs/<name>` unless you built with `--prefix`).
+
+Never install conda yourself on Talapas; always use the RACS module.
+
+## How the scripts use them
+
+Each batch script rebuilds its environment from scratch, because a job
+starts on a fresh machine with nothing loaded:
+
+```bash
+module purge
+module load "${CONDA_MODULE}"
+eval "$(conda shell.bash hook)"
+conda activate "${R_ENV}"
+export R_LIBS_USER=""        # stop a personal ~/R library shadowing the env
+```
+
+## Check you're using the env you think
+
+```bash
+which R                     # should be inside .../envs/<R_ENV>/bin/
+Rscript -e '.libPaths()'    # should list ONLY the env's library
+Rscript -e 'library(Seurat); sessionInfo()'
+```
+
+Half of "the environment is broken" problems are a different R running
+than expected. These three lines settle it.
+
+## Where to keep them
+
+| Location | Environments? |
+|---|---|
+| `/home/<duckid>` | Default. Fine for a few; a big R stack is 8–10 GB. |
+| `/projects/creskolab/…` | Good for a **shared lab environment** (build once, everyone activates by path). Counts against the lab's quota. |
+| `/scratch/…` | **Never**: the 90-day purge silently deletes pieces of the env. |
+
+## Updating
+
+Add the package to the recipe first, then update from the recipe:
+`conda env update -f environment_r.yml --prune`. For a new analysis
+season, prefer building a **new, dated** environment (e.g.
+`scrnaseq-wf-r-20270601`) and pointing `config.sh` at it, so old runs stay
+reproducible.
+
+Every run also records its exact environment in
+`${ANALYSIS}/provenance/` (`environment_r_snapshot.yml` and
+`environment_r_lock.txt`). The lockfile can rebuild that exact env:
+`conda create -n <name> --file environment_r_lock.txt`.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `conda: command not found` | `module load miniconda3/20260319` in this shell. |
+| `conda activate` fails in a batch job ("run conda init") | Add `eval "$(conda shell.bash hook)"` after the module load (the pipeline does). |
+| Solver conflict during create | Read the *first* conflicting pair; loosen or update that pin. Don't just delete the `r-base` pin. |
+| `Disk quota exceeded` while building | `conda clean --all`; move envs and the package cache to project space. |
+| R loads the wrong package version | A personal `~/R` library is shadowing the env: `export R_LIBS_USER=""`. |
+| `install_github()` fails with a missing header | Install the matching system library from conda-forge into the env, then retry. |
+
+## Go deeper
+
+- The full lab conda notes, `notes/Talapas_conda_environments.qmd` in the [workshop repository](https://github.com/wcresko/scRNAseq_tutorial) (sharing envs, Open OnDemand Jupyter, Lmod + conda hybrids).
+- Workshop [Chapter 11, environments]({{< var workshop >}}/Resources_Folder/Chapter_11_Environments.html) and [Tutorial 11]({{< var workshop >}}/Exercise_Folder/Tutorial_11_Environments.html).
+- Glossary: [Conda environment](glossary.qmd#c), [Module (Lmod)](glossary.qmd#m), [Lockfile](glossary.qmd#l).

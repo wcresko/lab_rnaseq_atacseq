@@ -1,0 +1,81 @@
+---
+title: "10 · Trajectories and the velocity hand-off"
+subtitle: "scripts/10_trajectory_export.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/10_trajectory_export.R" download>`10_trajectory_export.R`</a> ·
+**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
+**Reference:** [Step 10](../Reference.qmd#s10) ·
+**Settings:** [`TRAJ_START_CLUSTER`, `N_PCS`](../Config.qmd#cfg-analysis) ·
+**Checkpoint:** `${DATA}/10_for_velocity.h5ad`
+:::
+
+## What it does
+
+1. **Slingshot** fits smooth curves (lineages) through the cell types in
+   Harmony space and gives every cell a **pseudotime**: its position along
+   each lineage. Curves are then re-drawn onto the UMAP for viewing.
+2. It exports the analysed object (counts, metadata, UMAP, Harmony) as an
+   `.h5ad` file so the Python velocity step ([12](12_velocity.qmd)) can use
+   the same cells, clusters and embedding.
+
+Cell–cell communication (CellChat) is deliberately not included: its
+ligand–receptor databases only cover human, mouse and zebrafish.
+
+## Why it matters
+
+Clusters are snapshots; development, regeneration and stress responses are
+processes. Pseudotime orders cells along a process. But **pseudotime has no
+direction on its own**: it depends on where you say the process starts.
+That is what `TRAJ_START_CLUSTER` is for, and what RNA velocity can support.
+
+## Choosing the start
+
+The root is the single most influential choice in the analysis: changing it
+can reverse or reshape every lineage. Justify it with at least one of:
+known progenitor or stem-cell markers in that cluster, velocity arrows
+pointing away from it (step 12), or biological knowledge of the tissue.
+Without `TRAJ_START_CLUSTER`, Slingshot picks one itself, which is
+unreliable.
+
+`TRAJ_START_CLUSTER` takes a **cell-type label**, because Slingshot uses the
+`celltype` column: `C3` before you have a map, or your name (e.g.
+`neuroblast`) after.
+
+## What to check
+
+In `${OUT}/10_trajectory/`:
+
+- `slingshot_umap.png`: curves should pass through biologically plausible
+  sequences of cell types. Curves that jump between unrelated types usually
+  follow doublets or a forced connection.
+- `pseudotime.tsv`: one column per lineage. The log reports how many
+  lineages were found.
+
+## Settings you might change
+
+| Setting | Our default | When to change |
+|---|---|---|
+| `TRAJ_START_CLUSTER` | unset | Always set it once you know the likely starting state. |
+| Lineage end points (`end.clus`, in the script) | not set | Add when you know terminal states; it stabilizes the lineages. |
+
+Trajectories only make sense where the tissue contains a continuous process.
+If your cell types are all mature and distinct, lineages will be artefacts
+of the graph; ignore this output.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| Error converting to `.h5ad` / `sceasy` | `RETICULATE_PYTHON` must point at the Python env ([`PY_ENV_PATH`](../Config.qmd#cfg-software)). If the env was rebuilt under another name, update `config.sh`. |
+| `start.clus` error | The value doesn't exist in `celltype`. Use `C<n>` or your mapped name exactly. |
+| Rerun didn't change the trajectory | Delete `${DATA}/10_*` and rerun (then rerun step 12). |
+
+## Go deeper
+
+- Workshop: [Chapter 15, trajectory inference]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) (§15.2 pseudotime and Slingshot, §15.2.3 choosing and validating a root) and [Tutorial 15]({{< var workshop >}}/Exercise_Folder/Tutorial_15_Trajectory_CellCommunication.html).
+- Papers: [Street *et al.* 2018, *BMC Genomics*](https://doi.org/10.1186/s12864-018-4772-0) (Slingshot); [Saelens *et al.* 2019, *Nature Biotechnology*](https://doi.org/10.1038/s41587-019-0071-9) (comparison of 45 methods).
+- Glossary: [Pseudotime](../learn/glossary.qmd#p), [Trajectory inference](../learn/glossary.qmd#t), [Slingshot](../learn/glossary.qmd#s), [AnnData](../learn/glossary.qmd#a).
+- Next: [11 · velocyto](11_velocyto.qmd) → [12 · scVelo](12_velocity.qmd).

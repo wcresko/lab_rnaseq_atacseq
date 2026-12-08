@@ -1,2 +1,5 @@
 /.quarto/
 **/*.quarto_ipynb
+# SLURM job logs (#SBATCH --output=../logs/...); keep the folder itself
+logs/*
+!logs/.gitkeep

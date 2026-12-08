@@ -1,0 +1,76 @@
+---
+title: "08 · Differential abundance"
+subtitle: "scripts/08_diff_abundance.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/08_diff_abundance.R" download>`08_diff_abundance.R`</a> ·
+**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
+**Reference:** [Step 08](../Reference.qmd#s08) ·
+**Settings:** [`N_PCS`](../Config.qmd#cfg-analysis), `condition` in [`samples.tsv`](../Config.qmd#cfg-rawdata) ·
+**Checkpoint:** `${DATA}/08_milo.rds`
+:::
+
+## What it does
+
+Differential expression asks "does a cell type change its genes?".
+Differential abundance asks the other question: **"does the treatment change
+how many cells of a kind there are?"**
+
+miloR answers it without relying on clusters. It samples ~10% of cells,
+defines a small **neighbourhood** of similar cells around each (from the
+Harmony graph), counts how many cells each sample contributes to each
+neighbourhood, and tests those counts between conditions with a
+negative-binomial model, again using samples as replicates. Because
+neighbourhoods overlap, p-values are corrected with **SpatialFDR**. Each
+neighbourhood is labelled with its most common cell type.
+
+## Why it matters
+
+Testing cluster proportions directly is misleading: proportions must sum to
+one, so if one type expands every other type appears to shrink. Clusters
+also hide shifts that happen within part of a cluster. Neighbourhoods catch
+both.
+
+## What to check
+
+In `${OUT}/08_da/`:
+
+- `nhood_size_hist.pdf`: most neighbourhoods should contain roughly 50–100
+  cells or more. Many tiny neighbourhoods mean `k` is too small for the data.
+- `nhood_graph_DA.pdf`: each dot is a neighbourhood placed on the UMAP;
+  colour shows log fold change for neighbourhoods at SpatialFDR < 0.1.
+- `da_beeswarm_by_celltype.pdf`: the quickest summary. A cell type whose
+  neighbourhoods all lean one way has changed in abundance.
+- `da_results.tsv`: all neighbourhoods, sorted by SpatialFDR.
+
+## Settings you might change
+
+| Setting | Our default | When to change |
+|---|---|---|
+| `k` (in the script) | 30 | Raise for larger, smoother neighbourhoods if the size histogram peaks low. |
+| `prop` (in the script) | 0.1 | Lower (0.05) for very large datasets to save time. |
+| `d` | `N_PCS` (30) | Matches the integration step; keep them the same. |
+| Significance | SpatialFDR < 0.1 | The workshop explains why 0.1 is the usual threshold here; use 0.05 for a conservative call set. |
+| Design (in the script) | `~ condition` | Add a blocking term if samples are paired or batched, as in step 07. |
+
+## Design requirement
+
+At least two conditions with at least two samples each, or the step writes
+an empty checkpoint and moves on. With two samples per condition, expect only
+strong shifts to reach significance.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| `SKIPPING differential abundance` | Fewer than 2 replicates per condition. |
+| Nothing significant, but the UMAP looks different | Often true with few replicates; per-sample variation may be as large as the treatment effect. Look at per-sample proportions before concluding. |
+| One sample drives everything | Check that sample's QC and cell numbers; a sample with far fewer cells skews neighbourhood counts. |
+
+## Go deeper
+
+- Workshop: [Chapter 8, differential abundance]({{< var workshop >}}/Resources_Folder/Chapter_08_DifferentialAbundance.html) (§8.2 why cluster tests fail, §8.5 the miloR approach, §8.6 neighbourhood size, §8.10 reading the output) and [Tutorial 08]({{< var workshop >}}/Exercise_Folder/Tutorial_08_DifferentialAbundance.html).
+- Papers: [Dann *et al.* 2022, *Nature Biotechnology*](https://doi.org/10.1038/s41587-021-01033-z) (Milo); [Büttner *et al.* 2021, *Nat Commun*](https://doi.org/10.1038/s41467-021-27150-6) (scCODA, a compositional alternative).
+- Glossary: [Differential abundance](../learn/glossary.qmd#d), [Neighbourhood](../learn/glossary.qmd#n), [SpatialFDR](../learn/glossary.qmd#s).

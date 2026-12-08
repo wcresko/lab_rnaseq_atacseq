@@ -1,0 +1,4 @@
+# Shared values for shortcodes: {{< var workshop >}}
+# Base URL of the lab's scRNA-seq workshop site (github.com/wcresko/scRNAseq_tutorial).
+# If the workshop site moves, change it here and every guide link follows.
+workshop: "https://wcresko.github.io/scRNAseq_tutorial"

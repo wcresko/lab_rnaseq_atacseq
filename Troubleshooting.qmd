@@ -1,0 +1,146 @@
+---
+title: "Troubleshooting & Reruns"
+subtitle: "What to delete when you change something, how to resume a failed chain, and the gotchas worth knowing"
+---
+
+The [Run Guide](RUN_GUIDE.qmd#troubleshooting-quick-hits) has the short
+symptom-and-fix table. This page goes deeper: exact rerun commands, how
+resubmission behaves, and behaviour in the scripts that is easy to trip over.
+
+## Rerun recipes {#rerun-recipes}
+
+`run_R_steps.sbatch` skips any step whose checkpoint exists and never checks
+whether upstream files are newer. **Always delete the step you want to redo
+and every checkpoint after it**, or later steps will silently reuse results
+built from the old settings. Run these on Talapas after `source
+config/config.sh` (so `${DATA}` is set), then resubmit with `sbatch
+run_R_steps.sbatch` from `scripts/`.
+
+| You changed | Redo from | Command |
+|---|---|---|
+| `QC_*`, `MITO_*`, `SOUPX`, `TEST_MODE`, `TEST_CELLS`, or `samples.tsv` | 03 | `rm -f ${DATA}/0[3-9]_* ${DATA}/1[04]_*` |
+| `DOUBLETS_REMOVE` | 04 | `rm -f ${DATA}/0[4-9]_* ${DATA}/1[04]_*` |
+| `N_PCS`, `CLUSTER_RES` | 05 | `rm -f ${DATA}/0[5-9]_* ${DATA}/1[04]_*` |
+| `CELLTYPE_MAP`, `MARKER_SETS_TSV` | 06 | `rm -f ${DATA}/0[6-9]_* ${DATA}/1[04]_*` |
+| `TRAJ_START_CLUSTER` | 10 | `rm -f ${DATA}/10_*`, then rerun 12 |
+| `EGGNOG_ANNOTATIONS` or `protein2gene.tsv` | 14 | `rm -f ${DATA}/14_*` |
+| `REPEATS_GTF` | 11 | `rm -rf ${COUNTS}/*/velocyto`, then rerun 11 and 12 |
+| Reference (`GENOME_*`, new genome build) | 01 | `rm -rf ${CR_REF} ${COUNTS}/*` and `rm -f ${DATA}/*`, then a full `./submit_all.sh` |
+
+Why the extra deletions: 07, 08 and 10 all read 06's output; 09 reads 07;
+14 reads 07 and 09's `gene_modules.tsv`. The table follows that chain.
+
+::: callout-tip
+Old figures and tables in `${OUT}/<step>/` are overwritten but not cleared.
+When cell-type names or cluster counts change, files for clusters that no
+longer exist (for example `07_de/de_C7_*.tsv`) stay behind. Clear the step's
+folder too (`rm -rf ${OUT}/07_de`) before rerunning if you will share the
+outputs.
+:::
+
+## Resuming a failed chain
+
+- A failed job cancels everything that depends on it; `squeue -u $USER`
+  shows those as `DependencyNeverSatisfied`. Cancel them with `scancel`, fix
+  the cause, and resubmit.
+- `SKIP_REF=1 ./submit_all.sh` is the normal resume. Cell Ranger (02) skips
+  samples whose `outs/metrics_summary.csv` exists, velocyto (11) skips
+  samples that already have a loom, and the R steps skip finished
+  checkpoints. scVelo (12) and the report always run again.
+- To redo one Cell Ranger sample, delete `${COUNTS}/<sample_id>/` and
+  resubmit. A half-finished Cell Ranger folder (no `metrics_summary.csv`) is
+  picked up again by Cell Ranger itself.
+- Running steps by hand: always submit from `scripts/`. The scripts find
+  `config.sh` through `${SLURM_SUBMIT_DIR}/../config/config.sh`, and job logs
+  go to `../logs/` relative to there.
+
+## Where to look when something fails
+
+| Where | What it tells you |
+|---|---|
+| `${WF}/logs/<job>_<jobid>.out` / `.err` | Each job's output. Array jobs (02, 11) add `_<task>`. |
+| `seff <jobid>` | Whether the job hit its memory or time limit. |
+| `${WORK}/logs/submitted_<timestamp>/` | The exact `config.sh` and `samples.tsv` that `submit_all.sh` launched. |
+| `${ANALYSIS}/provenance/run_history.log` | When each `run_R_steps` job completed. |
+| `==== SKIP ... ====` lines in the R log | Which steps were reused from checkpoints rather than run. |
+
+## Gotchas in the scripts
+
+- **`00_stage_check.sh` stops on missing samples.** If any `fastq_sample`
+  prefix in `samples.tsv` matches no `<prefix>_S*_R1_*.fastq.gz` file, it
+  exits with an error. Fix the sheet or `FASTQ_DIR` before submitting 02.
+- **SBATCH account is hard-coded.** Every `.sbatch` header says
+  `--account=creskolab`. Another PIRG must edit the headers, not just
+  `PIRG` in `config.sh`.
+- **The 02 and 11 headers say `--array=1-4`.** `submit_all.sh` overrides it
+  with the real sample count; a hand submission must pass `--array` itself
+  (the Run Guide shows the command).
+- **`TEST_MODE` subsamples inside 03.** Every checkpoint from a test run is
+  built on ~500 cells per sample. Delete all of them when you switch back.
+- **SoupX failures do not stop the run.** Look for `SoupX FAILED for` in the
+  R log; that sample continues uncorrected.
+- **Mito QC is silent when unset.** With neither `MITO_PATTERN` nor
+  `MITO_GENES_FILE`, `percent.mt` is 0 everywhere and `QC_MAX_MT` has no
+  effect. With `MITO_GENES_FILE`, the log reports how many listed genes were
+  found in the matrix; 0 means the IDs don't match the GTF.
+- **Per-cell-type DE needs exactly two conditions** with at least two
+  replicates each. With three or more conditions, 07 skips DE (but still
+  writes the VST matrix for WGCNA), and 09's module–condition correlation
+  codes conditions as 0, 1, 2 and so on, which is not meaningful.
+- **The DE contrast direction is alphabetical.** The first condition
+  alphabetically is the reference; log2FC is second vs first (e.g.
+  `treatment` vs `control`).
+- **`TRAJ_START_CLUSTER` is a cell-type label.** Slingshot clusters on the
+  `celltype` column, so use `C3` (no map) or the mapped name, not `3`.
+- **scVelo uses a fixed 30 PCs and 30 neighbours**, independent of `N_PCS`.
+- **eggNOG ID mismatch.** If 14 reports very few annotated genes, protein IDs
+  in the proteome don't match gene IDs in the GTF. Add
+  `${WORK}/ref/eggnog/protein2gene.tsv` (header row; protein, gene).
+- **Nothing on Talapas is backed up.** Copy `${WORK}/analysis/` somewhere
+  safe after a milestone run.
+
+## Frequently asked questions {#faq}
+
+Adapted from the [workshop FAQ]({{< var workshop >}}/FAQ.html) for this pipeline.
+
+**Old results keep coming back, or a fix doesn't take effect.** Two kinds of
+staleness. *On disk*: a checkpoint in `${DATA}` was reused; delete it and
+everything after it ([rerun recipes](#rerun-recipes)). *In memory*, when
+exploring results in an interactive R session: R still holds an older object.
+Restart R and reload from the `.rds`, and turn off "Restore .RData into
+workspace at startup" in RStudio's global options.
+
+**My UMAP or cluster numbers differ from a previous run.** UMAP and clustering
+use random seeds, and package versions change results slightly. Overall
+structure and cluster identities should agree; rotation, reflection and
+cluster numbering may not. Compare runs by cell-type labels, not cluster
+numbers, and record the environment (the `provenance/` folder does).
+
+**`Cannot allocate vector of size … Gb` in an interactive session.** You ran
+out of memory. Load only the object you need, work on a downsampled copy
+(`subset(obj, downsample = 5000)`) for exploration, or request more memory
+in your `srun` session.
+
+**`Permission denied (publickey, password)` when logging in.** Wrong
+password or the account isn't active yet; check you can log in to another
+UO service, then contact RACS.
+
+**The Duo prompt never arrives.** Open the Duo app and check your phone has
+signal; at the prompt, type `2` for a phone call or `3` for a passcode.
+
+**`Invalid account or account/partition combination`.** Add
+`--account=creskolab` (interactive `srun`), or check the `#SBATCH --account`
+line if you're not in `creskolab`.
+
+**My job has been pending for a long time.** `squeue -j <jobid> --start`
+shows the reason and an estimated start. `Resources` or `Priority` is normal
+queueing. `ReqNodeNotAvail, Reserved for maintenance` means your `--time`
+runs into a maintenance window: shorten it.
+
+**Files disappeared from `/scratch`.** Scratch deletes files untouched for 90
+days. Keep runs in `/projects/creskolab/` and back up results; RACS backs up
+nothing.
+
+**Can I explore results in Python instead of R?** Yes: `${DATA}/10_for_velocity.h5ad`
+and `${OUT}/12_velocity/adata_velocity.h5ad` open in scanpy. The pipeline's R
+steps stay in R.

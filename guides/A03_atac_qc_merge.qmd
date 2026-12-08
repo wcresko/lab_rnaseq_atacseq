@@ -1,0 +1,70 @@
+---
+title: "A03 · ATAC QC and merging"
+subtitle: "scripts/A03_atac_qc_merge.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/A03_atac_qc_merge.R" download>`A03_atac_qc_merge.R`</a> ·
+**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) ·
+**Reference:** [Step A03](../Reference.qmd#a03) ·
+**Settings:** [`ATAC_MIN_FRAGS`, `ATAC_MAX_FRAGS`, `ATAC_MIN_TSS`, `ATAC_MAX_NUC`, `ATAC_MIN_FRIP`](../Config.qmd#cfg-atac) ·
+**Output:** `${ATAC_DATA}/A03_merged_qc.rds`
+:::
+
+## What it does
+
+1. **One peak set for all samples.** Each sample calls its own peaks, so they
+   don't line up. The script merges them into a union (`reduce`), drops peaks
+   narrower than 20 bp or wider than 10 kb, and drops peaks on the
+   mitochondrial contigs in `ATAC_NON_NUCLEAR`.
+2. **Counts every sample against that union** from its fragment file, so all
+   samples share the same features.
+3. **Computes per-cell QC**: fragments in peaks, **FRiP**, **TSS enrichment**
+   and **nucleosome signal**.
+4. **Filters cells** using the thresholds in config and merges the samples.
+   Cell names become `<sample_id>_<barcode>`.
+
+## Why it matters
+
+ATAC data are sparse (a cell has two copies of each site, so a peak is
+mostly 0, 1 or 2). Low-quality cells don't just add noise; they cluster
+together on depth alone. TSS enrichment is the single best signal-to-noise
+measure: good nuclei put many cuts at promoters.
+
+## What to check
+
+- `qc_frags_vs_tss_by_sample.pdf`: a cloud of good cells (high TSS, many
+  fragments) and a tail of poor ones. Put the thresholds at the gap.
+- `tss_profile_by_sample.pdf`: a clear peak at the TSS in every sample.
+- `fragment_length_by_sample.pdf`: a nucleosome ladder (peaks below 147 bp,
+  around 200 bp and around 400 bp). No ladder means poor nuclei.
+- `qc_summary.tsv`: cells before and after filtering per sample. Losing more
+  than half usually means a threshold is too strict for this species.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `ATAC_MIN_FRAGS` | 1000 | Raise to 2,000–3,000 for deeply sequenced libraries. |
+| `ATAC_MAX_FRAGS` | 0 (off) | Set a cap (e.g. 50,000–100,000) if the top tail looks like doublets. |
+| `ATAC_MIN_TSS` | 2 | Signac's human example uses 3–4. New species with draft GTFs often need 1.5–2. |
+| `ATAC_MAX_NUC` | 4 | Signac uses 2–4. Lower if the fragment ladder is weak. |
+| `ATAC_MIN_FRIP` | 0.15 | 0.2–0.3 for good libraries. |
+
+These defaults are deliberately loose for a new species. Look at the plots,
+then tighten.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| TSS enrichment near 1 for every cell | TSS positions wrong: GTF lacks transcripts, or contig names differ between GTF and fragments. |
+| `Error ... seqnames` when counting | Contig names differ between `peaks.bed` and the GTF. Use the same renamed files throughout. |
+
+## Go deeper
+
+- [Signac: merging objects](https://stuartlab.org/signac/articles/merging) (the union-peak approach used here); [Signac vignette: PBMC](https://stuartlab.org/signac/articles/pbmc_vignette) and [Stuart *et al.* 2021, *Nature Methods*](https://doi.org/10.1038/s41592-021-01282-5) (Signac).
+- Workshop: [Chapter 13, scATAC-seq, and Chapter 16, chromatin and motifs]({{< var workshop >}}) (open the Resources section of the workshop site).
+- Glossary: [TSS enrichment](../learn/glossary.qmd#t), [FRiP](../learn/glossary.qmd#f), [Nucleosome signal](../learn/glossary.qmd#n), [Fragment file](../learn/glossary.qmd#f).
+- Next: [A04 · Doublets](A04_atac_doublets.qmd).

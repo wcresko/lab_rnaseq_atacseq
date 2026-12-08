@@ -1,0 +1,70 @@
+---
+title: "run_R_steps.sbatch and wf_common.R · The R analysis job"
+subtitle: "scripts/run_R_steps.sbatch · scripts/wf_common.R"
+---
+
+::: callout-note
+## At a glance
+**Scripts:** <a href="../scripts/run_R_steps.sbatch" download>`run_R_steps.sbatch`</a>, <a href="../scripts/wf_common.R" download>`wf_common.R`</a> ·
+**Runs:** one SLURM job, 16 CPU, 128 GB, up to 24 h, R environment ·
+**Reference:** [run_R_steps](../Reference.qmd#run-r-steps), [wf_common](../Reference.qmd#wf-common) ·
+**Settings:** [`R_ENV`, `PY_ENV_PATH`](../Config.qmd#cfg-software), [`EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function), [`TEST_MODE`](../Config.qmd#cfg-testing)
+:::
+
+## What it does
+
+Steps 03 to 10 (and 14, when eggNOG annotations exist) run one after another
+inside this single job. Each step reads the previous step's saved object from
+`${DATA}` and writes its own. This is the workshop's "chain of object
+hand-offs" design.
+
+Each step has a **checkpoint**: the file it writes to `${DATA}`. If that file
+already exists, the step is skipped (`==== SKIP … ====` in the log). That
+makes reruns cheap, but it also means **the job never notices that settings
+changed**. Delete checkpoints yourself when you change something
+([rerun recipes](../Troubleshooting.qmd#rerun-recipes)).
+
+At the end it writes `${ANALYSIS}/provenance/`: the config and sample sheet
+used, `sessionInfo.txt` (every R package version), a full conda environment
+export and an exact lockfile, plus a line in `run_history.log`. This is what
+you cite in a methods section ([Writing the methods](../learn/methods.qmd)).
+
+`wf_common.R` is sourced by every R step. It turns the `config.sh` values
+into R variables, defines the folders, checks `samples.tsv` has the four
+required columns, and provides `save_plot()`, which saves every figure as
+both PDF (for papers) and PNG (for the run report).
+
+## The two-pass loop
+
+On a new species you cannot pick QC thresholds or cell-type names before
+seeing the data. The expected pattern is:
+
+1. First pass with loose defaults. Look at `${OUT}/03_qc/` and `${OUT}/06_markers/`.
+2. Set QC thresholds (and later `CELLTYPE_MAP`) in `config.sh`.
+3. Delete the affected checkpoints and resubmit only this job:
+   `sbatch run_R_steps.sbatch`.
+
+Tip: run the first pass with `TEST_MODE=1` (500 cells per sample) to prove
+everything works in minutes, then delete **all** checkpoints and run for real.
+
+## What to check
+
+- The log lists each step as `RUNNING`/`FINISHED` or `SKIP`. A step you
+  expected to rerun but which says `SKIP` means a checkpoint was left behind.
+- `seff <jobid>`: memory use against the 128 GB request.
+- `${ANALYSIS}/provenance/` exists and `run_history.log` has a new line.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| `Error: object 'WORK' not found` or `stopifnot(nzchar(WORK))` fails | `config.sh` wasn't sourced: submit from `scripts/`. |
+| `there is no package called …` | The R env is incomplete; rebuild it or install the missing package (see [Conda on Talapas](../learn/conda.qmd)). `sceasy` and `presto` are installed separately from GitHub. |
+| `OUT_OF_MEMORY` | Memory scales with cell number. Raise `--mem` or use the `memory` partition above ~100k cells. |
+| Old results keep coming back after a fix | A checkpoint was reused. Delete it and everything after it. |
+
+## Go deeper
+
+- Workshop: [Chapter 10, the Talapas pipeline]({{< var workshop >}}/Resources_Folder/Chapter_10_Talapas_Pipeline.html) (§10.3 the chain of hand-offs, §10.4 why `.rds` checkpoints) and [Tutorial 10]({{< var workshop >}}/Exercise_Folder/Tutorial_10_Talapas_Pipeline.html).
+- Glossary: [Checkpoint](../learn/glossary.qmd#c), [RDS file](../learn/glossary.qmd#r), [Provenance](../learn/glossary.qmd#p).
+- Steps it runs: [03](03_qc_merge.qmd) · [04](04_doublets.qmd) · [05](05_integrate_cluster.qmd) · [06](06_markers_annotate.qmd) · [07](07_pseudobulk_de.qmd) · [08](08_diff_abundance.qmd) · [09](09_wgcna.qmd) · [10](10_trajectory_export.qmd) · [14](14_enrichment.qmd).

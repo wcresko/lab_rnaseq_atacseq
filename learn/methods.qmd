@@ -1,0 +1,130 @@
+---
+title: "Writing the methods section"
+subtitle: "A methods template matched to this pipeline, and where each number comes from"
+---
+
+A reviewer who knows the field can tell in two paragraphs whether an
+analysis is reproducible. This template is adapted from the workshop's
+[Appendix G]({{< var workshop >}}/Resources_Folder/Appendix_G_Methods_Template.html)
+to describe exactly what this pipeline does. Copy it into your draft, fill
+in the `‹placeholders›`, delete what you didn't run, and check every number
+against your run's files.
+
+## Where the numbers come from
+
+| You need | Find it in |
+|---|---|
+| Software versions (R packages) | `${ANALYSIS}/provenance/sessionInfo.txt` |
+| Exact conda environment | `provenance/environment_r_snapshot.yml` and `environment_r_lock.txt`; Python env via `conda env export -n ‹PY_ENV›` |
+| Every setting used | `provenance/config_used.sh` (and `${WORK}/logs/submitted_‹date›/`) |
+| Samples and design | `provenance/samples_used.tsv` |
+| Cell Ranger metrics per sample | `${COUNTS}/‹sample›/outs/metrics_summary.csv`, also in the run report |
+| Cells kept after QC | `${OUT}/03_qc/qc_summary.tsv` |
+| Doublet rates | `${OUT}/04_doublets/doublet_summary.tsv` |
+| SoupX contamination estimates | the run_R_steps log (`SoupX contamination estimate`) |
+| Clusters, power, lineages | the run_R_steps log |
+
+Reviewers' quick checklist: Cell Ranger version, reference and chemistry;
+numerical QC thresholds; number of PCs and how chosen; integration method and
+parameters; DE method, contrast direction and FDR threshold; data and code
+availability; pinned software versions.
+
+## Template
+
+**Libraries and sequencing.** Single-cell suspensions were prepared from
+‹tissue› of *‹species›* (‹N› biological replicates per condition:
+‹conditions›) by ‹dissociation protocol›. Cells were loaded on a 10x Genomics
+Chromium ‹instrument› targeting ‹N› cells per channel, and libraries were
+prepared with Single Cell 3′ ‹v3.1/v4› chemistry and sequenced on an Illumina
+‹instrument› at the University of Oregon Genomics and Cell Characterization
+Core Facility (GC3F) to ‹mean reads per cell›.
+
+**Reference and counting.** A Cell Ranger reference was built from the
+‹assembly name and accession› genome and ‹annotation source and version›
+with `cellranger mkref` (v‹X›)‹, after filtering the annotation to
+protein-coding and lncRNA genes with `cellranger mkgtf`›. Reads were aligned
+and counted per sample with `cellranger count` (v‹X›; `--expect-cells
+‹N›`, `--create-bam true`). Filtered feature-barcode matrices were used
+downstream.
+
+**Quality control.** ‹Ambient RNA was removed per sample with SoupX (v‹X›)
+using Cell Ranger graph-based clusters; estimated contamination ranged from
+‹X›% to ‹Y›%.› Cells with fewer than ‹QC_MIN_FEATURES› detected genes‹, more
+than ‹QC_MAX_FEATURES› genes›‹, or more than ‹QC_MAX_MT›% of counts from
+mitochondrial genes (‹how mito genes were defined›)› were removed;
+thresholds were chosen from per-sample QC distributions. Doublets were
+identified per sample with scDblFinder (v‹X›; ‹X›–‹Y›% per sample) and
+removed. ‹N› cells were retained (‹X›% of called cells).
+
+**Normalization, integration and clustering.** Analyses used Seurat (v‹X›).
+Counts were log-normalized (scale factor 10,000), the 2,000 most variable
+genes were selected (`vst`) and scaled, and PCA was computed. Samples were
+integrated with Harmony (v‹X›) via Seurat's `IntegrateLayers`. A
+shared-nearest-neighbour graph was built on the first ‹N_PCS› Harmony
+dimensions (chosen from the elbow plot), clusters were identified with the
+Louvain algorithm at resolution ‹CLUSTER_RES›, and UMAP embeddings were
+computed from the same dimensions.
+
+**Annotation.** Cluster markers were identified with `FindAllMarkers`
+(Wilcoxon test via presto; positive markers detected in ≥ 25% of cells,
+log2 fold change ≥ 0.25). Clusters were annotated manually from marker genes,
+‹eggNOG-mapper functional descriptions, orthologs in ‹reference species›,
+and module scores for curated marker sets (`AddModuleScore`)›. ‹Describe the
+evidence for key labels, or refer to a supplementary table.›
+
+**Differential expression.** For each cell type, counts were summed per
+sample (pseudobulk) and tested between ‹alt› and ‹ref› with DESeq2 (v‹X›;
+design `~ condition`; genes with < 10 total counts removed). Genes with
+Benjamini–Hochberg adjusted p < 0.05 were considered differentially expressed.
+
+**Differential abundance.** Differential abundance was tested with miloR
+(v‹X›) on a k-nearest-neighbour graph (k = 30, d = ‹N_PCS› Harmony
+dimensions; 10% of cells sampled as refined neighbourhood indices), using a
+negative-binomial GLM (`~ condition`) on per-sample neighbourhood counts with
+graph-overlap-weighted spatial FDR; neighbourhoods with SpatialFDR < 0.1 were
+considered differentially abundant.
+
+**Co-expression networks.** Signed co-expression networks were built with
+WGCNA (v‹X›) from variance-stabilized sample-level pseudobulk counts of the
+5,000 most variable genes (soft-threshold power ‹β›, minimum module size 30,
+merge height 0.25). Module eigengenes were correlated with condition.
+‹State that with ‹N› samples these correlations are exploratory.›
+
+**Functional enrichment.** Proteins were annotated with eggNOG-mapper
+(v‹X›, eggNOG database v‹X›). GO over-representation of DE genes and WGCNA
+modules was tested with clusterProfiler `enricher()` (v‹X›) against the set
+of tested genes, with Benjamini–Hochberg adjustment (adjusted p < 0.05).
+
+**Trajectories and RNA velocity.** Lineages and pseudotime were inferred
+with Slingshot (v‹X›) on Harmony coordinates using cell-type labels‹, with
+‹start› as the root, chosen because ‹evidence››. Spliced and unspliced
+counts were obtained with velocyto (v‹X›; `run10x`‹, repeat-masked with
+‹source››), and RNA velocity was estimated with scVelo (v‹X›; stochastic
+model, 30 PCs, 30 neighbours).
+
+**Computing and reproducibility.** Analyses ran on the University of
+Oregon Talapas HPC cluster using a SLURM pipeline (‹repository URL and
+commit›). Software environments were managed with conda; environment
+lockfiles and all run settings are provided in ‹Supplementary / repository›.
+‹Talapas acknowledgment text.›
+
+**Data availability.** Raw FASTQs and processed count matrices are
+available from GEO under accession ‹GSE…› (see
+[Depositing data in GEO](geo.qmd)).
+
+## Citations to include
+
+Cell Ranger ([Zheng *et al.* 2017](https://doi.org/10.1038/ncomms14049)),
+SoupX ([Young & Behjati 2020](https://doi.org/10.1093/gigascience/giaa151)),
+scDblFinder ([Germain *et al.* 2021](https://doi.org/10.12688/f1000research.73600.2)),
+Seurat ([Hao *et al.* 2024](https://doi.org/10.1038/s41587-023-01767-y)),
+Harmony ([Korsunsky *et al.* 2019](https://doi.org/10.1038/s41592-019-0619-0)),
+DESeq2 ([Love *et al.* 2014](https://doi.org/10.1186/s13059-014-0550-8)),
+pseudobulk rationale ([Squair *et al.* 2021](https://doi.org/10.1038/s41467-021-25960-2)),
+miloR ([Dann *et al.* 2022](https://doi.org/10.1038/s41587-021-01033-z)),
+WGCNA ([Langfelder & Horvath 2008](https://doi.org/10.1186/1471-2105-9-559)),
+eggNOG-mapper ([Cantalapiedra *et al.* 2021](https://doi.org/10.1093/molbev/msab293)),
+clusterProfiler ([Wu *et al.* 2021](https://doi.org/10.1016/j.xinn.2021.100141)),
+Slingshot ([Street *et al.* 2018](https://doi.org/10.1186/s12864-018-4772-0)),
+velocyto ([La Manno *et al.* 2018](https://doi.org/10.1038/s41586-018-0414-6)),
+scVelo ([Bergen *et al.* 2020](https://doi.org/10.1038/s41587-020-0591-3)).

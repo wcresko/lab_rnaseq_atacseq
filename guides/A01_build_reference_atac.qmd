@@ -1,0 +1,54 @@
+---
+title: "A01 · Building the ATAC reference"
+subtitle: "scripts/A01_build_reference_atac.sbatch"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/A01_build_reference_atac.sbatch" download>`A01_build_reference_atac.sbatch`</a> ·
+**Runs:** SLURM job (chained by submit_atac) ·
+**Reference:** [Step A01](../Reference.qmd#a01) ·
+**Settings:** [`GENOME_FASTA`, `GENOME_GTF`, `CR_ATAC_REF`, `ATAC_NON_NUCLEAR`](../Config.qmd#cfg-atac) ·
+**Output:** `${CR_ATAC_REF}`
+:::
+
+## What it does
+
+Builds a **cellranger-atac** reference from the same genome FASTA and GTF the
+RNA track uses. cellranger-atac needs its own reference (RNA references don't
+work). The script writes a small config file and runs
+`cellranger-atac mkref --config`. Before it starts, it checks the things that
+usually make mkref fail on a non-model genome:
+
+- **Contig names with `_` or `-`.** cellranger-atac refuses underscores, and
+  Signac splits peak names (`chr-start-end`) on `-`, so a dash inside a contig
+  name breaks every later step. The script stops and tells you to rename
+  them, replacing both with `.` in the FASTA and GTF.
+- **GTF without `transcript` rows or `gene_name`.** The TSS positions used for
+  TSS enrichment come from transcripts. Missing `gene_name` falls back to
+  `gene_id` later, which works but makes gene names unreadable.
+
+## Why it matters
+
+Every peak, fragment and TSS score depends on this reference. A reference
+built from a different assembly than the RNA one makes the [join](J01_join_rna_atac.qmd)
+impossible, because gene names won't match.
+
+## What to check
+
+- `${CR_ATAC_REF}/fasta/genome.fa` and `regions/tss.bed` exist and the TSS
+  file is not empty.
+- `ATAC_NON_NUCLEAR` names your mitochondrial contig exactly as in the FASTA.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| Script stops: contig names contain `_` | Rename contigs in FASTA and GTF (for example `sed 's/_/./g'` on the names only) and rerun. Use the same renamed files for the RNA reference if you want to join. |
+| `tss.bed` is empty | GTF has no `transcript` rows. Generate them with `gffread` or AGAT. |
+
+## Go deeper
+
+- [10x: cellranger-atac mkref](https://www.10xgenomics.com/support/software/cell-ranger-atac/latest/analysis/inputs/creating-a-reference-package-mkref)
+- Workshop: [Chapter 13, scATAC-seq, and Chapter 16, chromatin and motifs]({{< var workshop >}}) (open the Resources section of the workshop site).
+- Next: [A02 · cellranger-atac count](A02_cellranger_atac_count.qmd).

@@ -1,0 +1,71 @@
+---
+title: "submit_all.sh · Launching the whole run"
+subtitle: "scripts/submit_all.sh"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/submit_all.sh" download>`submit_all.sh`</a> ·
+**Runs:** by hand on a login node, from `scripts/`; it submits the jobs and exits ·
+**Reference:** [submit_all.sh](../Reference.qmd#submit-all) ·
+**Settings:** the whole [`config.sh`](../Config.qmd); `SKIP_REF=1` on the command line
+:::
+
+## What it does
+
+It submits every SLURM job in the pipeline at once and tells SLURM the order
+using dependencies, so each job waits for the ones it needs:
+
+```
+01 mkref ─► 02 count (array) ─┬─► run_R_steps (03–10, 14) ─┐
+                              └─► 11 velocyto (array) ─────┴─► 12 scVelo ─► report
+```
+
+Before submitting, it copies `config.sh` and `samples.tsv` into
+`${WORK}/logs/submitted_<date_time>/`, so you always know exactly which
+settings a run used, and it makes sure the `logs/` folder for job output
+exists. The array sizes for 02 and 11 are set from the number of rows in
+`samples.tsv`.
+
+## How to use it
+
+```bash
+cd ${WF}/scripts
+./00_stage_check.sh            # always first
+./submit_all.sh                # first run for a species: includes mkref
+SKIP_REF=1 ./submit_all.sh     # reference already built (reruns, new samples)
+squeue -u $USER                # watch the chain
+```
+
+Step 13 (eggNOG) is never submitted here; run it by hand once per species
+([guide](13_eggnog_mapper.qmd)).
+
+## What to check
+
+- It prints one job ID per stage. Note them; `seff <jobid>` after each
+  finishes tells you whether it completed and how much memory it really used.
+- `squeue` shows later jobs as `(Dependency)` while they wait. That is normal.
+
+## When something fails
+
+A failed job cancels everything downstream: those jobs show
+`DependencyNeverSatisfied`. Cancel them (`scancel <jobid>`), read the failed
+job's log in `${WF}/logs/`, fix the cause, and run `SKIP_REF=1
+./submit_all.sh` again. Finished work is skipped: completed Cell Ranger
+samples, existing velocyto looms, and every R step whose checkpoint exists.
+scVelo and the report always rerun (they are quick). See
+[Troubleshooting](../Troubleshooting.qmd#resuming-a-failed-chain).
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| `sbatch: error: Batch job submission failed: Invalid account` | The `#SBATCH --account=creskolab` lines are fixed in each script; another PIRG must edit them. |
+| Jobs fail instantly with no log | The `logs/` folder is missing; this script now creates it. If you submit by hand, `mkdir -p ${WF}/logs` first. |
+| You changed settings but results didn't change | Checkpoints were reused. Delete the right ones first: [rerun recipes](../Troubleshooting.qmd#rerun-recipes). |
+
+## Go deeper
+
+- Workshop: [Chapter 9, SLURM basics]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html) and [Chapter 10, the Talapas pipeline]({{< var workshop >}}/Resources_Folder/Chapter_10_Talapas_Pipeline.html) (§10.5b on one allocation vs per-step jobs).
+- This site: [Getting started on Talapas](../learn/talapas.qmd).
+- Glossary: [Job dependency](../learn/glossary.qmd#j), [SLURM](../learn/glossary.qmd#s), [Array job](../learn/glossary.qmd#a).

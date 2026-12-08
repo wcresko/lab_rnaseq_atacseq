@@ -1,0 +1,69 @@
+---
+title: "11 · Spliced and unspliced counts (velocyto)"
+subtitle: "scripts/11_velocyto.sbatch"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/11_velocyto.sbatch" download>`11_velocyto.sbatch`</a> ·
+**Runs:** SLURM array, one task per sample, 8 CPU, 64 GB, up to 12 h, Python env ·
+**Reference:** [Step 11](../Reference.qmd#s11) ·
+**Settings:** [`GENOME_GTF`](../Config.qmd#cfg-reference), [`REPEATS_GTF`](../Config.qmd#cfg-velocity)
+:::
+
+## What it does
+
+RNA velocity needs two counts per gene per cell: **unspliced** reads (still
+containing introns, so newly made) and **spliced** reads (mature mRNA).
+Cell Ranger only gives one combined count. velocyto re-reads each sample's
+Cell Ranger BAM file, uses the GTF to decide whether each read falls in an
+exon or an intron, and writes both counts to a `.loom` file in
+`${COUNTS}/<sample_id>/velocyto/`.
+
+It runs in parallel with the R steps, right after step 02.
+
+## Why it matters
+
+The ratio of unspliced to spliced RNA shows whether a gene is being switched
+on (more unspliced than expected) or off. Across many genes, that gives each
+cell an arrow pointing to its likely near-future state: the direction that
+pseudotime alone cannot give ([step 10](10_trajectory_export.qmd)).
+
+## What to check
+
+- One `.loom` per sample in `${COUNTS}/<sample>/velocyto/`.
+- In step 12's log, the fraction of unspliced counts (reported by scVelo).
+  Typical 10x 3′ data has roughly 10–25% unspliced. Much lower means
+  velocity will be weak.
+
+## Settings you might change
+
+| Setting | Our default | When to change |
+|---|---|---|
+| `REPEATS_GTF` | unset | A repeat-masking GTF stops reads from repetitive elements being counted as intronic. Worth it for repeat-rich genomes (stickleback). After setting it, delete existing looms and rerun. |
+
+## Non-model notes
+
+velocyto needs only the GTF, so it works unchanged for our species. But it
+can only see introns the annotation knows about: a sparse or exon-only GTF
+gives few genes with usable intron signal.
+
+## Reruns
+
+Samples that already have a loom are skipped. To redo one, delete
+`${COUNTS}/<sample_id>/velocyto/`.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| `possorted_genome_bam.bam` not found | Step 02 ran without `--create-bam=true`; rerun 02 for that sample. |
+| Very slow or out of memory | It is I/O-bound on large BAMs; `seff` to check, raise `--mem` or `--time`. |
+| `velocyto: command not found` | The Python env didn't activate; check `PY_ENV` in `config.sh` ([Conda on Talapas](../learn/conda.qmd)). |
+
+## Go deeper
+
+- Workshop: [Chapter 15 §15.3, RNA velocity]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html).
+- Papers: [La Manno *et al.* 2018, *Nature*](https://doi.org/10.1038/s41586-018-0414-6) (RNA velocity and velocyto).
+- Glossary: [RNA velocity](../learn/glossary.qmd#r), [velocyto](../learn/glossary.qmd#v), [Loom file](../learn/glossary.qmd#l), [BAM](../learn/glossary.qmd#b).
+- Next: [12 · scVelo](12_velocity.qmd).

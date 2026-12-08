@@ -1,0 +1,43 @@
+---
+title: "A04 · ATAC doublets"
+subtitle: "scripts/A04_atac_doublets.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/A04_atac_doublets.R" download>`A04_atac_doublets.R`</a> ·
+**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) ·
+**Reference:** [Step A04](../Reference.qmd#a04) ·
+**Settings:** [`ATAC_DOUBLETS_REMOVE`](../Config.qmd#cfg-atac) ·
+**Output:** `${ATAC_DATA}/A04_dedoub.rds`
+:::
+
+## What it does
+
+Runs scDblFinder per sample in its ATAC mode (`aggregateFeatures=TRUE`,
+`processing="normFeatures"`), which pools peaks into larger features before
+simulating doublets. With `ATAC_DOUBLETS_REMOVE=1` doublets are dropped;
+with `0` they are only labelled.
+
+## Why it matters
+
+The same reasons as [RNA step 04](04_doublets.qmd): doublets make fake
+intermediate clusters and fake markers.
+
+## What to check
+
+- `doublet_summary.tsv`: percent doublets per sample, roughly 0.8% per 1,000
+  nuclei recovered.
+- `doublet_scores.pdf`: a clear separation between called and kept cells.
+
+## Alternatives
+
+**AMULET** (in scDblFinder as `amulet()`) counts sites with more than two
+reads in one cell, which a diploid nucleus can't have. It works better
+for deeply sequenced libraries and can be combined with the default.
+
+## Go deeper
+
+- [scDblFinder ATAC vignette](https://bioconductor.org/packages/release/bioc/vignettes/scDblFinder/inst/doc/scATAC.html)
+- [Germain *et al.* 2021, *F1000Research*](https://doi.org/10.12688/f1000research.73600.2)
+- Next: [A05 · LSI, integration and clustering](A05_atac_integrate_cluster.qmd).

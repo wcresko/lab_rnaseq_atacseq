@@ -1,0 +1,378 @@
+---
+title: "Step Reference"
+subtitle: "Every step's inputs, outputs, checkpoint, config variables, and resources, on one page"
+---
+
+This page is the lookup companion to [Steps & Scripts](Steps.qmd) (what each
+step is for) and the [Run Guide](RUN_GUIDE.qmd) (how to run it). Use it when
+you need to know exactly which file a step reads, what it writes, which
+`config.sh` variables change its behaviour, and what to delete to make it run
+again. Paths use the variables from `config/config.sh`: `${DATA}` is
+`${WORK}/analysis/data`, `${OUT}` is `${WORK}/analysis/output`, `${COUNTS}` is
+`${WORK}/counts`.
+
+## Every script {#all-scripts}
+
+One row per file in `scripts/` (plus the report template). *Details* jumps to that script's section below, *guide* opens its plain-language [Script Guide](guides/index.qmd), and the file name downloads it.
+
+| Step | Script | How it runs | Workshop module | Details | Guide |
+|:--:|---|---|:--:|---|---|
+| 00 | <a href="scripts/00_stage_check.sh" download>`00_stage_check.sh`</a> | login node, by hand | — | [details](#s00) | [guide](guides/00_stage_check.qmd) |
+| 01 | <a href="scripts/01_build_reference.sbatch" download>`01_build_reference.sbatch`</a> | SLURM job | 12 | [details](#s01) | [guide](guides/01_build_reference.qmd) |
+| 02 | <a href="scripts/02_cellranger_count.sbatch" download>`02_cellranger_count.sbatch`</a> | SLURM array | 12 | [details](#s02) | [guide](guides/02_cellranger_count.qmd) |
+| — | <a href="scripts/run_R_steps.sbatch" download>`run_R_steps.sbatch`</a> | SLURM job (runs 03–10, 14) | 09–10 | [details](#run-r-steps) | [guide](guides/run_R_steps.qmd) |
+| — | <a href="scripts/wf_common.R" download>`wf_common.R`</a> | sourced by every R step | — | [details](#wf-common) | [guide](guides/run_R_steps.qmd) |
+| 03 | <a href="scripts/03_qc_merge.R" download>`03_qc_merge.R`</a> | inside run_R_steps | 01 | [details](#s03) | [guide](guides/03_qc_merge.qmd) |
+| 04 | <a href="scripts/04_doublets.R" download>`04_doublets.R`</a> | inside run_R_steps | — (lab addition) | [details](#s04) | [guide](guides/04_doublets.qmd) |
+| 05 | <a href="scripts/05_integrate_cluster.R" download>`05_integrate_cluster.R`</a> | inside run_R_steps | 05 + 02 | [details](#s05) | [guide](guides/05_integrate_cluster.qmd) |
+| 06 | <a href="scripts/06_markers_annotate.R" download>`06_markers_annotate.R`</a> | inside run_R_steps | 03/04 | [details](#s06) | [guide](guides/06_markers_annotate.qmd) |
+| 07 | <a href="scripts/07_pseudobulk_de.R" download>`07_pseudobulk_de.R`</a> | inside run_R_steps | 06 | [details](#s07) | [guide](guides/07_pseudobulk_de.qmd) |
+| 08 | <a href="scripts/08_diff_abundance.R" download>`08_diff_abundance.R`</a> | inside run_R_steps | 08 | [details](#s08) | [guide](guides/08_diff_abundance.qmd) |
+| 09 | <a href="scripts/09_wgcna.R" download>`09_wgcna.R`</a> | inside run_R_steps | 14 | [details](#s09) | [guide](guides/09_wgcna.qmd) |
+| 10 | <a href="scripts/10_trajectory_export.R" download>`10_trajectory_export.R`</a> | inside run_R_steps | 15 | [details](#s10) | [guide](guides/10_trajectory_export.qmd) |
+| 11 | <a href="scripts/11_velocyto.sbatch" download>`11_velocyto.sbatch`</a> | SLURM array | 15 | [details](#s11) | [guide](guides/11_velocyto.qmd) |
+| 12 | <a href="scripts/12_velocity.sbatch" download>`12_velocity.sbatch`</a> | SLURM job (launches 12_velocity.py) | 15 | [details](#s12) | [guide](guides/12_velocity.qmd) |
+| 12 | <a href="scripts/12_velocity.py" download>`12_velocity.py`</a> | run by 12_velocity.sbatch | 15 | [details](#s12) | [guide](guides/12_velocity.qmd) |
+| 13 | <a href="scripts/13_eggnog_mapper.sbatch" download>`13_eggnog_mapper.sbatch`</a> | SLURM job, by hand, once per species | — | [details](#s13) | [guide](guides/13_eggnog_mapper.qmd) |
+| 14 | <a href="scripts/14_enrichment.R" download>`14_enrichment.R`</a> | inside run_R_steps, when EGGNOG_ANNOTATIONS is set | 07 (non-model remake) | [details](#s14) | [guide](guides/14_enrichment.qmd) |
+| — | <a href="scripts/submit_all.sh" download>`submit_all.sh`</a> | login node, by hand | — | [details](#submit-all) | [guide](guides/submit_all.qmd) |
+| — | <a href="scripts/render_report.sbatch" download>`render_report.sbatch`</a> | SLURM job | — | [details](#report) | [guide](guides/render_report.qmd) |
+| — | <a href="report.qmd" download>`report.qmd`</a> | rendered by render_report.sbatch | — | [details](#report) | [guide](guides/render_report.qmd) |
+
+## How data flows between steps
+
+```{mermaid}
+flowchart TD
+  FQ[GC3F FASTQs<br/>FASTQ_DIR] --> S00[00 stage check]
+  REF[FASTA + GTF] --> S01[01 mkref]
+  S01 --> S02[02 cellranger count<br/>array, 1 task per sample]
+  FQ --> S02
+  S02 -->|counts/sample/outs| S03[03 QC + merge]
+  S03 -->|03_merged_qc.rds| S04[04 doublets]
+  S04 -->|04_merged_dedoub.rds| S05[05 Harmony + clusters]
+  S05 -->|05_integrated.rds| S06[06 markers + annotation]
+  S06 -->|06_annotated.rds| S07[07 pseudobulk DESeq2]
+  S06 -->|06_annotated.rds| S08[08 miloR]
+  S06 -->|06_annotated.rds| S10[10 slingshot + h5ad export]
+  S07 -->|07_dds.rds| S09[09 WGCNA]
+  S02 -->|BAM| S11[11 velocyto<br/>array]
+  S10 -->|10_for_velocity.h5ad| S12[12 scVelo]
+  S11 -->|looms| S12
+  PROT[proteome FASTA] --> S13[13 eggNOG-mapper]
+  S13 -->|emapper.annotations| S14[14 GO enrichment]
+  S07 -->|DE lists| S14
+  S09 -->|gene_modules.tsv| S14
+  S12 --> REP[run report]
+```
+
+Steps 03 to 10 and 14 run inside one SLURM job, `run_R_steps.sbatch`, in
+the order 03, 04, 05, 06, 07, 08, 09, 10, 14. `submit_all.sh` chains the
+jobs: 01 → 02 → (R steps and 11 in parallel) → 12 → report. Step 13 is
+never submitted automatically; run it once per species.
+
+## Checkpoints at a glance
+
+`run_R_steps.sbatch` skips a step when its checkpoint file already exists.
+It does **not** check whether an upstream file is newer, so when you redo a
+step you must also delete every checkpoint downstream of it (see
+[Troubleshooting → Rerun recipes](Troubleshooting.qmd#rerun-recipes)).
+
+| Step | Checkpoint (skips if present) | Reads | Also writes |
+|---|---|---|---|
+| [03](#s03) | `${DATA}/03_merged_qc.rds` | `${COUNTS}/<sample>/outs/` | `${OUT}/03_qc/` |
+| [04](#s04) | `${DATA}/04_merged_dedoub.rds` | [03](#s03) | `${OUT}/04_doublets/` |
+| [05](#s05) | `${DATA}/05_integrated.rds` | [04](#s04) | `${OUT}/05_cluster/` |
+| [06](#s06) | `${DATA}/06_annotated.rds` | [05](#s05) | `${OUT}/06_markers/` |
+| [07](#s07) | `${DATA}/07_dds.rds` | [06](#s06), `samples.tsv` | `${OUT}/07_de/` |
+| [08](#s08) | `${DATA}/08_milo.rds` | [06](#s06), `samples.tsv` | `${OUT}/08_da/` |
+| [09](#s09) | `${DATA}/09_wgcna.rds` | [07](#s07) | `${OUT}/09_wgcna/` |
+| [10](#s10) | `${DATA}/10_for_velocity.h5ad` | [06](#s06) | `${DATA}/10_trajectory.rds`, `${OUT}/10_trajectory/` |
+| [14](#s14) | `${DATA}/14_enrichment.rds` | [07](#s07), `${OUT}/09_wgcna/gene_modules.tsv`, `EGGNOG_ANNOTATIONS` | `${OUT}/14_enrichment/` |
+
+Outside the R job, 02 skips a sample whose
+`${COUNTS}/<sample_id>/outs/metrics_summary.csv` exists and 11 skips a
+sample that already has a loom in `${COUNTS}/<sample_id>/velocyto/`. Steps
+00, 01, 12, 13 and the report have no skip logic and run again on every
+submission (use `SKIP_REF=1` to leave out 01).
+
+## Step by step
+
+### submit_all.sh {#submit-all}
+
+*Plain-language guide: [submit all](guides/submit_all.qmd)*
+
+- **Script:** `scripts/submit_all.sh`, run by hand on a login node from `scripts/`. Not a SLURM job itself.
+- **Does:** snapshots `config.sh` and `samples.tsv` into `${WORK}/logs/submitted_<timestamp>/`, creates `../logs/`, then submits [01](#s01) → [02](#s02) → ([run_R_steps](#run-r-steps) and [11](#s11) in parallel) → [12](#s12) → [report](#report) with `--dependency=afterok`. Array sizes for 02 and 11 come from the number of rows in `samples.tsv`.
+- **Options:** `SKIP_REF=1 ./submit_all.sh` leaves out 01. Step 13 is never submitted.
+
+### run_R_steps.sbatch {#run-r-steps}
+
+*Plain-language guide: [run R steps](guides/run_R_steps.qmd)*
+
+- **Script:** `scripts/run_R_steps.sbatch` · 16 CPU · 128G · 24h · R env.
+- **Does:** runs [03](#s03), [04](#s04), [05](#s05), [06](#s06), [07](#s07), [08](#s08), [09](#s09), [10](#s10), and [14](#s14) (only when [`EGGNOG_ANNOTATIONS`](Config.qmd#cfg-function) is set) in that order, skipping any step whose checkpoint exists (see [Checkpoints at a glance](#checkpoints-at-a-glance)). Sets `RETICULATE_PYTHON` from [`PY_ENV_PATH`](Config.qmd#cfg-software) for step 10.
+- **Writes at the end:** `${ANALYSIS}/provenance/` with the config and sample sheet used, `sessionInfo.txt`, a conda environment snapshot and lockfile, and a line in `run_history.log`.
+
+### wf_common.R {#wf-common}
+
+*Plain-language guide: [run R steps](guides/run_R_steps.qmd)*
+
+- **Script:** `scripts/wf_common.R`, sourced at the top of every R step.
+- **Provides:** the path variables `WORK`, `COUNTS`, `DATA`, `OUT` (from [Derived paths](Config.qmd#cfg-derived)); `ev()`/`evn()` to read config values; `read_samples()` (checks the four required `samples.tsv` columns and strips Excel line endings); `outdir()`; and `save_plot()`, which writes every figure as both PDF and PNG (the report embeds the PNGs).
+
+### 00 · Stage check {#s00}
+
+*Plain-language guide: [00 stage check](guides/00_stage_check.qmd)*
+
+- **Script:** `scripts/00_stage_check.sh`, run by hand on a login node from `scripts/`.
+- **Reads:** `${FASTQ_DIR}/*.fastq.gz`, any delivered checksum file (`md5sum*.txt`, `*.md5`, `MD5*.txt`, `checksums*.txt`), `${SAMPLES_TSV}`.
+- **Writes:** `${FASTQ_DIR}/fastq_manifest.md5`.
+- **Fails on:** a checksum mismatch, or any `samples.tsv` prefix with no matching `<prefix>_S*_R1_*.fastq.gz` file (each is listed with `!!`).
+
+### 01 · Build reference {#s01}
+
+*Plain-language guide: [01 build reference](guides/01_build_reference.qmd)*
+
+- **Script:** `01_build_reference.sbatch` · 16 CPU · 96G · 8h.
+- **Config:** [`GENOME_FASTA`](Config.qmd#cfg-reference), [`GENOME_GTF`](Config.qmd#cfg-reference), [`CR_REF`](Config.qmd#cfg-reference), [`CELLRANGER`](Config.qmd#cfg-software).
+- **Reads:** FASTA + GTF. If the GTF has `gene_biotype` attributes it is filtered to `protein_coding` + `lncRNA` first (written next to the GTF as `*.filtered.gtf`); otherwise used as is.
+- **Writes:** `${CR_REF}/` (the Cell Ranger reference).
+- **When to rerun:** once per species or genome build. Skip it on later runs with `SKIP_REF=1 ./submit_all.sh`.
+
+### 02 · Cell Ranger count {#s02}
+
+*Plain-language guide: [02 cellranger count](guides/02_cellranger_count.qmd)*
+
+- **Script:** `02_cellranger_count.sbatch` · array, one task per `samples.tsv` row · 24 CPU · 128G · 24h.
+- **Config:** [`CR_REF`](Config.qmd#cfg-reference), [`FASTQ_DIR`](Config.qmd#cfg-rawdata), [`SAMPLES_TSV`](Config.qmd#cfg-rawdata), [`EXPECT_CELLS`](Config.qmd#cfg-rawdata), [`CELLRANGER`](Config.qmd#cfg-software).
+- **Reads:** row *N*+1 of `samples.tsv` for array task *N*; FASTQs matching the `fastq_sample` prefix.
+- **Writes:** `${COUNTS}/<sample_id>/outs/` including the BAM (`--create-bam=true` is required by step 11).
+- **Skips:** samples whose `outs/metrics_summary.csv` already exists. Delete `${COUNTS}/<sample_id>/` to redo one.
+- **Note:** the header says `--array=1-4`; `submit_all.sh` overrides this with the real sample count. If you submit 02 by hand, pass `--array` yourself.
+
+### 03 · QC and merge {#s03}
+
+*Plain-language guide: [03 qc merge](guides/03_qc_merge.qmd)*
+
+- **Script:** `03_qc_merge.R` (inside `run_R_steps.sbatch`).
+- **Config:** [`QC_MIN_FEATURES`](Config.qmd#cfg-qc), [`QC_MAX_FEATURES`](Config.qmd#cfg-qc), [`QC_MAX_MT`](Config.qmd#cfg-qc), [`MITO_PATTERN`](Config.qmd#cfg-qc), [`MITO_GENES_FILE`](Config.qmd#cfg-qc), [`SOUPX`](Config.qmd#cfg-ambient), [`TEST_MODE`](Config.qmd#cfg-testing), [`TEST_CELLS`](Config.qmd#cfg-testing).
+- **Does:** reads each sample's filtered matrix (optionally SoupX-corrected using the raw matrix and Cell Ranger's graph clusters), builds a Seurat object (`min.cells=3`, `min.features=100`), renames cells to `<sample_id>_<barcode>`, computes `percent.mt`, filters, optionally subsamples (`TEST_MODE`), merges.
+- **Outputs to check:** `${OUT}/03_qc/qc_summary.tsv`, `qc_violin_by_sample.pdf`, `qc_scatter_by_sample.pdf`.
+- **Watch for:** if SoupX fails on a sample the log says `SoupX FAILED` and that sample continues uncorrected. With neither mito variable set, `percent.mt` is 0 for every cell.
+
+### 04 · Doublets {#s04}
+
+*Plain-language guide: [04 doublets](guides/04_doublets.qmd)*
+
+- **Script:** `04_doublets.R`.
+- **Config:** [`DOUBLETS_REMOVE`](Config.qmd#cfg-ambient) (1 drops, 0 only annotates `dbl_class`/`dbl_score`).
+- **Outputs to check:** `${OUT}/04_doublets/doublet_summary.tsv` (expect roughly 6 to 8% at ~8k cells/sample).
+
+### 05 · Integrate and cluster {#s05}
+
+*Plain-language guide: [05 integrate cluster](guides/05_integrate_cluster.qmd)*
+
+- **Script:** `05_integrate_cluster.R`.
+- **Config:** [`N_PCS`](Config.qmd#cfg-analysis), [`CLUSTER_RES`](Config.qmd#cfg-analysis).
+- **Does:** LogNormalize, 2000 variable features, PCA (max of `N_PCS` and 50 PCs computed), Harmony via `IntegrateLayers`, neighbours/clusters/UMAP on the first `N_PCS` Harmony dims.
+- **Outputs to check:** `pca_elbow.pdf`, `umap_by_sample.pdf` (samples should mix), `umap_clusters.pdf`.
+
+### 06 · Markers and annotation {#s06}
+
+*Plain-language guide: [06 markers annotate](guides/06_markers_annotate.qmd)*
+
+- **Script:** `06_markers_annotate.R`.
+- **Config:** [`CELLTYPE_MAP`](Config.qmd#cfg-analysis), [`MARKER_SETS_TSV`](Config.qmd#cfg-analysis).
+- **File formats:** `CELLTYPE_MAP` is a TSV **with a header row**, column 1 cluster number, column 2 cell type. `MARKER_SETS_TSV` is a TSV **with a header row**, column 1 cell type, column 2 gene, one gene per row; sets with fewer than 3 genes in the matrix are dropped.
+- **Does:** `FindAllMarkers` (positive only, `min.pct=0.25`, `logfc=0.25`); optional module scores per marker set; sets `celltype` from the map, or `C0..Cn` when no map is given (unmapped clusters also fall back to `C<n>`).
+- **Outputs to check:** `markers_top20_per_cluster.tsv`, `markerset_scores_by_cluster.tsv`, `umap_celltype.pdf`.
+
+### 07 · Pseudobulk DE {#s07}
+
+*Plain-language guide: [07 pseudobulk de](guides/07_pseudobulk_de.qmd)*
+
+- **Script:** `07_pseudobulk_de.R`.
+- **Design rule:** per-cell-type DE runs only with **exactly two** conditions and at least two replicates each; otherwise it is skipped with a message. The reference level is the alphabetically first condition (contrast is second vs first). Cell types missing replicates in either condition are skipped individually.
+- **Always writes:** sample-level VST matrix (`pseudobulk_vst_by_sample.tsv`), which feeds 09.
+- **Outputs to check:** `de_summary.tsv`, `de_<celltype>_<alt>_vs_<ref>.tsv`.
+
+### 08 · Differential abundance {#s08}
+
+*Plain-language guide: [08 diff abundance](guides/08_diff_abundance.qmd)*
+
+- **Script:** `08_diff_abundance.R`.
+- **Config:** [`N_PCS`](Config.qmd#cfg-analysis).
+- **Design rule:** needs at least two conditions with two or more replicates each; otherwise writes a `NULL` checkpoint and exits cleanly.
+- **Outputs to check:** `da_results.tsv` (sorted by SpatialFDR), `nhood_graph_DA.pdf`, `da_beeswarm_by_celltype.pdf`.
+
+### 09 · WGCNA {#s09}
+
+*Plain-language guide: [09 wgcna](guides/09_wgcna.qmd)*
+
+- **Script:** `09_wgcna.R`. Input is 07's sample-level VST, top 5000 most variable genes.
+- **Does:** signed network; soft-threshold power from `pickSoftThreshold`, falling back to 12 when R² never reaches 0.8; correlates module eigengenes with condition coded as 0/1.
+- **Caution:** with fewer than ~8 samples treat module–condition correlations as exploratory. The 0/1 coding only makes sense for two conditions.
+- **Outputs to check:** `soft_threshold.pdf`, `gene_modules.tsv`, `module_trait.tsv`.
+
+### 10 · Trajectory and export {#s10}
+
+*Plain-language guide: [10 trajectory export](guides/10_trajectory_export.qmd)*
+
+- **Script:** `10_trajectory_export.R`.
+- **Config:** [`TRAJ_START_CLUSTER`](Config.qmd#cfg-analysis) (a value of the `celltype` column, e.g. `C3` or a mapped name, since slingshot clusters on `celltype`).
+- **Does:** slingshot in Harmony space, curves re-embedded into UMAP for plotting; exports counts, metadata, UMAP and Harmony to `${DATA}/10_for_velocity.h5ad` through `sceasy` (needs `RETICULATE_PYTHON`, set by `run_R_steps.sbatch`).
+- **Outputs to check:** `slingshot_umap.png`, `pseudotime.tsv`.
+
+### 11 · velocyto {#s11}
+
+*Plain-language guide: [11 velocyto](guides/11_velocyto.qmd)*
+
+- **Script:** `11_velocyto.sbatch` · array · 8 CPU · 64G · 12h · Python env.
+- **Config:** [`GENOME_GTF`](Config.qmd#cfg-reference), [`REPEATS_GTF`](Config.qmd#cfg-velocity) (optional mask).
+- **Writes:** `${COUNTS}/<sample_id>/velocyto/*.loom`.
+- **Skips:** samples that already have a loom. Delete `${COUNTS}/<sample_id>/velocyto/` to redo one.
+
+### 12 · scVelo {#s12}
+
+*Plain-language guide: [12 velocity](guides/12_velocity.qmd)*
+
+- **Scripts:** `12_velocity.sbatch` (the SLURM wrapper: activates the Python env and runs the next file) → `12_velocity.py` (the analysis) · 8 CPU · 64G · 6h.
+- **Reads:** `${DATA}/10_for_velocity.h5ad` and every `${COUNTS}/*/velocyto/*.loom`. Loom cell names `<sample>:<barcode>x` are converted to `<sample>_<barcode>` to match step 03.
+- **Fixed settings:** `n_pcs=30`, `n_neighbors=30`, stochastic mode (not tied to `N_PCS`).
+- **Writes:** `${OUT}/12_velocity/` plots and `adata_velocity.h5ad`.
+
+### 13 · eggNOG-mapper {#s13}
+
+*Plain-language guide: [13 eggnog mapper](guides/13_eggnog_mapper.qmd)*
+
+- **Script:** `13_eggnog_mapper.sbatch` · 24 CPU · 96G · 24h · eggNOG env. Submit by hand, once per species.
+- **Config:** [`PROTEIN_FASTA`](Config.qmd#cfg-function), [`EGGNOG_DATA`](Config.qmd#cfg-function), [`SPECIES`](Config.qmd#cfg-reference).
+- **Writes:** `${WORK}/ref/eggnog/${SPECIES}.emapper.annotations`. Point `EGGNOG_ANNOTATIONS` at it to enable 14.
+
+### 14 · GO enrichment {#s14}
+
+*Plain-language guide: [14 enrichment](guides/14_enrichment.qmd)*
+
+- **Script:** `14_enrichment.R`, runs inside `run_R_steps.sbatch` only when `EGGNOG_ANNOTATIONS` points at a non-empty file.
+- **ID matching:** uses `${WORK}/ref/eggnog/protein2gene.tsv` (header row, protein then gene) if it exists next to the annotations; otherwise strips a trailing `.N` version from protein IDs. If almost no genes are annotated, this mapping is the first thing to check.
+- **Gene sets:** every per-cell-type DE list at padj < 0.05 (universe: genes tested in that cell type) and every WGCNA module except M0 (universe: all module genes). Sets under 10 genes are skipped.
+- **Writes:** `${OUT}/14_enrichment/enrich_<label>.tsv` and `.pdf`.
+
+### render_report.sbatch and report.qmd {#report}
+
+*Plain-language guide: [render report](guides/render_report.qmd)*
+
+- **Scripts:** `render_report.sbatch` renders the template `report.qmd` with Quarto from the R env · 2 CPU · 16G · 1h.
+- **Writes:** `${ANALYSIS}/run_report.html`. Provenance is written separately, by [run_R_steps.sbatch](#run-r-steps).
+
+## The scATAC-seq track {#atac}
+
+Same conventions as the RNA steps: scripts run from `scripts/`, logs go to
+`logs/`, and the R steps checkpoint to a data folder, here `${ATAC_DATA}`
+(`${ANALYSIS}/atac/data`), with figures and tables in `${ATAC_OUT}`. All
+settings are in the [ATAC block of config.sh](Config.qmd#cfg-atac).
+
+| Step | Script | Checkpoint / output |
+|---|---|---|
+| A01 | `A01_build_reference_atac.sbatch` | `${CR_ATAC_REF}` |
+| A02 | `A02_cellranger_atac_count.sbatch` | `${COUNTS_ATAC}/<sample>/outs/` |
+| A03 | `A03_atac_qc_merge.R` | `A03_merged_qc.rds` |
+| A04 | `A04_atac_doublets.R` | `A04_dedoub.rds` |
+| A05 | `A05_atac_integrate_cluster.R` | `A05_integrated.rds` |
+| A06 | `A06_atac_gene_activity.R` | `A06_annotated.rds` |
+| A07 | `A07_atac_pseudobulk_da.R` | `A07_da.rds` |
+| A08 | `A08_atac_motifs.R` | `A08_motifs.rds` |
+| J01 | `J01_join_rna_atac.R` | `J01_joined.rds` |
+
+::: callout-warning
+The ATAC scripts are new and have not yet had a full run on Talapas. Do a
+`TEST_MODE=1` run first and report problems.
+:::
+
+### submit_atac.sh {#submit-atac}
+
+*Plain-language guide: [submit_atac](guides/submit_atac.qmd)*
+
+- **Runs:** on a login node from `scripts/`. Chains A01 → A02 (array, one task per row of `samples_atac.tsv`) → run_ATAC_steps with `--dependency=afterok`. `SKIP_REF=1` skips A01.
+- **Writes:** a snapshot of `config.sh` and `samples_atac.tsv` in `${LOGS}/submitted_atac_<timestamp>/`.
+
+### run_ATAC_steps.sbatch {#run-atac-steps}
+
+*Plain-language guide: [run_ATAC_steps](guides/run_ATAC_steps.qmd)*
+
+- **Resources:** 16 CPU · 128G · 24h · ATAC env ([`ATAC_ENV`](Config.qmd#cfg-atac)).
+- **Runs:** A03–A08 in order, skipping any step whose checkpoint exists. Sets `DATA`, `OUT`, `SAMPLES_TSV`, `COUNTS` to the ATAC locations so `wf_common.R` is reused unchanged.
+- **Writes:** provenance (`config_used.sh`, `samples_used.tsv`, `sessionInfo.txt`) to `${ANALYSIS}/atac/provenance/`.
+
+### wf_atac.R {#wf-atac}
+
+- **Provides:** `atac_annotation()` (gene annotation for Signac built from `GENOME_GTF`; `gene_name` falls back to `gene_id`), `atac_genome()` (indexed FASTA for motifs and GC content), `atac_non_nuclear()` (mito contigs from `ATAC_NON_NUCLEAR`), `safe_plot()` (log and continue if a plot fails).
+
+### A01 · ATAC reference {#a01}
+
+*Plain-language guide: [A01](guides/A01_build_reference_atac.qmd)*
+
+- **Script:** `A01_build_reference_atac.sbatch` · 8 CPU · 64G · 8h. Once per species.
+- **Checks first:** contig names without `_` or `-`; GTF has `transcript` rows and `gene_name`.
+- **Config:** [`GENOME_FASTA`, `GENOME_GTF`](Config.qmd#cfg-reference), [`CR_ATAC_REF`, `ATAC_NON_NUCLEAR`, `CELLRANGER_ATAC`](Config.qmd#cfg-atac).
+- **Writes:** `${CR_ATAC_REF}` (via `cellranger-atac mkref --config`).
+
+### A02 · cellranger-atac count {#a02}
+
+*Plain-language guide: [A02](guides/A02_cellranger_atac_count.qmd)*
+
+- **Script:** `A02_cellranger_atac_count.sbatch` · array · 16 CPU · 96G · 24h. Skips a sample whose `outs/summary.csv` exists.
+- **Reads:** `${ATAC_FASTQ_DIR}`, `samples_atac.tsv` column `fastq_sample`.
+- **Writes:** `${COUNTS_ATAC}/<sample_id>/outs/` (`fragments.tsv.gz`, `peaks.bed`, `filtered_peak_bc_matrix.h5`, `web_summary.html`, `summary.csv`).
+
+### A03 · ATAC QC and merge {#a03}
+
+*Plain-language guide: [A03](guides/A03_atac_qc_merge.qmd)*
+
+- **Reads:** each sample's `peaks.bed`, `fragments.tsv.gz`, `filtered_peak_bc_matrix.h5`.
+- **Does:** union peak set (20 bp–10 kb, non-nuclear removed); counts per sample; nucleosome signal, TSS enrichment, FRiP; filters with [`ATAC_MIN_FRAGS`, `ATAC_MAX_FRAGS`, `ATAC_MIN_TSS`, `ATAC_MAX_NUC`, `ATAC_MIN_FRIP`](Config.qmd#cfg-atac); cells renamed `<sample_id>_<barcode>`; `TEST_MODE` subsamples here.
+- **Writes:** `A03_merged_qc.rds`; `${ATAC_OUT}/A03_qc/` (QC violins, fragments vs TSS, TSS profile, fragment-length histogram, `qc_summary.tsv`).
+
+### A04 · ATAC doublets {#a04}
+
+*Plain-language guide: [A04](guides/A04_atac_doublets.qmd)*
+
+- **Does:** scDblFinder per sample (`aggregateFeatures=TRUE, nfeatures=25, processing="normFeatures"`); drops or labels per [`ATAC_DOUBLETS_REMOVE`](Config.qmd#cfg-atac).
+- **Writes:** `A04_dedoub.rds`; `${ATAC_OUT}/A04_doublets/` (`doublet_summary.tsv`, `doublet_scores.pdf`).
+
+### A05 · LSI, integration, clustering {#a05}
+
+*Plain-language guide: [A05](guides/A05_atac_integrate_cluster.qmd)*
+
+- **Does:** RunTFIDF → FindTopFeatures (q5) → RunSVD → Harmony on LSI 2..[`ATAC_N_LSI`](Config.qmd#cfg-atac) by sample → SLM clustering at [`ATAC_CLUSTER_RES`](Config.qmd#cfg-atac) → UMAP.
+- **Writes:** `A05_integrated.rds`; `${ATAC_OUT}/A05_cluster/` (`lsi_depth_correlation.pdf`, UMAPs).
+
+### A06 · Gene activity, markers, labels {#a06}
+
+*Plain-language guide: [A06](guides/A06_atac_gene_activity.qmd)*
+
+- **Does:** GeneActivity → `ACTIVITY` assay; gene-activity markers; LR peak markers (top 25,000 peaks, `nCount_peaks` as latent variable) with ClosestFeature; labels from [`ATAC_CELLTYPE_MAP`](Config.qmd#cfg-atac) or `C<cluster>`.
+- **Writes:** `A06_annotated.rds`; `${ATAC_OUT}/A06_markers/` (`gene_activity_markers.tsv`, `peak_markers.tsv`, dot plot, UMAP).
+
+### A07 · Pseudobulk differential accessibility {#a07}
+
+*Plain-language guide: [A07](guides/A07_atac_pseudobulk_da.qmd)*
+
+- **Does:** AggregateExpression on peaks by cell type × sample; DESeq2 `~ condition` per cell type; needs 2 conditions with ≥2 replicates each. Significant peaks get their closest gene.
+- **Writes:** `A07_da.rds`; `${ATAC_OUT}/A07_da/` (`da_<celltype>_<alt>_vs_<ref>.tsv`, `da_summary.tsv`).
+
+### A08 · Motifs and chromVAR {#a08}
+
+*Plain-language guide: [A08](guides/A08_atac_motifs.qmd)*
+
+- **Does:** JASPAR2020 CORE motifs for [`ATAC_JASPAR_TAXGROUP`](Config.qmd#cfg-atac); AddMotifs and RegionStats on the genome FASTA; FindMotifs on each cluster's significant marker peaks (clusters with <50 are skipped); RunChromVAR (failure is logged, not fatal) and differential motif activity.
+- **Writes:** `A08_motifs.rds`; `${ATAC_OUT}/A08_motifs/` (`motif_enrichment_by_cluster.tsv`, `top_motifs_<cluster>.tsv`, `chromvar_markers.tsv`).
+
+### J01 · Join RNA and ATAC {#j01}
+
+*Plain-language guide: [J01](guides/J01_join_rna_atac.qmd)*
+
+- **Script:** `join_rna_atac.sbatch` runs `J01_join_rna_atac.R` · 8 CPU · 96G · 8h · ATAC env. Submit by hand after RNA step 06 and ATAC step A06.
+- **Reads:** [`JOIN_RNA_OBJECT`](Config.qmd#cfg-atac) (default `${DATA}/06_annotated.rds`) and `A06_annotated.rds`.
+- **Does:** FindTransferAnchors (RNA vs ATAC gene activity, CCA, shared variable genes) → TransferData weighted by LSI 2..`ATAC_N_LSI`.
+- **Writes:** `J01_joined.rds`; `${ATAC_OUT}/J01_join/` (cluster-vs-label table, per-cell predictions, UMAPs, prediction-score plot).

@@ -28,7 +28,7 @@
 #
 # Submit FROM scripts/ AFTER 02 completes:  sbatch run_R_steps.sbatch
 # Typical first pass: let 03 run, inspect ${OUT}/03_qc/, tighten QC_*
-# in config.sh, rm ${DATA}/01*, resubmit. Same loop for CELLTYPE_MAP after
+# in config.sh, rm -f ${DATA}/0[3-9]_* ${DATA}/1[04]_*, resubmit. Same loop for CELLTYPE_MAP after
 # reviewing 06 markers.
 # -----------------------------------------------------------------------------
 set -euo pipefail

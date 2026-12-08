@@ -1,0 +1,67 @@
+---
+title: "12 · RNA velocity (scVelo)"
+subtitle: "scripts/12_velocity.sbatch · scripts/12_velocity.py"
+---
+
+::: callout-note
+## At a glance
+**Scripts:** <a href="../scripts/12_velocity.sbatch" download>`12_velocity.sbatch`</a> (the SLURM wrapper) runs <a href="../scripts/12_velocity.py" download>`12_velocity.py`</a> (the analysis) ·
+**Runs:** SLURM job, 8 CPU, 64 GB, up to 6 h, Python env, after steps 10 and 11 ·
+**Reference:** [Step 12](../Reference.qmd#s12)
+:::
+
+## What it does
+
+1. Loads the analysed cells from step 10 (`10_for_velocity.h5ad`) and every
+   sample's velocyto loom from step 11.
+2. Renames loom cells (`<sample>:<barcode>x`) to the pipeline's
+   `<sample>_<barcode>` form and merges, keeping only cells present in both.
+3. Runs scVelo: normalization, neighbour smoothing (30 PCs, 30 neighbours),
+   velocity estimation (**stochastic** model), and the velocity graph.
+4. Draws velocity arrows on the UMAP, coloured by cell type, and a confidence
+   plot. Saves everything as `adata_velocity.h5ad`.
+
+The `.sbatch` file only activates the Python environment and runs the
+`.py` file; all analysis choices live in the `.py`.
+
+## What to check
+
+In `${OUT}/12_velocity/`:
+
+- The log line `after merge with spliced/unspliced: N cells` should be close
+  to the number of cells in your analysis. A large drop means names didn't
+  match.
+- `velocity_stream_umap.png`: arrows should flow in coherent streams that
+  make biological sense (from progenitors toward mature types, if present).
+- `velocity_confidence.png`: low-confidence regions should not be
+  over-interpreted.
+- `proportions.png`: share of spliced and unspliced counts per cell type.
+
+**Be sceptical.** Velocity arrows on a UMAP are easy to over-read: the
+picture depends on the embedding and on genes whose kinetics break the
+model's assumptions. Use velocity to support a direction you have other
+evidence for (markers, known biology), not as the sole evidence.
+
+## Settings you might change (in `12_velocity.py`)
+
+| Setting | Our default | When to change |
+|---|---|---|
+| Velocity model | `stochastic` | The workshop recommends `dynamical` (run `scv.tl.recover_dynamics(adata)` first) for final analyses: more accurate, much slower. |
+| `n_pcs`, `n_neighbors` | 30, 30 | Fixed here, not tied to `N_PCS`; align them if you change `N_PCS` substantially. |
+| `n_top_genes` | 2000 | Fewer if many genes have weak intron signal. |
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| `no velocyto looms found` | Step 11 didn't finish; check its array logs. |
+| `after merge … 0 cells` | Cell name mismatch. Compare a few `adata.obs_names` with loom names; the convention is documented at the top of the script. |
+| Arrows chaotic or pointing everywhere | Weak intron signal (sparse GTF), or no real process in the data. |
+
+## Go deeper
+
+- Workshop: [Chapter 15 §15.3, RNA velocity]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) and the workshop's velocity script in [Tutorial 15]({{< var workshop >}}/Exercise_Folder/Tutorial_15_Trajectory_CellCommunication.html).
+- Docs: [scVelo](https://scvelo.readthedocs.io/).
+- Papers: [Bergen *et al.* 2020, *Nature Biotechnology*](https://doi.org/10.1038/s41587-020-0591-3) (scVelo); [Bergen *et al.* 2021, *Mol Syst Biol*](https://doi.org/10.15252/msb.202110282) (RNA velocity: current challenges and future perspectives).
+- Glossary: [RNA velocity](../learn/glossary.qmd#r), [scVelo](../learn/glossary.qmd#s), [AnnData](../learn/glossary.qmd#a).
+- Next: [The run report](render_report.qmd).

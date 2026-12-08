@@ -1,0 +1,53 @@
+---
+title: "submit_atac.sh · launching an scATAC run"
+subtitle: "scripts/submit_atac.sh"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/submit_atac.sh" download>`submit_atac.sh`</a> ·
+**Runs:** on a login node, from `scripts/` ·
+**Reference:** [submit_atac](../Reference.qmd#submit-atac) ·
+**Settings:** [ATAC block of config.sh](../Config.qmd#cfg-atac) ·
+**Output:** three chained SLURM jobs
+:::
+
+## What it does
+
+The scATAC equivalent of [submit_all.sh](submit_all.qmd). It submits
+[A01](A01_build_reference_atac.qmd) (the ATAC reference),
+[A02](A02_cellranger_atac_count.qmd) (one array task per sample) and
+[run_ATAC_steps](run_ATAC_steps.qmd) (A03–A08), each waiting on the one
+before with `--dependency=afterok`. If a job fails, the jobs after it never
+start. It snapshots `config.sh` and `samples_atac.tsv` into `${WORK}/logs/`
+so you can tell later exactly what was run.
+
+The [RNA + ATAC join](J01_join_rna_atac.qmd) is **not** chained, because it
+needs the RNA track to have finished too. Submit it by hand.
+
+## Before you run it
+
+1. Fill in the ATAC block of `config/config.sh` (paths, `ATAC_NON_NUCLEAR`).
+2. Fill in `config/samples_atac.tsv` (same four columns as `samples.tsv`).
+3. Build the ATAC conda environment once: see [Conda on Talapas](../learn/conda.qmd).
+4. Check the FASTQs: `./00_stage_check.sh atac`.
+5. First run on a new species: set `TEST_MODE=1` in `config.sh` to check the wiring on 500 cells per sample, then delete the A03–A08 checkpoints and set it back to 0 for the real run. (`config.sh` sets `TEST_MODE`, so putting it on the command line has no effect.)
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `SKIP_REF=1` (on the command line) | off | The ATAC reference for this genome already exists. |
+| `TEST_MODE=1` (in `config.sh`) | 0 | First run of a new species or a new lab member's first run. |
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| `DependencyNeverSatisfied` in `squeue` | An earlier job failed. Read its log in `logs/`, fix, cancel the waiting jobs (`scancel`), resubmit with `SKIP_REF=1` if A01 had finished. |
+| `ATAC_SAMPLES_TSV: unbound variable` | The ATAC block was never appended to `config.sh`. |
+
+## Go deeper
+
+- [Talapas and SLURM](../learn/talapas.qmd) for dependencies and arrays.
+- Next: [A01 · Building the ATAC reference](A01_build_reference_atac.qmd).

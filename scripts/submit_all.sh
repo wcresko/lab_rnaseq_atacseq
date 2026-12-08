@@ -16,6 +16,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 export SLURM_SUBMIT_DIR="$PWD"      # so config sourcing works outside sbatch
 source ../config/config.sh
+mkdir -p ../logs                    # #SBATCH --output=../logs/... needs it to exist
 
 # provenance snapshot of exactly what was submitted
 snap="${LOGS}/submitted_$(date +%Y%m%d_%H%M%S)"
@@ -39,7 +40,7 @@ count=$(sbatch --parsable ${dep} --array=1-${n_samples} 02_cellranger_count.sbat
 echo "02 count (array):  job ${count}"
 
 rsteps=$(sbatch --parsable --dependency=afterok:${count} run_R_steps.sbatch)
-echo "R steps 01-09:      job ${rsteps}"
+echo "R steps 03-10(+14): job ${rsteps}"
 
 velo=$(sbatch --parsable --dependency=afterok:${count} --array=1-${n_samples} 11_velocyto.sbatch)
 echo "11 velocyto:       job ${velo}"

@@ -1,0 +1,48 @@
+---
+title: "J01 · Joining RNA and ATAC (label transfer)"
+subtitle: "scripts/join_rna_atac.sbatch + J01_join_rna_atac.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/J01_join_rna_atac.R" download>`J01_join_rna_atac.R`</a> + <a href="../scripts/join_rna_atac.sbatch" download>`join_rna_atac.sbatch`</a> ·
+**Runs:** by hand, after both tracks finish: `sbatch join_rna_atac.sbatch` ·
+**Reference:** [Step J01](../Reference.qmd#j01) ·
+**Settings:** [`JOIN_RNA_OBJECT`, `ATAC_N_LSI`](../Config.qmd#cfg-atac) ·
+**Output:** `${ATAC_DATA}/J01_joined.rds`, `${ATAC_OUT}/J01_join/`
+:::
+
+## What it does
+
+Transfers cell-type labels from the annotated RNA object (RNA step 06) to the
+ATAC cells. It finds anchors between RNA expression and ATAC gene activity
+(CCA on shared variable genes), then predicts a label for each ATAC cell,
+with a score from 0 to 1.
+
+## When to use it
+
+When RNA and ATAC come from the same tissue and conditions, either as
+separate libraries or as 10x Multiome. For true Multiome (both assays from the
+same nucleus) you can also build a joint object with weighted nearest
+neighbours (WNN); that isn't automated here (see the [Signac multiome vignette](https://stuartlab.org/signac/articles/pbmc_multiomic)).
+
+## What to check
+
+- `atac_cluster_vs_rna_label.tsv`: each ATAC cluster should map mostly to one
+  RNA label.
+- `prediction_score_by_cluster.pdf`: clusters with scores mostly below 0.5
+  have no good RNA match (an ATAC-only state, or a cell type missing from the
+  RNA data).
+- `per_cell_predictions.tsv` and the `rna_label_confident` column.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| "fewer than 200 shared genes" | RNA and ATAC references used different GTFs or gene names. Build both from the same files. |
+| `JOIN_RNA_OBJECT not found` | Run RNA steps 03–06 first, or point the setting at another annotated object. |
+
+## Go deeper
+
+- [Signac: joint RNA and ATAC](https://stuartlab.org/signac/articles/pbmc_vignette); [Stuart *et al.* 2019, *Cell*](https://doi.org/10.1016/j.cell.2019.05.031) (anchors).
+- Workshop: [Chapter 13, scATAC-seq, and Chapter 16, chromatin and motifs]({{< var workshop >}}) (open the Resources section of the workshop site).

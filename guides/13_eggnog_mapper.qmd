@@ -1,0 +1,66 @@
+---
+title: "13 · Functional annotation with eggNOG-mapper"
+subtitle: "scripts/13_eggnog_mapper.sbatch"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/13_eggnog_mapper.sbatch" download>`13_eggnog_mapper.sbatch`</a> ·
+**Runs:** SLURM job, submitted by hand, once per species, 24 CPU, 96 GB, up to 24 h, eggNOG env ·
+**Reference:** [Step 13](../Reference.qmd#s13) ·
+**Settings:** [`PROTEIN_FASTA`, `EGGNOG_DATA`, `EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function)
+:::
+
+## What it does
+
+GO enrichment needs to know which genes do what. For human and mouse that
+comes from ready-made databases (`org.Hs.eg.db`); for *Daphnia*,
+stickleback and pipefish it doesn't exist. eggNOG-mapper builds it: it
+compares every protein in the species' proteome to the eggNOG database of
+orthologous groups and transfers their functional labels (GO terms, KEGG,
+gene descriptions) to our proteins. The result,
+`${WORK}/ref/eggnog/<SPECIES>.emapper.annotations`, is the gene-to-function
+table that [step 14](14_enrichment.qmd) uses.
+
+## Before you run it
+
+1. The eggNOG database (~50 GB) is downloaded **once for the whole lab** into
+   shared PIRG space (`EGGNOG_DATA`). Check it exists before downloading
+   again; instructions are in the header of `envs/environment_eggnog.yml`.
+2. Get the species' **protein FASTA** (from the same genome annotation as
+   the GTF; NCBI and Ensembl both provide one) and set `PROTEIN_FASTA`.
+
+```bash
+cd ${WF}/scripts
+sbatch 13_eggnog_mapper.sbatch
+```
+
+## After it finishes
+
+Set `EGGNOG_ANNOTATIONS` in `config.sh` to the annotations file and resubmit
+`run_R_steps.sbatch`. Step 14 then runs automatically; nothing else needs
+deleting, because 14 has no checkpoint yet.
+
+## What to check
+
+- How many proteins got GO terms:
+  `grep -vc '^#' <SPECIES>.emapper.annotations` gives the number annotated
+  at all. Expect a sizeable fraction without GO terms for a non-model
+  invertebrate; that is normal.
+- The descriptions column is also very useful for cell-type annotation
+  ([step 06](06_markers_annotate.qmd)): look up the top markers of a cluster.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| `PROTEIN_FASTA not set/found` | Set the path in `config.sh`. |
+| Database errors | `EGGNOG_DATA` doesn't point at the downloaded databases. |
+| Step 14 later finds very few genes | Protein IDs don't match gene IDs; see [step 14](14_enrichment.qmd). |
+
+## Go deeper
+
+- Workshop: [Chapter 7, functional analysis]({{< var workshop >}}/Resources_Folder/Chapter_07_FunctionalAnalysis.html) (§7.5 picking a database; our step replaces the human-only databases it uses).
+- Papers: [Cantalapiedra *et al.* 2021, *Mol Biol Evol*](https://doi.org/10.1093/molbev/msab293) (eggNOG-mapper v2); [Hernández-Plaza *et al.* 2023, *Nucleic Acids Res*](https://doi.org/10.1093/nar/gkac1022) (eggNOG 6).
+- Glossary: [eggNOG-mapper](../learn/glossary.qmd#e), [Gene Ontology](../learn/glossary.qmd#g), [Ortholog](../learn/glossary.qmd#o).
+- Next: [14 · GO enrichment](14_enrichment.qmd).

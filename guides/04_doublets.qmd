@@ -1,0 +1,59 @@
+---
+title: "04 · Doublet detection"
+subtitle: "scripts/04_doublets.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/04_doublets.R" download>`04_doublets.R`</a> ·
+**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
+**Reference:** [Step 04](../Reference.qmd#s04) ·
+**Settings:** [`DOUBLETS_REMOVE`](../Config.qmd#cfg-ambient) ·
+**Checkpoint:** `${DATA}/04_merged_dedoub.rds`
+:::
+
+## What it does
+
+A **doublet** is a droplet that captured two cells, so its barcode looks like
+one cell expressing two cell types' genes. scDblFinder finds them by making
+artificial doublets (mixing random pairs of real cells), learning what they
+look like, and scoring every real cell on how doublet-like it is. It runs
+**per sample**, because doublets can only form between cells loaded
+together. With `DOUBLETS_REMOVE=1` (default) called doublets are removed;
+with `0` they are only labelled (`dbl_class`, `dbl_score`).
+
+## Why it matters
+
+At ~8,000 cells loaded per sample, roughly 6–8% of droplets are doublets.
+Left in, they form small "intermediate" clusters, add false markers, and
+create fake bridges that trajectory methods happily follow.
+
+## What to check
+
+- `${OUT}/04_doublets/doublet_summary.tsv`: percent doublets per sample. Expect
+  roughly 0.8% per 1,000 cells loaded. Much higher suggests overloading;
+  much lower may mean the sample had few distinct cell types to mix.
+- `doublet_scores.pdf`: called doublets should have clearly higher scores.
+- Later, in step 05/06: a cluster that expresses markers of two unrelated
+  cell types and sits between them on the UMAP is a doublet suspect even
+  after this step.
+
+## Settings you might change
+
+| Setting | Our default | When to change |
+|---|---|---|
+| `DOUBLETS_REMOVE` | 1 | Set to 0 on a first pass if you want to see where doublets land on the UMAP before removing them. |
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| Very high doublet rate in one sample | Overloaded lane, or many small fragments; compare with its `web_summary.html`. |
+| A clearly real, rare cell type disappears | Rare types made of genuinely mixed signatures can be over-called. Rerun with `DOUBLETS_REMOVE=0` and check where `dbl_class` falls. |
+
+## Go deeper
+
+- Workshop: [Chapter 1 §1.6, doublet detection]({{< var workshop >}}/Resources_Folder/Chapter_01_Preprocessing.html) (how simulation-based detectors work, and the per-sample rule).
+- Papers: [Germain *et al.* 2021, *F1000Research*](https://doi.org/10.12688/f1000research.73600.2) (scDblFinder); [Xi & Li 2021, *Cell Systems*](https://doi.org/10.1016/j.cels.2020.11.008) (benchmark of doublet methods).
+- Glossary: [Doublet](../learn/glossary.qmd#d), [scDblFinder](../learn/glossary.qmd#s).
+- Next: [05 · Integration and clustering](05_integrate_cluster.qmd).

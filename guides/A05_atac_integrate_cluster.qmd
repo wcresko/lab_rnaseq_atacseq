@@ -1,0 +1,45 @@
+---
+title: "A05 · LSI, integration and clustering"
+subtitle: "scripts/A05_atac_integrate_cluster.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/A05_atac_integrate_cluster.R" download>`A05_atac_integrate_cluster.R`</a> ·
+**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) ·
+**Reference:** [Step A05](../Reference.qmd#a05) ·
+**Settings:** [`ATAC_N_LSI`, `ATAC_CLUSTER_RES`](../Config.qmd#cfg-atac) ·
+**Output:** `${ATAC_DATA}/A05_integrated.rds`
+:::
+
+## What it does
+
+The ATAC version of normalization, PCA and clustering:
+
+1. **TF-IDF** normalizes for depth and up-weights rare peaks.
+2. **Top features**: keeps peaks open in at least 5% of cells (`q5`).
+3. **SVD** gives the **LSI** components (the ATAC counterpart of PCs).
+4. **Component 1 is dropped.** It almost always tracks sequencing depth, not
+   biology. `lsi_depth_correlation.pdf` shows this; check it.
+5. **Harmony** on LSI components 2..`ATAC_N_LSI`, by sample.
+6. **Clustering** with the SLM algorithm (the Signac default) and UMAP.
+
+## What to check
+
+- `lsi_depth_correlation.pdf`: component 1 should correlate strongly (|r| > 0.7) with depth. If another component also does, consider dropping it too.
+- `umap_by_sample.pdf`: samples mixed within clusters.
+- `umap_qc.pdf`: no cluster defined only by low fragments or low TSS.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `ATAC_N_LSI` | 30 | 20–50 is typical. More for complex tissues. |
+| `ATAC_CLUSTER_RES` | 0.5 | ATAC clusters are usually coarser than RNA clusters. Try 0.3–1.0. |
+
+## Go deeper
+
+- [Signac: integrating scATAC-seq data](https://stuartlab.org/signac/articles/integrate_atac)
+- [Korsunsky *et al.* 2019, *Nature Methods*](https://doi.org/10.1038/s41592-019-0619-0) (Harmony).
+- Glossary: [LSI](../learn/glossary.qmd#l), [TF-IDF](../learn/glossary.qmd#t).
+- Next: [A06 · Gene activity and annotation](A06_atac_gene_activity.qmd).

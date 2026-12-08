@@ -1,0 +1,70 @@
+---
+title: "09 · Co-expression networks (WGCNA)"
+subtitle: "scripts/09_wgcna.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/09_wgcna.R" download>`09_wgcna.R`</a> ·
+**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
+**Reference:** [Step 09](../Reference.qmd#s09) ·
+**Input:** the sample-level pseudobulk matrix from [step 07](07_pseudobulk_de.qmd) ·
+**Checkpoint:** `${DATA}/09_wgcna.rds`
+:::
+
+## What it does
+
+WGCNA groups genes into **modules**: sets of genes whose expression rises and
+falls together across samples. It takes the 5,000 most variable genes from
+the sample-level pseudobulk, builds a signed correlation network, raises
+correlations to a **soft-threshold power** so strong links dominate, and cuts
+the resulting tree into modules (`M1`, `M2`, …; `M0` holds unassigned genes).
+Each module is summarized by its **eigengene** (its first principal
+component), which is then correlated with condition.
+
+## Why it matters, and its limits here
+
+Modules turn thousands of genes into a handful of coordinated programs,
+which are easier to interpret and feed straight into GO enrichment
+([step 14](14_enrichment.qmd)). But WGCNA estimates correlations **across
+samples**, and with one lane of ~4 samples there are only 4 data points per
+correlation. Treat module–condition correlations as **exploratory sketches**
+until the design reaches roughly 8 or more samples. The modules themselves
+can still be useful for spotting gene groups.
+
+## What to check
+
+In `${OUT}/09_wgcna/`:
+
+- `soft_threshold.pdf`: the left panel should cross the red line (R² = 0.8)
+  at some power. The log reports the power chosen; if none reached 0.8 it
+  falls back to 12, which is a sign the data are too few or too noisy for a
+  scale-free network.
+- `gene_modules.tsv`: gene → module. Very large M0 (unassigned) is common
+  with few samples.
+- `module_trait.tsv` and `module_trait_heatmap.pdf`: correlation of each
+  module with condition (coded 0/1), with p-values. Only meaningful for two
+  conditions.
+
+## Settings you might change (all in the script)
+
+| Setting | Our default | When to change |
+|---|---|---|
+| Genes used | top 5,000 by variance | Fewer (2,000–3,000) for small sample numbers. |
+| `power` | chosen by `pickSoftThreshold`, fallback 12 | Signed networks typically need 12–20. Pick the smallest power reaching R² ≥ 0.8. |
+| `minModuleSize` | 30 | Lower (15–20) to recover small modules; pseudobulk data often benefit. |
+| `mergeCutHeight` | 0.25 | Raise (0.35) if many modules look alike; lower (0.15) to split them. |
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| `no power reached R^2=0.8; using fallback 12` | Normal with few samples; interpret modules cautiously. |
+| Nearly all genes in M0 | Too few samples or too little variation; lower `minModuleSize`, or wait for a bigger design. |
+| Strange correlation results in your own R session after loading WGCNA | WGCNA replaces R's `cor()`. Not a problem in the pipeline (each step is a fresh R process), but restore `cor <- stats::cor` in interactive sessions. |
+
+## Go deeper
+
+- Workshop: [Chapter 14, WGCNA]({{< var workshop >}}/Resources_Folder/Chapter_14_WGCNA.html) (§14.2 network construction, §14.5 picking the power, §14.6 why classic WGCNA struggles on single-cell data, §14.7 module–trait heatmaps) and [Tutorial 14]({{< var workshop >}}/Exercise_Folder/Tutorial_14_WGCNA.html).
+- Papers: [Langfelder & Horvath 2008, *BMC Bioinformatics*](https://doi.org/10.1186/1471-2105-9-559) (WGCNA); [Morabito *et al.* 2023, *Cell Reports Methods*](https://doi.org/10.1016/j.crmeth.2023.100498) (hdWGCNA, a single-cell-aware alternative worth considering).
+- Glossary: [WGCNA](../learn/glossary.qmd#w), [Module eigengene](../learn/glossary.qmd#m), [Soft threshold](../learn/glossary.qmd#s).

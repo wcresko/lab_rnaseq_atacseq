@@ -1,0 +1,91 @@
+---
+title: "Depositing data in GEO"
+subtitle: "What to submit for a single-cell study, and the metadata to collect from day one"
+---
+
+Journals require raw and processed data in a public archive before
+publication. For our studies that means **NCBI GEO**, which creates the
+SRA records for the reads at the same time. This page is adapted from the
+workshop's [Chapter 18, FAIR principles and data
+sharing]({{< var workshop >}}/Resources_Folder/Chapter_18_FAIR.html) for
+non-model species.
+
+::: callout-tip
+**Start the metadata sheet when you collect the animals, not when you
+submit.** Most of the work of a deposit is metadata, and the details
+(dissociation protocol, dates, clone or population) are hardest to recover
+later. Download the lab template:
+<a href="../config/geo_metadata_template.tsv" download>`geo_metadata_template.tsv`</a>.
+It extends `samples.tsv` with the fields GEO and reviewers ask for.
+:::
+
+## The NCBI records
+
+| Record | ID looks like | Holds | Created |
+|---|---|---|---|
+| BioProject | `PRJNA…` | The study as a whole; one per paper | By GEO during submission |
+| BioSample | `SAMN…` | Each biological sample and its metadata | By GEO |
+| SRA | `SRR…` | The raw reads (FASTQs) | By GEO, from the FASTQs you upload |
+| GEO Series | `GSE…` | Processed data and the experiment description | You, through the GEO submission |
+
+Cite the `GSE` accession in the paper's data availability statement.
+Submissions can be kept private until publication, with a reviewer token.
+
+## What to deposit from a pipeline run
+
+| What | Where it is | Notes |
+|---|---|---|
+| Raw FASTQs (I1, R1, R2 for every lane) | `${FASTQ_DIR}` | Exactly as delivered by GC3F; `fastq_manifest.md5` from step 00 gives the checksums GEO asks for. |
+| Per-sample count matrices | `${COUNTS}/<sample>/outs/filtered_feature_bc_matrix.h5` (or the `matrix.mtx.gz`, `features.tsv.gz`, `barcodes.tsv.gz` trio) | One set per sample, renamed with the sample ID. |
+| Cell metadata | Export from `${DATA}/06_annotated.rds`: barcode, sample, condition, QC metrics, cluster, `celltype`, UMAP coordinates | A CSV per study is the most reusable form. |
+| Optional: analysed object | `${DATA}/10_for_velocity.h5ad` | AnnData is what single-cell portals (e.g. CELLxGENE) accept. |
+| Reference used | Assembly and annotation accessions and versions | Put in the metadata sheet; don't upload NCBI's own files. |
+
+Exporting the cell metadata in an interactive R session:
+
+```r
+obj <- readRDS(file.path(Sys.getenv("DATA"), "06_annotated.rds"))
+md  <- cbind(barcode = colnames(obj), obj@meta.data,
+             Seurat::Embeddings(obj, "umap"))
+write.csv(md, "cell_metadata.csv", row.names = FALSE)
+```
+
+## Metadata for non-model species
+
+The workshop's sample sheet was built for human data (donor, disease and
+human ontology terms). For our species, the fields that matter are:
+
+- **Organism and NCBI Taxonomy ID** (look up at
+  [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy)).
+- **Strain, clone or population** (for *Daphnia*, the clone ID is essential
+  for anyone reusing the data).
+- **Sex and developmental stage**, in plain terms if no species ontology exists.
+- **Tissue**: use an [Uberon](https://www.ebi.ac.uk/ols4/ontologies/uberon)
+  term for the fish where one fits; use clear free text for *Daphnia*.
+- **Condition, treatment and time point**: the experimental variables, kept
+  separate from biology.
+- **Dissociation protocol** (ideally a protocols.io DOI), **suspension type**
+  (cell or nucleus), **assay and chemistry** (e.g. 10x 3′ v3.1, `EFO:0009922`
+  for 3′ v3), cells targeted, sequencer.
+- **Genome assembly and annotation** versions used for counting.
+
+Use ontology IDs where they exist (look them up at the
+[Ontology Lookup Service](https://www.ebi.ac.uk/ols4/)); they are what make a
+dataset searchable and combinable with others.
+
+## Checklist before submitting
+
+1. Metadata sheet complete for every sample, matching `samples.tsv`.
+2. FASTQ checksums from `fastq_manifest.md5`.
+3. Processed files renamed so each sample is identifiable.
+4. The methods section written ([template](methods.qmd)), including software
+   versions from the run's `provenance/` folder.
+5. The code: tag the pipeline repository at the commit you used and cite it
+   (a Zenodo DOI for the release makes it citable).
+
+## Go deeper
+
+- Workshop: [Chapter 18]({{< var workshop >}}/Resources_Folder/Chapter_18_FAIR.html) (§18.3 the repository ecosystem, §18.4 metadata, §18.7 the end-to-end submission workflow) and [Tutorial 18]({{< var workshop >}}/Exercise_Folder/Tutorial_18_FAIR_Metadata.html).
+- NCBI: [GEO submission guidelines](https://www.ncbi.nlm.nih.gov/geo/info/submission.html) and [high-throughput sequencing submissions](https://www.ncbi.nlm.nih.gov/geo/info/seq.html).
+- Paper: [Wilkinson *et al.* 2016, *Scientific Data*](https://doi.org/10.1038/sdata.2016.18) (the FAIR principles).
+- Glossary: [FAIR](glossary.qmd#f), [Gene Expression Omnibus (GEO)](glossary.qmd#g), [Sequence Read Archive (SRA)](glossary.qmd#s).

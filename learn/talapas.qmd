@@ -1,0 +1,104 @@
+---
+title: "Getting started on Talapas"
+subtitle: "Account, logging in, storage, and the SLURM commands this pipeline uses"
+---
+
+Talapas is the University of Oregon's research cluster, run by RACS. This
+page is the minimum you need to run the pipeline. The full treatment, with
+explanations of how a scheduler works, is [Chapter 9 of the
+workshop]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html)
+and its hands-on [Tutorial 09]({{< var workshop >}}/Exercise_Folder/Tutorial_09_SLURM_Basics.html).
+
+## 1. Get an account
+
+1. **Join the lab's PIRG** (Principal Investigator Research Group). Ask Bill
+   to add you to `creskolab`.
+2. **Request access** at
+   [racs.uoregon.edu/request-access](https://racs.uoregon.edu/request-access).
+   Your username is your Duck ID and your password is your UO password.
+
+## 2. Log in
+
+| Way | How | Good for |
+|---|---|---|
+| SSH | `ssh <duckid>@login.talapas.uoregon.edu`, then approve the Duo prompt. Off campus, connect to the UO VPN first. | Submitting and monitoring jobs |
+| VS Code Remote-SSH | Add the same host in VS Code's Remote-SSH extension; the editor then works on files on Talapas and its terminal is a Talapas shell. | Editing `config.sh` and scripts in place |
+| Open OnDemand | [ondemand.talapas.uoregon.edu](https://ondemand.talapas.uoregon.edu/) in a browser | File transfers, RStudio or Jupyter sessions for exploring results |
+
+Setting up an SSH key saves typing your password each time (Duo still applies).
+Workshop [§9.3]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html)
+walks through VS Code step by step.
+
+## 3. Where things go
+
+| Location | Size | Use it for |
+|---|---|---|
+| `/home/<duckid>` | personal (250 GB as of late 2026) | Scripts, config files, conda environments (default location). Not data. |
+| `/projects/creskolab/<duckid>` | shared lab quota (2 TB per PIRG) | **Runs of this pipeline** (`WORK`), references, the shared eggNOG database. |
+| `/scratch/creskolab` | 20 TB per PIRG | Temporary working data. **Files untouched for 90 days are deleted.** |
+
+::: callout-warning
+**Nothing on Talapas is backed up by RACS.** After a milestone run, copy
+`${WORK}/analysis/` (and your `config.sh`) somewhere safe. Raw FASTQs should
+also live in the lab's long-term storage, not only on Talapas.
+:::
+
+Moving files: `scp`/`rsync` for small transfers, **Globus** for large ones
+(RACS's recommendation), or the Open OnDemand file browser.
+
+## 4. Software: modules and conda
+
+Talapas offers centrally installed software through **modules**
+(`module spider <name>`, `module load <name>/<version>`). Modules do not
+follow you into a batch job; each script loads what it needs. This pipeline
+loads only the conda module and then activates its own conda environments:
+see [Conda environments on Talapas](conda.qmd).
+
+## 5. Running jobs with SLURM
+
+**Login nodes are for editing and submitting, not computing.** Anything
+heavier than a quick check goes to a compute node through SLURM.
+
+| Command | What it does |
+|---|---|
+| `sbatch script.sbatch` | Submit a batch job. Run pipeline scripts from `scripts/`. |
+| `squeue -u $USER` | Your queued (`PD`) and running (`R`) jobs. |
+| `scancel <jobid>` | Cancel a job. |
+| `seff <jobid>` | After a job ends: did it complete, and how much memory and time did it really use? |
+| `sacct -j <jobid>` | Accounting details, including the exit state of each array task. |
+| `sinfo` | Partitions and how busy they are. |
+| `srun --account=creskolab --partition=interactive --cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash` | An interactive shell on a compute node, for exploring results in R or Python. |
+
+**Partitions** used by the pipeline: `compute` (up to 1 day; every step by
+default), `computelong` (up to 14 days; for very deep Cell Ranger samples),
+`memory` (high-RAM nodes; for the R job above ~100k cells),
+`interactive` (short sessions). Use `memory` only when a job truly needs it;
+those nodes are scarce.
+
+**Right-sizing** is the central skill: request a bit more than you expect,
+check `seff` afterwards, and tighten next time. The pipeline's requests per
+job are in the [Run Guide resources table](../RUN_GUIDE.qmd#resources-what-each-job-requests-and-when-to-change-it).
+
+## 6. Why is my job waiting?
+
+`squeue` shows a reason in brackets:
+
+| Reason | Meaning |
+|---|---|
+| `(Priority)` / `(Resources)` | Normal queueing; your turn will come. Smaller requests start sooner. |
+| `(Dependency)` | Waiting for an earlier pipeline job; normal with `submit_all.sh`. |
+| `(DependencyNeverSatisfied)` | An earlier job failed; cancel this one and fix the failure. |
+| `(QOSMaxJobsPerUserLimit)` and similar | You've hit a per-user limit; wait. |
+
+## 7. Be a good cluster citizen
+
+- Don't run analyses on login nodes.
+- Don't ask for far more memory, CPUs or time than you need.
+- Clean up large intermediate files you no longer need.
+- Acknowledge Talapas in publications (wording in [workshop §9.16]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html)).
+
+## Go deeper
+
+- Workshop: [Chapter 9]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html) (§9.7–9.10 how a scheduler shares the cluster, §9.14 right-sizing, §9.15 stuck jobs).
+- RACS: [Talapas documentation](https://racs.uoregon.edu/talapas).
+- Glossary: [SLURM](glossary.qmd#s), [Partition](glossary.qmd#p), [PIRG](glossary.qmd#p), [Login node](glossary.qmd#l), [Compute node](glossary.qmd#c).

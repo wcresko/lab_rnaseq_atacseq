@@ -1,0 +1,87 @@
+---
+title: "02 · Counting reads with Cell Ranger"
+subtitle: "scripts/02_cellranger_count.sbatch"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/02_cellranger_count.sbatch" download>`02_cellranger_count.sbatch`</a> ·
+**Runs:** SLURM array, one task per sample, 24 CPU, 128 GB, up to 24 h each ·
+**Reference:** [Step 02](../Reference.qmd#s02) ·
+**Settings:** [`FASTQ_DIR`, `SAMPLES_TSV`, `EXPECT_CELLS`](../Config.qmd#cfg-rawdata), [`CR_REF`](../Config.qmd#cfg-reference)
+:::
+
+## What it does
+
+`cellranger count` turns each sample's FASTQs into a **cells × genes count
+matrix**. Inside it runs five stages: barcode correction, alignment (STAR),
+UMI de-duplication, cell calling (separating real cells from empty
+droplets), and counting. Array task *N* processes row *N* of
+`samples.tsv`, so all samples run in parallel.
+
+Output for each sample lands in `${COUNTS}/<sample_id>/outs/`:
+
+| File or folder | Used by |
+|---|---|
+| `web_summary.html` | You: open this first |
+| `metrics_summary.csv` | The run report; also the "already done" checkpoint for this step |
+| `filtered_feature_bc_matrix/` | Step 03 (the called cells) |
+| `raw_feature_bc_matrix/` | Step 03 when SoupX is on (all droplets) |
+| `analysis/clustering/` | Step 03 SoupX (Cell Ranger's own quick clusters) |
+| `possorted_genome_bam.bam` | Step 11 velocyto |
+
+## What to check: `web_summary.html`
+
+Open it for every sample before trusting anything downstream. Numbers to
+read together, from the workshop's table:
+
+| Metric | What it tells you | Worry if |
+|---|---|---|
+| Estimated number of cells | Whether cell calling matched your loading | Far from the ~`EXPECT_CELLS` you loaded |
+| Mean reads per cell | Sequencing depth | Below ~20,000 |
+| Median genes per cell | Capture quality and cell health | Below ~1,000 (but small cells can be lower) |
+| Q30 bases in barcode | Barcode read quality | Below 90% |
+| Q30 bases in RNA read | cDNA read quality | Below 70% |
+| Reads mapped confidently to transcriptome | Whether the reference fits | Below 60% |
+
+For non-model species the mapping rate is the number to watch: it is
+usually lower than for human or mouse, and it tells you how good the GTF
+is. Track it across runs so the lab learns what "normal" is for each species.
+
+Also look at the **barcode-rank (knee) plot**: a sharp drop means cells and
+empty droplets separated cleanly; a gradual slope means many
+low-RNA barcodes of uncertain status (damaged cells or heavy ambient RNA,
+a hint to turn on SoupX in step 03).
+
+## Settings you might change
+
+| Setting | Our default | When to change |
+|---|---|---|
+| `EXPECT_CELLS` | 8000 | Set to your actual loading. It is a hint, not a cap: since Cell Ranger 7, cell calling is automatic and `--expect-cells` only nudges it. |
+| `--create-bam=true` | on | Keep it: velocyto (step 11) needs the BAM. Cell Ranger 8+ no longer makes BAMs by default. |
+| `--localcores` / `--localmem` | match SLURM (24 / 120 GB) | If you change `--cpus-per-task` or `--mem` in the header, change these to match (`localmem` a little below `--mem`). |
+| `--time` | 24 h | A large lane share per sample may need the `computelong` partition. |
+
+## Reruns
+
+This step skips any sample whose `outs/metrics_summary.csv` already exists.
+To redo a sample (for example after rebuilding the reference), delete
+`${COUNTS}/<sample_id>/` and resubmit. A folder left by a crashed run (no
+`metrics_summary.csv`) is resumed by Cell Ranger itself.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| "No input FASTQs were found" / no reads for sample | `fastq_sample` doesn't match the file names. Run [step 00](00_stage_check.qmd). |
+| Low mapping rate | Reference problem (see [step 01](01_build_reference.qmd)) or chemistry mismatch. Cell Ranger finishes anyway. |
+| Far more or fewer cells than loaded | Read the knee plot. Overloading gives many doublets ([step 04](04_doublets.qmd)); a soft knee suggests ambient RNA. |
+| `OUT_OF_MEMORY` | `seff <jobid>`; raise `--mem` and `--localmem` together. |
+| Array task says `No row N in samples.tsv` | `--array` is larger than the number of samples. `submit_all.sh` sets it for you. |
+
+## Go deeper
+
+- Workshop: [Chapter 12, Cell Ranger]({{< var workshop >}}/Resources_Folder/Chapter_12_CellRanger.html) (§12.4 what `count` does, §12.6 cell calling, §12.7 reading `web_summary.html`) and [Tutorial 12]({{< var workshop >}}/Exercise_Folder/Tutorial_12_CellRanger_RawData.html).
+- Paper: [Lun *et al.* 2019, *Genome Biology*](https://doi.org/10.1186/s13059-019-1662-y) (EmptyDrops cell calling); [Zheng *et al.* 2017, *Nat Commun*](https://doi.org/10.1038/ncomms14049) (the 10x platform).
+- Glossary: [Cell barcode](../learn/glossary.qmd#c), [UMI](../learn/glossary.qmd#u), [Empty droplet](../learn/glossary.qmd#e), [Array job](../learn/glossary.qmd#a).
+- Next: [run_R_steps.sbatch](run_R_steps.qmd) (steps 03–10) and, in parallel, [11 · velocyto](11_velocyto.qmd).

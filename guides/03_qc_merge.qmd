@@ -1,0 +1,93 @@
+---
+title: "03 · QC, ambient RNA and merging"
+subtitle: "scripts/03_qc_merge.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/03_qc_merge.R" download>`03_qc_merge.R`</a> ·
+**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
+**Reference:** [Step 03](../Reference.qmd#s03) ·
+**Settings:** [QC](../Config.qmd#cfg-qc), [`SOUPX`](../Config.qmd#cfg-ambient), [`TEST_MODE`](../Config.qmd#cfg-testing) ·
+**Checkpoint:** `${DATA}/03_merged_qc.rds`
+:::
+
+## What it does
+
+For each sample it loads Cell Ranger's filtered matrix, optionally removes
+ambient RNA with SoupX, measures three quality numbers per cell, drops
+low-quality cells, and merges all samples into one Seurat object. Cells are
+renamed `<sample_id>_<barcode>` so that step 12 can match them to the
+velocyto counts later.
+
+## Why it matters
+
+Some barcodes Cell Ranger calls as cells are damaged or dying cells, or
+droplets dominated by free-floating RNA. Left in, they form fake clusters
+and blur real ones. QC is the step where those are removed, and on a new
+species it is also where you learn what normal looks like.
+
+## The three quality numbers
+
+| Metric | What it measures | Low tail means | High tail means |
+|---|---|---|---|
+| `nCount_RNA` | Total UMIs (molecules) per cell | Empty or broken droplet | Possible doublet |
+| `nFeature_RNA` | Number of different genes detected | Poor capture or a dying cell | Possible doublet |
+| `percent.mt` | Share of reads from mitochondrial genes | — | Stressed or broken cell (cytoplasm leaked, mitochondria stayed) |
+
+For non-model species `percent.mt` only works if you tell the script which
+genes are mitochondrial (`MITO_PATTERN` or `MITO_GENES_FILE`). With neither,
+it is 0 for every cell and `QC_MAX_MT` does nothing. The Run Guide has a
+one-line recipe to pull mito gene IDs from the GTF.
+
+## What to check
+
+In `${OUT}/03_qc/`:
+
+- `qc_violin_by_sample.pdf`: the distributions per sample. Samples should
+  look broadly similar; one that is very different deserves a look at its
+  `web_summary.html`.
+- `qc_scatter_by_sample.pdf`: UMIs against genes, coloured by `percent.mt`.
+  Healthy cells form a tight diagonal band; a cloud of high-mito cells below
+  the band are the damaged ones.
+- `qc_summary.tsv`: cells loaded, cells kept, medians. Losing more than about
+  a third of cells to QC means the thresholds are too strict for this tissue,
+  or the sample had problems.
+
+## Settings you might change
+
+| Setting | Our default | When to change |
+|---|---|---|
+| `QC_MIN_FEATURES` | 300 | Raise to the bottom of the healthy band in the scatter plot (often 200–500). |
+| `QC_MAX_FEATURES` | 0 (no cap) | Set just above the top of the band to trim likely doublets; step 04 handles most doublets anyway. |
+| `QC_MAX_MT` | 0 (off) | Once mito genes are defined: commonly 5–20%, but set it from your plots, not from human defaults. |
+| `MITO_PATTERN` / `MITO_GENES_FILE` | unset | Set one of them; the file is the safer choice for non-model GTFs. |
+| `SOUPX` | 0 | Turn on (1) for dissociated tissue, or when the knee plot is soft or marker genes for one cell type show up everywhere. |
+
+The workshop recommends judging thresholds against the data (for example,
+outliers several median absolute deviations from the median) rather than
+copying fixed numbers. Whatever you choose, record why.
+
+## Ambient RNA and SoupX
+
+Free RNA from burst cells floats in the suspension and is captured in every
+droplet, so every cell looks like it expresses a little of the most abundant
+genes. SoupX estimates that "soup" from the empty droplets (the raw matrix)
+and subtracts it. If SoupX fails for one sample, the log says
+`SoupX FAILED for <sample>` and that sample continues uncorrected.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| Almost no cells kept | Thresholds copied from human data; loosen and look at the plots. |
+| `percent.mt` all zero | No mito definition (see above). The log line `N mito genes from … found` should be greater than 0. |
+| `0 mito genes … found` | IDs in the file don't match gene names in the matrix (gene ID vs gene name). |
+| Downstream steps didn't change after you edited QC | Delete the 03 checkpoint and everything after it ([recipe](../Troubleshooting.qmd#rerun-recipes)). |
+
+## Go deeper
+
+- Workshop: [Chapter 1, preprocessing]({{< var workshop >}}/Resources_Folder/Chapter_01_Preprocessing.html) (§1.3 QC metrics, §1.4 the knee plot, §1.5 ambient RNA) and [Tutorial 01]({{< var workshop >}}/Exercise_Folder/Tutorial_01_QC_Preprocessing.html).
+- Papers: [Young & Behjati 2020, *GigaScience*](https://doi.org/10.1093/gigascience/giaa151) (SoupX); [Luecken & Theis 2019, *Mol Syst Biol*](https://doi.org/10.15252/msb.20188746) (best practices, including QC).
+- Glossary: [Ambient RNA](../learn/glossary.qmd#a), [Mitochondrial fraction](../learn/glossary.qmd#m), [Quality control](../learn/glossary.qmd#q).
+- Next: [04 · Doublets](04_doublets.qmd).

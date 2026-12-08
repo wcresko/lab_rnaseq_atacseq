@@ -1,0 +1,36 @@
+---
+title: "A07 · Pseudobulk differential accessibility"
+subtitle: "scripts/A07_atac_pseudobulk_da.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/A07_atac_pseudobulk_da.R" download>`A07_atac_pseudobulk_da.R`</a> ·
+**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) ·
+**Reference:** [Step A07](../Reference.qmd#a07) ·
+**Settings:** `condition` and `replicate` in `samples_atac.tsv` ·
+**Output:** `${ATAC_DATA}/A07_da.rds`, `${ATAC_OUT}/A07_da/`
+:::
+
+## What it does
+
+For each cell type, sums peak counts per sample (**pseudobulk**) and tests
+condition with DESeq2, exactly as [RNA step 07](07_pseudobulk_de.qmd) does for
+genes. Significant peaks (padj < 0.05) get their closest gene. It needs
+exactly two conditions with at least two replicates each, and skips any cell
+type that doesn't have that.
+
+## Why it matters
+
+Testing cells as if they were replicates gives thousands of false positives.
+Samples are the replicates.
+
+## What to check
+
+- `da_summary.tsv`: number of significant peaks per cell type.
+- Per-cell-type tables `da_<celltype>_<alt>_vs_<ref>.tsv`.
+
+## Go deeper
+
+- [Squair *et al.* 2021, *Nature Communications*](https://doi.org/10.1038/s41467-021-25960-2) (why pseudobulk).
+- Next: [A08 · Motifs](A08_atac_motifs.qmd).

@@ -26,6 +26,13 @@ sample_id=$(echo "${line}"   | cut -f1)
 fastq_sample=$(echo "${line}" | cut -f2)
 [ -n "${sample_id}" ] || { echo "No row ${SLURM_ARRAY_TASK_ID} in ${SAMPLES_TSV}"; exit 1; }
 
+# Checkpoint: a finished cellranger run is skipped on resubmission. To redo a
+# sample, delete ${COUNTS}/<sample_id>/ (e.g. after rebuilding the reference).
+if [ -s "${COUNTS}/${sample_id}/outs/metrics_summary.csv" ]; then
+  echo "==== SKIP ${sample_id} (checkpoint exists: ${COUNTS}/${sample_id}/outs/metrics_summary.csv) ===="
+  exit 0
+fi
+
 echo "==== cellranger count: ${sample_id} (FASTQ prefix: ${fastq_sample}) ===="
 cd "${COUNTS}"
 

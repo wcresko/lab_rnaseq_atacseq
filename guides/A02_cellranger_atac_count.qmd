@@ -1,0 +1,47 @@
+---
+title: "A02 · cellranger-atac count"
+subtitle: "scripts/A02_cellranger_atac_count.sbatch"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/A02_cellranger_atac_count.sbatch" download>`A02_cellranger_atac_count.sbatch`</a> ·
+**Runs:** SLURM array, one task per row of `samples_atac.tsv` ·
+**Reference:** [Step A02](../Reference.qmd#a02) ·
+**Settings:** [`ATAC_FASTQ_DIR`, `ATAC_SAMPLES_TSV`, `CR_ATAC_REF`](../Config.qmd#cfg-atac) ·
+**Output:** `${COUNTS_ATAC}/<sample_id>/outs/`
+:::
+
+## What it does
+
+Aligns each sample's reads to the ATAC reference, finds the cell barcodes,
+calls peaks and writes the files the R steps use:
+
+- `fragments.tsv.gz` (+ `.tbi`): every Tn5 cut-site pair, per barcode. This is the raw data; Signac reads it directly.
+- `peaks.bed`: the sample's peaks.
+- `filtered_peak_bc_matrix.h5`: which barcodes are cells.
+- `web_summary.html` and `summary.csv`: the run's QC.
+
+A sample whose `outs/summary.csv` already exists is skipped, so you can
+resubmit the array after one task fails without redoing the others.
+
+## What to check (in `web_summary.html`)
+
+- **TSS enrichment score**: 10x suggests above ~5 for good data; a new
+  species with a draft annotation may sit lower without being bad.
+- **Fraction of high-quality fragments overlapping peaks**: around 0.4 or more is good.
+- **Median high-quality fragments per cell**: a few thousand or more.
+- **Estimated number of cells**: close to what was loaded divided by ~2.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| Very few cells, low TSS score | Over-digested nuclei or poor nuclei prep. Talk to the core before re-sequencing. |
+| Out of memory | Raise `--mem` and `--localmem` together in the script header. |
+
+## Go deeper
+
+- [10x: interpreting the ATAC web summary](https://www.10xgenomics.com/support/software/cell-ranger-atac/latest)
+- Workshop: [Chapter 13, scATAC-seq, and Chapter 16, chromatin and motifs]({{< var workshop >}}) (open the Resources section of the workshop site).
+- Next: [run_ATAC_steps](run_ATAC_steps.qmd) and [A03 · QC and merging](A03_atac_qc_merge.qmd).

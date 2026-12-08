@@ -60,7 +60,7 @@ export MARKER_SETS_TSV=""                  # optional tsv: celltype<TAB>gene (on
                                            # sets; see RUN_GUIDE species notes)
 export TRAJ_START_CLUSTER=""               # optional slingshot start cluster id
 
-# ---- functional annotation (step 09, optional) ------------------------------
+# ---- functional annotation (steps 13-14, optional) ---------------------------
 export PROTEIN_FASTA=""                    # proteome for eggNOG-mapper (13)
 export EGGNOG_DATA=/projects/${PIRG}/shared/eggnog_data   # emapper databases (~50 GB, shared)
 export EGGNOG_ANNOTATIONS=""               # path to <prefix>.emapper.annotations;
@@ -81,3 +81,37 @@ export DATA=${ANALYSIS}/data               # .rds checkpoints between steps
 export OUT=${ANALYSIS}/output              # figures + tables
 export LOGS=${WORK}/logs
 mkdir -p "${COUNTS}" "${DATA}" "${OUT}" "${LOGS}" 2>/dev/null || true
+
+# =============================================================================
+# scATAC-seq track (scripts A01-A08, J01). Ignored by the scRNA-seq scripts.
+# Shares WORK, SPECIES, GENOME_FASTA, GENOME_GTF, CONDA_MODULE with the RNA track.
+# =============================================================================
+export ATAC_FASTQ_DIR=${WORK}/fastq_atac           # GC3F scATAC delivery (I1, R1, R2, R3)
+export ATAC_SAMPLES_TSV=${WF}/config/samples_atac.tsv   # same 4 columns as samples.tsv
+export CELLRANGER_ATAC=/projects/${PIRG}/${USER}/software/cellranger-atac-2.2.0/cellranger-atac
+export CR_ATAC_REF=${WORK}/ref/cellranger_atac_${SPECIES}
+export ATAC_NON_NUCLEAR=""                         # mito contig name(s), comma-separated, e.g. "MT"
+export ATAC_ENV=scrnaseq-wf-atac-20261207          # built from envs/environment_atac.yml
+
+# ---- ATAC QC (loose defaults for a NEW species: inspect A03 plots, tighten) --
+export ATAC_MIN_FRAGS=1000      # min fragments in peaks per cell
+export ATAC_MAX_FRAGS=0         # max fragments in peaks per cell (0 = no cap)
+export ATAC_MIN_TSS=2           # min TSS enrichment score
+export ATAC_MAX_NUC=4           # max nucleosome signal
+export ATAC_MIN_FRIP=0.15       # min fraction of fragments in peaks
+export ATAC_DOUBLETS_REMOVE=1   # A04 scDblFinder (ATAC mode): 1 drop, 0 annotate
+
+# ---- ATAC analysis -----------------------------------------------------------
+export ATAC_N_LSI=30            # LSI components (component 1 is dropped: depth)
+export ATAC_CLUSTER_RES=0.5
+export ATAC_CELLTYPE_MAP=""     # optional tsv: cluster<TAB>celltype (after A06)
+export ATAC_JASPAR_TAXGROUP=vertebrates   # JASPAR group for motifs (A08): vertebrates
+                                          # for fish; insects is the closest for Daphnia
+# ---- RNA + ATAC join (J01) -----------------------------------------------------
+export JOIN_RNA_OBJECT=${DATA}/06_annotated.rds    # annotated RNA object to transfer labels from
+
+# ---- derived ATAC paths (no need to edit) --------------------------------------
+export COUNTS_ATAC=${WORK}/counts_atac
+export ATAC_DATA=${ANALYSIS}/atac/data
+export ATAC_OUT=${ANALYSIS}/atac/output
+mkdir -p "${COUNTS_ATAC}" "${ATAC_DATA}" "${ATAC_OUT}" 2>/dev/null || true

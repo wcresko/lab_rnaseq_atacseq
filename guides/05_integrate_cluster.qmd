@@ -1,0 +1,83 @@
+---
+title: "05 · Integration and clustering"
+subtitle: "scripts/05_integrate_cluster.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/05_integrate_cluster.R" download>`05_integrate_cluster.R`</a> ·
+**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
+**Reference:** [Step 05](../Reference.qmd#s05) ·
+**Settings:** [`N_PCS`, `CLUSTER_RES`](../Config.qmd#cfg-analysis) ·
+**Checkpoint:** `${DATA}/05_integrated.rds`
+:::
+
+## What it does
+
+The workshop's mental model is **project, partition, paint**:
+
+1. **Normalize** each cell for sequencing depth (log-normalization), pick the
+   2,000 most variable genes, and scale them.
+2. **Project** with PCA: compress thousands of genes into ~30–50 axes that
+   capture most of the structure.
+3. **Integrate** with Harmony: nudge the PCA coordinates so that cells of the
+   same type from different samples line up, removing sample-to-sample
+   technical differences while keeping biology.
+4. **Partition**: build a nearest-neighbour graph on the first `N_PCS`
+   Harmony dimensions and find communities in it (Seurat clusters).
+5. **Paint**: draw a UMAP for viewing.
+
+## Why it matters
+
+Every later step stands on these clusters. Without integration, the same
+cell type from two samples often splits into two clusters, and you would
+"discover" differences that are really batch effects. With too strong an
+integration, real differences between conditions can be erased.
+
+## What to check
+
+In `${OUT}/05_cluster/`:
+
+- `pca_elbow.pdf`: where the curve flattens is roughly how many PCs carry
+  signal. `N_PCS=30` is safe for most data; check it isn't far past the elbow
+  for small datasets.
+- The workshop's **three integration diagnostics**, in order:
+  1. `umap_by_sample.pdf`: within each cluster, colours should interleave.
+     A cluster that is more than ~80% one sample is suspicious (either a
+     real sample-specific population or under-correction).
+  2. `umap_clusters.pdf` (and after annotation, `umap_celltype.pdf`): each
+     cell type should occupy one region.
+  3. **Biology preserved**: a signal you expect to differ between conditions
+     should still differ *within* clusters (check later with marker or module
+     scores split by condition).
+- `umap_split_condition.pdf`: the same clusters should appear in both
+  conditions unless you expect a condition-specific population.
+
+## Settings you might change
+
+| Setting | Our default | When to change |
+|---|---|---|
+| `N_PCS` | 30 | Use the elbow plot; 20–40 is typical. Too few loses rare types; many more adds noise. Also used by steps 08 and 10. |
+| `CLUSTER_RES` | 0.5 | Higher gives more, smaller clusters. There is no correct value: try a few (0.3, 0.5, 0.8, 1.0) and pick the one where every cluster can be given a defensible identity. |
+| Harmony `theta` (not set in the script, so Harmony's default) | 2 | Raise (4–6) for stubborn batch effects; lower (1) if conditions are being over-mixed. Not in `config.sh`: add `theta = …` to the `IntegrateLayers()` call if needed. |
+| Variable features (in the script) | 2000 | 3000–5000 for very heterogeneous tissue with subtle subtypes. |
+
+Remember: a UMAP is a picture, not an analysis. Distances between clusters
+and cluster sizes on a UMAP are not meaningful; clusters are found in the
+graph, not on the picture.
+
+## Common problems
+
+| You see | Cause and fix |
+|---|---|
+| Clusters split by sample | Under-correction, or a real sample difference. Check QC per sample first; then consider a higher Harmony `theta`. |
+| Conditions fully overlap where you expected a shift | Possible over-correction; check diagnostic 3 before trusting it. |
+| Many tiny clusters | Resolution too high, or leftover doublets/low-quality cells. |
+
+## Go deeper
+
+- Workshop: [Chapter 2, dimensionality reduction and clustering]({{< var workshop >}}/Resources_Folder/Chapter_02_DimReduction.html) (§2.3 choosing PCs, §2.5 Louvain/Leiden, §2.7 what UMAPs don't tell you) and [Chapter 5, integration]({{< var workshop >}}/Resources_Folder/Chapter_05_Integration.html) (§5.4 Harmony, §5.6–5.8 over- and under-correction); [Tutorial 02]({{< var workshop >}}/Exercise_Folder/Tutorial_02_DimReduction_Clustering.html) and [Tutorial 05]({{< var workshop >}}/Exercise_Folder/Tutorial_05_Integration.html).
+- Interactive: [Understanding UMAP](https://pair-code.github.io/understanding-umap/).
+- Papers: [Korsunsky *et al.* 2019, *Nature Methods*](https://doi.org/10.1038/s41592-019-0619-0) (Harmony); [Luecken *et al.* 2022, *Nature Methods*](https://doi.org/10.1038/s41592-021-01336-8) (integration benchmark); [Kiselev *et al.* 2019, *Nat Rev Genet*](https://doi.org/10.1038/s41576-018-0088-9) (clustering challenges).
+- Glossary: [PCA](../learn/glossary.qmd#p), [Harmony](../learn/glossary.qmd#h), [UMAP](../learn/glossary.qmd#u), [Batch effect](../learn/glossary.qmd#b), [Resolution](../learn/glossary.qmd#r).
+- Next: [06 · Markers and annotation](06_markers_annotate.qmd).

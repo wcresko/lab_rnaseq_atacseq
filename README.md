@@ -46,13 +46,24 @@ _quarto.yml       site config (render list, nav, theme)
 index.qmd         home page
 RUN_GUIDE.qmd     the manual (renders to html + pdf)
 Steps.qmd         per-step descriptions + script downloads
+Reference.qmd     per-step inputs/outputs/checkpoints + data-flow diagram
+Config.qmd        every config.sh variable: default, readers, rerun point
+Troubleshooting.qmd  rerun recipes, resuming failed chains, gotchas
+guides/           one guide page per script (RNA 00-14, ATAC A01-A08, J01)
+learn/            background: glossary, concepts, Talapas, conda, methods,
+                  GEO deposit, cheat sheets
+_variables.yml    site variables (workshop URL used by the guides)
 report.qmd        per-run report template (NOT rendered into the site;
                   rendered on Talapas by scripts/render_report.sbatch)
 custom.scss       lab accent colors over the cerulean theme
 styles.css        house callout styles
-config/           config.sh + samples.tsv (edit per run)
-envs/             conda recipes (R, Python, eggNOG)
-scripts/          numbered pipeline steps 00-14 + orchestration
+config/           config.sh + samples.tsv (edit per run); samples_atac.tsv
+                  for scATAC; geo_metadata_template.tsv for GEO deposits
+envs/             conda recipes (R, Python, eggNOG, ATAC)
+scripts/          numbered pipeline steps 00-14 + orchestration (submit_all.sh);
+                  scATAC track A01-A08 + submit_atac.sh, run_ATAC_steps.sbatch,
+                  wf_atac.R; RNA+ATAC join J01 (join_rna_atac.sbatch)
+logs/             SLURM job logs (contents git-ignored)
 ```
 
 Lineage: the analytical backbone follows the lab's

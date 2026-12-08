@@ -1,0 +1,44 @@
+---
+title: "A08 · Transcription factor motifs"
+subtitle: "scripts/A08_atac_motifs.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/A08_atac_motifs.R" download>`A08_atac_motifs.R`</a> ·
+**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) ·
+**Reference:** [Step A08](../Reference.qmd#a08) ·
+**Settings:** [`ATAC_JASPAR_TAXGROUP`](../Config.qmd#cfg-atac) ·
+**Output:** `${ATAC_DATA}/A08_motifs.rds`, `${ATAC_OUT}/A08_motifs/`
+:::
+
+## What it does
+
+1. Loads JASPAR 2020 core motifs for `ATAC_JASPAR_TAXGROUP` and scans every
+   peak for them.
+2. **Motif enrichment**: for each cluster's marker peaks (from A06), tests
+   which motifs are over-represented against GC-matched background peaks
+   (`motif_enrichment_by_cluster.tsv`, `top_motifs_<cluster>.tsv`).
+3. **chromVAR**: gives each cell a score for each motif (how much more open
+   that motif's peaks are than expected). Differential scores per cluster are
+   in `chromvar_markers.tsv`. If chromVAR fails, the step logs it and
+   continues.
+
+## Why it matters
+
+Motifs suggest *which* transcription factors drive a cell type's chromatin
+state. That links ATAC clusters to regulatory hypotheses you can test.
+
+## Caution for non-model species
+
+JASPAR motifs come mostly from vertebrates (and *Drosophila* for insects).
+DNA-binding domains are well conserved, so motif families usually transfer,
+but the specific TF named is a guess. Report motif **families** (e.g.
+"GATA-like") unless you have orthology evidence. For *Daphnia*, try
+`ATAC_JASPAR_TAXGROUP=insects` and compare with `vertebrates`.
+
+## Go deeper
+
+- [Schep *et al.* 2017, *Nature Methods*](https://doi.org/10.1038/nmeth.4401) (chromVAR); [JASPAR](https://jaspar.elixir.no/).
+- [Signac: motif analysis](https://stuartlab.org/signac/articles/motif_vignette)
+- Glossary: [chromVAR](../learn/glossary.qmd#c), [JASPAR](../learn/glossary.qmd#j), [Motif](../learn/glossary.qmd#m).

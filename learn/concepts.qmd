@@ -1,0 +1,94 @@
+---
+title: "Core concepts before you start"
+subtitle: "Six ideas that shape every step of a single-cell analysis"
+---
+
+You can run the pipeline without understanding every method, but these six
+ideas decide whether you interpret its results correctly. Each links to the
+workshop for the full explanation.
+
+## 1. The data are mostly zeros
+
+A droplet scRNA-seq count matrix is about **90–95% zeros**. Some zeros mean
+the gene is off; many just mean the chemistry captured only a small fraction
+of the cell's molecules. So a single cell's expression of a single gene is a
+very noisy measurement. Methods work around this by borrowing strength:
+across similar cells (clusters, neighbourhoods, velocity smoothing) or by
+adding cells together (pseudobulk).
+
+*Workshop:* [Chapter 0 §0.4.1]({{< var workshop >}}/Resources_Folder/Chapter_00_Overview.html); [Appendix B]({{< var workshop >}}/Resources_Folder/Appendix_B_Statistical_Foundations.html) on Poisson and negative-binomial counts.
+
+## 2. Cells are not replicates
+
+This is the workshop's "cardinal sin". Cells from one animal share its
+genotype, environment, dissection and library prep; they are not independent
+observations. Treating 5,000 cells as 5,000 replicates gives p-values near
+zero for almost any gene. **The unit of replication is the biological
+sample**, which is why the pipeline uses pseudobulk for DE
+([step 07](../guides/07_pseudobulk_de.qmd)) and sample-level counts in
+neighbourhoods for abundance ([step 08](../guides/08_diff_abundance.qmd)).
+
+The practical consequence for experimental design: **statistical power comes
+from the number of samples per condition, not the number of cells**. Two
+samples per condition can only detect large, consistent effects. Plan
+replicates the way you would for bulk RNA-seq.
+
+*Workshop:* [Chapter 0 §0.4.2]({{< var workshop >}}/Resources_Folder/Chapter_00_Overview.html), [Chapter 6 §6.11]({{< var workshop >}}/Resources_Folder/Chapter_06_DESeq2_DE.html).
+
+## 3. Cell type is something you infer
+
+In bulk RNA-seq you know what each sample is. In single-cell data, cell types
+are **discovered** from the data (clustering, then markers), so every label
+is a hypothesis. It can be wrong because two types were merged, because a
+cluster is an artifact (doublets, ambient RNA, dying cells), or because it
+is a new state. For our species this matters even more: there are no
+reference atlases for *Daphnia*, and the fish need orthology mapping.
+Write down the evidence for every label.
+
+*Workshop:* [Chapter 0 §0.4.3]({{< var workshop >}}/Resources_Folder/Chapter_00_Overview.html), [Chapter 3]({{< var workshop >}}/Resources_Folder/Chapter_03_Markers_Annotation.html).
+
+## 4. Samples differ for technical reasons
+
+Each sample is captured, prepared and sequenced separately, so the same cell
+type looks slightly different in each. **Integration** (Harmony, in
+[step 05](../guides/05_integrate_cluster.qmd)) removes that technical shift so
+cell types line up. Too little and clusters split by sample; too much and
+real condition differences disappear. Always check both.
+
+The design lesson: avoid **confounding**. If all control samples were
+processed on Monday and all treated samples on Tuesday, no method can
+separate day from treatment. Balance conditions across processing batches.
+
+*Workshop:* [Chapter 0 §0.4.4]({{< var workshop >}}/Resources_Folder/Chapter_00_Overview.html), [Chapter 5]({{< var workshop >}}/Resources_Folder/Chapter_05_Integration.html).
+
+## 5. Normalization makes cells comparable
+
+Cells are sequenced to different depths, so raw counts can't be compared
+directly. The pipeline uses Seurat's log-normalization (counts per 10,000,
+then log) for clustering and markers, and DESeq2's size factors on raw
+pseudobulk counts for DE. Benchmarks find simple log-normalization a strong
+default; consistency matters more than the choice. Never feed normalized
+values to DESeq2: it needs raw counts.
+
+*Workshop:* [Chapter 1 §1.8]({{< var workshop >}}/Resources_Folder/Chapter_01_Preprocessing.html), [Appendix B]({{< var workshop >}}/Resources_Folder/Appendix_B_Statistical_Foundations.html).
+
+## 6. What p-values do and don't tell you
+
+- A p-value is the probability of a result at least this extreme **if
+  nothing were going on**. It is not the probability that the finding is
+  true, and it says nothing about how big the effect is (that is the log
+  fold change).
+- Testing 10,000 genes at p < 0.05 gives ~500 false positives by chance, so
+  every table in the pipeline reports **adjusted p-values** (`padj`,
+  `p.adjust`, `SpatialFDR`) that control the false discovery rate. At
+  `padj < 0.05`, expect about 5% of your hits to be false.
+- Not significant is not the same as no effect, especially with few samples.
+
+*Workshop:* [Appendix B, "What p-values mean"]({{< var workshop >}}/Resources_Folder/Appendix_B_Statistical_Foundations.html).
+
+## Where to go next
+
+- [Getting started on Talapas](talapas.qmd) and the [Run Guide](../RUN_GUIDE.qmd) to run things.
+- The [Script Guides](../guides/index.qmd) for each step.
+- The [Glossary](glossary.qmd) for any term you don't recognize.
+- For a broad overview of the field: [Luecken & Theis 2019, *Mol Syst Biol*](https://doi.org/10.15252/msb.20188746) and [Heumos *et al.* 2023, *Nat Rev Genet*](https://doi.org/10.1038/s41576-023-00586-w), plus the free online book [Single-cell best practices](https://www.sc-best-practices.org/).

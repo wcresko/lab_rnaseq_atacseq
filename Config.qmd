@@ -1,0 +1,142 @@
+---
+title: "Config Reference"
+subtitle: "Every variable in config/config.sh: default, which steps read it, and what changing it means"
+---
+
+`config/config.sh` is the one file to edit per run or per species. Every
+`.sbatch` script sources it, and the R and Python steps read the same values
+as environment variables. The **Rerun from** column says which step's
+checkpoint (and everything after it) you must delete after changing a value
+on an existing run; the commands are in
+[Troubleshooting → Rerun recipes](Troubleshooting.qmd#rerun-recipes).
+
+::: callout-warning
+`#SBATCH` lines are read by SLURM **before** `config.sh` is sourced. Changing
+`PIRG` does not change `--account=creskolab` in the script headers; edit those
+too (`grep -l 'account=' scripts/*.sbatch`).
+:::
+
+## Who and where {#cfg-where}
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `PIRG` | `creskolab` | paths below | Your Talapas PIRG. | — |
+| `WORK` | `/projects/${PIRG}/${USER}/scrnaseq_daphnia_run1` | everything | Run directory. Use a fresh one per run or species. | new run |
+| `WF` | `${WORK}/workflow` | `SAMPLES_TSV` | Where this repo is staged on Talapas. | — |
+
+## Species and reference {#cfg-reference}
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `SPECIES` | `daphnia_lumholtzi` | [01](Reference.qmd#s01), [13](Reference.qmd#s13) | Used in reference and eggNOG output names. | 01 |
+| `GENOME_FASTA` | `${WORK}/ref/${SPECIES}.genome.fa` | [01](Reference.qmd#s01) | | 01 |
+| `GENOME_GTF` | `${WORK}/ref/${SPECIES}.genes.gtf` | [01](Reference.qmd#s01), [11](Reference.qmd#s11) | Chromosome names must match the FASTA. | 01 |
+| `CR_REF` | `${WORK}/ref/cellranger_${SPECIES}` | [01](Reference.qmd#s01), [02](Reference.qmd#s02) | Output folder of mkref. | 02 |
+
+## Raw data {#cfg-rawdata}
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `FASTQ_DIR` | `${WORK}/fastq` | [00](Reference.qmd#s00), [02](Reference.qmd#s02) | The GC3F delivery folder. | 02 |
+| `SAMPLES_TSV` | `${WF}/config/samples.tsv` | [00](Reference.qmd#s00), [02](Reference.qmd#s02), [03](Reference.qmd#s03), [07](Reference.qmd#s07), [08](Reference.qmd#s08), [11](Reference.qmd#s11), [submit_all](Reference.qmd#submit-all) | Columns `sample_id`, `fastq_sample`, `condition`, `replicate` (header required, tab-separated; Excel CRLF line endings are tolerated). | 02 |
+| `EXPECT_CELLS` | `8000` | [02](Reference.qmd#s02) | Per-sample loading estimate passed to Cell Ranger. | 02 |
+
+## Software {#cfg-software}
+
+| Variable | Default | Read by | Notes |
+|---|---|---|---|
+| `CONDA_MODULE` | `miniconda3/20260319` | all sbatch with conda | Talapas module name. |
+| `R_ENV` | `scrnaseq-wf-r-20261207` | [run_R_steps](Reference.qmd#run-r-steps), [report](Reference.qmd#report) | Must match the `name:` in `envs/environment_r.yml`. |
+| `PY_ENV` | `scrnaseq-wf-py-20261207` | [11](Reference.qmd#s11), [12](Reference.qmd#s12) | Must match `envs/environment_python.yml`. |
+| `PY_ENV_PATH` | `${HOME}/.conda/envs/${PY_ENV}` | [run_R_steps](Reference.qmd#run-r-steps) ([10](Reference.qmd#s10)) | Sets `RETICULATE_PYTHON` for the `.h5ad` export. Change it if the env was built with `--prefix`. |
+| `CELLRANGER` | `/projects/${PIRG}/${USER}/software/cellranger-9.0.0/cellranger` | [01](Reference.qmd#s01), [02](Reference.qmd#s02) | Full path to the binary, not the module. |
+| `EGGNOG_ENV` | `scrnaseq-wf-eggnog` | [13](Reference.qmd#s13) | |
+
+## QC {#cfg-qc}
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `QC_MIN_FEATURES` | `300` | [03](Reference.qmd#s03) | Minimum genes per cell. | 03 |
+| `QC_MAX_FEATURES` | `0` | [03](Reference.qmd#s03) | Maximum genes per cell; `0` means no cap. | 03 |
+| `QC_MAX_MT` | `0` | [03](Reference.qmd#s03) | Maximum percent mito; `0` skips the mito filter. | 03 |
+| `MITO_PATTERN` | `""` | [03](Reference.qmd#s03) | Regex on gene names, e.g. `^MT-`. Wins over `MITO_GENES_FILE` when both are set. | 03 |
+| `MITO_GENES_FILE` | `""` | [03](Reference.qmd#s03) | One gene ID per line. Recipe in the Run Guide species notes. | 03 |
+
+## Ambient RNA and doublets {#cfg-ambient}
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `SOUPX` | `0` | [03](Reference.qmd#s03) | `1` turns on SoupX correction. Needs `raw_feature_bc_matrix` and Cell Ranger's graphclust clusters. | 03 |
+| `DOUBLETS_REMOVE` | `1` | [04](Reference.qmd#s04) | `1` drops doublets, `0` only annotates them. | 04 |
+
+## Analysis {#cfg-analysis}
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `N_PCS` | `30` | [05](Reference.qmd#s05), [08](Reference.qmd#s08), [10](Reference.qmd#s10) | Harmony dims for neighbours, UMAP, miloR. Step 12 uses a fixed 30. | 05 |
+| `CLUSTER_RES` | `0.5` | [05](Reference.qmd#s05) | Higher gives more clusters. | 05 |
+| `CELLTYPE_MAP` | `""` | [06](Reference.qmd#s06) | TSV with header: cluster, cell type. Fill after reviewing 06 markers. | 06 |
+| `MARKER_SETS_TSV` | `""` | [06](Reference.qmd#s06) | TSV with header: cell type, gene (one gene per row). | 06 |
+| `TRAJ_START_CLUSTER` | `""` | [10](Reference.qmd#s10) | A `celltype` value (e.g. `C3`). | 10, then 12 |
+
+## Functional annotation {#cfg-function}
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `PROTEIN_FASTA` | `""` | [13](Reference.qmd#s13) | Species proteome. 13 exits if unset. | 13 |
+| `EGGNOG_DATA` | `/projects/${PIRG}/shared/eggnog_data` | [13](Reference.qmd#s13) | ~50 GB shared database, downloaded once for the lab. | — |
+| `EGGNOG_ANNOTATIONS` | `""` | [run_R_steps](Reference.qmd#run-r-steps), [14](Reference.qmd#s14) | Path to `<SPECIES>.emapper.annotations`. When set and non-empty, 14 runs. | 14 |
+
+## Velocity {#cfg-velocity}
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `REPEATS_GTF` | `""` | [11](Reference.qmd#s11) | Optional repeat mask for velocyto; worth it for stickleback. | 11, then 12 |
+
+## Testing {#cfg-testing}
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `TEST_MODE` | `0` | [03](Reference.qmd#s03), [run_R_steps](Reference.qmd#run-r-steps) | `1` subsamples each sample to `TEST_CELLS` after QC to wire-check the chain. Turning it off means redoing everything from 03. | 03 |
+| `TEST_CELLS` | `500` | [03](Reference.qmd#s03) | | 03 |
+
+## scATAC-seq track {#cfg-atac}
+
+These live in their own block at the end of `config.sh` and are ignored by
+the RNA scripts. The ATAC track also uses `WORK`, `SPECIES`, `GENOME_FASTA`,
+`GENOME_GTF`, `CONDA_MODULE`, `TEST_MODE` and `TEST_CELLS` from above.
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `ATAC_FASTQ_DIR` | `${WORK}/fastq_atac` | [A02](Reference.qmd#a02), 00 (`atac`) | scATAC FASTQs (I1, R1, R2, R3). | A02 |
+| `ATAC_SAMPLES_TSV` | `config/samples_atac.tsv` | all ATAC steps | Same four columns as `samples.tsv`. | A02 |
+| `CELLRANGER_ATAC` | `…/cellranger-atac-2.2.0/cellranger-atac` | [A01](Reference.qmd#a01), [A02](Reference.qmd#a02) | Path to the binary. | A01 |
+| `CR_ATAC_REF` | `${WORK}/ref/cellranger_atac_${SPECIES}` | [A01](Reference.qmd#a01), [A02](Reference.qmd#a02) | | A01 |
+| `ATAC_NON_NUCLEAR` | empty | [A01](Reference.qmd#a01), [A03](Reference.qmd#a03) | Mito contig name(s), comma-separated, exactly as in the FASTA. | A01 |
+| `ATAC_ENV` | `scrnaseq-wf-atac-20261207` | [run_ATAC_steps](Reference.qmd#run-atac-steps), [J01](Reference.qmd#j01) | Built from `envs/environment_atac.yml`. | — |
+| `ATAC_MIN_FRAGS` | `1000` | [A03](Reference.qmd#a03) | Min fragments in peaks per cell. | A03 |
+| `ATAC_MAX_FRAGS` | `0` (off) | [A03](Reference.qmd#a03) | Max fragments in peaks per cell. | A03 |
+| `ATAC_MIN_TSS` | `2` | [A03](Reference.qmd#a03) | Min TSS enrichment. | A03 |
+| `ATAC_MAX_NUC` | `4` | [A03](Reference.qmd#a03) | Max nucleosome signal. | A03 |
+| `ATAC_MIN_FRIP` | `0.15` | [A03](Reference.qmd#a03) | Min fraction of fragments in peaks. | A03 |
+| `ATAC_DOUBLETS_REMOVE` | `1` | [A04](Reference.qmd#a04) | `1` drop, `0` label only. | A04 |
+| `ATAC_N_LSI` | `30` | [A05](Reference.qmd#a05), [J01](Reference.qmd#j01) | Component 1 is always dropped. | A05 |
+| `ATAC_CLUSTER_RES` | `0.5` | [A05](Reference.qmd#a05) | | A05 |
+| `ATAC_CELLTYPE_MAP` | empty | [A06](Reference.qmd#a06) | Optional TSV `cluster<TAB>celltype`. | A06 |
+| `ATAC_JASPAR_TAXGROUP` | `vertebrates` | [A08](Reference.qmd#a08) | `vertebrates` for fish; try `insects` for *Daphnia*. | A08 |
+| `JOIN_RNA_OBJECT` | `${DATA}/06_annotated.rds` | [J01](Reference.qmd#j01) | Annotated RNA object to take labels from. | J01 |
+| `COUNTS_ATAC` | `${WORK}/counts_atac` | derived | cellranger-atac output, one folder per sample. | — |
+| `ATAC_DATA` | `${ANALYSIS}/atac/data` | derived | ATAC checkpoints. | — |
+| `ATAC_OUT` | `${ANALYSIS}/atac/output` | derived | ATAC figures and tables. | — |
+
+## Derived paths (do not edit) {#cfg-derived}
+
+| Variable | Value | Holds |
+|---|---|---|
+| `COUNTS` | `${WORK}/counts` | Cell Ranger output and velocyto looms, one folder per sample |
+| `ANALYSIS` | `${WORK}/analysis` | Report and provenance |
+| `DATA` | `${ANALYSIS}/data` | Checkpoints and hand-off files between steps |
+| `OUT` | `${ANALYSIS}/output` | Figures and tables, one folder per step |
+| `LOGS` | `${WORK}/logs` | Submission snapshots from `submit_all.sh` |
+
+Sourcing `config.sh` creates `COUNTS`, `DATA`, `OUT` and `LOGS` if they are missing.
