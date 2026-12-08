@@ -37,6 +37,16 @@ but the specific TF named is a guess. Report motif **families** (e.g.
 "GATA-like") unless you have orthology evidence. For *Daphnia*, try
 `ATAC_JASPAR_TAXGROUP=insects` and compare with `vertebrates`.
 
+## New in 0.9: CIS-BP motifs
+
+`ATAC_MOTIF_SOURCE=cisbp` uses motifs from CIS-BP for the species (or the
+closest one with data), converted once with
+[tools/cisbp_to_pfm.R](tools.qmd#cisbp) and named with this species' own
+TF genes through the ortholog table. For *Daphnia* this is the better
+default once the table exists; for fish, JASPAR vertebrates and CIS-BP
+*Danio* give similar results. `motif_settings_used.txt` records the
+source. Footprints and peak-gene links follow in [A09](A09_links_footprints.qmd).
+
 ## Go deeper
 
 - [Schep *et al.* 2017, *Nature Methods*](https://doi.org/10.1038/nmeth.4401) (chromVAR); [JASPAR](https://jaspar.elixir.no/).

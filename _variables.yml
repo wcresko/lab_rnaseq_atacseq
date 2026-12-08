@@ -1,4 +1,6 @@
-# Shared values for shortcodes: {{< var workshop >}}
+# Shared values for shortcodes: {{< var workshop >}}, {{< var version >}}
 # Base URL of the lab's scRNA-seq workshop site (github.com/wcresko/scRNAseq_tutorial).
 # If the workshop site moves, change it here and every guide link follows.
 workshop: "https://wcresko.github.io/scRNAseq_tutorial"
+# Pipeline version: keep equal to the VERSION file (bump both; see CHANGELOG.md).
+version: "0.9.0"

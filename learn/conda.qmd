@@ -10,10 +10,17 @@ repository) and [workshop Chapter 11]({{< var workshop >}}/Resources_Folder/Chap
 
 | Environment (name in `config.sh`) | Recipe | Used by |
 |---|---|---|
-| R: `R_ENV` | `envs/environment_r.yml` | [run_R_steps](../guides/run_R_steps.qmd) (03–10, 14), [report](../guides/render_report.qmd) |
-| Python: `PY_ENV` | `envs/environment_python.yml` | [11 velocyto](../guides/11_velocyto.qmd), [12 scVelo](../guides/12_velocity.qmd); also step 10's `.h5ad` export |
+| R: `R_ENV` | `envs/environment_r.yml` | [run_R_steps](../guides/run_R_steps.qmd) (03–10, 09b, 10b, 14), [report](../guides/render_report.qmd), the R [tools](../guides/tools.qmd) |
+| Python: `PY_ENV` | `envs/environment_python.yml` | [11 velocyto](../guides/11_velocyto.qmd), [12 scVelo](../guides/12_velocity.qmd), [15 LIANA](../guides/15_cell_communication.qmd); also step 10's `.h5ad` export |
 | eggNOG: `EGGNOG_ENV` | `envs/environment_eggnog.yml` | [13 eggNOG-mapper](../guides/13_eggnog_mapper.qmd) |
-| ATAC: `ATAC_ENV` | `envs/environment_atac.yml` | [run_ATAC_steps](../guides/run_ATAC_steps.qmd) (A03–A08), [J01 join](../guides/J01_join_rna_atac.qmd) |
+| ATAC: `ATAC_ENV` | `envs/environment_atac.yml` | [run_ATAC_steps](../guides/run_ATAC_steps.qmd) (A03–A09), [J01 join](../guides/J01_join_rna_atac.qmd), [J02 Multiome](../guides/J02_multiome_wnn.qmd) |
+| SAMap: `SAMAP_ENV` | `envs/environment_samap.yml` | [16 SAMap](../guides/16_samap.qmd) only (pins an older scanpy) |
+
+GitHub-only R packages (`sceasy`, `presto`, and the optional `hdWGCNA`,
+`lisi`, `ShinyCell`) are installed after the env is built; the commands are
+in the header of `environment_r.yml`. After building, run
+`bash envs/make_lockfiles.sh` to freeze exact versions, and see
+[Containers](containers.qmd) for the Apptainer alternative.
 
 ## Why environments
 

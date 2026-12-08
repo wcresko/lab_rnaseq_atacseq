@@ -27,6 +27,10 @@ The workshop's mental model is **project, partition, paint**:
    Harmony dimensions and find communities in it (Seurat clusters).
 5. **Paint**: draw a UMAP for viewing.
 
+![Harmony repeats four steps until the batches mix within each cluster. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec02_harmony_iterative.svg){fig-alt="Harmony repeats four steps until the batches mix within each cluster." width="100%"}
+
+![Graph clustering: build a k-nearest-neighbour graph, then find communities in it. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_use_leiden_clustering.svg){fig-alt="Graph clustering: build a k-nearest-neighbour graph, then find communities in it." width="100%"}
+
 ## Why it matters
 
 Every later step stands on these clusters. Without integration, the same
@@ -74,6 +78,30 @@ graph, not on the picture.
 | Conditions fully overlap where you expected a shift | Possible over-correction; check diagnostic 3 before trusting it. |
 | Many tiny clusters | Resolution too high, or leftover doublets/low-quality cells. |
 
+## New in 0.9: cell cycle, SCTransform, mixing metrics, resolution sweep
+
+- **Cell-cycle scores** when `CC_GENES_TSV` is set (built from Seurat's
+  human lists through orthologs with [tools/make_cc_genes.R](tools.qmd#cell-cycle)
+  [@tirosh2016cellcycle]). `umap_cell_cycle_phase.pdf` and
+  `cell_cycle_phase_by_cluster.tsv` show whether a cluster is a cell type or
+  just "the dividing cells"; `CC_REGRESS=1` regresses the S minus G2M
+  difference out before PCA.
+- **`NORM_METHOD=sct`** uses SCTransform v2 [@hafemeister2019sctransform]
+  instead of LogNormalize; better for samples of very different depth.
+- **Harmony strength** `HARMONY_THETA` (default 2). Raise it when samples
+  still separate on the UMAP; lower it when conditions should stay distinct.
+- **Mixing metrics** (`integration_metrics.tsv`): the entropy of sample
+  labels among each cell's neighbours (1 = perfectly mixed) and LISI
+  [@korsunsky2019harmony] when installed. Compare before and after
+  Harmony; a value that stays low for one sample marks a true outlier.
+- **Resolution sweep** over `RES_SWEEP`: clusters and mean silhouette per
+  resolution (`resolution_sweep.tsv`, `resolution_sweep_silhouette.pdf`) and
+  a clustree plot showing how clusters split. Pick `CLUSTER_RES` where the
+  silhouette is high and clustree branches stop reshuffling; the sweep
+  only reruns when you delete 05's checkpoint.
+- **Sample-dominated clusters**: `cluster_by_sample_counts.tsv` and a log
+  warning when one sample holds over 80 % of a cluster.
+
 ## Go deeper
 
 - Workshop: [Chapter 2, dimensionality reduction and clustering]({{< var workshop >}}/Resources_Folder/Chapter_02_DimReduction.html) (§2.3 choosing PCs, §2.5 Louvain/Leiden, §2.7 what UMAPs don't tell you) and [Chapter 5, integration]({{< var workshop >}}/Resources_Folder/Chapter_05_Integration.html) (§5.4 Harmony, §5.6–5.8 over- and under-correction); [Tutorial 02]({{< var workshop >}}/Exercise_Folder/Tutorial_02_DimReduction_Clustering.html) and [Tutorial 05]({{< var workshop >}}/Exercise_Folder/Tutorial_05_Integration.html).
@@ -81,3 +109,4 @@ graph, not on the picture.
 - Papers: [Korsunsky *et al.* 2019, *Nature Methods*](https://doi.org/10.1038/s41592-019-0619-0) (Harmony); [Luecken *et al.* 2022, *Nature Methods*](https://doi.org/10.1038/s41592-021-01336-8) (integration benchmark); [Kiselev *et al.* 2019, *Nat Rev Genet*](https://doi.org/10.1038/s41576-018-0088-9) (clustering challenges).
 - Glossary: [PCA](../learn/glossary.qmd#p), [Harmony](../learn/glossary.qmd#h), [UMAP](../learn/glossary.qmd#u), [Batch effect](../learn/glossary.qmd#b), [Resolution](../learn/glossary.qmd#r).
 - Next: [06 · Markers and annotation](06_markers_annotate.qmd).
+- Key papers: [@korsunsky2019harmony; @hao2024dictionary; @traag2019leiden; @tran2020benchmark; @luecken2022benchmarking].

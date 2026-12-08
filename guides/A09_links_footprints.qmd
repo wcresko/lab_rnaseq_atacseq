@@ -1,0 +1,53 @@
+---
+title: "A09 · Peak-gene links and TF footprints"
+subtitle: "scripts/A09_links_footprints.R · ATAC_LINKS=1"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/A09_links_footprints.R" download>`A09_links_footprints.R`</a> ·
+**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) when `ATAC_LINKS=1` (default) ·
+**Reference:** [Step A09](../Reference.qmd#a09) ·
+**Settings:** [`ATAC_LINKS`, `ATAC_FOOTPRINT_N`](../Config.qmd#cfg-atac) ·
+**Input:** `${ATAC_DATA}/A08_motifs.rds` (and `J02_multiome.rds` if present) ·
+**Checkpoint:** `${ATAC_DATA}/A09_links.rds`
+:::
+
+## What it does
+
+**Peak-gene links.** For each of the 3,000 most variable genes, Signac's
+`LinkPeaks` tests every peak within 500 kb: does the peak's accessibility
+correlate with the gene's expression across cells, beyond what GC- and
+accessibility-matched random peaks give? Significant links are candidate
+enhancer-gene pairs. With ATAC-only data, "expression" is the gene activity
+score from [A06](A06_atac_gene_activity.qmd), so links are weaker; after a
+Multiome run ([J02](J02_multiome_wnn.qmd)) the step automatically uses the
+measured RNA of the same nuclei instead.
+
+**Footprints.** For the `ATAC_FOOTPRINT_N` most enriched motifs of each
+cluster (from [A08](A08_atac_motifs.qmd)), the step aggregates Tn5 cut
+sites around every motif instance, corrects for Tn5's own sequence bias, and
+plots the profile per cell type. A dip at the motif centre with raised
+flanks means the factor was bound and protecting the DNA in that cell type.
+
+## What to check
+
+- `peak_gene_links.tsv`, `links_per_gene.tsv`: genes with many links are
+  often developmental regulators with large regulatory domains. A coverage
+  plot of the top gene is written.
+- `footprints_*.pdf`: a real footprint is a sharp, centred dip. A flat or
+  noisy profile means too few motif instances or too few cells. Compare cell
+  types on the same panel: the factor is active where the dip is deepest.
+
+## Settings
+
+| Setting | Default | When to change |
+|---|---|---|
+| `ATAC_FOOTPRINT_N` | 6 | More motifs per cluster; each adds minutes. |
+| `ATAC_LINKS` | 1 | `0` to skip the step (saves about an hour). |
+
+## Go deeper
+
+- Signac vignettes on linking peaks and footprinting; workshop
+  [Chapter 16]({{< var workshop >}}/Resources_Folder/Chapter_16.html).
+- Stuart et al. 2021, Signac [@stuart2021signac].

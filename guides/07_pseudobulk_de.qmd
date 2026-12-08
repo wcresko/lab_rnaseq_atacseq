@@ -21,6 +21,8 @@ it tests each gene for a difference between the two conditions with
 cell) as a replicate. It also always makes a sample-level pseudobulk matrix
 (all cells together), variance-stabilized, which feeds WGCNA in step 09.
 
+![Pseudobulk: sum each sample's cells within a cluster, then run a bulk DE model with samples as replicates. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_pseudobulk_concept.svg){fig-alt="Pseudobulk: sum each sample's cells within a cluster, then run a bulk DE model with samples as replicates." width="100%"}
+
 ## Why it matters: cells are not replicates
 
 The workshop calls this "the cardinal sin": testing thousands of cells as if
@@ -76,6 +78,23 @@ In `${OUT}/07_de/`:
 | Very few significant genes anywhere | Expected with few replicates; look at effect sizes and consistency, and plan more replicates. |
 | Thousands of significant genes in one cell type | Check that samples don't separate by a batch that is confounded with condition. |
 
+## New in 0.9: flexible designs, pseudobulk QC, shrinkage
+
+- **Design.** `DE_DESIGN` (default `~ condition`) accepts any formula over
+  sample-sheet columns, e.g. `~ batch + condition` or `~ sex + condition`;
+  `DE_FACTOR`, `DE_REFERENCE` and `DE_CONTRASTS` choose what is tested
+  ([Config → Design](../Config.qmd#cfg-design)). More than two levels are
+  tested as every level versus the reference, or the contrasts you list.
+  `check_design()` warns loudly below three replicates per level and
+  refuses below two; see [Designing an experiment](../learn/design.qmd).
+- **Pseudobulk QC.** Aggregates with fewer than `PB_MIN_CELLS` cells are
+  dropped (`pseudobulk_dropped_small_samples.tsv`), and sample-level PCA
+  plots (`pseudobulk_pca_all_cells.pdf`, `pseudobulk_pca_per_celltype.pdf`)
+  show whether replicates group by condition before any test is read.
+- **Shrinkage.** `LFC_SHRINK=1` adds `log2FoldChange_shrunk` (apeglm
+  [@zhu2019apeglm]); use it for ranking and plotting, the raw value for
+  the test.
+
 ## Go deeper
 
 - Workshop: [Chapter 6, DESeq2 and pseudobulk]({{< var workshop >}}/Resources_Folder/Chapter_06_DESeq2_DE.html) (§6.5 design and contrasts, §6.9 what `padj = NA` means, §6.11 the cardinal sin, §6.12 aggregation) and [Tutorial 06]({{< var workshop >}}/Exercise_Folder/Tutorial_06_DESeq2_DE.html).
@@ -83,3 +102,4 @@ In `${OUT}/07_de/`:
 - Papers: [Love, Huber & Anders 2014, *Genome Biology*](https://doi.org/10.1186/s13059-014-0550-8) (DESeq2); [Squair *et al.* 2021, *Nat Commun*](https://doi.org/10.1038/s41467-021-25960-2) (why pseudobulk); [Crowell *et al.* 2020, *Nat Commun*](https://doi.org/10.1038/s41467-020-19894-4) (muscat).
 - Glossary: [Pseudobulk](../learn/glossary.qmd#p), [Pseudoreplication](../learn/glossary.qmd#p), [Adjusted p-value](../learn/glossary.qmd#a), [Log fold change](../learn/glossary.qmd#l).
 - Next: [09 · WGCNA](09_wgcna.qmd) and [14 · GO enrichment](14_enrichment.qmd) use these results.
+- Key papers: [@love2014deseq2; @squair2021confronting; @crowell2020muscat; @zimmerman2021practical].

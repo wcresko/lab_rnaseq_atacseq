@@ -63,6 +63,15 @@ everything works in minutes, then delete **all** checkpoints and run for real.
 | `OUT_OF_MEMORY` | Memory scales with cell number. Raise `--mem` or use the `memory` partition above ~100k cells. |
 | Old results keep coming back after a fix | A checkpoint was reused. Delete it and everything after it. |
 
+## New in 0.9: optional steps, containers, version stamp
+
+Optional steps run behind config flags: [09b](09b_hdwgcna.qmd)
+(`HDWGCNA=1`) and [10b](10b_tradeseq.qmd) (`TRADESEQ=1`) join the chain
+with their own checkpoints. With `R_CONTAINER` set to an Apptainer image,
+every `Rscript` runs inside it ([Containers](../learn/containers.qmd)).
+The provenance folder now also holds `pipeline_version.txt` and
+`pipeline_git_commit.txt`, and `run_history.log` records the version.
+
 ## Go deeper
 
 - Workshop: [Chapter 10, the Talapas pipeline]({{< var workshop >}}/Resources_Folder/Chapter_10_Talapas_Pipeline.html) (§10.3 the chain of hand-offs, §10.4 why `.rds` checkpoints) and [Tutorial 10]({{< var workshop >}}/Exercise_Folder/Tutorial_10_Talapas_Pipeline.html).

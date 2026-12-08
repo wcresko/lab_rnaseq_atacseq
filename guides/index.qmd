@@ -35,12 +35,17 @@ our non-model species and our step numbers.
 | 07 | [Pseudobulk differential expression](07_pseudobulk_de.qmd) | Ch 6 |
 | 08 | [Differential abundance](08_diff_abundance.qmd) | Ch 8 |
 | 09 | [Co-expression networks (WGCNA)](09_wgcna.qmd) | Ch 14 |
+| 09b | [Single-cell co-expression (hdWGCNA)](09b_hdwgcna.qmd) · optional | Ch 14 |
 | 10 | [Trajectories and the velocity hand-off](10_trajectory_export.qmd) | Ch 15 |
+| 10b | [Genes along pseudotime (tradeSeq)](10b_tradeseq.qmd) · optional | Ch 15 |
 | 11 | [Spliced and unspliced counts (velocyto)](11_velocyto.qmd) | Ch 15 |
 | 12 | [RNA velocity (scVelo)](12_velocity.qmd) | Ch 15 |
 | 13 | [Functional annotation with eggNOG-mapper](13_eggnog_mapper.qmd) | Ch 7 |
-| 14 | [GO enrichment](14_enrichment.qmd) | Ch 7 |
+| 14 | [GO enrichment and GSEA](14_enrichment.qmd) | Ch 7 |
+| 15 | [Cell-cell communication (LIANA)](15_cell_communication.qmd) · optional | Ch 15 |
+| 16 | [Cross-species mapping (SAMap)](16_samap.qmd) · optional | — |
 | — | [The run report](render_report.qmd) | — |
+| — | [Tools you run by hand](tools.qmd) (orthologs, cell cycle, mito genes, sub-clustering, ShinyCell, GeneExt, new projects, species presets, run comparison, preflight) | — |
 
 ### scATAC-seq track
 
@@ -56,7 +61,11 @@ our non-model species and our step numbers.
 | A06 | [Gene activity, markers and annotation](A06_atac_gene_activity.qmd) | Ch 13 |
 | A07 | [Pseudobulk differential accessibility](A07_atac_pseudobulk_da.qmd) | Ch 6 pattern |
 | A08 | [Transcription factor motifs](A08_atac_motifs.qmd) | Ch 16 |
+| A09 | [Peak-gene links and footprints](A09_links_footprints.qmd) | Ch 16 |
 | J01 | [Joining RNA and ATAC](J01_join_rna_atac.qmd) | Ch 13 |
+| J02 | [10x Multiome with WNN](J02_multiome_wnn.qmd) | Ch 13 |
+
+Alternatives to this track (ArchR, SnapATAC2, AMULET, cisTopic): [scATAC alternatives](../learn/atac_alternatives.qmd).
 
 New to the cluster or the methods? Start with [Getting started on
 Talapas](../learn/talapas.qmd), [Core concepts](../learn/concepts.qmd), and

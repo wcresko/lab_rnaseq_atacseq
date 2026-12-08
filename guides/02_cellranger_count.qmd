@@ -30,6 +30,8 @@ Output for each sample lands in `${COUNTS}/<sample_id>/outs/`:
 | `analysis/clustering/` | Step 03 SoupX (Cell Ranger's own quick clusters) |
 | `possorted_genome_bam.bam` | Step 11 velocyto |
 
+![What `cellranger count` does inside, from FASTQ to the filtered matrix. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec00_hope_cellranger_pipeline.svg){fig-alt="What cellranger count does inside, from FASTQ to the filtered matrix." width="100%"}
+
 ## What to check: `web_summary.html`
 
 Open it for every sample before trusting anything downstream. Numbers to
@@ -79,9 +81,21 @@ To redo a sample (for example after rebuilding the reference), delete
 | `OUT_OF_MEMORY` | `seff <jobid>`; raise `--mem` and `--localmem` together. |
 | Array task says `No row N in samples.tsv` | `--array` is larger than the number of samples. `submit_all.sh` sets it for you. |
 
+## New in 0.9: explicit chemistry and intron flags
+
+The script now passes `--chemistry=${CR_CHEMISTRY}` (default `auto`) and
+`--include-introns=${CR_INCLUDE_INTRONS}` (default `true`) and writes the
+exact flags to `outs/cellranger_flags_used.txt`. Set `CR_CHEMISTRY` by hand
+(`SC3Pv3`, `SC3Pv4`, `SC5P-R2`) when auto-detection fails on a new kit, and
+keep introns on for nuclei (`SAMPLE_TYPE=nuclei` records the choice in the
+report). Before trusting the counts of a draft annotation, consider the
+[GeneExt gene-end extension](tools.qmd#geneext): 10x reads are 3'-biased and
+genes that end at the stop codon lose them.
+
 ## Go deeper
 
 - Workshop: [Chapter 12, Cell Ranger]({{< var workshop >}}/Resources_Folder/Chapter_12_CellRanger.html) (§12.4 what `count` does, §12.6 cell calling, §12.7 reading `web_summary.html`) and [Tutorial 12]({{< var workshop >}}/Exercise_Folder/Tutorial_12_CellRanger_RawData.html).
 - Paper: [Lun *et al.* 2019, *Genome Biology*](https://doi.org/10.1186/s13059-019-1662-y) (EmptyDrops cell calling); [Zheng *et al.* 2017, *Nat Commun*](https://doi.org/10.1038/ncomms14049) (the 10x platform).
 - Glossary: [Cell barcode](../learn/glossary.qmd#c), [UMI](../learn/glossary.qmd#u), [Empty droplet](../learn/glossary.qmd#e), [Array job](../learn/glossary.qmd#a).
 - Next: [run_R_steps.sbatch](run_R_steps.qmd) (steps 03–10) and, in parallel, [11 · velocyto](11_velocyto.qmd).
+- Key papers: [@zheng2017chromium; @lun2019emptydrops].

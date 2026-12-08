@@ -37,6 +37,14 @@ against a real run's folders.
 | `quarto: command not found` | The R env was built without Quarto, or didn't activate. Check `R_ENV`. |
 | Sections empty | The step behind it was skipped (e.g. no DE with fewer than two replicates) or failed; check the R log. |
 
+## New in 0.9
+
+The report opens with the pipeline version and the settings used (read
+from the provenance folder) and adds sections for knee plots and QC
+thresholds, integration metrics and the resolution sweep, the annotation
+log, propeller composition, hdWGCNA, tradeSeq, the velocity summary, GSEA
+and LIANA. Every section is skipped silently when its step did not run.
+
 ## Go deeper
 
 - [Writing the methods section](../learn/methods.qmd): turning the report and provenance into a methods paragraph.

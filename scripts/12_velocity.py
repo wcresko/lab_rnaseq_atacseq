@@ -2,10 +2,22 @@
 # In:  ${DATA}/10_for_velocity.h5ad  +  ${COUNTS}/<sample>/velocyto/*.loom
 # Out: ${OUT}/12_velocity/ figures + adata_velocity.h5ad
 #
+# VELOCITY_MODE (config.sh): stochastic (default, fast) or dynamical (fits the
+# full splicing kinetics per gene with recover_dynamics; slower and better for
+# a final analysis; also gives latent_time). Bergen et al. 2020.
+#
 # Cell-name convention: 03 renamed cells "<sample>_<barcode>"; loom cells
 # arrive as "<sample>:<barcode>x" and are converted to the same form here, so
 # scv.utils.merge can align them.
 
+import sys
+if any(x in ("--help", "-h") for x in sys.argv[1:]):
+    # print this header (purpose, inputs, outputs, config variables) and exit
+    _hdr = [__doc__] if __doc__ else []
+    for _l in open(__file__).read().splitlines():
+        if not _l.startswith("#"): break
+        _hdr.append(_l[2:] if _l.startswith("# ") else _l[1:])
+    print("\n".join(_hdr)); print("\nConfig: config/config.sh  |  Docs: Config.qmd, Reference.qmd, guides/"); sys.exit(0)
 import os, glob
 import scanpy as sc
 import scvelo as scv
@@ -15,6 +27,9 @@ WORK   = os.environ["WORK"]
 DATA   = os.environ.get("DATA",   f"{WORK}/analysis/data")
 OUT    = os.environ.get("OUT",    f"{WORK}/analysis/output")
 COUNTS = os.environ.get("COUNTS", f"{WORK}/counts")
+MODE   = os.environ.get("VELOCITY_MODE", "stochastic").lower()
+N_JOBS = int(os.environ.get("SLURM_CPUS_PER_TASK", "4"))
+assert MODE in ("stochastic", "dynamical", "deterministic"), f"bad VELOCITY_MODE {MODE}"
 od = f"{OUT}/12_velocity"
 os.makedirs(od, exist_ok=True)
 scv.settings.figdir = od
@@ -42,8 +57,13 @@ print(f"after merge with spliced/unspliced: {adata.shape[0]} cells")
 
 scv.pp.filter_and_normalize(adata, min_shared_counts=20, n_top_genes=2000)
 scv.pp.moments(adata, n_pcs=30, n_neighbors=30)
-scv.tl.velocity(adata, mode="stochastic")
-scv.tl.velocity_graph(adata)
+if MODE == "dynamical":
+    print("==== VELOCITY_MODE=dynamical: recover_dynamics (slow) ====")
+    scv.tl.recover_dynamics(adata, n_jobs=N_JOBS)
+    scv.tl.velocity(adata, mode="dynamical")
+else:
+    scv.tl.velocity(adata, mode=MODE)
+scv.tl.velocity_graph(adata, n_jobs=N_JOBS)
 
 color = "celltype" if "celltype" in adata.obs else None
 if color:
@@ -55,6 +75,19 @@ scv.pl.velocity_embedding_grid(adata, basis="umap", color=color,
 scv.tl.velocity_confidence(adata)
 scv.pl.scatter(adata, c=["velocity_length", "velocity_confidence"],
                cmap="coolwarm", save="velocity_confidence.png", show=False)
+if MODE == "dynamical":
+    scv.tl.latent_time(adata)
+    scv.pl.scatter(adata, color="latent_time", color_map="gnuplot",
+                   save="latent_time_umap.png", show=False)
+    top = adata.var["fit_likelihood"].sort_values(ascending=False).index[:100]
+    adata.var.loc[top, ["fit_likelihood", "fit_alpha", "fit_beta", "fit_gamma"]].to_csv(
+        f"{od}/top_dynamical_genes.tsv", sep="\t")
+# per-cell-type summary of velocity confidence
+if color:
+    adata.obs.groupby(color)[["velocity_length", "velocity_confidence"]].mean().to_csv(
+        f"{od}/velocity_summary_by_celltype.tsv", sep="\t")
 
+with open(f"{od}/velocity_settings_used.txt", "w") as fh:
+    fh.write(f"VELOCITY_MODE={MODE}\nn_pcs=30\nn_neighbors=30\nn_top_genes=2000\n")
 adata.write(f"{od}/adata_velocity.h5ad")
-print(f"==== wrote {od}/adata_velocity.h5ad ====")
+print(f"==== wrote {od}/adata_velocity.h5ad ({MODE} mode) ====")

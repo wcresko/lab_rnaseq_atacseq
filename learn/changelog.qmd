@@ -1,0 +1,11 @@
+---
+title: "Changelog and versions"
+subtitle: "Current version {{< var version >}}"
+---
+
+The pipeline version lives in `VERSION` at the repo root and is copied into
+every run's `analysis/provenance/pipeline_version.txt` together with the git
+commit. Cite it in methods as "Cresko Lab scRNA-seq workflow v{{< var version >}}".
+How versions are chosen: [Contributing → Versioning](contributing.qmd#versioning).
+
+{{< include ../CHANGELOG.md >}}

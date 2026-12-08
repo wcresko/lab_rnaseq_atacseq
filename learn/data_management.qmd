@@ -1,0 +1,83 @@
+---
+title: "Data management"
+subtitle: "Where raw data, references, runs and results live, what to keep, and how long"
+---
+
+A single-cell project produces a few hundred gigabytes. This page is the
+lab's convention for where each kind of file lives on Talapas, what is
+disposable, and what must be archived and deposited.
+
+## The folder layout {#layout}
+
+```
+/projects/creskolab/
+  shared/
+    references/<species>/<assembly>/      FASTA, GTF, Cell Ranger refs  (keep; shared)
+    eggnog_data/                          emapper databases (50 GB; one copy)
+    containers/                           .sif images (keep)
+    orthologs/<species>_orthologs.tsv     ortholog tables (keep)
+  <user>/
+    raw/<GC3F_delivery_id>/               FASTQs + md5 as delivered  (keep until in SRA)
+    <project>_<run>/                      one run = one WORK directory
+      workflow/                           this repo at the version used (git clone)
+      fastq -> ../raw/<delivery>          a symlink, not a copy
+      ref/                                this run's reference build (regenerable)
+      counts/<sample>/outs/               Cell Ranger output: BAM (large), matrices, web_summary
+      analysis/data/                      checkpoints *.rds, *.h5ad   (regenerable, large)
+      analysis/output/                    tables + figures per step   (keep)
+      analysis/provenance/                config, versions, lock files (keep, small)
+      analysis/run_report.html            (keep)
+      logs/                               SLURM logs (keep for the paper's lifetime)
+```
+
+`tools/new_project.sh` creates the run folder and clones the workflow into
+it ([Tools](../guides/tools.qmd#new-project)).
+
+## What to keep, and where {#keep}
+
+| Kind | Size | Keep? | Where |
+|---|---|---|---|
+| FASTQs | 50 to 150 GB per lane | Yes, until deposited in SRA/GEO, then one copy | `raw/`, then archive |
+| Cell Ranger BAMs | 10 to 30 GB per sample | Only until velocyto (11) has run; delete after the paper | `counts/` |
+| Matrices, `metrics_summary.csv`, `web_summary.html` | MB | Yes | `counts/` and GEO |
+| Checkpoints (`*.rds`, `*.h5ad`) | 1 to 20 GB | Regenerable; keep `06_annotated.rds` and the final objects | `analysis/data/` |
+| Tables and figures | MB | Yes | `analysis/output/` |
+| Provenance + report | KB | **Always** | `analysis/provenance/` |
+| Workflow checkout | MB | Yes (the commit is in provenance) | `workflow/` |
+
+Talapas `/projects` is **not backed up** for disaster recovery in the way
+a lab server is. Anything in the "Yes" rows must also exist elsewhere: GEO
+for raw data and matrices, the lab's archive for outputs.
+
+## Space hygiene {#space}
+
+- `du -sh /projects/creskolab/$USER/*` monthly; a finished run with BAMs
+  deleted is about 10 % of its peak size.
+- Delete `counts/*/outs/possorted_genome_bam.bam` once the looms exist and
+  the paper is submitted. The looms are small; keep them.
+- `analysis/data/` can be deleted once the final objects are copied; a
+  rerun from the matrices takes a day.
+- Never put a run inside `workflow/`; `.gitignore` will not save you from
+  committing a BAM.
+
+## Naming {#naming}
+
+- Runs: `<project>_<species>_<yyyymm>` (e.g. `heat_daphnia_202701`).
+- Samples: the `sample_id` convention in [The lab sample sheet](sample_sheet.qmd).
+- Never rename a sample after step 02; the id is baked into every cell name.
+
+## Deposit and archive {#deposit}
+
+Before submission: [GEO deposit](geo.qmd) (FASTQs, matrices, metadata) and
+a tarball of `analysis/output`, `analysis/provenance`, the report and the
+annotation log in the lab archive, named by run and pipeline version. The
+provenance folder is what lets anyone, including you in three years, rerun
+the analysis: the exact config, sample sheet, software versions and the
+pipeline commit.
+
+## Sharing results with collaborators {#sharing}
+
+The run report HTML is self-contained: send it. For interactive browsing,
+export a [ShinyCell app](../guides/tools.qmd#shinycell). For a collaborator
+who wants the object, send `06_annotated.rds` with a note on the Seurat
+version (in `sessionInfo.txt`).

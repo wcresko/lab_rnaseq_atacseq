@@ -37,6 +37,19 @@ The ATAC version of normalization, PCA and clustering:
 | `ATAC_N_LSI` | 30 | 20–50 is typical. More for complex tissues. |
 | `ATAC_CLUSTER_RES` | 0.5 | ATAC clusters are usually coarser than RNA clusters. Try 0.3–1.0. |
 
+## New in 0.9: per-cluster MACS3 peaks
+
+Cell Ranger calls peaks on all cells pooled, so a peak open only in a rare
+cell type is diluted below the threshold. `ATAC_PEAKS=macs3` clusters once
+on Cell Ranger's peaks, calls peaks **per cluster** with MACS3
+(`CallPeaks`, effective genome size `ATAC_GENOME_SIZE` or 0.8 × FASTA
+length), takes the union, recounts every cell from the fragment files into
+a `macs3` assay and runs LSI, Harmony and clustering again on it. Expect
+20 to 50 % more peaks; `macs3_peaks_union.bed` and both depth-correlation
+plots (`_pass1`, `_macs3`) are written. Every later step uses the new
+assay automatically. Use it for the final analysis; the Cell Ranger peaks
+are fine for a first look.
+
 ## Go deeper
 
 - [Signac: integrating scATAC-seq data](https://stuartlab.org/signac/articles/integrate_atac)

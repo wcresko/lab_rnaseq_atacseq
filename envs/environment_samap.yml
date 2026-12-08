@@ -1,0 +1,15 @@
+# environment_samap.yml - separate env for SAMap (16), which pins older
+# scanpy / numba than the main Python env.
+#   conda env create --solver=libmamba -f environment_samap.yml
+#   conda activate scrnaseq-wf-samap-20261208
+# BLAST (tools/samap_blast.sh) is included here too.
+name: scrnaseq-wf-samap-20261208
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.9
+  - blast
+  - pip
+  - pip:
+      - samap==1.0.15

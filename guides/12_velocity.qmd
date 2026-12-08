@@ -24,6 +24,8 @@ subtitle: "scripts/12_velocity.sbatch · scripts/12_velocity.py"
 The `.sbatch` file only activates the Python environment and runs the
 `.py` file; all analysis choices live in the `.py`.
 
+![From unspliced/spliced ratios per gene to a velocity field on the embedding. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec12_rna_velocity.svg){fig-alt="From unspliced/spliced ratios per gene to a velocity field on the embedding." width="100%"}
+
 ## What to check
 
 In `${OUT}/12_velocity/`:
@@ -58,6 +60,17 @@ evidence for (markers, known biology), not as the sole evidence.
 | `after merge … 0 cells` | Cell name mismatch. Compare a few `adata.obs_names` with loom names; the convention is documented at the top of the script. |
 | Arrows chaotic or pointing everywhere | Weak intron signal (sparse GTF), or no real process in the data. |
 
+## New in 0.9: dynamical mode and summaries
+
+`VELOCITY_MODE=dynamical` fits the full transcriptional kinetics per gene
+(`recover_dynamics`) and adds **latent time**, a per-cell estimate of
+progress that does not depend on a chosen root; it takes several times
+longer and is for the final analysis. The step writes
+`velocity_summary_by_celltype.tsv` (confidence and speed per cell type) and
+`velocity_settings_used.txt`. Read the caveats in [@bergen2021velocity]
+before interpreting arrows in tissues without ongoing differentiation.
+`PY_CONTAINER` runs the step inside an Apptainer image.
+
 ## Go deeper
 
 - Workshop: [Chapter 15 §15.3, RNA velocity]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) and the workshop's velocity script in [Tutorial 15]({{< var workshop >}}/Exercise_Folder/Tutorial_15_Trajectory_CellCommunication.html).
@@ -65,3 +78,4 @@ evidence for (markers, known biology), not as the sole evidence.
 - Papers: [Bergen *et al.* 2020, *Nature Biotechnology*](https://doi.org/10.1038/s41587-020-0591-3) (scVelo); [Bergen *et al.* 2021, *Mol Syst Biol*](https://doi.org/10.15252/msb.202110282) (RNA velocity: current challenges and future perspectives).
 - Glossary: [RNA velocity](../learn/glossary.qmd#r), [scVelo](../learn/glossary.qmd#s), [AnnData](../learn/glossary.qmd#a).
 - Next: [The run report](render_report.qmd).
+- Key papers: [@bergen2020scvelo; @lamanno2018rnavelocity].

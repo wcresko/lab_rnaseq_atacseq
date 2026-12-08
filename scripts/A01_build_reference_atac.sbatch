@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --account=creskolab
+# (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=cra_mkref
 #SBATCH --output=../logs/%x_%j.out

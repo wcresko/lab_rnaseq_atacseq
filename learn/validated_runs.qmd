@@ -1,0 +1,80 @@
+---
+title: "Validated runs"
+subtitle: "The test data set, how to run it, and what a passing run looks like"
+---
+
+A workflow that has never been run end to end is a draft. This page tracks
+the **validation runs**: small public data sets pushed through every step,
+with their outputs checked against expected ranges, so that a change to a
+script can be tested in an afternoon.
+
+::: callout-important
+**Status (pipeline {{< var version >}}):** the validation scaffold exists
+(`validate/`), but no validation run has been completed on Talapas yet.
+The first accepted run becomes version 1.0.0 (see [Changelog](changelog.qmd)).
+The ATAC track, J01, J02 and the optional steps (09b, 10b, 15, 16, A09)
+have **never been executed**; treat them as reviewed drafts.
+:::
+
+## The test data
+
+| Track | Data set | Why |
+|---|---|---|
+| RNA | 10x PBMC 1k, v3 chemistry (human, about 1,000 cells) | Small, well-known cell types, every pipeline branch runs in under 2 h. |
+| ATAC | 10x 500 PBMC nuclei, ATAC v1.1 | Same tissue, so J01 can be checked too. |
+
+`validate/fetch_test_data.sh <dir>` downloads the FASTQs and the matching
+10x references. Human data is used *as if* it were a non-model species: the
+proteome goes through eggNOG (step 13) and the ortholog table is built from
+it, which exercises the same code paths our own species use.
+
+## Running the validation
+
+```bash
+bash validate/fetch_test_data.sh /projects/creskolab/$USER/scrnaseq_validate/testdata
+cp validate/config_test.sh config/config_validate.sh   # review, then:
+cat validate/config_test.sh >> config/config.sh         # overrides at the end
+cp validate/samples_test.tsv config/samples.tsv
+bash scripts/00_stage_check.sh
+cd scripts && SKIP_REF=1 ./submit_all.sh
+# when the chain finishes:
+bash validate/validate_run.sh rna
+```
+
+`validate_run.sh` checks that every checkpoint and key table exists and
+that cell and cluster counts fall inside `validate/expected/ranges.tsv`.
+The same data listed twice as two "samples" makes the merge, integration
+and design code run; the DE results are meaningless by construction and
+the design check warns, which is expected.
+
+## What passing looks like
+
+- `qc_summary.tsv`: about 1,100 to 1,200 cells per copy before the
+  `TEST_CELLS` subsample.
+- Clusters: 8 to 10 at resolution 0.5, with T, B, NK, monocyte and
+  platelet markers obvious in `markers_top20_per_cluster.tsv`.
+- `integration_metrics.tsv`: entropy near 1 (the two copies are identical).
+- The run report renders with every section filled.
+
+## Recording a run
+
+After a lab member reviews the outputs:
+
+1. Copy the real summary tables into `validate/expected/` and tighten the
+   ranges (see `validate/expected/README.md`).
+2. Add a row to the table below and an entry under "Validated runs" in
+   `CHANGELOG.md`, with the pipeline version, Cell Ranger version and the
+   env lock files (`envs/make_lockfiles.sh`).
+3. Commit and tag the version.
+
+| Date | Pipeline | Track | Cell Ranger | Who | Result |
+|---|---|---|---|---|---|
+| — | — | — | — | — | none yet |
+
+## Validating our own species
+
+The public data cannot check species-specific pieces: the mito gene
+finder, the ortholog table, marker sets. For each lab species keep one
+**reference run** (a finished analysis everyone agrees on) and compare a
+rerun to it after any change: same cell counts within 5 %, same cluster
+count, same top markers per cluster.

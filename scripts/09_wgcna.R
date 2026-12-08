@@ -46,7 +46,7 @@ msg(length(unique(net$colors)) - 1, "modules (plus unassigned M0)")
 
 # module-trait: module eigengenes vs condition (binarized)
 MEs <- orderMEs(net$MEs)
-trait <- as.numeric(coldata[rownames(datExpr), "condition"]) - 1
+trait <- as.numeric(factor(coldata[rownames(datExpr), "condition"])) - 1   # works for factor or character
 cor_mt <- cor(MEs, trait, use = "p")
 p_mt   <- corPvalueStudent(cor_mt, nrow(datExpr))
 mt <- data.frame(module = rownames(cor_mt), cor_condition = cor_mt[, 1],

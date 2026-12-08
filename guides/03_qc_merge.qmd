@@ -20,6 +20,10 @@ low-quality cells, and merges all samples into one Seurat object. Cells are
 renamed `<sample_id>_<barcode>` so that step 12 can match them to the
 velocyto counts later.
 
+![The three per-cell QC metrics and where the filter thresholds sit. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_qc_metrics.svg){fig-alt="The three per-cell QC metrics and where the filter thresholds sit." width="100%"}
+
+![Ambient RNA: free-floating transcripts end up in every droplet. SoupX estimates and subtracts them. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_ambient_rna.svg){fig-alt="Ambient RNA: free-floating transcripts end up in every droplet. SoupX estimates and subtracts them." width="100%"}
+
 ## Why it matters
 
 Some barcodes Cell Ranger calls as cells are damaged or dying cells, or
@@ -85,9 +89,34 @@ and subtracts it. If SoupX fails for one sample, the log says
 | `0 mito genes … found` | IDs in the file don't match gene names in the matrix (gene ID vs gene name). |
 | Downstream steps didn't change after you edited QC | Delete the 03 checkpoint and everything after it ([recipe](../Troubleshooting.qmd#rerun-recipes)). |
 
+## New in 0.9: knee plots, adaptive thresholds, more QC metrics
+
+- **Knee plots** (`barcode_rank_knee_by_sample.pdf`, `knee_summary.tsv`)
+  from the raw matrix show where Cell Ranger drew the cell/empty line. A
+  shallow slope with no clear knee means ambient RNA or damaged cells;
+  `CELL_CALLING=emptydrops` re-calls cells with `DropletUtils::emptyDrops`
+  [@lun2019emptydrops] when Cell Ranger's call looks wrong.
+- **Adaptive thresholds.** `QC_MODE=mad` sets per-sample thresholds at
+  median ± `QC_MADS` MADs (log counts, log genes, mito), which adapts to
+  each sample's depth instead of one fixed number; `both` requires passing
+  the fixed *and* the MAD rule. `qc_thresholds.tsv` records what was used,
+  and `qc_summary.tsv` counts cells passing each rule.
+- **Extra metrics**: `percent.ribo` (`RIBO_PATTERN`) and complexity
+  (`log10GenesPerUMI`, in `qc_complexity_by_sample.pdf`); low complexity
+  marks red blood cells and degraded cells.
+- **Mito sanity check**: when the mito pattern or list matches nothing, the
+  log warns loudly instead of silently reporting 0 %. Use
+  [tools/find_mito_genes.sh](tools.qmd#mito).
+- **SoupX fallback**: when the automatic contamination estimate fails,
+  `SOUPX_CONTAMINATION` (e.g. `0.1`) is used; `SOUPX_FORCE_MANUAL=1` always
+  uses it. Alternatives for nuclei with heavy ambient RNA: CellBender
+  [@fleming2023cellbender] (GPU, runs on the raw matrix before 03) and
+  DecontX [@yang2020decontx] (in `celda`, no clusters needed).
+
 ## Go deeper
 
 - Workshop: [Chapter 1, preprocessing]({{< var workshop >}}/Resources_Folder/Chapter_01_Preprocessing.html) (§1.3 QC metrics, §1.4 the knee plot, §1.5 ambient RNA) and [Tutorial 01]({{< var workshop >}}/Exercise_Folder/Tutorial_01_QC_Preprocessing.html).
 - Papers: [Young & Behjati 2020, *GigaScience*](https://doi.org/10.1093/gigascience/giaa151) (SoupX); [Luecken & Theis 2019, *Mol Syst Biol*](https://doi.org/10.15252/msb.20188746) (best practices, including QC).
 - Glossary: [Ambient RNA](../learn/glossary.qmd#a), [Mitochondrial fraction](../learn/glossary.qmd#m), [Quality control](../learn/glossary.qmd#q).
 - Next: [04 · Doublets](04_doublets.qmd).
+- Key papers: [@young2020soupx; @ilicic2016classification; @luecken2019bestpractices].

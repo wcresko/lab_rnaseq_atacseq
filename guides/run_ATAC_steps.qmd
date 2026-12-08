@@ -42,6 +42,12 @@ sbatch run_ATAC_steps.sbatch
 Provenance (`config_used.sh`, `samples_used.tsv`, `sessionInfo.txt`) goes to
 `${ANALYSIS}/atac/provenance/`.
 
+## New in 0.9
+
+[A09](A09_links_footprints.qmd) (peak-gene links and footprints) runs at
+the end when `ATAC_LINKS=1`; `ATAC_CONTAINER` runs the job inside an image;
+the provenance folder records the pipeline version and commit.
+
 ## Go deeper
 
 - [Troubleshooting & reruns](../Troubleshooting.qmd)

@@ -1,0 +1,58 @@
+---
+title: "10b · Genes that change along pseudotime (tradeSeq)"
+subtitle: "scripts/10b_tradeseq.R · optional, TRADESEQ=1"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/10b_tradeseq.R" download>`10b_tradeseq.R`</a> ·
+**Runs:** inside [run_R_steps](run_R_steps.qmd) after step 10 when `TRADESEQ=1` ·
+**Reference:** [Step 10b](../Reference.qmd#s10b) ·
+**Settings:** [`TRADESEQ`, `TRADESEQ_GENES`, `TRADESEQ_MAX_CELLS`](../Config.qmd#cfg-optional) ·
+**Input:** `${DATA}/06_annotated.rds`, `${DATA}/10_trajectory.rds` ·
+**Checkpoint:** `${DATA}/10b_tradeseq.rds`
+:::
+
+## What it does
+
+[Step 10](10_trajectory_export.qmd) draws slingshot lineages and gives every
+cell a pseudotime. tradeSeq asks the follow-up question: **which genes
+change along each lineage, and where?** It fits a smooth curve (a negative
+binomial GAM) of expression against pseudotime for each of the
+`TRADESEQ_GENES` most variable genes, then runs two tests: the
+*association test* (does the gene change at all along the lineage?) and the
+*start-versus-end test* (is it different at the two ends?). Smoothers for
+the top genes are plotted.
+
+## Why it matters
+
+A trajectory without genes is just a drawing. The ranked gene lists are what
+turn "cluster 3 seems to become cluster 7" into "these transcription factors
+switch on in the transition", and they feed enrichment like any other list.
+
+## What to check
+
+- `association_test.tsv`: thousands of significant genes is normal with
+  many cells; the ranking matters more than the count.
+- `top_genes_smoothers.pdf`: curves should be smooth. Spiky curves mean too
+  few knots or too few cells in parts of the lineage.
+- The lineage names come from slingshot; check they match the trajectories
+  you believe in step 10 before interpreting.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `TRADESEQ_GENES` | 2000 | Raise for a full scan (slow: the GAM fit is per gene). |
+| `TRADESEQ_MAX_CELLS` | 10000 | The step subsamples cells above this for speed. |
+
+## Common problems
+
+- **Hours of runtime:** fitGAM is the slow part. Keep the cell cap, or run
+  only on the lineage of interest by restricting `TRAJ_START_CLUSTER`.
+- **"No lineages":** step 10 found none; fix the start cluster first.
+
+## Go deeper
+
+- Workshop [Chapter 15]({{< var workshop >}}/Resources_Folder/Chapter_15.html).
+- Van den Berge et al. 2020, tradeSeq [@vandenberge2020tradeseq].

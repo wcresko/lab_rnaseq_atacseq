@@ -73,9 +73,48 @@ of the graph; ignore this output.
 | `start.clus` error | The value doesn't exist in `celltype`. Use `C<n>` or your mapped name exactly. |
 | Rerun didn't change the trajectory | Delete `${DATA}/10_*` and rerun (then rerun step 12). |
 
+## Possible next step: cell–cell communication {#cell-communication}
+
+The pipeline does not yet infer signaling between cell types, but the
+annotated object from step 06 is the right starting point if a project needs
+it. Tools such as CellChat [@jin2021cellchat] or the LIANA consensus
+[@dimitrov2022comparison] ask whether a ligand is expressed in one cell type
+and its receptor in another, using curated ligand–receptor databases
+[@armingol2024diversifying].
+
+![Ligand–receptor inference scores sender–receiver pairs, then aggregates them into a predicted signaling network. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec12_cellchat_circle.svg){fig-alt="Ligand-receptor inference and a cell-cell communication network" width="100%"}
+
+Before adding it for our species, weigh three things:
+
+- **The databases are human and mouse.** For the fish, map genes to human
+  orthologs first (step 13's eggNOG output gives preferred names). For
+  *Daphnia*, many ligand–receptor pairs have no clear ortholog, so coverage
+  will be thin.
+- **Co-expression is not interaction.** Results are hypotheses about what
+  could signal, not evidence that it does. Spatial data or experiments are
+  needed to confirm a circuit.
+- **Ambient RNA creates false pairs.** Leftover ambient transcripts make a
+  ligand look expressed everywhere. Use the SoupX-corrected counts (step 03).
+
+The workshop covers the full workflow in
+[Chapter 15 §15.5]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html)
+and [Tutorial 15]({{< var workshop >}}/Exercise_Folder/Tutorial_15_Trajectory_CellCommunication.html).
+If the lab adopts it, it would become a new optional step reading
+`06_annotated.rds`.
+
+## New in 0.9: tradeSeq and LIANA as steps
+
+The gene-level follow-up to a trajectory is now a step:
+[10b tradeSeq](10b_tradeseq.qmd) (`TRADESEQ=1`) finds the genes that change
+along each lineage. Cell-cell communication, described below as a possible
+next step, is implemented as [15 LIANA](15_cell_communication.qmd)
+(`LIANA=1`), which handles the human-ortholog mapping that any of these
+tools needs.
+
 ## Go deeper
 
 - Workshop: [Chapter 15, trajectory inference]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) (§15.2 pseudotime and Slingshot, §15.2.3 choosing and validating a root) and [Tutorial 15]({{< var workshop >}}/Exercise_Folder/Tutorial_15_Trajectory_CellCommunication.html).
 - Papers: [Street *et al.* 2018, *BMC Genomics*](https://doi.org/10.1186/s12864-018-4772-0) (Slingshot); [Saelens *et al.* 2019, *Nature Biotechnology*](https://doi.org/10.1038/s41587-019-0071-9) (comparison of 45 methods).
 - Glossary: [Pseudotime](../learn/glossary.qmd#p), [Trajectory inference](../learn/glossary.qmd#t), [Slingshot](../learn/glossary.qmd#s), [AnnData](../learn/glossary.qmd#a).
 - Next: [11 · velocyto](11_velocyto.qmd) → [12 · scVelo](12_velocity.qmd).
+- Key papers: [@street2018slingshot; @saelens2019comparison].

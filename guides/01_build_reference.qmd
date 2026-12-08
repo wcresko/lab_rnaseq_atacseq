@@ -27,6 +27,8 @@ pseudogenes and other features that would otherwise steal reads. If the GTF
 has no biotypes (common for non-model annotations), the filter is skipped.
 Then `cellranger mkref` builds the reference in `CR_REF`.
 
+![10x reads pile up at the 3′ end of transcripts, so genes whose 3′ UTRs are missing or truncated in the GTF lose their reads. This matters most for non-model genomes like ours. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec00_hope_3utr_alignment.svg){fig-alt="10x reads pile up at the 3′ end of transcripts, so genes whose 3′ UTRs are missing or truncated in the GTF lose their reads. This matters most for non-model genomes like ours." width="100%"}
+
 ## Why it matters
 
 Everything downstream counts only what the reference knows about. A GTF that
@@ -79,3 +81,4 @@ that do not exist in the FASTA, which will break `mkref`.
 - Glossary: [GTF](../learn/glossary.qmd#g), [Reference genome](../learn/glossary.qmd#r), [mkref](../learn/glossary.qmd#m).
 - Species sources: [Run Guide, species notes](../RUN_GUIDE.qmd#species-design-notes).
 - Next step: [02 · Counting reads](02_cellranger_count.qmd).
+- Key papers: [@zheng2017chromium].

@@ -1,4 +1,4 @@
-# environment_atac.yml — R environment for the scATAC-seq track (A03–A08, J01).
+# environment_atac.yml - R environment for the scATAC-seq track (A03-A09, J01, J02).
 # Separate from environment_r.yml so the RNA environment stays lean; Signac,
 # chromVAR and the motif stack are only needed here.
 #
@@ -6,6 +6,7 @@
 #   module load miniconda3/20260319
 #   conda env create --solver=libmamba -f environment_atac.yml
 #   conda activate scrnaseq-wf-atac-20261207
+#   bash make_lockfiles.sh
 #
 # Non-model note: no BSgenome or EnsDb packages are needed. The ATAC scripts
 # read the genome FASTA (Rsamtools::FaFile) and build gene annotation from the
@@ -17,22 +18,30 @@ channels:
   - bioconda
 dependencies:
   - r-base=4.5
-  - r-seurat
-  - r-signac
+  - r-seurat>=5.2,<6
+  - r-signac>=1.14,<2
   - r-tidyverse
   - r-patchwork
-  - r-harmony
+  - r-harmony>=1.2
   - r-hdf5r
+  - r-matrix
   - bioconductor-genomicranges
   - bioconductor-rtracklayer
   - bioconductor-rsamtools
+  - bioconductor-biostrings
   - bioconductor-singlecellexperiment
-  - bioconductor-scdblfinder      # A04, ATAC mode
+  - bioconductor-scdblfinder      # A04 (scDblFinder ATAC mode + AMULET)
   - bioconductor-deseq2           # A07 pseudobulk differential accessibility
+  - bioconductor-apeglm
   - bioconductor-chromvar         # A08 motif activity
   - bioconductor-motifmatchr
   - bioconductor-tfbstools
-  - bioconductor-jaspar2020       # A08 motif database
+  - bioconductor-jaspar2020       # A08 motif database (ATAC_MOTIF_SOURCE=jaspar)
+  - bioconductor-universalmotif   # tools/cisbp_to_pfm.R (ATAC_MOTIF_SOURCE=cisbp)
   - r-ggseqlogo
-  - macs3                         # optional peak re-calling (see A03 guide)
+  - macs3                         # ATAC_PEAKS=macs3 per-cluster peak calling (A05)
   - samtools
+  - r-remotes
+  - c-compiler
+  - cxx-compiler
+  - make

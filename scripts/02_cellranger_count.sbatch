@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --account=creskolab
+# (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=cr_count
 #SBATCH --output=../logs/%x_%A_%a.out
@@ -42,9 +43,28 @@ cd "${COUNTS}"
   --fastqs="${FASTQ_DIR}" \
   --sample="${fastq_sample}" \
   --expect-cells="${EXPECT_CELLS}" \
+  --chemistry="${CR_CHEMISTRY:-auto}" \
+  --include-introns="${CR_INCLUDE_INTRONS:-true}" \
   --create-bam=true \
   --localcores="${SLURM_CPUS_PER_TASK}" \
   --localmem=120
 
 echo "==== done: ${COUNTS}/${sample_id}/outs/ ===="
-# --create-bam=true is REQUIRED: velocyto (step 11) reads the BAM.
+# Flag choices (documented for the methods section; see the step 02 guide):
+#   --create-bam=true       REQUIRED: velocyto (step 11) reads the BAM.
+#   --include-introns       true (Cell Ranger >= 7 default): intronic reads count
+#                           toward genes. Essential for nuclei (SAMPLE_TYPE=nuclei),
+#                           and it raises counts for cells too. Set CR_INCLUDE_INTRONS=
+#                           false only to reproduce an old exon-only analysis.
+#   --chemistry             auto-detected; set CR_CHEMISTRY when detection fails
+#                           (e.g. SC3Pv3, SC3Pv4, SC5P-R2) or for a 5' library.
+# A record of the flags used goes next to the outputs:
+cat > "${COUNTS}/${sample_id}/outs/cellranger_flags_used.txt" <<EOF2
+cellranger=${CELLRANGER}
+sample_type=${SAMPLE_TYPE:-cells}
+chemistry=${CR_CHEMISTRY:-auto}
+include_introns=${CR_INCLUDE_INTRONS:-true}
+create_bam=true
+expect_cells=${EXPECT_CELLS}
+reference=${CR_REF}
+EOF2

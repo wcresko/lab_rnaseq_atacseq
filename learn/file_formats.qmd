@@ -1,0 +1,140 @@
+---
+title: "File formats"
+subtitle: "Every kind of file the pipeline reads or writes, and how to look inside it"
+---
+
+A run touches about a dozen file types. This page says what each one is,
+which step makes or uses it, and the one command that lets you check it.
+For the full field-by-field walk-throughs, see the workshop's
+[Appendix F, bioinformatics file formats]({{< var workshop >}}/Resources_Folder/Appendix_F_Bioinformatics_File_Formats.html)
+and [Appendix E, databases and file formats]({{< var workshop >}}/Resources_Folder/Appendix_E_Databases_FileFormats.html).
+
+## At a glance
+
+| Format | What it holds | Made by | Used by |
+|---|---|---|---|
+| FASTA (`.fa`) | Genome or protein sequences | Genome project | 01 (genome), 13 (proteome) |
+| GTF (`.gtf`) | Gene models: where exons and genes are | Genome project | 01, 11 |
+| FASTQ (`.fastq.gz`) | Raw reads with quality scores | Sequencing core (GC3F) | 00, 02 |
+| Cell Ranger reference | Indexed genome + gene models | 01 (`mkref`) | 02 |
+| BAM (`.bam`, `.bai`) | Reads aligned to the genome, tagged with barcode and UMI | 02 | 11 |
+| MTX folder or `.h5` | The cell × gene UMI count matrix | 02 | 03 |
+| `metrics_summary.csv`, `web_summary.html` | Cell Ranger's per-sample QC | 02 | You, and the run report |
+| `.rds` | Saved R objects (Seurat, DESeq2, Milo, …) | 03–10, 14 | The next R step |
+| `.loom` | Spliced / unspliced counts per cell | 11 | 12 |
+| `.h5ad` (AnnData) | Python single-cell object | 10, 12 | 12, and anyone using Scanpy |
+| `.emapper.annotations` | Orthologs and GO terms per protein | 13 | 14 |
+| `.tsv` / `.csv` | Sample sheets and result tables | You; most steps | Everything |
+| `.pdf` | Plots | 03–14 | You |
+
+## Reference inputs
+
+**FASTA** is the simplest format: a header line starting with `>`, then
+sequence lines. A genome FASTA has one record per chromosome or scaffold; a
+proteome FASTA one per protein. Count the records and check the names:
+
+```bash
+grep -c '^>' ${GENOME_FASTA}
+grep '^>' ${GENOME_FASTA} | head
+```
+
+**GTF** has one feature per line, nine tab-separated columns: sequence name,
+source, feature type (`gene`, `transcript`, `exon`), start, end, score,
+strand, frame, and attributes (`gene_id "…"; transcript_id "…";`).
+Coordinates are 1-based and inclusive. Two things break step 01 most often:
+the sequence names in column 1 don't match the FASTA headers, or there are
+no `exon` lines. Check both:
+
+```bash
+cut -f1 ${GENOME_GTF} | grep -v '^#' | sort -u | head
+cut -f3 ${GENOME_GTF} | sort | uniq -c
+```
+
+GFF3 looks similar but uses `ID=…;Parent=…` in column 9. Cell Ranger needs
+GTF; convert GFF3 with `gffread -T` first (see
+[01 · Building the reference](../guides/01_build_reference.qmd)).
+
+## Reads
+
+**FASTQ** stores each read in four lines: `@name`, the sequence, `+`, and
+one quality character per base. A 10x run gives three files per sample and
+lane, named `<sample>_S<n>_L00<lane>_<read>_001.fastq.gz`:
+
+- `R1`: 28 bp: 16 bp cell barcode + 12 bp UMI. No biology.
+- `R2`: the cDNA read, the part that is aligned to the genome.
+- `I1` (and sometimes `I2`): sample index reads.
+
+The `fastq_sample` column in `samples.tsv` is everything before `_S<n>`.
+Step 00 checks that every prefix has files. To look at reads:
+
+```bash
+zcat sample_S1_L001_R2_001.fastq.gz | head -8
+```
+
+**BAM** is the compressed, binary form of SAM: one line per aligned read,
+with its position, its alignment (CIGAR string) and tags. Cell Ranger adds
+`CB` (corrected cell barcode), `UB` (corrected UMI) and `GN` (gene). The
+pipeline keeps the BAM (`--create-bam=true`) only because velocyto needs it;
+it is the largest file in a run. To peek:
+
+```bash
+module load samtools
+samtools view ${COUNTS}/<sample>/outs/possorted_genome_bam.bam | head -3
+```
+
+## Count matrices
+
+Cell Ranger writes the same matrix two ways, each as **filtered** (cells
+only) and **raw** (every barcode, including empty droplets):
+
+- **MTX folder** (`filtered_feature_bc_matrix/`): three gzipped files.
+  `barcodes.tsv.gz` lists cell barcodes, `features.tsv.gz` lists gene IDs
+  and names, and `matrix.mtx.gz` is a sparse "row column value" list. Step
+  03 reads the filtered folder; SoupX also reads the raw one to estimate
+  ambient RNA.
+- **`.h5`**: the same thing in one HDF5 file. Handy for sharing and GEO.
+
+The matrix is sparse because 90–95% of entries are zero, so only the
+non-zero counts are stored.
+
+## Analysis objects
+
+**`.rds`** files are R objects saved with `saveRDS()`. The checkpoints in
+`${DATA}` (`03_merged_qc.rds` … `14_enrichment.rds`) are what let the R
+job resume, and what you load to explore results:
+
+```r
+obj <- readRDS("05_integrated.rds")
+obj                 # summary: cells, genes, assays, reductions
+head(obj[[]])       # per-cell metadata
+```
+
+An `.rds` written by a newer Seurat may not load in an older one. Use the
+pipeline's R environment ([Conda environments](conda.qmd)).
+
+**`.h5ad`** is AnnData, the Python standard: a counts matrix plus per-cell
+(`obs`) and per-gene (`var`) tables and embeddings. Step 10 exports
+`10_for_velocity.h5ad` so scVelo can use the R clusters and UMAP. Read it in
+Python with `scanpy.read_h5ad()`; in R, `zellkonverter::readH5AD()`.
+
+**`.loom`** is another HDF5 format. velocyto writes one per sample with
+separate `spliced`, `unspliced` and `ambiguous` layers; step 12 merges them
+into the AnnData object.
+
+## Tables and annotation
+
+Sample sheets and result tables are **TSV** (tab-separated) or **CSV**.
+Edit sample sheets in a text editor or save from a spreadsheet as
+tab-delimited text; a spreadsheet can silently turn gene names like
+`MARCH1` into dates.
+
+eggNOG-mapper's **`.emapper.annotations`** is a TSV with comment lines
+starting `##`. The columns step 14 uses are the query protein, the
+preferred name and the GO terms.
+
+## Coordinate conventions
+
+GTF, GFF3, SAM and VCF count from **1** and include both ends. BED and BAM
+(internally) count from **0** with the end excluded. A feature on bases
+1–100 is `1 100` in a GTF and `0 100` in a BED. Mixing them shifts
+everything by one base.

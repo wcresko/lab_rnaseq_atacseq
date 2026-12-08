@@ -22,6 +22,8 @@ exon or an intron, and writes both counts to a `.loom` file in
 
 It runs in parallel with the R steps, right after step 02.
 
+![RNA velocity: the ratio of unspliced to spliced reads shows whether a gene is turning on or off. velocyto produces those counts. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec12_rna_velocity.svg){fig-alt="RNA velocity: the ratio of unspliced to spliced reads shows whether a gene is turning on or off. velocyto produces those counts." width="100%"}
+
 ## Why it matters
 
 The ratio of unspliced to spliced RNA shows whether a gene is being switched
@@ -67,3 +69,4 @@ Samples that already have a loom are skipped. To redo one, delete
 - Papers: [La Manno *et al.* 2018, *Nature*](https://doi.org/10.1038/s41586-018-0414-6) (RNA velocity and velocyto).
 - Glossary: [RNA velocity](../learn/glossary.qmd#r), [velocyto](../learn/glossary.qmd#v), [Loom file](../learn/glossary.qmd#l), [BAM](../learn/glossary.qmd#b).
 - Next: [12 · scVelo](12_velocity.qmd).
+- Key papers: [@lamanno2018rnavelocity].

@@ -13,12 +13,27 @@ project:
     - "guides/*.qmd"
     - "learn/*.qmd"
     - "!report.qmd"
+    - "!To_parasitize/**"
+    - "!guides/_template.qmd"
   resources:
     - ".nojekyll"
     - "report.qmd"
     - "config/*"
+    - "config/mito_genes/*"
+    - "config/presets/*"
+    - "LICENSE"
+    - "CITATION.cff"
+    - "TODO_v1.0.md"
     - "envs/*"
     - "scripts/*"
+    - "scripts/templates/*"
+    - "tools/*"
+    - "validate/*"
+    - "validate/expected/*"
+    - "containers/*"
+    - "VERSION"
+    - "CHANGELOG.md"
+    - "CONTRIBUTING.md"
 
 website:
   title: "Cresko Lab scRNA-seq Pipeline"
@@ -75,8 +90,12 @@ website:
             text: "08 · Differential abundance"
           - href: guides/09_wgcna.qmd
             text: "09 · WGCNA"
+          - href: guides/09b_hdwgcna.qmd
+            text: "09b · hdWGCNA (optional)"
           - href: guides/10_trajectory_export.qmd
             text: "10 · Trajectories"
+          - href: guides/10b_tradeseq.qmd
+            text: "10b · tradeSeq (optional)"
           - href: guides/11_velocyto.qmd
             text: "11 · velocyto"
           - href: guides/12_velocity.qmd
@@ -84,9 +103,15 @@ website:
           - href: guides/13_eggnog_mapper.qmd
             text: "13 · eggNOG-mapper"
           - href: guides/14_enrichment.qmd
-            text: "14 · GO enrichment"
+            text: "14 · GO enrichment and GSEA"
+          - href: guides/15_cell_communication.qmd
+            text: "15 · LIANA (optional)"
+          - href: guides/16_samap.qmd
+            text: "16 · SAMap (optional)"
           - href: guides/render_report.qmd
             text: "The run report"
+          - href: guides/tools.qmd
+            text: "Tools you run by hand"
           - text: "---"
           - text: "scATAC-seq"
           - href: guides/submit_atac.qmd
@@ -109,34 +134,85 @@ website:
             text: "A07 · Differential accessibility"
           - href: guides/A08_atac_motifs.qmd
             text: "A08 · Motifs and chromVAR"
+          - href: guides/A09_links_footprints.qmd
+            text: "A09 · Peak-gene links and footprints"
           - href: guides/J01_join_rna_atac.qmd
             text: "J01 · Joining RNA and ATAC"
+          - href: guides/J02_multiome_wnn.qmd
+            text: "J02 · 10x Multiome (WNN)"
       - text: Learn
         menu:
+          - text: "Getting set up"
+          - href: learn/onboarding.qmd
+            text: "Onboarding: your first two weeks"
           - href: learn/talapas.qmd
             text: "Getting started on Talapas"
           - href: learn/conda.qmd
             text: "Conda environments"
+          - href: learn/git.qmd
+            text: "Git for the lab pipeline"
+          - href: learn/practice.qmd
+            text: "Practice on a small dataset"
+          - href: learn/containers.qmd
+            text: "Containers (Apptainer)"
+          - text: "---"
+          - text: "Planning"
+          - href: learn/design.qmd
+            text: "Designing an experiment"
+          - href: learn/which_analysis.qmd
+            text: "Which analysis answers my question?"
+          - href: learn/data_management.qmd
+            text: "Data management"
+          - text: "---"
+          - text: "Understanding"
           - href: learn/concepts.qmd
-            text: "Core concepts"
+            text: "Core concepts, biology and statistics"
+          - href: learn/worked_example.qmd
+            text: "A worked example"
+          - href: learn/atac_alternatives.qmd
+            text: "scATAC alternatives"
+          - href: learn/file_formats.qmd
+            text: "File formats"
           - href: learn/glossary.qmd
             text: "Glossary"
+          - href: learn/reading.qmd
+            text: "Reading list"
+          - text: "---"
+          - text: "Publishing"
+          - href: learn/sample_sheet.qmd
+            text: "The lab sample sheet"
           - href: learn/methods.qmd
             text: "Writing the methods"
           - href: learn/geo.qmd
             text: "Depositing data in GEO"
+          - text: "---"
           - href: learn/cheatsheets.qmd
             text: "Cheat sheets"
+          - href: learn/help.qmd
+            text: "Getting help"
+          - text: "---"
+          - text: "The project"
+          - href: learn/validated_runs.qmd
+            text: "Validated runs"
+          - href: learn/contributing.qmd
+            text: "Contributing"
+          - href: learn/changelog.qmd
+            text: "Changelog and versions"
     right:
       - icon: github
         href: https://github.com/wcresko/scrnaseq_pipeline
         aria-label: GitHub
   page-footer:
-    left: "© Cresko Laboratory · University of Oregon"
+    left: "© Cresko Laboratory · University of Oregon · pipeline v{{< var version >}}"
     right: "Built with [Quarto](https://quarto.org)"
+
+# Citations: every page can cite workshop/pipeline papers with [@key].
+bibliography: references.bib
+link-citations: true
 
 format:
   html:
+    citations-hover: true
     theme:
       light: [cerulean, custom.scss]
       dark: darkly

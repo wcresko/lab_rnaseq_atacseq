@@ -1,0 +1,85 @@
+---
+title: "A worked example, start to finish"
+subtitle: "Following one run through every step, with real numbers to compare against"
+---
+
+::: callout-important
+**Placeholder.** This page is laid out for the first [validated run](validated_runs.qmd)
+on the 10x PBMC 1k test data. Every number marked *tbd* is filled in from
+that run's outputs when it is accepted. Until then, use the shape of the
+page as a checklist of what to look at after each step.
+:::
+
+## The run
+
+- Data: 10x PBMC 1k v3, listed twice as `pbmc1k_a` and `pbmc1k_b`.
+- Pipeline {{< var version >}}, Cell Ranger *tbd*, Talapas, `TEST_MODE=1`,
+  `TEST_CELLS=800`.
+- Wall time of the whole chain: *tbd* (02 is the longest job).
+
+## 00 to 02: delivery to counts
+
+`00_stage_check.sh` passes with the md5 file from the download. The
+Cell Ranger metrics to compare against yours:
+
+| Metric | Value | What to look for in your data |
+|---|---|---|
+| Estimated number of cells | *tbd* (10x reports 1,222) | within 30 % of `EXPECT_CELLS` |
+| Mean reads per cell | *tbd* | over 20,000 |
+| Median genes per cell | *tbd* | species-dependent; under 500 means depth or annotation trouble |
+| Sequencing saturation | *tbd* | over 50 % |
+| Reads mapped confidently to transcriptome | *tbd* | under 50 % in a non-model species points at the GTF |
+
+## 03: QC
+
+Knee plot: a clear cliff at about 1,200 barcodes. `qc_summary.tsv`:
+*tbd* cells pass fixed thresholds, *tbd* pass MAD, *tbd* kept with
+`QC_MODE=both`. Median genes *tbd*, median mito *tbd* %. The violin plots
+show one mito tail; the MAD threshold lands at *tbd* %.
+
+## 04: doublets
+
+*tbd* % per sample, in line with the 0.8 % per 1,000 cells rule.
+
+## 05: integration and clustering
+
+`integration_metrics.tsv`: entropy *tbd* (expect close to 1 for identical
+copies). Resolution sweep: silhouette peaks at *tbd*; clustree shows
+stable branches up to 0.8. Final: *tbd* clusters at 0.5. Cell-cycle
+phases are spread across clusters, as expected for blood.
+
+## 06: markers and annotation
+
+Top markers per cluster identify CD4 T (`IL7R`), CD8 T (`CD8A`), NK
+(`GNLY`, `NKG7`), B (`MS4A1`), CD14 monocytes (`LYZ`), FCGR3A monocytes,
+dendritic cells and platelets (`PPBP`). The prefilled annotation log is
+completed with these labels and `CELLTYPE_MAP` points at it; 06 reruns in
+*tbd* minutes.
+
+## 07 and 08: DE and composition
+
+Both run (two "conditions" are created for the test by relabelling one
+copy) and find nothing, which is the correct answer. `check_design` warns
+about two replicates per level.
+
+## 09 to 12: networks, trajectories, velocity
+
+WGCNA with four pseudobulk samples gives *tbd* modules; module-trait
+correlations are noise. Slingshot from the monocyte start cluster draws
+one lineage. scVelo stochastic mode runs in *tbd* minutes; the stream plot
+shows little consistent direction in a resting blood sample, which is the
+expected result.
+
+## 13 and 14: annotation and enrichment
+
+eggNOG on the human proteome annotates *tbd* % of genes. Enrichment on
+cluster markers recovers immune GO terms per cell type.
+
+## The report
+
+`analysis/run_report.html` with every section filled: the figure to
+compare yours against is the clustering UMAP with eight to ten labelled
+types.
+
+When this page has numbers, the same run is the reference for
+`validate/expected/`.

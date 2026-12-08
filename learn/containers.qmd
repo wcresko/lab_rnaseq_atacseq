@@ -1,0 +1,62 @@
+---
+title: "Containers (Apptainer)"
+subtitle: "Freezing the environments as images, for reproducibility and for the paper"
+---
+
+Conda environments drift: a rebuild next year resolves to different
+versions, and `conda env export` records what you got, not what you can
+rebuild. A **container image** freezes the whole environment in one file
+that runs identically on Talapas, a laptop, or a reviewer's cluster.
+
+The pipeline supports both. By default every job activates the conda env;
+set `R_CONTAINER`, `ATAC_CONTAINER` or `PY_CONTAINER` in `config.sh` to a
+`.sif` file and the `run_*` scripts run `Rscript`/`python` inside it
+instead, binding `${WORK}` and `${WF}`.
+
+## Building the images {#build}
+
+`containers/` holds one Apptainer definition per environment, each built
+from the matching `envs/environment_*.yml`:
+
+```bash
+cd containers
+bash build_containers.sh /projects/creskolab/shared/containers
+```
+
+Building needs `--fakeroot` (ask RACS to enable it for your account) or a
+machine where you have root (a laptop with Apptainer, or Docker then
+`apptainer build x.sif docker-daemon://x:latest`). Each image is 2 to 4 GB.
+`CHECKSUMS` records the sha256 of each image; the run provenance writes the
+same checksum, so a run is tied to an exact image.
+
+## Using them {#use}
+
+```bash
+# config.sh
+export R_CONTAINER=/projects/creskolab/shared/containers/scrnaseq-r.sif
+export ATAC_CONTAINER=/projects/creskolab/shared/containers/scrnaseq-atac.sif
+export PY_CONTAINER=/projects/creskolab/shared/containers/scrnaseq-py.sif
+```
+
+Nothing else changes. Cell Ranger, velocyto's `samtools` and eggNOG-mapper
+are not containerised (Cell Ranger is a single binary; eggNOG needs the
+50 GB database folder, which is bound anyway).
+
+## Lock files versus containers {#lockfiles}
+
+`envs/make_lockfiles.sh` writes `environment_*.lock.txt` (exact builds,
+`conda create --file`) and is the lightweight alternative: commit the
+lock files with every version. Containers are what you upload with the
+paper (Zenodo takes a `.sif`) and what guarantees the methods section.
+
+## Caveats {#caveats}
+
+- The Python env uses `reticulate` from R in step 10; inside the R
+  container, `RETICULATE_PYTHON` must point at a Python with `anndata`.
+  The R image installs `sceasy`; add `anndata` to `r.def` if the hand-off
+  fails inside the container.
+- GitHub packages (sceasy, presto, hdWGCNA, lisi) are installed in `r.def`
+  at build time; rebuild the image to update them.
+- `quarto render` for the run report runs inside the R container too.
+
+Reference: Singularity/Apptainer [@kurtzer2017singularity].

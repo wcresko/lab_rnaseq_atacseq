@@ -1,0 +1,81 @@
+---
+title: "scATAC-seq: alternatives to the Signac track"
+subtitle: "ArchR, SnapATAC2, AMULET, cisTopic, and when to use them"
+---
+
+The ATAC track ([A01 to A09](../guides/index.qmd#scatac-seq-track)) uses
+**Signac** because it shares the Seurat object with the RNA track, which
+keeps one set of helpers, one join step and one annotation workflow. It is
+not the fastest or the only option. This page says what else exists and
+when it is worth leaving the track.
+
+## ArchR {#archr}
+
+[ArchR](https://www.archrproject.com) [@granja2021archr] stores fragments
+in on-disk Arrow files, so it handles hundreds of thousands of cells on a
+laptop, and it ships iterative LSI, per-cluster MACS2 peak calling, gene
+scores, trajectories, peak-gene links and co-accessibility in one package.
+
+- **Use it when** you have more than about 100,000 nuclei, or want its
+  trajectory and co-accessibility tools.
+- **Cost for us:** ArchR needs a `BSgenome` and `TxDb` for the species.
+  For a non-model genome you build them with `BSgenomeForge` and
+  `txdbmaker` from the FASTA and GTF (a few hours of work the first time).
+  Objects do not convert to Seurat; label transfer is done inside ArchR.
+
+## SnapATAC2 {#snapatac2}
+
+[SnapATAC2](https://kzhang.org/SnapATAC2/) [@zhang2024snapatac2] is a
+Python package (AnnData-based, Rust core) with spectral embedding instead
+of LSI, very fast peak calling and a clean scanpy-like API.
+
+- **Use it when** the analysis will be in Python anyway (scVelo,
+  LIANA, SAMap) or at very large scale.
+- **Cost:** a separate environment, and gene activity needs a GTF in the
+  format it expects (standard GTFs work). Export to Seurat via `.h5ad` and
+  `sceasy`, as step 10 does in reverse.
+
+## cisTopic / pycisTopic {#cistopic}
+
+Topic modelling of peaks [@cusanovich2018cistopic]: each cell is a mixture
+of "topics" (sets of co-accessible regions), which often correspond to
+regulatory programs more directly than LSI components. Slower, and mostly
+worth it as the front end of **SCENIC+** for gene-regulatory-network
+inference, which also needs the motif databases for the species.
+
+## Doublets: AMULET {#amulet}
+
+AMULET [@thibodeau2021amulet] uses a property no simulation needs: a
+diploid nucleus cannot have more than two reads at one position, so a
+nucleus with many such sites is a multiplet. It is available in the track
+(`ATAC_DOUBLET_METHOD=amulet` or `both` in [A04](../guides/A04_atac_doublets.qmd))
+and works best at high depth (over 20,000 fragments per nucleus). For
+polyploid or very shallow data stick with scDblFinder.
+
+## Peak calling: Cell Ranger versus MACS3 per cluster {#peaks}
+
+Cell Ranger calls peaks on all cells together, so peaks of rare cell types
+are diluted and missed. `ATAC_PEAKS=macs3` in [A05](../guides/A05_atac_integrate_cluster.qmd)
+re-calls peaks per cluster with MACS3 and takes the union, then rebuilds
+the count matrix. Expect 20 to 50 % more peaks and better resolution of
+small populations, at the cost of about an hour. Use it for any final
+analysis.
+
+## Multiome and other joint methods {#joint}
+
+For 10x Multiome, [J02](../guides/J02_multiome_wnn.qmd) uses WNN. The
+alternatives are MOFA+ [@argelaguet2021mofa] (factor analysis across
+modalities, good for interpreting *what* the shared variation is) and
+multiVI in scvi-tools (deep generative, GPU). ArchR and SnapATAC2 both
+also accept Multiome input.
+
+## Summary
+
+| Need | Use |
+|---|---|
+| Default, shares objects with RNA | Signac track (here) |
+| Over 100k nuclei, or trajectories on ATAC | ArchR |
+| Python stack, speed | SnapATAC2 |
+| Gene regulatory networks | pycisTopic + SCENIC+ |
+| Doublets at high depth | AMULET (`ATAC_DOUBLET_METHOD`) |
+| Rare cell types | `ATAC_PEAKS=macs3` |

@@ -1,0 +1,61 @@
+---
+title: "J02 · 10x Multiome: RNA + ATAC from the same nucleus (WNN)"
+subtitle: "scripts/J02_multiome_wnn.R · join_multiome.sbatch"
+---
+
+::: callout-note
+## At a glance
+**Scripts:** <a href="../scripts/join_multiome.sbatch" download>`join_multiome.sbatch`</a> → <a href="../scripts/J02_multiome_wnn.R" download>`J02_multiome_wnn.R`</a> ·
+**Runs:** SLURM job, by hand, after `cellranger-arc count` ·
+**Reference:** [Step J02](../Reference.qmd#j02) ·
+**Settings:** [`MULTIOME_DIR`, `MULTIOME_SAMPLES_TSV`](../Config.qmd#cfg-atac) ·
+**Checkpoint:** `${ATAC_DATA}/J02_multiome.rds`
+:::
+
+## J01 or J02?
+
+[J01](J01_join_rna_atac.qmd) is for **separate** scRNA and scATAC
+libraries: it transfers labels by matching gene activity to expression.
+J02 is for **10x Multiome**, where each nucleus has both a transcriptome and
+a chromatin profile, so no transfer is needed: the two modalities are joined
+directly with **weighted nearest neighbours** (WNN). Each cell gets a weight
+saying how much its RNA and its ATAC each contribute, and clusters and the
+UMAP come from the combined graph.
+
+## What it does
+
+1. Loads every sample's `cellranger-arc` output (RNA matrix, ATAC fragments,
+   peaks), builds a union peak set, and runs QC on both sides (genes and
+   mito for RNA; fragments, TSS enrichment and nucleosome signal for ATAC).
+2. RNA: LogNormalize, PCA, Harmony across samples. ATAC: TF-IDF, LSI
+   (component 1 dropped), Harmony.
+3. WNN graph from the two Harmony embeddings; clusters and a `wnn.umap`.
+4. Markers from RNA (the interpretable side), gene activity for completeness.
+5. Leaves the object where [A09](A09_links_footprints.qmd) finds it, so
+   peak-gene links are computed against measured expression.
+
+## What to check
+
+- `qc_summary.tsv`: cells kept per sample on both modalities.
+- `wnn_rna_weight_by_cluster.pdf`: RNA weight near 0.5 means both modalities
+  inform the cluster; near 1 means ATAC added nothing for that type (often
+  fine), near 0 means the RNA was poor there.
+- `rna_markers_top20_per_cluster.tsv`: annotate from these exactly as in
+  [step 06](06_markers_annotate.qmd); `ATAC_CELLTYPE_MAP` is honoured.
+
+## Before you run it
+
+- Run `cellranger-arc mkref` and `cellranger-arc count` for each sample (not
+  scripted here; the same FASTA + GTF, see
+  [A01](A01_build_reference_atac.qmd) for the GTF requirements). Point
+  `MULTIOME_DIR` at the folder holding one `<sample_id>/outs/` each and fill
+  `config/samples_multiome.tsv`.
+- Nuclei, so `SAMPLE_TYPE=nuclei`; mito content is low by construction.
+
+::: callout-warning
+J02 has not yet run on real data on Talapas. Do a `TEST_MODE=1` pass first.
+:::
+
+## Go deeper
+
+- Hao et al. 2021, WNN in Seurat v4 [@hao2021integrated]; Signac multiome vignette.

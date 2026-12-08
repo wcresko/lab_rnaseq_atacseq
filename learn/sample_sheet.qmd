@@ -1,0 +1,80 @@
+---
+title: "The lab sample sheet"
+subtitle: "One sheet per experiment, from the day you plan it to the day you deposit it"
+---
+
+Every experiment keeps **one canonical sample sheet**. Everything else the
+pipeline and the repositories need (`samples.tsv`, the GEO metadata, the
+BioSample and SRA uploads, the methods text) is copied out of it, never typed
+in again by hand. This is the workshop's
+[Chapter 18]({{< var workshop >}}/Resources_Folder/Chapter_18_FAIR.html)
+advice, adapted to our species.
+
+## Why bother
+
+- **Retyping sample names breaks things.** `samples.tsv`, GEO and SRA all
+  join on `sample_id`, and the match is case-sensitive and literal.
+  `Dlum_ctrl_1` and `dlum_ctrl_1` are different samples to NCBI and to the
+  pipeline.
+- **Metadata is easy to record when it happens and hard to rebuild later.**
+  By submission time, the clone ID, dissection date and protocol version are
+  in someone's notebook, or nowhere.
+- **The sheet is the data's FAIR record** [@wilkinson2016fair]: findable,
+  understandable and reusable by people outside the lab.
+
+## The sheet
+
+Start from `config/geo_metadata_template.tsv` (it has one example row).
+Copy it to `config/sample_metadata.tsv` in your run's clone and fill one row
+per sample **when you plan the experiment**, adding values as samples are
+collected, dissociated and sequenced.
+
+| Column | Filled in | Notes |
+|---|---|---|
+| `sample_id` | Planning | Letters, digits and `_` only. Species, condition and replicate, e.g. `Dlum_trt_2`. Never change it once data exist. |
+| `fastq_sample` | When GC3F delivers | The FASTQ file prefix before `_S<n>`. Often uses `-` where `sample_id` uses `_`. |
+| `organism`, `ncbi_taxon_id` | Planning | Look up the taxon at [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy). |
+| `strain_or_population` | Planning | Essential for *Daphnia* clones and fish populations. |
+| `sex`, `developmental_stage`, `tissue`, `tissue_ontology_term` | Collection | Uberon term where one fits; clear free text otherwise. |
+| `condition`, `treatment`, `time_point`, `replicate` | Planning | The experimental design. `condition` and `replicate` feed the pipeline. |
+| `collection_date`, `dissociation_protocol`, `suspension_type` | Collection | Protocol as a name + version, ideally a protocols.io DOI. `cell` or `nucleus`. |
+| `assay`, `assay_ontology_term`, `cells_targeted`, `sequencer` | Library prep / sequencing | e.g. `10x 3' v3.1`, `EFO:0009922`. |
+| `fastq_files`, `processed_files` | Before deposit | File names exactly as uploaded. |
+| `notes` | Any time | Anything odd: a clog, a low-viability sample, a re-sequenced library. |
+
+Commit the sheet to your run's clone (or keep it next to the raw data in
+`/projects/creskolab/`). It is small and it is the experiment's record.
+
+## Making `samples.tsv` from it
+
+The pipeline reads only four columns. Derive them instead of retyping:
+
+```bash
+cd ${WF}/config
+awk -F'\t' 'NR==1 { for (i=1; i<=NF; i++) c[$i]=i
+                    print "sample_id\tfastq_sample\tcondition\treplicate"; next }
+            { print $c["sample_id"] "\t" $c["fastq_sample"] "\t" $c["condition"] "\t" $c["replicate"] }' \
+    sample_metadata.tsv > samples.tsv
+cat samples.tsv
+cd ../scripts && ./00_stage_check.sh   # confirms every fastq_sample has files
+```
+
+Do the same for `samples_atac.tsv` if the experiment has scATAC libraries.
+
+## Making the repository uploads from it
+
+At deposit time the same sheet produces the GEO metadata spreadsheet and the
+BioSample and SRA batch files: select and rename columns (in R,
+`dplyr::transmute()`) rather than copying cells by hand. The steps and the
+NCBI record types are on [Depositing data in GEO](geo.qmd).
+
+## Rules of thumb
+
+- One row per **library** (one 10x lane / GEM well). A sample run on two
+  lanes is still one row; list both FASTQ sets in `fastq_files`.
+- Fix mistakes in the sheet, then regenerate everything from it.
+- Use ontology IDs from the [Ontology Lookup Service](https://www.ebi.ac.uk/ols4/)
+  where they exist.
+- Put experimental treatment in `treatment`, never in `disease` or `tissue`.
+- Save as tab-delimited text; check that no gene or sample names were
+  turned into dates.

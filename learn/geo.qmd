@@ -31,6 +31,8 @@ It extends `samples.tsv` with the fields GEO and reviewers ask for.
 Cite the `GSE` accession in the paper's data availability statement.
 Submissions can be kept private until publication, with a reviewer token.
 
+![How the NCBI records connect: one BioProject, a BioSample per sample, raw reads in SRA and processed data in GEO. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec08_ncbi_hierarchy.svg){fig-alt="NCBI BioProject, BioSample, SRA and GEO hierarchy" width="100%"}
+
 ## What to deposit from a pipeline run
 
 | What | Where it is | Notes |
@@ -72,6 +74,8 @@ human ontology terms). For our species, the fields that matter are:
 Use ontology IDs where they exist (look them up at the
 [Ontology Lookup Service](https://www.ebi.ac.uk/ols4/)); they are what make a
 dataset searchable and combinable with others.
+
+Keep all of this in the experiment's [lab sample sheet](sample_sheet.qmd) from the start, and generate the GEO and BioSample spreadsheets from it rather than typing them.
 
 ## Checklist before submitting
 

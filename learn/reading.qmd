@@ -1,0 +1,94 @@
+---
+title: "Reading list"
+subtitle: "Key papers for the methods this pipeline uses"
+---
+
+A short list, trimmed from the [workshop reading list]({{< var workshop >}}/Key_Papers.html)
+to the methods this pipeline actually runs. Papers marked **(benchmark)**
+compare methods head-to-head. Read those when you need to justify a choice
+to a reviewer or decide whether to change a default.
+
+## Start here
+
+| Paper | Why read it |
+|---|---|
+| @luecken2019bestpractices | The end-to-end best-practices tutorial. Still the best single overview. |
+| @heumos2023bestpractices | Updated best practices; companion to the free [sc-best-practices book](https://www.sc-best-practices.org/). |
+| @zheng2017chromium | The 10x Chromium paper: the chemistry behind every library we sequence. |
+| @squair2021confronting | Why cells are not replicates, and why the pipeline uses pseudobulk. |
+| @kharchenko2021triumphs | A realistic view of what computational methods can and cannot tell you. |
+
+## By pipeline step
+
+**02 · Cell Ranger and cell calling.** @zheng2017chromium; EmptyDrops
+[@lun2019emptydrops].
+
+**03 · QC and ambient RNA.** SoupX [@young2020soupx]; what makes a
+low-quality cell [@ilicic2016classification]; normalization choices
+compared [@ahlmanneltze2023comparison] **(benchmark)**.
+
+**04 · Doublets.** scDblFinder [@germain2021scdblfinder]; nine
+doublet-detection methods compared [@xi2021benchmarking] **(benchmark)**.
+
+**05 · Integration and clustering.** Harmony [@korsunsky2019harmony];
+Seurat v5 [@hao2024dictionary]; Leiden [@traag2019leiden]; batch-correction
+benchmarks [@tran2020benchmark; @luecken2022benchmarking] **(benchmark)**;
+how to read (and not over-read) a UMAP [@kobak2019art; @becht2019umap].
+
+**06 · Markers and annotation.** Annotation guidelines
+[@clarke2021tutorial]; DE methods for marker detection
+[@soneson2018bias] **(benchmark)**.
+
+**07 · Pseudobulk DE.** DESeq2 [@love2014deseq2]; pseudobulk in practice
+[@crowell2020muscat]; pseudoreplication [@zimmerman2021practical];
+@squair2021confronting **(benchmark)**.
+
+**08 · Differential abundance.** Milo [@dann2022milo]; six DA methods
+compared [@yi2024benchmarking] **(benchmark)**.
+
+**09 · WGCNA.** The framework [@zhang2005general]; the R package
+[@langfelder2008wgcna]; the single-cell adaptation
+[@morabito2023hdwgcna]; how to read co-expression results
+[@vandam2018gene].
+
+**10 · Trajectories.** Slingshot [@street2018slingshot]; 45 trajectory
+methods compared [@saelens2019comparison] **(benchmark)**.
+
+**10b · Genes along pseudotime.** tradeSeq [@vandenberge2020tradeseq].
+
+**11–12 · RNA velocity.** velocyto [@lamanno2018rnavelocity]; scVelo
+[@bergen2020scvelo]; why the dynamical model can mislead and when to trust
+velocity at all [@bergen2021velocity].
+
+**13–14 · Annotation transfer and enrichment.** eggNOG-mapper
+[@cantalapiedra2021eggnog]; clusterProfiler [@wu2021clusterprofiler];
+the Gene Ontology [@ashburner2000go]; enrichment methods compared
+[@geistlinger2021toward] **(benchmark)**; FDR
+[@benjamini1995controlling].
+
+**15 · Cell–cell communication.** LIANA+ [@dimitrov2024liana]; how much
+ligand–receptor methods disagree [@dimitrov2022comparison] **(benchmark)**.
+
+**16 · Cross-species mapping.** SAMap [@tarashansky2021samap].
+
+**Species preparation.** Cell-cycle gene sets [@tirosh2016cellcycle] (the
+human lists that `tools/make_cc_genes.R` maps through orthologs); 3′-end
+extension of a non-model GTF with GeneExt [@zolotarov2024geneext].
+
+**ATAC track (A03–A09).** Signac [@stuart2021signac]; MACS peak calling
+[@zhang2008macs]; chromVAR motif deviations [@schep2017chromvar]; AMULET
+doublets [@thibodeau2021amulet]; SnapATAC2, the main alternative toolchain
+[@zhang2024snapatac2]; composition tests with propeller
+[@phipson2022propeller].
+
+**Data sharing.** FAIR principles [@wilkinson2016fair]; GEO
+[@barrett2013geo]. See also [Depositing data in GEO](geo.qmd).
+
+## Books to keep open
+
+- [Single-cell best practices](https://www.sc-best-practices.org/): the field's online textbook.
+- [Orchestrating Single-Cell Analysis with Bioconductor (OSCA)](https://bioconductor.org/books/release/OSCA/) [@amezquita2020orchestrating]: the Bioconductor view, strong on statistics.
+
+The full workshop bibliography (about 140 entries) is in
+`references.bib` at the top of this repository. Any page on this site can
+cite from it with `[@key]`.

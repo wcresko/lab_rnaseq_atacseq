@@ -114,17 +114,16 @@ available from GEO under accession ‹GSE…› (see
 
 ## Citations to include
 
-Cell Ranger ([Zheng *et al.* 2017](https://doi.org/10.1038/ncomms14049)),
-SoupX ([Young & Behjati 2020](https://doi.org/10.1093/gigascience/giaa151)),
-scDblFinder ([Germain *et al.* 2021](https://doi.org/10.12688/f1000research.73600.2)),
-Seurat ([Hao *et al.* 2024](https://doi.org/10.1038/s41587-023-01767-y)),
-Harmony ([Korsunsky *et al.* 2019](https://doi.org/10.1038/s41592-019-0619-0)),
-DESeq2 ([Love *et al.* 2014](https://doi.org/10.1186/s13059-014-0550-8)),
-pseudobulk rationale ([Squair *et al.* 2021](https://doi.org/10.1038/s41467-021-25960-2)),
-miloR ([Dann *et al.* 2022](https://doi.org/10.1038/s41587-021-01033-z)),
-WGCNA ([Langfelder & Horvath 2008](https://doi.org/10.1186/1471-2105-9-559)),
-eggNOG-mapper ([Cantalapiedra *et al.* 2021](https://doi.org/10.1093/molbev/msab293)),
-clusterProfiler ([Wu *et al.* 2021](https://doi.org/10.1016/j.xinn.2021.100141)),
-Slingshot ([Street *et al.* 2018](https://doi.org/10.1186/s12864-018-4772-0)),
-velocyto ([La Manno *et al.* 2018](https://doi.org/10.1038/s41586-018-0414-6)),
-scVelo ([Bergen *et al.* 2020](https://doi.org/10.1038/s41587-020-0591-3)).
+Cell Ranger [@zheng2017chromium], SoupX [@young2020soupx], scDblFinder
+[@germain2021scdblfinder], Seurat [@hao2024dictionary], Harmony
+[@korsunsky2019harmony], DESeq2 [@love2014deseq2], the pseudobulk
+rationale [@squair2021confronting], miloR [@dann2022milo], WGCNA
+[@langfelder2008wgcna], eggNOG-mapper [@cantalapiedra2021eggnog],
+clusterProfiler [@wu2021clusterprofiler], Slingshot
+[@street2018slingshot], velocyto [@lamanno2018rnavelocity] and scVelo
+[@bergen2020scvelo].
+
+All of these are in `references.bib` at the top of the pipeline
+repository; import it into Zotero or your reference manager to cite them
+in a manuscript. The [Reading list](reading.qmd) has the benchmark papers
+that justify each default.

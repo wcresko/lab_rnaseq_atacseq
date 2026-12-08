@@ -1,0 +1,65 @@
+---
+title: "09b · Single-cell co-expression (hdWGCNA)"
+subtitle: "scripts/09b_hdwgcna.R · optional, HDWGCNA=1"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/09b_hdwgcna.R" download>`09b_hdwgcna.R`</a> ·
+**Runs:** inside [run_R_steps](run_R_steps.qmd) when `HDWGCNA=1` ·
+**Reference:** [Step 09b](../Reference.qmd#s09b) ·
+**Settings:** [`HDWGCNA`, `HDWGCNA_MIN_CELLS`, `HDWGCNA_GROUPS`](../Config.qmd#cfg-optional) ·
+**Input:** `${DATA}/06_annotated.rds` ·
+**Checkpoint:** `${DATA}/09b_hdwgcna.rds`
+:::
+
+## What it does
+
+Classic WGCNA ([step 09](09_wgcna.qmd)) correlates genes across *samples*,
+so with four samples it has four data points per gene. hdWGCNA instead
+builds **metacells**: small groups of similar cells from the same sample and
+cell type, pooled to tame single-cell sparsity. It then runs the WGCNA
+network on hundreds of metacells per cell type, which gives modules that are
+specific to a cell type and far more stable than the sample-level version.
+For each cell type with at least `HDWGCNA_MIN_CELLS` cells (default 500) it
+writes the module assignments, **hub genes** (the most connected gene of each
+module), module eigengenes per sample, and a dendrogram.
+
+## Why it matters
+
+Modules found within one cell type (for example "the stress response
+program in epithelial cells") are what you want for enrichment
+([step 14](14_enrichment.qmd) picks them up automatically) and for
+comparing conditions: the module eigengene averaged per sample becomes a
+pseudobulk trait you can test with the usual replicate-aware statistics.
+
+## What to check
+
+- `hub_genes_<celltype>.tsv`: hub genes should include recognisable members
+  of a program (ribosomal, cell-cycle, immune). A module made of
+  mitochondrial or ribosomal genes alone usually reflects QC, not biology.
+- `module_eigengenes_by_sample_<celltype>.tsv`: with two conditions, look
+  for modules whose eigengene separates the groups. Treat it as a hypothesis
+  with fewer than three replicates per group.
+- The dendrogram: a single giant module means the soft-power was too low;
+  the script picks it automatically but logs the chosen power.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `HDWGCNA_MIN_CELLS` | 500 | Lower to 200 for rare cell types; modules get noisier. |
+| `HDWGCNA_GROUPS` | all cell types | A comma-separated list to restrict to the cell types you care about (faster). |
+
+## Common problems
+
+- **Package not installed:** hdWGCNA is a GitHub package;
+  `remotes::install_github("smorabit/hdWGCNA")` in the R env (see
+  [Conda environments](../learn/conda.qmd)).
+- **Too few metacells:** the step skips a cell type and says so; lower
+  `HDWGCNA_MIN_CELLS` or merge related labels in the annotation log.
+
+## Go deeper
+
+- Workshop [Chapter 14]({{< var workshop >}}/Resources_Folder/Chapter_14.html) for WGCNA itself.
+- Morabito et al. 2023, hdWGCNA [@morabito2023hdwgcna].

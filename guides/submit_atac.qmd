@@ -17,7 +17,7 @@ subtitle: "scripts/submit_atac.sh"
 The scATAC equivalent of [submit_all.sh](submit_all.qmd). It submits
 [A01](A01_build_reference_atac.qmd) (the ATAC reference),
 [A02](A02_cellranger_atac_count.qmd) (one array task per sample) and
-[run_ATAC_steps](run_ATAC_steps.qmd) (A03–A08), each waiting on the one
+[run_ATAC_steps](run_ATAC_steps.qmd) (A03–A09), each waiting on the one
 before with `--dependency=afterok`. If a job fails, the jobs after it never
 start. It snapshots `config.sh` and `samples_atac.tsv` into `${WORK}/logs/`
 so you can tell later exactly what was run.
@@ -31,7 +31,7 @@ needs the RNA track to have finished too. Submit it by hand.
 2. Fill in `config/samples_atac.tsv` (same four columns as `samples.tsv`).
 3. Build the ATAC conda environment once: see [Conda on Talapas](../learn/conda.qmd).
 4. Check the FASTQs: `./00_stage_check.sh atac`.
-5. First run on a new species: set `TEST_MODE=1` in `config.sh` to check the wiring on 500 cells per sample, then delete the A03–A08 checkpoints and set it back to 0 for the real run. (`config.sh` sets `TEST_MODE`, so putting it on the command line has no effect.)
+5. First run on a new species: set `TEST_MODE=1` in `config.sh` to check the wiring on 500 cells per sample, then delete the A03–A09 checkpoints and set it back to 0 for the real run. (`config.sh` sets `TEST_MODE`, so putting it on the command line has no effect.)
 
 ## Settings you might change
 

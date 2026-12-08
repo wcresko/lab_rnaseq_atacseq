@@ -64,3 +64,4 @@ deleting, because 14 has no checkpoint yet.
 - Papers: [Cantalapiedra *et al.* 2021, *Mol Biol Evol*](https://doi.org/10.1093/molbev/msab293) (eggNOG-mapper v2); [Hernández-Plaza *et al.* 2023, *Nucleic Acids Res*](https://doi.org/10.1093/nar/gkac1022) (eggNOG 6).
 - Glossary: [eggNOG-mapper](../learn/glossary.qmd#e), [Gene Ontology](../learn/glossary.qmd#g), [Ortholog](../learn/glossary.qmd#o).
 - Next: [14 · GO enrichment](14_enrichment.qmd).
+- Key papers: [@cantalapiedra2021eggnog; @huertacepas2019eggnog5].

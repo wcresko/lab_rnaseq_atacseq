@@ -16,19 +16,44 @@ built from the old settings. Run these on Talapas after `source
 config/config.sh` (so `${DATA}` is set), then resubmit with `sbatch
 run_R_steps.sbatch` from `scripts/`.
 
+The patterns below also catch the optional checkpoints `09b_*` and `10b_*`.
+
 | You changed | Redo from | Command |
 |---|---|---|
-| `QC_*`, `MITO_*`, `SOUPX`, `TEST_MODE`, `TEST_CELLS`, or `samples.tsv` | 03 | `rm -f ${DATA}/0[3-9]_* ${DATA}/1[04]_*` |
-| `DOUBLETS_REMOVE` | 04 | `rm -f ${DATA}/0[4-9]_* ${DATA}/1[04]_*` |
-| `N_PCS`, `CLUSTER_RES` | 05 | `rm -f ${DATA}/0[5-9]_* ${DATA}/1[04]_*` |
-| `CELLTYPE_MAP`, `MARKER_SETS_TSV` | 06 | `rm -f ${DATA}/0[6-9]_* ${DATA}/1[04]_*` |
-| `TRAJ_START_CLUSTER` | 10 | `rm -f ${DATA}/10_*`, then rerun 12 |
-| `EGGNOG_ANNOTATIONS` or `protein2gene.tsv` | 14 | `rm -f ${DATA}/14_*` |
+| `QC_*`, `MITO_*`, `RIBO_PATTERN`, `CELL_CALLING`, `EMPTYDROPS_*`, `SOUPX*`, `TEST_MODE`, `TEST_CELLS`, or `samples.tsv` | 03 | `rm -f ${DATA}/0[3-9]*_* ${DATA}/1[04]*_*` |
+| `DOUBLETS_REMOVE` | 04 | `rm -f ${DATA}/0[4-9]*_* ${DATA}/1[04]*_*` |
+| `N_PCS`, `NORM_METHOD`, `N_VARIABLE`, `HARMONY_THETA`, `RES_SWEEP`, `CLUSTER_RES`, `CC_GENES_TSV`, `CC_REGRESS` | 05 | `rm -f ${DATA}/0[5-9]*_* ${DATA}/1[04]*_*` |
+| `CELLTYPE_MAP` (annotation log), `MARKER_SETS_TSV` | 06 | `rm -f ${DATA}/0[6-9]*_* ${DATA}/1[04]*_*` |
+| `DE_*`, `PB_MIN_CELLS`, `LFC_SHRINK`, `PROPELLER` | 07 | `rm -f ${DATA}/0[7-9]*_* ${DATA}/14_*` |
+| `HDWGCNA*` | 09b | `rm -f ${DATA}/09b_* ${DATA}/14_*` |
+| `TRAJ_START_CLUSTER` | 10 | `rm -f ${DATA}/10*_*`, then rerun 12 |
+| `TRADESEQ*` | 10b | `rm -f ${DATA}/10b_*` |
+| `VELOCITY_MODE` | 12 | nothing to delete; rerun `12_velocity.sbatch` |
+| `EGGNOG_ANNOTATIONS`, `protein2gene.tsv`, `GSEA` | 14 | `rm -f ${DATA}/14_*` |
+| `ORTHOLOG_TABLE`, `LIANA_RESOURCE` | 15 | nothing to delete; rerun `15_cell_communication.sbatch` |
 | `REPEATS_GTF` | 11 | `rm -rf ${COUNTS}/*/velocyto`, then rerun 11 and 12 |
-| Reference (`GENOME_*`, new genome build) | 01 | `rm -rf ${CR_REF} ${COUNTS}/*` and `rm -f ${DATA}/*`, then a full `./submit_all.sh` |
+| `CR_CHEMISTRY`, `CR_INCLUDE_INTRONS`, `EXPECT_CELLS` | 02 | `rm -rf ${COUNTS}/<sample>` for each sample and `rm -f ${DATA}/*` |
+| Reference (`GENOME_*`, new genome build, GeneExt GTF) | 01 | `rm -rf ${CR_REF} ${COUNTS}/*` and `rm -f ${DATA}/*`, then a full `./submit_all.sh` |
 
-Why the extra deletions: 07, 08 and 10 all read 06's output; 09 reads 07;
-14 reads 07 and 09's `gene_modules.tsv`. The table follows that chain.
+Why the extra deletions: 07, 08, 09b and 10 all read 06's output; 09 reads
+07; 14 reads 07, 09's `gene_modules.tsv` and 09b's modules. The table
+follows that chain.
+
+### ATAC track {#rerun-atac}
+
+Same rule, with checkpoints in `${ATAC_DATA}` and `sbatch run_ATAC_steps.sbatch`.
+
+| You changed | Redo from | Command |
+|---|---|---|
+| `ATAC_MIN_*`, `ATAC_MAX_*`, `samples_atac.tsv`, `TEST_MODE` | A03 | `rm -f ${ATAC_DATA}/A0[3-9]_*` |
+| `ATAC_DOUBLET_METHOD`, `ATAC_DOUBLETS_REMOVE` | A04 | `rm -f ${ATAC_DATA}/A0[4-9]_*` |
+| `ATAC_N_LSI`, `ATAC_CLUSTER_RES`, `ATAC_PEAKS`, `ATAC_GENOME_SIZE` | A05 | `rm -f ${ATAC_DATA}/A0[5-9]_*` |
+| `ATAC_CELLTYPE_MAP` | A06 | `rm -f ${ATAC_DATA}/A0[6-9]_*` |
+| `DE_*` (shared with the RNA track) | A07 | `rm -f ${ATAC_DATA}/A07_*` |
+| `ATAC_MOTIF_SOURCE`, `ATAC_JASPAR_TAXGROUP`, `ATAC_CISBP_DIR` | A08 | `rm -f ${ATAC_DATA}/A0[89]_*` |
+| `ATAC_FOOTPRINT_N`, or J02 finished (links against RNA) | A09 | `rm -f ${ATAC_DATA}/A09_*` |
+| `JOIN_RNA_OBJECT` or a new RNA annotation | J01 | `rm -f ${ATAC_DATA}/J01_*`, then `sbatch ${SB_OPTS} join_rna_atac.sbatch` |
+| Multiome inputs or `samples_multiome.tsv` | J02 | `rm -f ${ATAC_DATA}/J02_*`, then `sbatch ${SB_OPTS} join_multiome.sbatch` |
 
 ::: callout-tip
 Old figures and tables in `${OUT}/<step>/` are overwritten but not cleared.
@@ -63,6 +88,65 @@ outputs.
 | `${WORK}/logs/submitted_<timestamp>/` | The exact `config.sh` and `samples.tsv` that `submit_all.sh` launched. |
 | `${ANALYSIS}/provenance/run_history.log` | When each `run_R_steps` job completed. |
 | `==== SKIP ... ====` lines in the R log | Which steps were reused from checkpoints rather than run. |
+
+## Debugging a failed SLURM job {#debug-slurm}
+
+![A job's life: submit, pending, running, then completed or killed. *Diagram from the lab's scRNA-seq workshop.*](images/diagrams/appendix_F_S10_slurm_workflow.svg){fig-alt="SLURM job workflow from sbatch to completion" width="100%"}
+
+Work through these in order. Most failures are found by step 3.
+
+**1. Find the job that actually failed.** With `submit_all.sh`, one failure
+cancels everything downstream, so most cancelled jobs are innocent. List
+today's jobs and look for the first state that isn't `COMPLETED`:
+
+```bash
+sacct -u $USER -S today --format=JobID%20,JobName%18,State,ExitCode,Elapsed,MaxRSS
+```
+
+Array jobs (02, 11) show one line per task as `<jobid>_<task>`; one bad
+sample fails only its own task, but `afterok` still blocks everything that
+waits on the array.
+
+**2. Read the state.**
+
+| State | What happened | Fix |
+|---|---|---|
+| `OUT_OF_MEMORY` | Used more than `--mem`. | Raise `--mem` in the `.sbatch` header (or move the R job to `memory`; see the [Run Guide resources table](RUN_GUIDE.qmd#resources-what-each-job-requests-and-when-to-change-it)). |
+| `TIMEOUT` | Hit `--time`. | Raise `--time`, or `computelong` for very deep Cell Ranger samples. Checkpoints mean the R job resumes where it stopped. |
+| `FAILED` (non-zero `ExitCode`) | The program itself errored. | Read the `.err` log (step 3). |
+| `CANCELLED` | You, or a failed dependency, cancelled it. | Fix the upstream job, then resubmit from there. |
+| `PENDING (DependencyNeverSatisfied)` | An upstream job failed; this one will never start. | `scancel` it and resubmit after the fix ([resuming a failed chain](#resuming-a-failed-chain)). |
+| `NODE_FAIL` | Hardware problem. | Resubmit; it's not your fault. |
+
+**3. Read the end of the error log.** The real error is usually in the last
+lines, not the first:
+
+```bash
+ls -t ${WF}/logs/ | head          # newest logs first
+tail -40 ${WF}/logs/<job>_<jobid>.err
+```
+
+For the R job, the last `==== RUNNING <step> ====` line in the `.out` log says which step
+it was in. For Cell Ranger, also check
+`${COUNTS}/<sample_id>/_log`.
+
+**4. Check the resources it really used.** `seff <jobid>` reports memory and
+CPU efficiency. A job that used 95% of its memory before failing ran out,
+even if the error message doesn't say so (R sometimes reports
+"cannot allocate vector of size …" instead).
+
+**5. Don't trust partial output.** A job killed for memory or time can leave
+a file that looks complete. If a later step fails with a confusing error
+(a corrupt `.rds`, an empty `.loom`), check the upstream job's state first,
+then delete its output and rerun it ([rerun recipes](#rerun-recipes)).
+
+**6. Reproduce small.** For an error you can't read, rerun with
+`TEST_MODE=true`, or open an interactive session
+([Talapas guide](learn/talapas.qmd)), load the last good checkpoint and run
+the failing step's code line by line.
+
+Still stuck? See [Getting help](learn/help.qmd) for what to include when
+you ask.
 
 ## Gotchas in the scripts
 

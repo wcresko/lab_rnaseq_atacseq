@@ -1,0 +1,79 @@
+---
+title: "Practice on a small dataset"
+subtitle: "A route through the workshop tutorials before your first real run"
+---
+
+Before running the pipeline on your own samples, work through the lab
+workshop's tutorials on a small public dataset. They run the same methods as
+pipeline steps 03–14, one at a time and interactively, so you can see each
+plot being made and change a parameter to see what happens. Plan on about
+two to three days.
+
+## The practice dataset
+
+The tutorials use **`ifnb`** [@kang2017multiplexed]: about 24,000 human
+blood cells (PBMCs) from 8 donors, each split into a control and an
+interferon-β-stimulated sample. It is small enough for a laptop or a short
+Talapas interactive session, and it comes with published cell-type labels,
+so you can check your clustering and annotation against an answer key.
+
+Keep in mind what's different from our data. It is human, so marker genes and
+GO annotation work out of the box (our species need step 13's eggNOG
+transfer), and the stimulation effect is very strong. A real *Daphnia* or
+stickleback contrast will be subtler.
+
+## Setup
+
+Follow [Tutorial 00]({{< var workshop >}}/Exercise_Folder/Tutorial_00_Setup_RStudio_Packages.html)
+to install packages, or use the pipeline's R environment on Talapas
+([Conda environments](conda.qmd)) in an interactive session
+([Getting started on Talapas](talapas.qmd)). If the data package won't
+install, load the ready-made object described on the workshop's
+[Datasets page]({{< var workshop >}}/Datasets.html).
+
+## The route
+
+Do these in order; each tutorial saves an `.rds` that the next one loads,
+just like the pipeline's checkpoints.
+
+| Order | Tutorial | Pipeline step it teaches | Read alongside |
+|---|---|---|---|
+| 1 | [01 · QC and preprocessing]({{< var workshop >}}/Exercise_Folder/Tutorial_01_QC_Preprocessing.html) | 03 QC, 04 doublets | [03 guide](../guides/03_qc_merge.qmd), [04 guide](../guides/04_doublets.qmd) |
+| 2 | [02 · Dimensionality reduction and clustering]({{< var workshop >}}/Exercise_Folder/Tutorial_02_DimReduction_Clustering.html) | 05 PCA, clustering, UMAP | [05 guide](../guides/05_integrate_cluster.qmd) |
+| 3 | [05 · Integration]({{< var workshop >}}/Exercise_Folder/Tutorial_05_Integration.html) | 05 Harmony | [05 guide](../guides/05_integrate_cluster.qmd) |
+| 4 | [03 · Markers and annotation]({{< var workshop >}}/Exercise_Folder/Tutorial_03_Markers_Annotation.html) | 06 markers | [06 guide](../guides/06_markers_annotate.qmd) |
+| 5 | [06 · Pseudobulk DE]({{< var workshop >}}/Exercise_Folder/Tutorial_06_DESeq2_DE.html) | 07 pseudobulk DESeq2 | [07 guide](../guides/07_pseudobulk_de.qmd) |
+| 6 | [08 · Differential abundance]({{< var workshop >}}/Exercise_Folder/Tutorial_08_DifferentialAbundance.html) | 08 miloR | [08 guide](../guides/08_diff_abundance.qmd) |
+| 7 | [07 · Functional analysis]({{< var workshop >}}/Exercise_Folder/Tutorial_07_FunctionalAnalysis.html) | 14 GO enrichment | [14 guide](../guides/14_enrichment.qmd) |
+| 8 | [14 · WGCNA]({{< var workshop >}}/Exercise_Folder/Tutorial_14_WGCNA.html) | 09 WGCNA | [09 guide](../guides/09_wgcna.qmd) |
+| 9 (optional) | [15 · Trajectories and cell communication]({{< var workshop >}}/Exercise_Folder/Tutorial_15_Trajectory_CellCommunication.html) | 10–12 trajectories and velocity | [10 guide](../guides/10_trajectory_export.qmd), [12 guide](../guides/12_velocity.qmd) |
+
+Integration (Tutorial 05) comes before markers here because the pipeline
+annotates the integrated clusters. The workshop's Tutorial 04 (reference
+annotation with Azimuth) is skipped: it needs a human reference atlas, which
+our species don't have.
+
+## Then try the cluster
+
+Three tutorials teach the Talapas side, in the same order the pipeline uses
+it:
+
+1. [09 · SLURM basics]({{< var workshop >}}/Exercise_Folder/Tutorial_09_SLURM_Basics.html): submit, watch and size a job.
+2. [11 · Environments]({{< var workshop >}}/Exercise_Folder/Tutorial_11_Environments.html): build and use conda environments.
+3. [12 · Cell Ranger and raw data]({{< var workshop >}}/Exercise_Folder/Tutorial_12_CellRanger_RawData.html): FASTQs to a count matrix (pipeline steps 00–02).
+
+## What to try as you go
+
+Each of these is a decision you'll make on real data. Try it on `ifnb`
+first, where the answer is known:
+
+- Change the QC thresholds and see which cell types are lost first.
+- Run clustering at resolutions 0.3, 0.5 and 1.0, and compare against the
+  published labels.
+- Skip Harmony and see the control and stimulated cells separate.
+- Run a per-cell Wilcoxon test for one cell type, then pseudobulk, and
+  compare how many genes each calls significant
+  ([why](concepts.qmd#cells-are-not-replicates)).
+
+When this all makes sense, run the pipeline in `TEST_MODE` on your own data
+([Run Guide](../RUN_GUIDE.qmd)).

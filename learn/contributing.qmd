@@ -1,0 +1,85 @@
+---
+title: "Contributing to the pipeline"
+subtitle: "How to change a script, add a step, or fix the docs without breaking anyone's run"
+---
+
+The pipeline is used by several people on live data, so changes follow a
+small set of rules. The short form is `CONTRIBUTING.md` in the repo; this
+page explains the why and shows the templates.
+
+## Branch and pull request {#pr}
+
+Never commit to `main` directly. `git checkout -b bc/mad-qc`, commit,
+push, open a pull request; one other lab member reads it before merge.
+See [Git for the lab pipeline](git.qmd). A pull request that changes results
+says so in its description and bumps the version.
+
+## Versioning {#versioning}
+
+`VERSION` (and `version` in `_variables.yml`) follow MAJOR.MINOR.PATCH:
+
+- **PATCH**: documentation, comments, a bug fix that does not change
+  numbers for a run that already worked.
+- **MINOR**: a new step, a new option, or a changed default. Results of a
+  rerun can differ.
+- **MAJOR**: 1.0.0 is the first [validated run](validated_runs.qmd); later
+  majors for changes that break old configs.
+
+Every version gets a `CHANGELOG.md` entry and a git tag. The version is
+written into every run's provenance folder, so a methods section can say
+"lab scRNA-seq workflow v0.9.0 (commit abc1234)".
+
+## Adding a step {#new-step}
+
+1. Copy `scripts/templates/step_template.R` to `scripts/NN_name.R`. Use
+   `wf_common.R` helpers only: `ev()`, `evn()`, `outdir()`, `write_tsv()`,
+   `save_plot()`, `safe_plot()`, `msg()`, and `design_spec()` /
+   `check_design()` for anything that compares conditions.
+2. Register it in `run_R_steps.sbatch` (checkpoint map and the steps list;
+   optional steps go behind a config flag).
+3. New config variables: `config/config.sh` with a comment, and a row in
+   [Config reference](../Config.qmd).
+4. Docs: a row in `Steps.qmd`, the all-scripts table, checkpoint table and
+   a `###` section in `Reference.qmd`, a row in `guides/index.qmd`, the
+   navbar in `_quarto.yml`, and a guide from `guides/_template.qmd`.
+5. Report: a section in `report.qmd` if the step has a summary table.
+6. Bump `VERSION`, add the changelog entry.
+
+## Testing a change {#testing}
+
+| Change | Minimum test |
+|---|---|
+| Anything | `bash scripts/preflight.sh` ([what it checks](../guides/tools.qmd#preflight)) |
+| Shell or sbatch | `bash -n file`; a `TEST_MODE=1` submission |
+| R | `Rscript -e 'invisible(parse("file.R"))'`; a `TEST_MODE=1` run of that step |
+| Python | `python -m py_compile file.py`; a run |
+| Site | `quarto render` with no warnings; click the new links |
+| Anything that changes results | the [validation run](validated_runs.qmd) and `validate/validate_run.sh` |
+
+## Style {#style}
+
+- Two-space indentation, `snake_case`, no tabs in R.
+- Every path comes from `config.sh`; never write `/projects/...` in a script.
+- Log with `msg()`; a step should print what it decided (thresholds,
+  skipped cell types) so the SLURM log is a record.
+- A step that cannot run (design, missing input) **exits cleanly with a
+  message** and writes its checkpoint where downstream steps tolerate it;
+  it does not crash the chain.
+- Figures through `save_plot()` (PDF plus PNG for the report) inside
+  `safe_plot()` so a plotting error never kills an analysis.
+
+## Documentation style {#docs-style}
+
+Guides are for the first-time runner: what it does, why, what to check,
+what to change, what goes wrong, where to read more. Plain sentences, our
+step numbers, the workshop chapter linked at the end. Cite with `[@key]`
+from `references.bib`.
+
+## Review checklist for a pull request {#review}
+
+- [ ] Runs in `TEST_MODE=1` on Talapas, log attached or linked.
+- [ ] Config variable documented in config.sh and Config.qmd.
+- [ ] Guide, Reference, Steps, nav updated.
+- [ ] `quarto render` clean.
+- [ ] VERSION and CHANGELOG.
+- [ ] No data files, logs or `.DS_Store` in the diff.

@@ -1,0 +1,48 @@
+---
+title: "Onboarding: your first two weeks"
+subtitle: "A path through this site for a new lab member, in order"
+---
+
+Follow this in order. Each item is a page here or a short task; most are an
+hour or less. By the end you will have run the pipeline on test data and
+read the outputs with someone who has done it before.
+
+## Week 1: access, concepts, a first run
+
+1. **Accounts.** Talapas account under the `creskolab` PIRG, GitHub access to
+   the pipeline repo, the lab Slack. [Getting started on Talapas](talapas.qmd).
+2. **Read the overview.** [Home](../index.qmd) and [Steps & Scripts](../Steps.qmd)
+   once, without trying to remember details.
+3. **The biology and statistics you need.** [Core concepts](concepts.qmd),
+   with the [Glossary](glossary.qmd) open. Skim the
+   [Reading list](reading.qmd) and pick the two review papers.
+4. **Build the environments.** [Conda environments](conda.qmd); building
+   the R env takes an hour of waiting.
+5. **Run the practice data.** [Practice on a small dataset](practice.qmd)
+   (the workshop's human PBMC data) through the Run Guide. Expect to hit
+   the two-pass QC loop; that is the design, not a failure.
+6. **Read your outputs with a lab member.** Bring `run_report.html` and the
+   `05_cluster/` and `06_markers/` folders.
+
+## Week 2: our species, our questions
+
+7. **How we design experiments.** [Designing an experiment](design.qmd).
+8. **How we name and record samples.** [The lab sample sheet](sample_sheet.qmd)
+   and [Data management](data_management.qmd).
+9. **The species specifics.** The species notes in the
+   [Run Guide](../RUN_GUIDE.qmd#species-design-notes); mito genes,
+   ortholog tables and GeneExt in [Tools](../guides/tools.qmd).
+10. **Annotation.** Fill an annotation log for the practice run
+    ([Markers and annotation](../guides/06_markers_annotate.qmd)) and have it
+    reviewed.
+11. **Which analysis for which question.** [Which analysis](which_analysis.qmd).
+12. **Git.** [Git for the lab pipeline](git.qmd) and [Contributing](contributing.qmd);
+    make one small documentation pull request.
+
+## Then
+
+- The [cheat sheets](cheatsheets.qmd) are what you keep open while running.
+- [Getting help](help.qmd) says who to ask and what to include.
+- When something breaks: [Troubleshooting](../Troubleshooting.qmd).
+- For scATAC-seq: the ATAC guides, starting at
+  [submit_atac.sh](../guides/submit_atac.qmd), after the RNA track makes sense.

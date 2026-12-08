@@ -36,6 +36,16 @@ intermediate clusters and fake markers.
 reads in one cell, which a diploid nucleus can't have. It works better
 for deeply sequenced libraries and can be combined with the default.
 
+## New in 0.9: AMULET
+
+`ATAC_DOUBLET_METHOD=amulet` runs AMULET [@thibodeau2021amulet] on each
+sample's fragment file: a diploid nucleus cannot carry more than two
+fragments at one position, so nuclei with many such sites are multiplets.
+It needs depth (over about 20,000 fragments per nucleus) and a diploid
+genome; `both` calls a doublet when either method does. Pick `both` for
+deep libraries, `scdblfinder` otherwise. `doublet_summary.tsv` records the
+method.
+
 ## Go deeper
 
 - [scDblFinder ATAC vignette](https://bioconductor.org/packages/release/bioc/vignettes/scDblFinder/inst/doc/scATAC.html)

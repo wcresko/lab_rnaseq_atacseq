@@ -25,6 +25,10 @@ and `config/` folders are exactly what you stage on Talapas.
 | <a href="envs/environment_r.yml" download>`environment_r.yml`</a> | 11 | Conda recipe for the R environment (`scrnaseq-wf-r-*`): Seurat, DESeq2, miloR, WGCNA, slingshot, scDblFinder, SoupX, clusterProfiler, quarto, + build tooling. |
 | <a href="envs/environment_python.yml" download>`environment_python.yml`</a> | 11 | Conda recipe for the Python environment (`scrnaseq-wf-py-*`): scanpy, scVelo, anndata, velocyto. |
 | <a href="envs/environment_eggnog.yml" download>`environment_eggnog.yml`</a> | — | Conda recipe for eggNOG-mapper (step 13 only). |
+| <a href="envs/environment_samap.yml" download>`environment_samap.yml`</a> | — | Conda recipe for SAMap (step 16 only; pins an older scanpy). |
+| <a href="envs/make_lockfiles.sh" download>`make_lockfiles.sh`</a> | 11 | Freezes every built env to `*.lock.txt` (commit them; see [Containers](learn/containers.qmd)). |
+| <a href="config/annotation_log_template.tsv" download>`annotation_log_template.tsv`</a> | — | The annotation log: cluster, cell type, evidence, who, when. Step 06 prefills one; the filled file is `CELLTYPE_MAP`. |
+| <a href="VERSION" download>`VERSION`</a> · [CHANGELOG](learn/changelog.qmd) | — | Pipeline version {{< var version >}}, written into every run's provenance. |
 
 ## [Stage 0–2]{.stage-badge} Staging, reference, and counts
 
@@ -42,12 +46,12 @@ checkpointed to `analysis/data/` so reruns skip finished steps.
 
 | Step | Workshop module | Description |
 |---|:--:|---|
-| <a href="scripts/03_qc_merge.R" download>`03_qc_merge.R`</a> | 01 | Load each sample's counts; optional **SoupX** ambient-RNA correction; per-sample QC plots and thresholds (pattern- or list-based mito QC for non-model genomes); merge. [Guide](guides/03_qc_merge.qmd) · [Details](Reference.qmd#s03) |
+| <a href="scripts/03_qc_merge.R" download>`03_qc_merge.R`</a> | 01 | Knee plots and optional **emptyDrops** cell calling; optional **SoupX** ambient-RNA correction (with a manual fallback); per-sample QC with fixed and/or **MAD-adaptive** thresholds (mito, ribo, complexity; pattern- or list-based mito genes for non-model genomes); merge. [Guide](guides/03_qc_merge.qmd) · [Details](Reference.qmd#s03) |
 | <a href="scripts/04_doublets.R" download>`04_doublets.R`</a> | — | **scDblFinder** doublet calling per sample; drop or annotate-only. [Guide](guides/04_doublets.qmd) · [Details](Reference.qmd#s04) |
-| <a href="scripts/05_integrate_cluster.R" download>`05_integrate_cluster.R`</a> | 05 + 02 | Normalize, **Harmony** integration across samples, PCA/UMAP, graph clustering. [Guide](guides/05_integrate_cluster.qmd) · [Details](Reference.qmd#s05) |
-| <a href="scripts/06_markers_annotate.R" download>`06_markers_annotate.R`</a> | 03/04 | Per-cluster markers (presto-accelerated), optional ortholog **marker-set module scores**, and cluster→cell-type labels from your reviewed map. [Guide](guides/06_markers_annotate.qmd) · [Details](Reference.qmd#s06) |
-| <a href="scripts/07_pseudobulk_de.R" download>`07_pseudobulk_de.R`</a> | 06 | Pseudobulk per cell type × sample; **DESeq2** condition contrasts with replicate-aware guards. [Guide](guides/07_pseudobulk_de.qmd) · [Details](Reference.qmd#s07) |
-| <a href="scripts/08_diff_abundance.R" download>`08_diff_abundance.R`</a> | 08 | **miloR** neighborhood differential abundance (graph-refined nhoods, graph-overlap FDR). [Guide](guides/08_diff_abundance.qmd) · [Details](Reference.qmd#s08) |
+| <a href="scripts/05_integrate_cluster.R" download>`05_integrate_cluster.R`</a> | 05 + 02 | Cell-cycle scores via orthologs, LogNormalize or **SCTransform**, **Harmony** integration with a mixing metric, a **resolution sweep** (silhouette + clustree), PCA/UMAP, graph clustering. [Guide](guides/05_integrate_cluster.qmd) · [Details](Reference.qmd#s05) |
+| <a href="scripts/06_markers_annotate.R" download>`06_markers_annotate.R`</a> | 03/04 | Per-cluster markers (presto-accelerated), optional ortholog **marker-set module scores**, a prefilled **annotation log**, and cluster→cell-type labels from your reviewed log. [Guide](guides/06_markers_annotate.qmd) · [Details](Reference.qmd#s06) |
+| <a href="scripts/07_pseudobulk_de.R" download>`07_pseudobulk_de.R`</a> | 06 | Pseudobulk per cell type × sample (small aggregates dropped, sample PCA); **DESeq2** with a configurable design and contrasts, `apeglm` shrinkage, replicate-aware guards. [Guide](guides/07_pseudobulk_de.qmd) · [Details](Reference.qmd#s07) |
+| <a href="scripts/08_diff_abundance.R" download>`08_diff_abundance.R`</a> | 08 | Cell-type proportions with **propeller**, and **miloR** neighborhood differential abundance per contrast (graph-refined nhoods, graph-overlap FDR). [Guide](guides/08_diff_abundance.qmd) · [Details](Reference.qmd#s08) |
 | <a href="scripts/wf_common.R" download>`wf_common.R`</a> | — | Shared helper sourced by every R step (config, paths, plotting). [Guide](guides/run_R_steps.qmd) · [Details](Reference.qmd#wf-common) |
 
 ## [Stage 9–12]{.stage-badge} Downstream: networks, trajectories, velocity
@@ -55,26 +59,57 @@ checkpointed to `analysis/data/` so reruns skip finished steps.
 | Step | Workshop module | Description |
 |---|:--:|---|
 | <a href="scripts/09_wgcna.R" download>`09_wgcna.R`</a> | 14 | **WGCNA** co-expression modules on sample-level pseudobulk; module–condition correlations (exploratory at small n). [Guide](guides/09_wgcna.qmd) · [Details](Reference.qmd#s09) |
+| <a href="scripts/09b_hdwgcna.R" download>`09b_hdwgcna.R`</a> | 14 | Optional (`HDWGCNA=1`): **hdWGCNA** metacell modules and hub genes per cell type. [Guide](guides/09b_hdwgcna.qmd) · [Details](Reference.qmd#s09b) |
 | <a href="scripts/10_trajectory_export.R" download>`10_trajectory_export.R`</a> | 15 | **Slingshot** lineages in Harmony space (curves re-embedded into UMAP for plotting); exports the `.h5ad` hand-off for velocity. [Guide](guides/10_trajectory_export.qmd) · [Details](Reference.qmd#s10) |
+| <a href="scripts/10b_tradeseq.R" download>`10b_tradeseq.R`</a> | 15 | Optional (`TRADESEQ=1`): **tradeSeq** genes that change along each slingshot lineage. [Guide](guides/10b_tradeseq.qmd) · [Details](Reference.qmd#s10b) |
 | <a href="scripts/11_velocyto.sbatch" download>`11_velocyto.sbatch`</a> | 15 | **velocyto** spliced/unspliced counting from each sample's Cell Ranger BAM (array job; optional repeat mask). [Guide](guides/11_velocyto.qmd) · [Details](Reference.qmd#s11) |
 | <a href="scripts/12_velocity.sbatch" download>`12_velocity.sbatch`</a> | 15 | SLURM wrapper for step 12: activates the Python env and runs `12_velocity.py`. Submit after 10 and 11 finish. [Guide](guides/12_velocity.qmd) · [Details](Reference.qmd#s12) |
-| <a href="scripts/12_velocity.py" download>`12_velocity.py`</a> | 15 | **scVelo** RNA velocity: merge looms with the analyzed object, stochastic model, stream/grid plots on the UMAP. [Guide](guides/12_velocity.qmd) · [Details](Reference.qmd#s12) |
+| <a href="scripts/12_velocity.py" download>`12_velocity.py`</a> | 15 | **scVelo** RNA velocity: merge looms with the analyzed object, stochastic or dynamical model (`VELOCITY_MODE`), stream/grid plots on the UMAP, per-cell-type summary. [Guide](guides/12_velocity.qmd) · [Details](Reference.qmd#s12) |
 
 ## [Stage 13–14]{.stage-badge} Functional annotation & enrichment
 
 | Step | Workshop module | Description |
 |---|:--:|---|
 | <a href="scripts/13_eggnog_mapper.sbatch" download>`13_eggnog_mapper.sbatch`</a> | — | **eggNOG-mapper** on the species' proteome → GO/KEGG annotations. Once per species; databases live in shared PIRG space. [Guide](guides/13_eggnog_mapper.qmd) · [Details](Reference.qmd#s13) |
-| <a href="scripts/14_enrichment.R" download>`14_enrichment.R`</a> | 07 (non-model remake) | `clusterProfiler::enricher()` with the eggNOG GO TERM2GENE table, run over every per-celltype DE list and every WGCNA module. Auto-runs when `EGGNOG_ANNOTATIONS` is set. [Guide](guides/14_enrichment.qmd) · [Details](Reference.qmd#s14) |
+| <a href="scripts/14_enrichment.R" download>`14_enrichment.R`</a> | 07 (non-model remake) | `clusterProfiler::enricher()` with the eggNOG GO TERM2GENE table over every DE list and every (hd)WGCNA module, plus **fgsea** on the ranked lists. Auto-runs when `EGGNOG_ANNOTATIONS` is set. [Guide](guides/14_enrichment.qmd) · [Details](Reference.qmd#s14) |
+
+## [Stage 15–16]{.stage-badge} Optional: communication and cross-species
+
+| Step | Workshop module | Description |
+|---|:--:|---|
+| <a href="scripts/15_cell_communication.sbatch" download>`15_cell_communication.sbatch`</a> + <a href="scripts/15_cell_communication.py" download>`15_cell_communication.py`</a> | — | **LIANA+** ligand–receptor communication between cell types through human orthologs (`LIANA=1`; `submit_all.sh` chains it). [Guide](guides/15_cell_communication.qmd) · [Details](Reference.qmd#s15) |
+| <a href="scripts/16_samap.sbatch" download>`16_samap.sbatch`</a> + <a href="scripts/16_samap.py" download>`16_samap.py`</a> | — | **SAMap** cell-type mapping between two species without an ortholog table (own env; BLAST maps from `tools/samap_blast.sh`). [Guide](guides/16_samap.qmd) · [Details](Reference.qmd#s16) |
 
 ## [Run]{.stage-badge} Orchestration & report {#orchestration-report}
 
 | File | Description |
 |---|---|
 | <a href="scripts/submit_all.sh" download>`submit_all.sh`</a> | One command for the whole chain: 01 → 02 → \[R steps ∥ velocyto\] → velocity → report, via SLURM `--dependency` — plus a config/sample-sheet snapshot per submission. `SKIP_REF=1` for reruns. [Guide](guides/submit_all.qmd) · [Details](Reference.qmd#submit-all) |
-| <a href="scripts/run_R_steps.sbatch" download>`run_R_steps.sbatch`</a> | Runs steps 03–10 (+14 when enabled) with checkpoints; ends by writing the provenance folder (sessionInfo, env snapshot + lockfile). [Guide](guides/run_R_steps.qmd) · [Details](Reference.qmd#run-r-steps) |
+| <a href="scripts/run_R_steps.sbatch" download>`run_R_steps.sbatch`</a> | Runs steps 03–10 (+09b, 10b, 14 when enabled) with checkpoints, in the conda env or an Apptainer image; ends by writing the provenance folder (sessionInfo, env snapshot + lockfile, pipeline version + commit). [Guide](guides/run_R_steps.qmd) · [Details](Reference.qmd#run-r-steps) |
 | <a href="scripts/render_report.sbatch" download>`render_report.sbatch`</a> | Renders the run report on-cluster (Quarto ships inside the R env). [Guide](guides/render_report.qmd) · [Details](Reference.qmd#report) |
-| <a href="report.qmd" download>`report.qmd`</a> | The report template: Cell Ranger metrics, QC and doublet tables, UMAPs, DE/DA/WGCNA summaries, trajectory and velocity figures — one self-contained HTML per run. [Guide](guides/render_report.qmd) · [Details](Reference.qmd#report) |
+| <a href="report.qmd" download>`report.qmd`</a> | The report template: version and settings, Cell Ranger metrics, knee/QC/doublet tables, integration metrics and resolution sweep, annotation, DE/composition/DA/WGCNA summaries, trajectory, tradeSeq, velocity, enrichment and LIANA — one self-contained HTML per run. [Guide](guides/render_report.qmd) · [Details](Reference.qmd#report) |
+
+## [Tools]{.stage-badge} Helpers you run by hand {#tools}
+
+One guide covers them all: **[Tools](guides/tools.qmd)**.
+
+| File | Description |
+|---|---|
+| <a href="tools/make_ortholog_table.R" download>`make_ortholog_table.R`</a> | Species → human ortholog table from eggNOG or OrthoFinder (`ORTHOLOG_TABLE`; used by cell-cycle, LIANA, CIS-BP). |
+| <a href="tools/make_cc_genes.R" download>`make_cc_genes.R`</a> | Species cell-cycle gene list from Seurat's human sets via orthologs (`CC_GENES_TSV`). |
+| <a href="tools/find_mito_genes.sh" download>`find_mito_genes.sh`</a> | Finds the mito contig / genes in a GTF and prints the `MITO_*` config lines. |
+| <a href="tools/subcluster.R" download>`subcluster.R`</a> | Re-clusters one cell type on its own. |
+| <a href="tools/export_shinycell.R" download>`export_shinycell.R`</a> | Interactive ShinyCell app from the annotated object. |
+| <a href="tools/extend_gene_ends.sbatch" download>`extend_gene_ends.sbatch`</a> | **GeneExt** 3′-UTR extension of the GTF from a first Cell Ranger BAM. |
+| <a href="tools/cisbp_to_pfm.R" download>`cisbp_to_pfm.R`</a> | CIS-BP motifs for the species (`ATAC_MOTIF_SOURCE=cisbp`). |
+| <a href="tools/samap_blast.sh" download>`samap_blast.sh`</a> | Reciprocal BLAST maps for SAMap. |
+| <a href="tools/cross_species_integrate.R" download>`cross_species_integrate.R`</a> | Harmony merge of two runs on shared genes. |
+| <a href="tools/new_project.sh" download>`new_project.sh`</a> | Creates a new analysis folder from the workflow, with git history. |
+| <a href="tools/compare_runs.R" download>`compare_runs.R`</a> | Config differences and headline numbers of two runs, side by side. |
+| `config/presets/*.sh` | Species presets (`SPECIES_PRESET`): Daphnia, stickleback, pipefish. |
+| <a href="scripts/preflight.sh" download>`preflight.sh`</a> | Static checks of the workflow itself (syntax, config variables, rerun recipes, links). |
+| `validate/` ([Validated runs](learn/validated_runs.qmd)) | Test data download, test config and the acceptance check. |
+| `containers/` ([Containers](learn/containers.qmd)) | Apptainer definitions for the three environments. |
 
 ## [scATAC]{.stage-badge} The scATAC-seq track {#atac}
 
@@ -91,15 +126,17 @@ The optional **J01** step joins the two tracks. Start with
 | <a href="scripts/A01_build_reference_atac.sbatch" download>`A01_build_reference_atac.sbatch`</a> | 13 | `cellranger-atac mkref` from the same FASTA + GTF, with checks for contig names and transcript rows. Once per species. [Guide](guides/A01_build_reference_atac.qmd) · [Details](Reference.qmd#a01) |
 | <a href="scripts/A02_cellranger_atac_count.sbatch" download>`A02_cellranger_atac_count.sbatch`</a> | 13 | `cellranger-atac count` per sample (array); fragments, peaks, cell barcodes. [Guide](guides/A02_cellranger_atac_count.qmd) · [Details](Reference.qmd#a02) |
 | <a href="scripts/A03_atac_qc_merge.R" download>`A03_atac_qc_merge.R`</a> | 13/16 | Union peak set, per-sample counting, **TSS enrichment**, nucleosome signal, FRiP; filter and merge. [Guide](guides/A03_atac_qc_merge.qmd) · [Details](Reference.qmd#a03) |
-| <a href="scripts/A04_atac_doublets.R" download>`A04_atac_doublets.R`</a> | — | **scDblFinder** in ATAC mode, per sample. [Guide](guides/A04_atac_doublets.qmd) · [Details](Reference.qmd#a04) |
-| <a href="scripts/A05_atac_integrate_cluster.R" download>`A05_atac_integrate_cluster.R`</a> | 13/16 | TF-IDF, **LSI** (component 1 dropped), Harmony, clustering, UMAP. [Guide](guides/A05_atac_integrate_cluster.qmd) · [Details](Reference.qmd#a05) |
+| <a href="scripts/A04_atac_doublets.R" download>`A04_atac_doublets.R`</a> | — | **scDblFinder** in ATAC mode and/or **AMULET**, per sample. [Guide](guides/A04_atac_doublets.qmd) · [Details](Reference.qmd#a04) |
+| <a href="scripts/A05_atac_integrate_cluster.R" download>`A05_atac_integrate_cluster.R`</a> | 13/16 | TF-IDF, **LSI** (component 1 dropped), Harmony, clustering, UMAP; optional per-cluster **MACS3** peak re-calling (`ATAC_PEAKS=macs3`). [Guide](guides/A05_atac_integrate_cluster.qmd) · [Details](Reference.qmd#a05) |
 | <a href="scripts/A06_atac_gene_activity.R" download>`A06_atac_gene_activity.R`</a> | 13 | Gene activity scores, marker genes and marker peaks (with closest gene), cluster labels. [Guide](guides/A06_atac_gene_activity.qmd) · [Details](Reference.qmd#a06) |
-| <a href="scripts/A07_atac_pseudobulk_da.R" download>`A07_atac_pseudobulk_da.R`</a> | 06 pattern | Pseudobulk **differential accessibility** per cell type with DESeq2. [Guide](guides/A07_atac_pseudobulk_da.qmd) · [Details](Reference.qmd#a07) |
-| <a href="scripts/A08_atac_motifs.R" download>`A08_atac_motifs.R`</a> | 16 | **JASPAR** motif enrichment in marker peaks and **chromVAR** motif activity. [Guide](guides/A08_atac_motifs.qmd) · [Details](Reference.qmd#a08) |
+| <a href="scripts/A07_atac_pseudobulk_da.R" download>`A07_atac_pseudobulk_da.R`</a> | 06 pattern | Pseudobulk **differential accessibility** per cell type with DESeq2, same design and contrasts as 07. [Guide](guides/A07_atac_pseudobulk_da.qmd) · [Details](Reference.qmd#a07) |
+| <a href="scripts/A08_atac_motifs.R" download>`A08_atac_motifs.R`</a> | 16 | **JASPAR** or **CIS-BP** motif enrichment in marker peaks and **chromVAR** motif activity. [Guide](guides/A08_atac_motifs.qmd) · [Details](Reference.qmd#a08) |
+| <a href="scripts/A09_links_footprints.R" download>`A09_links_footprints.R`</a> | 16 | **Peak–gene links** (LinkPeaks) and **TF footprints** for the top motifs per cluster; uses Multiome RNA when J02 has run. [Guide](guides/A09_links_footprints.qmd) · [Details](Reference.qmd#a09) |
 | <a href="scripts/wf_atac.R" download>`wf_atac.R`</a> | — | ATAC helpers (annotation from the GTF, genome FASTA, mito contigs), sourced after `wf_common.R`. [Details](Reference.qmd#wf-atac) |
-| <a href="scripts/run_ATAC_steps.sbatch" download>`run_ATAC_steps.sbatch`</a> | — | Runs A03–A08 with checkpoints in `${ATAC_DATA}`. [Guide](guides/run_ATAC_steps.qmd) · [Details](Reference.qmd#run-atac-steps) |
-| <a href="scripts/submit_atac.sh" download>`submit_atac.sh`</a> | — | One command for A01 → A02 → A03–A08. [Guide](guides/submit_atac.qmd) · [Details](Reference.qmd#submit-atac) |
+| <a href="scripts/run_ATAC_steps.sbatch" download>`run_ATAC_steps.sbatch`</a> | — | Runs A03–A09 with checkpoints in `${ATAC_DATA}`. [Guide](guides/run_ATAC_steps.qmd) · [Details](Reference.qmd#run-atac-steps) |
+| <a href="scripts/submit_atac.sh" download>`submit_atac.sh`</a> | — | One command for A01 → A02 → A03–A09. [Guide](guides/submit_atac.qmd) · [Details](Reference.qmd#submit-atac) |
 | <a href="scripts/join_rna_atac.sbatch" download>`join_rna_atac.sbatch`</a> + <a href="scripts/J01_join_rna_atac.R" download>`J01_join_rna_atac.R`</a> | 13 | Optional: transfer RNA cell-type labels to ATAC cells via gene activity. Submit by hand after both tracks. [Guide](guides/J01_join_rna_atac.qmd) · [Details](Reference.qmd#j01) |
+| <a href="scripts/join_multiome.sbatch" download>`join_multiome.sbatch`</a> + <a href="scripts/J02_multiome_wnn.R" download>`J02_multiome_wnn.R`</a> + <a href="config/samples_multiome.tsv" download>`samples_multiome.tsv`</a> | — | 10x **Multiome**: both modalities from the same nucleus joined with **WNN**. Submit by hand after `cellranger-arc`. [Guide](guides/J02_multiome_wnn.qmd) · [Details](Reference.qmd#j02) |
 
 ------------------------------------------------------------------------
 

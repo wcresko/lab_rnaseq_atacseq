@@ -21,6 +21,11 @@ using dependencies, so each job waits for the ones it needs:
                               └─► 11 velocyto (array) ─────┴─► 12 scVelo ─► report
 ```
 
+Every `sbatch` call gets `--account=${PIRG}` and, when `SLURM_MAIL` is
+set, `--mail-type=FAIL --mail-user=…` (the `SB_OPTS` variable from
+`config.sh`), so a job that fails e-mails you instead of being discovered
+days later.
+
 Before submitting, it copies `config.sh` and `samples.tsv` into
 `${WORK}/logs/submitted_<date_time>/`, so you always know exactly which
 settings a run used, and it makes sure the `logs/` folder for job output
@@ -63,6 +68,13 @@ scVelo and the report always rerun (they are quick). See
 | `sbatch: error: Batch job submission failed: Invalid account` | The `#SBATCH --account=creskolab` lines are fixed in each script; another PIRG must edit them. |
 | Jobs fail instantly with no log | The `logs/` folder is missing; this script now creates it. If you submit by hand, `mkdir -p ${WF}/logs` first. |
 | You changed settings but results didn't change | Checkpoints were reused. Delete the right ones first: [rerun recipes](../Troubleshooting.qmd#rerun-recipes). |
+
+## New in 0.9
+
+The submission snapshot records the pipeline `VERSION` and git commit; a
+sample sheet with fewer than two samples prints a warning (DE and DA will
+be skipped); with `LIANA=1` the [15 LIANA](15_cell_communication.qmd) job is
+chained after the R steps and the report waits for it.
 
 ## Go deeper
 

@@ -1,0 +1,48 @@
+---
+title: "Getting help"
+subtitle: "Where to ask, and where to look things up"
+---
+
+## Ask in this order
+
+1. **This site.** Search (top right) for the error message or setting name.
+   Check [Troubleshooting & Reruns](../Troubleshooting.qmd), then the guide
+   for the step that failed ([all guides](../guides/index.qmd)).
+2. **The lab.** Ask in the lab's channel with the step number, the job ID,
+   the last 20 lines of the `.err` log and the output of `seff <jobid>`.
+   Someone has probably hit it before.
+3. **Talapas problems** (accounts, storage, modules, nodes): RACS, through
+   the [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/)
+   or a ticket to RACS. They cannot help with the analysis itself.
+4. **Tool problems**: the tool's own forum (below). Search first; when you
+   post, include `sessionInfo()` (R) or `pip list`/`conda list` (Python), a
+   minimal example and the full error.
+
+## Communities
+
+- [Bioconductor support site](https://support.bioconductor.org/): DESeq2, scDblFinder, miloR, slingshot, clusterProfiler. Package authors answer here.
+- [Seurat GitHub issues](https://github.com/satijalab/seurat/issues): search closed issues before opening one.
+- [scverse Discourse](https://discourse.scverse.org/): scVelo, Scanpy and AnnData questions.
+- [10x Genomics support](https://www.10xgenomics.com/support): Cell Ranger errors and chemistry questions.
+- [Biostars](https://www.biostars.org/): general bioinformatics.
+
+## Documentation for the tools we run
+
+| Tool | Docs |
+|---|---|
+| Cell Ranger | [10x Cell Ranger docs](https://www.10xgenomics.com/support/software/cell-ranger/latest) |
+| Seurat | [Seurat vignettes](https://satijalab.org/seurat/articles/) |
+| Harmony | [Harmony docs](https://portals.broadinstitute.org/harmony/) |
+| scDblFinder, DESeq2, miloR, slingshot, clusterProfiler | Each package's Bioconductor vignette (`browseVignettes("<package>")` in R) |
+| WGCNA | [WGCNA tutorials](https://horvath.genetics.ucla.edu/html/CoexpressionNetwork/Rpackages/WGCNA/Tutorials/) |
+| velocyto, scVelo | [velocyto.py](https://velocyto.org/velocyto.py/), [scVelo](https://scvelo.readthedocs.io/) |
+| eggNOG-mapper | [eggNOG-mapper wiki](https://github.com/eggnogdb/eggnog-mapper/wiki) |
+| SLURM | [SLURM docs](https://slurm.schedmd.com/documentation.html) and the [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/) |
+
+## Courses and books for learning more
+
+- [Single-cell best practices](https://www.sc-best-practices.org/) and [OSCA](https://bioconductor.org/books/release/OSCA/): the two reference books.
+- [Sanger / EBI single-cell course](https://www.singlecellcourse.org/): free and self-paced.
+- The lab's own [scRNA-seq workshop]({{< var workshop >}}): lectures, chapters and tutorials. See [Practice on a small dataset](practice.qmd) for a route through it.
+- [Single Cell Genomics Day](https://satijalab.org/scgd25/): yearly recap of new tools.
+- [nf-core/scrnaseq](https://nf-co.re/scrnaseq) and [Snakemake](https://snakemake.readthedocs.io/): if the pipeline ever moves to a workflow manager.

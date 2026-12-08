@@ -26,6 +26,8 @@ There is no automatic, reference-based annotation (like Azimuth) here,
 because no reference atlas exists for *Daphnia*, and fish atlases need
 orthology mapping first. Annotation is a judgement you make from the markers.
 
+![Manual (marker-based) and reference-based annotation. For our species, the manual path is the main one. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_annotation_workflow.svg){fig-alt="Manual (marker-based) and reference-based annotation. For our species, the manual path is the main one." width="100%"}
+
 ## Why it matters
 
 Every downstream result is reported per cell type. A label is a biological
@@ -86,6 +88,20 @@ fewer than 3 genes present in the data are dropped.
 | `MARKER_SETS_TSV given but <3 genes/set matched` | Gene IDs in your sets don't match the matrix (gene ID vs symbol, or species). |
 | Labels didn't change after editing the map | The 06 checkpoint was reused. Delete 06 onward. |
 
+## New in 0.9: the annotation log
+
+Without a map, 06 now writes `annotation_log_prefilled.tsv`: one row per
+cluster with its size and top markers, and empty `celltype`, `evidence`,
+`who`, `date` columns (template: `config/annotation_log_template.tsv`).
+Fill it, save it as `config/annotation_log_<run>.tsv`, point `CELLTYPE_MAP`
+at it, delete 06's checkpoint and rerun. The first two columns are what the
+script reads; the rest are the lab's record of *why* a cluster got its
+name, which the paper's methods and the next person will need. With a map,
+`annotation_used.tsv` records what was applied. For a cluster that looks
+like two populations, run [tools/subcluster.R](tools.qmd#subcluster) and
+add rows for the sub-clusters. With `NORM_METHOD=sct`, markers run after
+`PrepSCTFindMarkers`.
+
 ## Go deeper
 
 - Workshop: [Chapter 3, markers and annotation]({{< var workshop >}}/Resources_Folder/Chapter_03_Markers_Annotation.html) (§3.4 the five marker plots, §3.6 the decision loop, §3.8 risks) and [Tutorial 03]({{< var workshop >}}/Exercise_Folder/Tutorial_03_Markers_Annotation.html). [Chapter 4]({{< var workshop >}}/Resources_Folder/Chapter_04_Reference_Annotation.html) explains reference-based annotation, which becomes possible for the fish via orthologs.
@@ -93,3 +109,4 @@ fewer than 3 genes present in the data are dropped.
 - Papers: [Clarke *et al.* 2021, *Nature Protocols*](https://doi.org/10.1038/s41596-021-00534-0) (annotation guidelines); [Tarashansky *et al.* 2021, *eLife*](https://doi.org/10.7554/eLife.66747) (SAMap, cross-species mapping).
 - Glossary: [Marker gene](../learn/glossary.qmd#m), [Module score](../learn/glossary.qmd#m), [Ortholog](../learn/glossary.qmd#o).
 - Next: [07 · Pseudobulk DE](07_pseudobulk_de.qmd), [08 · Differential abundance](08_diff_abundance.qmd), [10 · Trajectories](10_trajectory_export.qmd).
+- Key papers: [@clarke2021tutorial; @soneson2018bias].

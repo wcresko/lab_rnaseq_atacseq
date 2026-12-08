@@ -22,6 +22,8 @@ look like, and scoring every real cell on how doublet-like it is. It runs
 together. With `DOUBLETS_REMOVE=1` (default) called doublets are removed;
 with `0` they are only labelled (`dbl_class`, `dbl_score`).
 
+![How scDblFinder-style doublet detection works: simulate artificial doublets, train a classifier, score real cells. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_doublet_detection.svg){fig-alt="How scDblFinder-style doublet detection works: simulate artificial doublets, train a classifier, score real cells." width="100%"}
+
 ## Why it matters
 
 At ~8,000 cells loaded per sample, roughly 6–8% of droplets are doublets.
@@ -57,3 +59,4 @@ create fake bridges that trajectory methods happily follow.
 - Papers: [Germain *et al.* 2021, *F1000Research*](https://doi.org/10.12688/f1000research.73600.2) (scDblFinder); [Xi & Li 2021, *Cell Systems*](https://doi.org/10.1016/j.cels.2020.11.008) (benchmark of doublet methods).
 - Glossary: [Doublet](../learn/glossary.qmd#d), [scDblFinder](../learn/glossary.qmd#s).
 - Next: [05 · Integration and clustering](05_integrate_cluster.qmd).
+- Key papers: [@germain2021scdblfinder; @xi2021benchmarking].

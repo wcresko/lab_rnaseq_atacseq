@@ -1,0 +1,41 @@
+---
+title: "NN · Short title"
+subtitle: "scripts/NN_short_name.R"
+---
+
+::: callout-note
+## At a glance
+**Script:** <a href="../scripts/NN_short_name.R" download>`NN_short_name.R`</a> ·
+**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
+**Reference:** [Step NN](../Reference.qmd#sNN) ·
+**Settings:** [`MY_SETTING`](../Config.qmd#cfg-analysis) ·
+**Input:** `${DATA}/06_annotated.rds` ·
+**Checkpoint:** `${DATA}/NN_name.rds`
+:::
+
+## What it does
+
+Two or three plain sentences. What goes in, what comes out, the method by name.
+
+## Why it matters
+
+What question it answers for a lab project, and the main caveat.
+
+## What to check
+
+- `file.tsv`: what good looks like, what worrying looks like.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `MY_SETTING` | 10 | |
+
+## Common problems
+
+- **Symptom:** fix.
+
+## Go deeper
+
+- Workshop [Chapter X]({{< var workshop >}}/Resources_Folder/Chapter_X.html).
+- Key paper [@key].

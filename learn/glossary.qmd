@@ -25,6 +25,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Amplification bias**
 : A distortion that occurs during DNA or RNA amplification (e.g., PCR), where certain sequences are copied more efficiently than others. Amplification bias can lead to uneven or inaccurate representation of the original genetic material, affecting results in experiments like sequencing or gene expression analysis. [Learn more →](https://en.wikipedia.org/wiki/Polymerase_chain_reaction)
 
+**AMULET**
+: A doublet detector for scATAC-seq that needs no simulated doublets: a diploid nucleus can carry at most two fragments at one locus, so a barcode with many loci showing more than two overlapping fragments is called a multiplet (Thibodeau *et al.* 2021). Used by [A04](../guides/A04_atac_doublets.qmd) when `ATAC_DOUBLET_METHOD` is `amulet` or `both`; complements *scDblFinder*, which simulates doublets instead.
+
 **Anchors**
 : Pairs of mutually corresponding cells identified across datasets during integration (Seurat CCA/RPCA). Anchors define the correspondences used to compute correction vectors that align batches before joint clustering. [Learn more →](https://satijalab.org/seurat/)
 
@@ -44,7 +47,7 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 : See *Job array*. One `sbatch` submission that runs the same script many times with a different `SLURM_ARRAY_TASK_ID`; the pipeline uses one task per sample for Cell Ranger (02) and velocyto (11).
 
 **ATAC-seq (scATAC-seq)**
-: Assay for Transposase-Accessible Chromatin with sequencing. The *Tn5* transposase cuts and tags DNA only where chromatin is open, so read density marks accessible regions such as promoters and enhancers. The single-cell version (10x Chromium scATAC or the ATAC half of *Multiome*) gives one accessibility profile per nucleus. Processed by the lab's scATAC track, steps A01–A08.
+: Assay for Transposase-Accessible Chromatin with sequencing. The *Tn5* transposase cuts and tags DNA only where chromatin is open, so read density marks accessible regions such as promoters and enhancers. The single-cell version (10x Chromium scATAC or the ATAC half of *Multiome*) gives one accessibility profile per nucleus. Processed by the lab's scATAC track, steps A01–A09.
 
 **Azimuth**
 : A Seurat-based pipeline that annotates query cells by mapping them onto a curated, well-annotated reference (anchor-based label transfer), returning cell-type labels at several resolutions plus per-cell mapping and prediction scores. [Learn more →](https://satijalab.org/seurat/)
@@ -149,6 +152,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **chromVAR**
 : A method that scores each cell for each *motif*: how much more (or less) accessible the peaks containing that motif are than expected, given the cell's depth and GC-matched background peaks. Used to compare transcription factor activity between cell types. Pipeline step A08. [Learn more →](https://doi.org/10.1038/nmeth.4401)
 
+**CIS-BP**
+: The Catalog of Inferred Sequence Binding Preferences: a database of transcription-factor motifs that, unlike *JASPAR*, includes motifs **inferred** for species without direct binding data from the TF's DNA-binding domain similarity. The pipeline converts a CIS-BP bulk download with `tools/cisbp_to_pfm.R` for [A08](../guides/A08_atac_motifs.qmd) (`ATAC_MOTIF_SOURCE=cisbp`), the better choice for a crustacean or fish than JASPAR's vertebrate set. [Learn more →](http://cisbp.ccbr.utoronto.ca/)
+
 **Clock speed**
 : The rate at which a CPU executes its basic fetch-decode-execute cycle, measured in gigahertz (GHz). A higher clock speed means each individual operation completes faster, but for parallel single-cell workloads the number of *cores* is usually the more important spec. [Learn more →](https://en.wikipedia.org/wiki/Clock_rate)
 
@@ -160,6 +166,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **clusterProfiler**
 : An R/Bioconductor package for functional enrichment analysis — GO/KEGG over-representation and GSEA — used to interpret differentially expressed gene lists. [Learn more →](https://bioconductor.org/packages/clusterProfiler)
+
+**Clustree**
+: A plot that shows how clusters split and merge as the clustering *resolution* increases: one row per resolution, arrows showing where each cluster's cells go at the next resolution. Stable, tree-like structure suggests real groups; clusters that keep swapping cells are over-split. Step 05 draws it for every value in `RES_SWEEP`. [Learn more →](https://lazappi.github.io/clustree/)
 
 **Codon**
 : A sequence of three nucleotides corresponding to a specific amino acid or a start/stop signal in protein synthesis. Codons are the basic units of the genetic code. [Learn more →](https://en.wikipedia.org/wiki/Genetic_code)
@@ -285,6 +294,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Empty droplet**
 : A droplet that contained no cell but still captured some free (ambient) RNA, so its barcode appears in the data with a low count. Cell Ranger's cell calling separates these from real cells; the raw matrix keeps them, and SoupX uses them to estimate ambient RNA.
 
+**emptyDrops**
+: A cell-calling method (DropletUtils) that tests each droplet's expression profile against the *ambient RNA* profile estimated from near-empty droplets, so low-RNA cells that a UMI-count knee would discard are kept when their profile differs from the soup. `CELL_CALLING=emptydrops` in step 03 replaces Cell Ranger's own cell calls. Compare *knee plot*.
+
 **Enrichment analysis**
 : Methods that ask whether a gene set (e.g., a GO term or pathway) is over-represented among genes of interest. Over-representation tests use a fixed gene list; GSEA uses a ranked list. [Learn more →](https://www.gsea-msigdb.org/gsea/index.jsp)
 
@@ -338,6 +350,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Flowcell**
 : A consumable device used in sequencing platforms on which DNA or RNA fragments are sequenced. It has a glass or polymer surface with lanes or channels coated with oligonucleotides that capture and anchor fragments. During sequencing, fragments are amplified into clusters and their sequences are determined by fluorescent signal detection. [Learn more →](https://en.wikipedia.org/wiki/Flow_cell)
 
+**Footprint (TF footprint)**
+: In ATAC-seq, the dip in Tn5 insertions at a bound transcription-factor motif, flanked by raised insertions where the nucleosome-free DNA is exposed. Aggregating insertion profiles around every instance of a *motif* per cluster shows which cell types have that factor bound. [A09](../guides/A09_links_footprints.qmd) draws footprints for the top `ATAC_FOOTPRINT_N` motifs per cluster (Signac `Footprint()`).
+
 **Fragment file**
 : The core scATAC data file (`fragments.tsv.gz`, with a `.tbi` index) written by *cellranger-atac*: one line per sequenced DNA fragment with its contig, start, end, cell barcode and duplicate count. Signac recomputes counts, TSS enrichment and gene activity directly from it, so it must stay at the path the object recorded. Pipeline steps A02–A06.
 
@@ -360,6 +375,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Gene Expression Omnibus (GEO)**
 : NCBI's public repository for processed gene expression data; nearly every published RNA-seq study deposits a count matrix and metadata here under a `GSE######` accession, making it the default first stop for retrieving a published dataset. [Learn more →](https://www.ncbi.nlm.nih.gov/geo/)
+
+**GeneExt**
+: A tool that extends gene 3′ ends in a GTF using the read coverage from a first Cell Ranger run. Non-model annotations often stop short of the real 3′ UTR, so 10x 3′ reads fall outside any gene and are lost; GeneExt recovers them, often raising genes per cell by 10 to 30 %. Run `tools/extend_gene_ends.sbatch` and rebuild the reference (Zolotarov *et al.* 2024).
 
 **Gene Ontology (GO)**
 : A structured, hierarchical vocabulary describing gene products by biological process, molecular function, and cellular component; the basis for GO enrichment analysis. [Learn more →](http://geneontology.org/)
@@ -413,6 +431,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **HDF5 / H5**
 : Hierarchical Data Format version 5 — a binary file format that organizes data into a filesystem-like hierarchy of groups and datasets, supports sparse storage, and allows random-access reads without loading the entire file; used for 10x's `.h5` count matrix, *H5AD*, and the *Loom* format. [Learn more →](https://www.hdfgroup.org/solutions/hdf5/)
+
+**hdWGCNA**
+: The single-cell adaptation of *WGCNA*: cells are first pooled into *metacells* (small groups of similar cells within a cell type and sample) so the gene–gene correlations are not dominated by dropout, then co-expression modules and hub genes are found per cell type. Optional step [09b](../guides/09b_hdwgcna.qmd) (`HDWGCNA=1`), run after the sample-level WGCNA of step 09.
 
 **Highly variable genes (HVG)**
 : The subset of genes with the most cell-to-cell variation beyond technical noise. Selecting HVGs (e.g., the top 2,000) focuses dimensionality reduction on the biologically informative features. [Learn more →](https://www.sc-best-practices.org/preprocessing_visualization/feature_selection.html)
@@ -474,6 +495,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Kernel**
 : <!--adjacent--> The core of an *operating system* that runs with full hardware privileges and manages all resources — CPU scheduling, memory allocation, device drivers, and the *file system*. User programs (including R and the shell) interact with the kernel through system calls rather than touching hardware directly. [Learn more →](https://en.wikipedia.org/wiki/Kernel_(operating_system))
 
+**Knee plot**
+: Barcodes ranked by total UMI count on log–log axes. Real cells form a plateau at the top, empty droplets a long tail, and the "knee" between them is where simple cell callers cut. Step 03 draws one per sample from the raw matrix so you can see whether Cell Ranger's cut (or *emptyDrops*) sits in a sensible place. [Learn more →](https://www.sc-best-practices.org/preprocessing_visualization/quality_control.html)
+
 ## L {#l}
 
 **Label transfer**
@@ -493,6 +517,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Likelihood-ratio test (LRT)**
 : A statistical test that compares the fit of a full model to a reduced model by computing twice the difference in their log-likelihoods; in DESeq2 it tests whether any level of a multi-level factor contributes significantly to expression, making it suitable for testing a condition with more than two groups where the *Wald test* tests only a single coefficient. [Learn more →](https://en.wikipedia.org/wiki/Likelihood-ratio_test)
+
+**LISI (local inverse Simpson's index)**
+: A per-cell score of how well batches (or cell types) are mixed in a neighbourhood after integration: the effective number of batches among a cell's neighbours. A value near the number of samples means good mixing; near 1 means the cell sits with its own batch only. Step 05 reports it, with a kNN entropy fallback, when `INTEGRATION_METRIC=1`. [Learn more →](https://github.com/immunogenomics/LISI)
 
 **list (R)**
 : R's most flexible data container — each slot can hold any type of object (a *vector*, a *data frame*, another list, a function), and slots need not be the same length or type. Seurat and `SingleCellExperiment` objects are lists under the hood. Access named slots with `$name` or `[["name"]]`; access by index with `[[i]]`. [Learn more →](https://r4ds.hadley.nz/rectangling.html)
@@ -528,6 +555,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 : A modularity-optimizing graph-clustering algorithm; Seurat's default in `FindClusters()` (`algorithm = 1`). Fast, but can occasionally produce poorly connected clusters — which *Leiden* fixes. [Learn more →](https://en.wikipedia.org/wiki/Louvain_method)
 
 ## M {#m}
+
+**MAD (median absolute deviation)**
+: A robust spread measure: the median of each value's distance from the median. `QC_MODE=mad` sets per-sample QC thresholds at the median ± `QC_MADS` MADs of each metric (scuttle `isOutlier`), which adapts to samples with different depth instead of one fixed cut-off for all.
 
 **Markdown**
 : A lightweight plain-text formatting language that converts simple syntax (e.g., `**bold**`, `# Heading`, `` `code` ``) into formatted HTML or PDF. *Quarto* documents are written in an extended Markdown dialect; the same syntax used for headings, bullet lists, and inline code in this glossary. [Learn more →](https://www.markdownguide.org/)
@@ -624,6 +654,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 : A functional enrichment method that tests whether genes of interest (e.g., a significant DE gene list) contain more members of a predefined gene set than expected by chance, using a *hypergeometric test* against a user-specified gene universe; implemented in `clusterProfiler::enrichGO()` and related functions. [Learn more →](https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis)
 
 ## P {#p}
+
+**propeller**
+: A test for differences in cell-type **proportions** between conditions (speckle package): per-sample proportions are arcsin- or logit-transformed and compared with a moderated t-test, so replicates, not cells, are the unit. Step 08 runs it beside *miloR* when `PROPELLER=1`; the two answer different questions (whole cell types vs local neighbourhoods). [Learn more →](https://bioconductor.org/packages/speckle/)
 
 **p-value**
 : The probability of observing a result at least as extreme as the data if the null hypothesis were true; in scRNA-seq DE analysis, raw p-values are never used directly — they are always adjusted for multiple testing (e.g., by *Benjamini–Hochberg*) to control the *false discovery rate*. [Learn more →](https://en.wikipedia.org/wiki/P-value)
@@ -781,6 +814,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **SAM**
 : Sequence Alignment/Map files. Tab-delimited text files that store sequencing alignment data, showing how reads map to a reference genome. Each line represents a single read alignment with the read sequence, base quality scores, mapping position, and mapping quality. [Learn more →](https://samtools.github.io/hts-specs/SAMv1.pdf)
 
+**SAMap**
+: Self-Assembling Manifold mapping: aligns cell atlases of two distant species without a one-to-one ortholog table by iterating between a gene–gene BLAST similarity graph and a cell–cell mapping until both agree. Optional step [16](../guides/16_samap.qmd), its own conda env, BLAST maps from `tools/samap_blast.sh` (Tarashansky *et al.* 2021).
+
 **`sbatch`**
 : The SLURM command to submit a *batch job* script to the scheduler; returns a *job ID* on success (`Submitted batch job 123456`); the script's `#SBATCH` directives declare resource needs, and the job runs unattended on a *compute node* after SLURM grants the allocation. [Learn more →](https://slurm.schedmd.com/sbatch.html)
 
@@ -840,6 +876,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Signal-to-noise ratio (SNR)**
 : A measure of the clarity of a signal relative to background noise. In sequencing, signal is the detectable information derived from the DNA or RNA molecules being sequenced, while noise includes random errors or unwanted signals. A high SNR indicates a strong, reliable signal and better data quality; a low SNR means noise may reduce accuracy. [Learn more →](https://en.wikipedia.org/wiki/Signal-to-noise_ratio)
+
+**Silhouette score**
+: For each cell, how much closer it is to its own cluster than to the nearest other cluster, from −1 to 1. The mean silhouette per clustering resolution is one of the two numbers step 05 writes for the `RES_SWEEP` (with the *clustree*), to pick `CLUSTER_RES`. High values favour fewer, well separated clusters; biology may still justify a lower-scoring resolution.
 
 **SingleCellExperiment**
 : The Bioconductor R container for single-cell data, storing count matrices in `assays`, per-cell metadata in `colData`, per-gene metadata in `rowData`, and reduced-dimension embeddings in `reducedDims`; the substrate for the Bioconductor scRNA-seq toolkit (scran, scater, miloR, SingleR). [Learn more →](https://bioconductor.org/packages/SingleCellExperiment)
@@ -911,6 +950,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 : The automatic coloring of different parts of source code (keywords, strings, comments, function names) in a code editor. VS Code and RStudio provide syntax highlighting for R, Bash, and Quarto documents, making code easier to read and errors easier to spot. [Learn more →](https://en.wikipedia.org/wiki/Syntax_highlighting)
 
 ## T {#t}
+
+**tradeSeq**
+: Fits a negative-binomial GAM of each gene's expression against *pseudotime* along the *Slingshot* lineages and tests for genes that change along, or differ between, lineages (association, start-vs-end, pattern tests). Optional step [10b](../guides/10b_tradeseq.qmd) (`TRADESEQ=1`) on the top `TRADESEQ_GENES` variable genes (Van den Berge *et al.* 2020).
 
 **t-SNE**
 : t-distributed stochastic neighbor embedding — a non-linear method for visualizing high-dimensional data in 2D that emphasizes local structure. Largely superseded by UMAP for scRNA-seq. [Learn more →](https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding)
@@ -1013,6 +1055,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Wildcard / globbing**
 : Patterns that the shell expands into matching filenames before passing them to a command. Common wildcards: `*` matches any string, `?` matches one character, `[abc]` matches a character in the set. For example, `ls *.fastq` lists all FASTQ files. "Globbing" refers to this shell expansion process. [Learn more →](https://en.wikipedia.org/wiki/Glob_(programming))
+
+**WNN (weighted nearest neighbours)**
+: Seurat's method for joining two measurements of the **same** cell (10x Multiome RNA + ATAC): it learns, per cell, how much each modality should weigh in defining neighbours, then clusters on the joint graph. Step [J02](../guides/J02_multiome_wnn.qmd). Not for separate RNA and ATAC libraries from different cells: that is [J01](../guides/J01_join_rna_atac.qmd), which transfers labels instead.
 
 **Workflow manager**
 : A tool (*Snakemake*, *Nextflow*) that represents a computational pipeline as an explicit dependency graph of inputs and outputs, tracking which steps are complete, automatically skipping finished stages, and rerunning only affected steps when inputs change; a more robust and scalable alternative to hand-written shell wrappers for production or multi-sample pipelines. [Learn more →](https://en.wikipedia.org/wiki/Scientific_workflow_system)

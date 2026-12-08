@@ -1,6 +1,6 @@
 ---
 title: "Core concepts before you start"
-subtitle: "Six ideas that shape every step of a single-cell analysis"
+subtitle: "Six ideas that shape every step of a single-cell analysis, plus the biology and statistics underneath them"
 ---
 
 You can run the pipeline without understanding every method, but these six
@@ -16,6 +16,8 @@ very noisy measurement. Methods work around this by borrowing strength:
 across similar cells (clusters, neighbourhoods, velocity smoothing) or by
 adding cells together (pseudobulk).
 
+![Each cell yields only a fraction of its transcripts, so most entries in the matrix are zero. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec00_hope_dropout.svg){fig-alt="Each cell yields only a fraction of its transcripts, so most entries in the matrix are zero." width="100%"}
+
 *Workshop:* [Chapter 0 §0.4.1]({{< var workshop >}}/Resources_Folder/Chapter_00_Overview.html); [Appendix B]({{< var workshop >}}/Resources_Folder/Appendix_B_Statistical_Foundations.html) on Poisson and negative-binomial counts.
 
 ## 2. Cells are not replicates
@@ -27,6 +29,8 @@ zero for almost any gene. **The unit of replication is the biological
 sample**, which is why the pipeline uses pseudobulk for DE
 ([step 07](../guides/07_pseudobulk_de.qmd)) and sample-level counts in
 neighbourhoods for abundance ([step 08](../guides/08_diff_abundance.qmd)).
+
+![Pseudobulk: cells are summed per sample, so the replicates are samples, not cells. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_pseudobulk_concept.svg){fig-alt="Pseudobulk: cells are summed per sample, so the replicates are samples, not cells." width="100%"}
 
 The practical consequence for experimental design: **statistical power comes
 from the number of samples per condition, not the number of cells**. Two
@@ -54,6 +58,8 @@ type looks slightly different in each. **Integration** (Harmony, in
 [step 05](../guides/05_integrate_cluster.qmd)) removes that technical shift so
 cell types line up. Too little and clusters split by sample; too much and
 real condition differences disappear. Always check both.
+
+![Before integration cells group by sample; after it they group by cell type. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_batch_integration.svg){fig-alt="Before integration cells group by sample; after it they group by cell type." width="100%"}
 
 The design lesson: avoid **confounding**. If all control samples were
 processed on Monday and all treated samples on Tuesday, no method can
@@ -86,9 +92,119 @@ values to DESeq2: it needs raw counts.
 
 *Workshop:* [Appendix B, "What p-values mean"]({{< var workshop >}}/Resources_Folder/Appendix_B_Statistical_Foundations.html).
 
+## The biology underneath {#biology}
+
+A short refresher on what a 10x library actually measures. The full version
+is the workshop's [Appendix A]({{< var workshop >}}/Resources_Folder/Appendix_A_SC_Biology_Refresher.html).
+
+**What gets captured.** Each droplet holds (ideally) one cell and one gel
+bead. The bead's primers end in poly-T, so they catch mRNA by its poly-A
+tail. Each primer also carries a **cell barcode** (the same for every primer
+on that bead) and a random **UMI** (different on every primer). After
+reverse transcription, every cDNA molecule carries "which droplet" and
+"which molecule" tags.
+
+![One cell and one barcoded bead per droplet; every cDNA inherits the cell barcode and a UMI. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_droplet_barcoding.svg){fig-alt="One cell and one barcoded bead per droplet; every cDNA inherits the cell barcode and a UMI." width="100%"}
+
+![Read 1 holds the barcode and UMI; Read 2 holds the cDNA, read from the 3′ end. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec00_hope_read_structure.svg){fig-alt="Read 1 holds the barcode and UMI; Read 2 holds the cDNA, read from the 3′ end." width="100%"}
+
+**Why UMIs.** PCR copies some molecules far more than others. Collapsing
+reads that share a cell barcode, gene and UMI counts each original molecule
+once, so the matrix holds **UMI counts**, not read counts.
+
+**Why 3′ annotation matters for us.** Read 2 comes from near the 3′ end of
+the transcript. If a gene's 3′ UTR is missing from the GTF, its reads land
+outside the gene model and aren't counted. Non-model annotations often have
+short or missing UTRs; see [01 · Building the reference](../guides/01_build_reference.qmd).
+
+**What the QC metrics mean biologically.**
+
+- `nCount_RNA` (UMIs per cell): how many molecules were captured. Very low
+  usually means an empty droplet or a broken cell; very high can mean a doublet.
+- `nFeature_RNA` (genes per cell): how rich the profile is. It rises with
+  `nCount_RNA` and levels off.
+- `percent.mt`: when a cell's outer membrane breaks, cytoplasmic mRNA leaks
+  out but mitochondrial transcripts stay inside the mitochondria, so a dying
+  cell's share of mitochondrial reads rises.
+
+**Type, state and lineage.** A cell *type* is a stable identity (a
+hemocyte, a gut epithelial cell). A *state* is a temporary condition of a
+type (dividing, stressed, responding to treatment). A *lineage* is a path
+between states during development. A cluster can be any of the three, which
+is why annotation needs evidence (idea 3).
+
+**Numbers to keep in your head** (10x 3′ v3):
+
+| Quantity | Typical value |
+|---|---|
+| Cells recovered per channel | 1,000–10,000 |
+| UMIs per cell | 1,000–30,000 (lower in small cells and in many invertebrates) |
+| Genes detected per cell | 500–5,000 |
+| Zeros in the matrix | 90–95% |
+| Doublet rate | about 0.8% per 1,000 cells recovered (8% at 10,000) |
+
+![Bulk RNA-seq averages a tissue into one profile per sample; single-cell keeps one profile per cell. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_bulk_vs_sc_concept.svg){fig-alt="Bulk versus single-cell RNA-seq" width="100%"}
+
+## The statistics underneath {#statistics}
+
+The ideas behind the numbers the pipeline reports. The workshop's
+[Appendix B]({{< var workshop >}}/Resources_Folder/Appendix_B_Statistical_Foundations.html)
+has worked examples and simulations.
+
+**Counts are negative binomial.** If molecules were sampled perfectly at
+random, counts would be Poisson: variance equal to the mean. Real counts
+vary more, because biological replicates genuinely differ. The negative
+binomial adds a **dispersion** parameter for that extra variance. DESeq2
+(step 07) fits one per gene; it's why you need biological replicates at all,
+since dispersion can't be estimated from one sample per condition
+[@love2014deseq2].
+
+**Variance grows with the mean.** Highly expressed genes vary more in
+absolute terms, so raw counts would let a few abundant genes dominate PCA.
+Log-normalization and scaling (step 05) and DESeq2's variance-stabilizing
+transform (the VST matrix that step 09 uses) put genes on a comparable
+footing.
+
+**The design says what is being compared.** DESeq2 fits a linear model on
+the log scale, `~ condition` in our pipeline. The **reference level** is
+the baseline and every log2 fold change is relative to it (alphabetically
+first, as [Troubleshooting](../Troubleshooting.qmd) notes). A batch or
+pairing variable would be added as `~ batch + condition`, which only works
+if every batch contains both conditions (idea 4, confounding).
+
+**Shrinkage tames noisy fold changes.** A gene with 3 counts in one group
+and 0 in the other has a huge but meaningless fold change. Shrinkage pulls
+low-information estimates toward zero and leaves well-measured ones alone,
+so ranking genes by shrunken log2FC is far more stable
+[@zhu2019apeglm]. Step 07's tables report **unshrunken** log2FC (fine for
+calling significance with `padj`). To rank or plot fold changes, apply
+`DESeq2::lfcShrink(type = "apeglm")` to a per-cell-type model rebuilt from
+the pseudobulk counts.
+
+**Many tests need FDR control.** With 10,000 genes tested, 5% (500) will
+reach p < 0.05 by chance alone. The Benjamini–Hochberg procedure
+[@benjamini1995controlling] turns p-values into adjusted values (`padj`)
+so that, among genes called at `padj < 0.05`, about 5% are expected to be
+false. Milo's `SpatialFDR` (step 08) and enrichment's `p.adjust` (step 14)
+work the same way.
+
+**Per-cell tests are fine for markers, wrong for conditions.** Within one
+sample, comparing a cluster to the rest (step 06) asks "what distinguishes
+these cells?", and treating cells as observations is reasonable for that.
+Comparing conditions asks "does treatment change this cell type?", and the
+answer has to generalize across animals, so the unit of analysis must be the
+sample [@squair2021confronting; @zimmerman2021practical].
+
+**A short checklist** before believing a result: How many biological
+replicates per condition? Is the effect size meaningful, not just
+significant? Was FDR controlled? Is condition confounded with batch? Does it
+replicate in a second cluster, sample or method?
+
 ## Where to go next
 
 - [Getting started on Talapas](talapas.qmd) and the [Run Guide](../RUN_GUIDE.qmd) to run things.
 - The [Script Guides](../guides/index.qmd) for each step.
-- The [Glossary](glossary.qmd) for any term you don't recognize.
+- The [Glossary](glossary.qmd) for any term you don't recognize, and [File formats](file_formats.qmd) for any file.
+- [Practice on a small dataset](practice.qmd) to try each idea hands-on.
+- The [Reading list](reading.qmd) for the papers behind each method.
 - For a broad overview of the field: [Luecken & Theis 2019, *Mol Syst Biol*](https://doi.org/10.15252/msb.20188746) and [Heumos *et al.* 2023, *Nat Rev Genet*](https://doi.org/10.1038/s41576-023-00586-w), plus the free online book [Single-cell best practices](https://www.sc-best-practices.org/).

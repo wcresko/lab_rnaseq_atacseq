@@ -1,0 +1,219 @@
+---
+title: "Tools: helpers you run by hand"
+subtitle: "tools/ · ortholog tables, cell-cycle genes, mito genes, sub-clustering, ShinyCell, gene-end extension, new projects, species presets, run comparison, preflight"
+---
+
+The `tools/` folder holds scripts that are not steps of the chain: you run
+them once per species, or when a question comes up. All take their settings
+from `config/config.sh` where it makes sense. Run the R ones **from
+`scripts/`** inside the R env so `wf_common.R` is found.
+
+| Tool | When | Output |
+|---|---|---|
+| [`make_ortholog_table.R`](#orthologs) | once per species, after step 13 | `ORTHOLOG_TABLE` |
+| [`make_cc_genes.R`](#cell-cycle) | once per species | `CC_GENES_TSV` |
+| [`find_mito_genes.sh`](#mito) | once per species, before step 03 | `MITO_PATTERN` / `MITO_GENES_FILE` |
+| [`subcluster.R`](#subcluster) | when a cluster looks heterogeneous | `${OUT}/sub_<label>/` |
+| [`export_shinycell.R`](#shinycell) | after annotation, to share | `${ANALYSIS}/shinycell/` |
+| [`extend_gene_ends.sbatch`](#geneext) | once per species, after a first step 02 | an extended GTF |
+| [`cisbp_to_pfm.R`](#cisbp) | once per species, for `ATAC_MOTIF_SOURCE=cisbp` | `cisbp_<SPECIES>.rds` |
+| [`samap_blast.sh`](#samap) | before step 16 | BLAST maps |
+| [`cross_species_integrate.R`](#cross-species) | two runs of the same or close species | a joint object |
+| [`new_project.sh`](#new-project) | starting an analysis | a project folder |
+| [`compare_runs.R`](#compare-runs) | "why does my rerun look different?" | config diff + headline numbers |
+| [`config/presets/*.sh`](#presets) | switching species | overrides in config.sh |
+| [`scripts/preflight.sh`](#preflight) | before a run or a pull request | static checks |
+| `Rscript <step>.R --help` | any time | the step's header: purpose, inputs, outputs, settings |
+
+## Ortholog table {#orthologs}
+
+<a href="../tools/make_ortholog_table.R" download>`make_ortholog_table.R`</a>
+builds the one table several steps share: gene id in this species, its
+human ortholog, and how we know. Two modes:
+
+```bash
+# fast: from the step-13 eggNOG annotations (Preferred_name = best-hit symbol)
+Rscript ../tools/make_ortholog_table.R eggnog ${WORK}/ref/eggnog/${SPECIES}.emapper.annotations \
+        ${WORK}/ref/orthologs/${SPECIES}_orthologs.tsv
+# better: from an OrthoFinder run that included the human proteome
+Rscript ../tools/make_ortholog_table.R orthofinder Orthologues/Orthologues_${SPECIES}/ \
+        ${WORK}/ref/orthologs/${SPECIES}_orthologs.tsv --human-name Homo_sapiens
+```
+
+Set `ORTHOLOG_TABLE` to the output. The `one_to_one` column marks genes
+whose human name is unique; LIANA and the cell-cycle tool use only those.
+eggNOG names are a best hit, not a proof of orthology; OrthoFinder is the
+version to cite in a paper.
+
+## Cell-cycle genes {#cell-cycle}
+
+<a href="../tools/make_cc_genes.R" download>`make_cc_genes.R`</a> maps
+Seurat's human S and G2M gene lists through the ortholog table:
+
+```bash
+Rscript ../tools/make_cc_genes.R ${ORTHOLOG_TABLE} ${WF}/config/cc_genes_${SPECIES}.tsv
+```
+
+It prints how many of the 43 S and 54 G2M genes were found. Below about 20
+per phase the scores in [step 05](05_integrate_cluster.qmd) are unreliable;
+add orthologs by hand (the file is just `phase<TAB>gene`).
+
+## Mitochondrial genes {#mito}
+
+<a href="../tools/find_mito_genes.sh" download>`find_mito_genes.sh`</a>
+looks for a mitochondrial contig and for the 13 standard mt protein genes
+in the GTF, and prints the config lines to use:
+
+```bash
+bash tools/find_mito_genes.sh ref/${SPECIES}.genes.gtf           # look for the contig
+bash tools/find_mito_genes.sh ref/${SPECIES}.genes.gtf NC_012345.1   # list its genes
+```
+
+`config/mito_genes/` holds the standard names and a README. If the assembly
+has no mito contig at all, step 03 warns and skips the mito filter; use
+`QC_MODE=mad` so damaged cells are still caught by their low gene counts.
+
+## Sub-clustering {#subcluster}
+
+<a href="../tools/subcluster.R" download>`subcluster.R`</a> re-clusters one
+cell type (or cluster number) on its own, re-choosing variable genes and
+re-running Harmony, which often separates states that the global clustering
+merged:
+
+```bash
+Rscript ../tools/subcluster.R hemocytes 0.4 20     # label, resolution, PCs
+```
+
+Outputs a UMAP, markers and `sub_clusters.tsv`. To adopt the sub-clusters,
+add rows to the annotation log and rerun from step 06.
+
+## ShinyCell export {#shinycell}
+
+<a href="../tools/export_shinycell.R" download>`export_shinycell.R`</a>
+turns the annotated object into a point-and-click Shiny app (gene
+expression on the UMAP, violin plots by cell type, co-expression) for
+collaborators without R. Install `ShinyCell` from GitHub once; run
+`Rscript ../tools/export_shinycell.R "Daphnia run 1"`; the app in
+`${ANALYSIS}/shinycell/` runs with `shiny::runApp()` or on a Shiny server.
+`SHINYCELL=1` in config.sh reminds you in the run report.
+
+## Extending gene ends (GeneExt) {#geneext}
+
+10x reads come from the 3' end of transcripts. Non-model annotations often
+end genes at the stop codon, so many reads land just downstream and are not
+counted: lower UMIs per cell, missing genes.
+<a href="../tools/extend_gene_ends.sbatch" download>`extend_gene_ends.sbatch`</a>
+runs **GeneExt** on a BAM from a first Cell Ranger run to extend each gene's
+3' end to where coverage actually drops:
+
+```bash
+sbatch ../tools/extend_gene_ends.sbatch daphnia_ctrl_1   # from scripts/
+```
+
+Then set `GENOME_GTF` to the extended GTF, delete `${CR_REF}`, and rerun
+steps 01 and 02 (`rm -r counts/*`). Compare "Median Genes per Cell" before
+and after in the Cell Ranger metrics: gains of 10 to 40 % are typical for
+draft annotations. Needs a `geneext` conda env (see the script header).
+
+## CIS-BP motifs {#cisbp}
+
+<a href="../tools/cisbp_to_pfm.R" download>`cisbp_to_pfm.R`</a> converts a
+CIS-BP bulk download for the species (or the nearest with data) into the
+motif list [A08](A08_atac_motifs.qmd) reads when
+`ATAC_MOTIF_SOURCE=cisbp`. With the ortholog table, motif names become this
+species' TF gene ids.
+
+## SAMap BLAST maps {#samap}
+
+<a href="../tools/samap_blast.sh" download>`samap_blast.sh`</a> runs the
+reciprocal `blastp` between two proteomes that [step 16](16_samap.qmd)
+needs. Submit it; it takes hours.
+
+## Two runs, same or close species {#cross-species}
+
+<a href="../tools/cross_species_integrate.R" download>`cross_species_integrate.R`</a>
+merges two finished runs (two populations, two tissues, or two close species
+with a shared gene naming) on their shared genes and runs Harmony with the
+run as the batch. Use SAMap for distant species.
+
+```bash
+Rscript ../tools/cross_species_integrate.R runA/analysis/data/06_annotated.rds \
+        runB/analysis/data/06_annotated.rds ${OUT}/cross_runs
+```
+
+## Starting a new project {#new-project}
+
+<a href="../tools/new_project.sh" download>`new_project.sh`</a> copies the
+workflow (scripts, config, tools, envs, validate, containers, VERSION,
+report template) into a fresh folder, sets `WORK` in its config.sh,
+writes a README and `.gitignore`, and runs `git init`, so each analysis has
+its own history and records the pipeline version it started from:
+
+```bash
+bash tools/new_project.sh scrnaseq_pipefish_2027 /projects/creskolab/$USER/
+```
+
+See [Data management](../learn/data_management.qmd) for where runs, raw
+data and references live.
+
+## Comparing two runs {#compare-runs}
+
+<a href="../tools/compare_runs.R" download>`compare_runs.R`</a> reads each
+run's `analysis/provenance/` and summary tables and prints every config
+variable that differs between the two runs, then the headline numbers side
+by side (samples, cells after QC, doublets removed, clusters, cell types,
+DE genes, whether the report rendered). Base R only, so it runs on a login
+node without the env.
+
+```bash
+Rscript tools/compare_runs.R /projects/creskolab/$USER/run1 /projects/creskolab/$USER/run2 compare.tsv
+```
+
+Run-specific paths (`WORK`, `DATA`, …) are ignored since they always
+differ. The optional third argument writes the same two tables as a TSV.
+
+## Species presets {#presets}
+
+`config/presets/` holds one file per lab species (`daphnia_lumholtzi.sh`,
+`stickleback.sh`, `pipefish.sh`). Setting `SPECIES_PRESET=stickleback` in
+`config.sh` sources that file **after** everything else, so it overrides
+the species name, reference paths, mito and ribosomal patterns, cell-cycle
+and ortholog tables, and the ATAC motif group, while the run paths, SLURM
+settings, design and optional steps stay as set in `config.sh`.
+
+The presets are scaffolding: every value marked `# VERIFY` was filled from
+the annotation's naming conventions, not from a run. Check the mito pattern
+with [`find_mito_genes.sh`](#mito) and the QC plots of step 03 before the
+first real run, then record the accepted cell and cluster counts in the
+preset's trailing comment. `00_stage_check.sh` prints which preset is
+active. See `config/presets/README.md` for adding a species.
+
+## Preflight checks {#preflight}
+
+<a href="../scripts/preflight.sh" download>`preflight.sh`</a> is the static
+check that CONTRIBUTING.md asks for before a pull request, and a cheap
+sanity check before a run. From the repo root:
+
+```bash
+bash scripts/preflight.sh
+```
+
+It runs `bash -n` on every shell file, `parse()` on every R file and
+`py_compile` on every Python file (when R and Python are on `PATH`), then
+checks that every config variable a script reads is exported in
+`config/config.sh`, that every checkpoint in the `run_*_steps.sbatch` maps
+has a rerun recipe in [Troubleshooting](../Troubleshooting.qmd#rerun-recipes), that
+the `#SBATCH --account` headers agree, and that every file the site offers
+for download exists. It exits non-zero on any failure, so it can gate a
+pull request.
+
+## Help for any step {#help}
+
+Every R step, the Python steps and the tools print their header comment
+(purpose, inputs, outputs, config variables) with `--help`, without loading
+packages or data:
+
+```bash
+cd scripts && Rscript 07_pseudobulk_de.R --help
+python 12_velocity.py --help
+```

@@ -1,0 +1,91 @@
+---
+title: "Git for the lab pipeline"
+subtitle: "How we keep one shared pipeline and many runs straight"
+---
+
+You need only a handful of Git commands to use the pipeline. This page covers
+those and the lab's conventions. For a full introduction see the workshop's
+[Appendix D, Git and GitHub]({{< var workshop >}}/Resources_Folder/Appendix_D_Git_GitHub.html)
+or the free [Pro Git book](https://git-scm.com/book) [@chacon2014progit].
+
+![The everyday Git cycle: edit, stage, commit, push. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/appendix_E_S03_git_workflow.svg){fig-alt="Working directory to staging area to local repository to GitHub" width="100%"}
+
+## The lab's conventions
+
+1. **One clone per run.** Each run gets its own copy of the pipeline at
+   `${WORK}/workflow`, cloned from GitHub. Runs never share a working folder,
+   so editing one run's `config.sh` can't change another's.
+2. **`main` is the version everyone trusts.** Don't commit run-specific
+   settings (your `config.sh`, your `samples.tsv`) to `main`. They stay in
+   your run's clone, and `submit_all.sh` saves a copy of both with every
+   launch under `${WORK}/logs/submitted_<timestamp>/`.
+3. **Record the commit you ran.** The methods section needs it
+   ([Writing the methods](methods.qmd)):
+   ```bash
+   cd ${WF} && git log -1 --format='%h %ad' --date=short
+   ```
+4. **Change pipeline code on a branch**, test it with `TEST_MODE=true`, then
+   open a pull request so someone else looks before it reaches `main`.
+5. **Never commit data or results.** FASTQs, Cell Ranger output, `.rds`
+   checkpoints and logs are far too big and belong on Talapas and in GEO.
+   `.gitignore` already excludes `logs/`; check `git status` before every
+   commit.
+
+## Starting a run
+
+```bash
+cd /projects/creskolab/${USER}
+mkdir -p scrnaseq_<species>_<run> && cd scrnaseq_<species>_<run>
+git clone https://github.com/wcresko/scrnaseq_pipeline.git workflow
+cd workflow
+git log -1 --oneline        # note this commit
+```
+
+Then edit `config/config.sh` and `config/samples.tsv` as the
+[Run Guide](../RUN_GUIDE.qmd) describes.
+
+## Getting fixes into a run that already exists
+
+If `main` gained a fix after you cloned:
+
+```bash
+cd ${WF}
+git stash           # set aside your config edits
+git pull            # bring in the fix
+git stash pop       # put your config edits back
+```
+
+If `git stash pop` reports a conflict in `config.sh`, open the file, keep
+your values, delete the `<<<<<<<`, `=======` and `>>>>>>>` lines, and run
+`git stash drop`. Rerun only the steps the fix affects
+([rerun recipes](../Troubleshooting.qmd#rerun-recipes)).
+
+## Changing the pipeline itself
+
+![A feature branch splits from main, collects commits, and is merged back. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/appendix_E_S12_git_branching.svg){fig-alt="Git branching and merging diagram" width="100%"}
+
+```bash
+git switch -c fix-doublet-threshold      # new branch
+# edit, test with TEST_MODE=true
+git add scripts/04_doublets.R
+git commit -m "Make doublet rate configurable"
+git push -u origin fix-doublet-threshold
+```
+
+Open the pull request on GitHub, and say in it what you tested. If you
+changed a setting or a step's output, update the matching page on this site
+(the guide, [Config Reference](../Config.qmd) or
+[Step Reference](../Reference.qmd)) in the same pull request.
+
+## Commands you'll use
+
+| Command | What it does |
+|---|---|
+| `git status` | What changed, and what is staged. Run it constantly. |
+| `git diff` | The exact edits you haven't staged yet. |
+| `git log --oneline -5` | The last five commits. |
+| `git add <file>` | Stage a file for the next commit. Add files by name, not `git add .`. |
+| `git commit -m "…"` | Save a snapshot with a message. |
+| `git pull` / `git push` | Bring in, or send out, commits from GitHub. |
+| `git switch <branch>` | Move to another branch (`-c` creates it). |
+| `git restore <file>` | Throw away your unstaged edits to a file. |

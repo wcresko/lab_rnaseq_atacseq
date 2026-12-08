@@ -29,9 +29,10 @@ safe_plot(save_plot(DotPlot(obj, features = unique(top3$gene)) + RotatedAxis(),
 # Testing every peak with LR is very slow, so test the 25,000 most accessible
 # peaks (edit n_test_peaks to change). Genome-wide differential accessibility
 # between conditions is done properly in A07.
-DefaultAssay(obj) <- "peaks"
+peak_assay <- if ("macs3" %in% Assays(obj)) "macs3" else "peaks"   # A05 ATAC_PEAKS=macs3
+DefaultAssay(obj) <- peak_assay
 n_test_peaks <- 25000
-pc <- Matrix::rowSums(LayerData(obj, assay = "peaks", layer = "counts"))
+pc <- Matrix::rowSums(LayerData(obj, assay = peak_assay, layer = "counts"))
 test_peaks <- names(sort(pc, decreasing = TRUE))[seq_len(min(n_test_peaks, length(pc)))]
 pm <- FindAllMarkers(obj, features = test_peaks, only.pos = TRUE, min.pct = 0.05,
                      test.use = "LR", latent.vars = "nCount_peaks")

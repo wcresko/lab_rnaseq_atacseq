@@ -1,0 +1,60 @@
+---
+title: "15 · Cell-cell communication (LIANA)"
+subtitle: "scripts/15_cell_communication.py · optional, LIANA=1"
+---
+
+::: callout-note
+## At a glance
+**Scripts:** <a href="../scripts/15_cell_communication.sbatch" download>`15_cell_communication.sbatch`</a> → <a href="../scripts/15_cell_communication.py" download>`15_cell_communication.py`</a> ·
+**Runs:** SLURM job, submitted by `submit_all.sh` when `LIANA=1`, or by hand after the R steps ·
+**Reference:** [Step 15](../Reference.qmd#s15) ·
+**Settings:** [`LIANA`, `LIANA_RESOURCE`, `ORTHOLOG_TABLE`](../Config.qmd#cfg-optional) ·
+**Input:** `${DATA}/10_for_velocity.h5ad`, the ortholog table ·
+**Output:** `${OUT}/15_communication/`
+:::
+
+## What it does
+
+Ligand-receptor analysis asks which cell types could be talking to which,
+by finding pairs where one type expresses a ligand and another its receptor.
+LIANA+ runs several published methods (CellPhoneDB, CellChat scoring,
+NATMI, Connectome, SingleCellSignalR) and aggregates their ranks, so no
+single method's quirks dominate.
+
+Every ligand-receptor database is written in **human gene symbols**. For
+our species the step maps each gene to its human ortholog through
+`ORTHOLOG_TABLE` (built once with
+[tools/make_ortholog_table.R](tools.qmd#orthologs)), runs LIANA on the
+renamed matrix, and reports both the human and the species gene names.
+Genes without a one-to-one human ortholog are not tested; the log says what
+fraction that is.
+
+## Why it matters, and the caveat
+
+For a tissue atlas or a treatment response, the top sender-receiver pairs
+are often the most interesting result. But the inference is only as good as
+the orthology: a *Daphnia* "IL6" is a sequence homolog, not evidence of the
+same signalling. Report **pathway families** and check candidate pairs
+against the literature for arthropods or fish.
+
+## What to check
+
+- `liana_results.tsv`: ranked by `magnitude_rank` (strength) with
+  `specificity_rank` (how specific to that pair). Interactions that are
+  strong *and* specific are the candidates.
+- `interactions_per_pair.tsv`: a sender-receiver matrix. One cell type
+  talking to everything usually just means it expresses many ligands.
+- Per-condition tables when `condition` exists: compare the same pair across
+  conditions rather than trusting absolute numbers.
+
+## Settings
+
+| Setting | Default | When to change |
+|---|---|---|
+| `LIANA_RESOURCE` | `consensus` | `cellphonedb` or `cellchatdb` to match a paper's method. |
+
+## Go deeper
+
+- [CellChat note in the trajectory guide](10_trajectory_export.qmd) and
+  workshop [Chapter 15]({{< var workshop >}}/Resources_Folder/Chapter_15.html).
+- Dimitrov et al. 2024, LIANA+ [@dimitrov2024liana].

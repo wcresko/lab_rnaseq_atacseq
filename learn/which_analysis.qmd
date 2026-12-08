@@ -1,0 +1,68 @@
+---
+title: "Which analysis answers my question?"
+subtitle: "From a biological question to the pipeline step and the guide that explains it"
+---
+
+The pipeline runs everything. That does not mean every output answers your
+question. Find the question below, or follow the decision tree.
+
+```{mermaid}
+flowchart TD
+  Q[What is the question?] --> A{About cell types<br/>or about conditions?}
+  A -->|cell types| B{Which types exist,<br/>or what are they doing?}
+  B -->|which exist| C[05 clustering + 06 markers<br/>tools/subcluster.R for finer splits]
+  B -->|what they do| D{Programs within a type,<br/>or talk between types?}
+  D -->|programs| E[09b hdWGCNA modules<br/>14 enrichment]
+  D -->|talk| F[15 LIANA]
+  B -->|how they relate| G{Continuous process?}
+  G -->|yes| H[10 slingshot + 10b tradeSeq<br/>12 scVelo for direction]
+  G -->|same type in another species| I[16 SAMap]
+  A -->|conditions| J{Expression, abundance,<br/>or regulation?}
+  J -->|expression| K[07 pseudobulk DESeq2<br/>14 GSEA]
+  J -->|abundance| L[08 propeller for cell types<br/>08 miloR for neighbourhoods]
+  J -->|regulation| M[ATAC track: A07 accessibility,<br/>A08 motifs, A09 links + footprints]
+```
+
+## Questions about cell types
+
+| Question | Step | Read |
+|---|---|---|
+| What cell types are in this tissue? | 05, 06 | [Integration and clustering](../guides/05_integrate_cluster.qmd), [Markers](../guides/06_markers_annotate.qmd) |
+| Is this cluster really two populations? | tools | [Sub-clustering](../guides/tools.qmd#subcluster) |
+| How many clusters should I use? | 05 | the resolution sweep in [05](../guides/05_integrate_cluster.qmd) |
+| Is this the same cell type as in stickleback? | 16 | [SAMap](../guides/16_samap.qmd) |
+| What is this cell type's gene program? | 09b, 14 | [hdWGCNA](../guides/09b_hdwgcna.qmd), [Enrichment](../guides/14_enrichment.qmd) |
+| Which cells signal to which? | 15 | [LIANA](../guides/15_cell_communication.qmd) |
+| Are these cells dividing? | 05 | cell-cycle scores in [05](../guides/05_integrate_cluster.qmd) |
+
+## Questions about processes
+
+| Question | Step | Read |
+|---|---|---|
+| Is there a differentiation path? | 10 | [Trajectories](../guides/10_trajectory_export.qmd) |
+| Which genes change along it? | 10b | [tradeSeq](../guides/10b_tradeseq.qmd) |
+| Which way does it go? | 11, 12 | [velocyto](../guides/11_velocyto.qmd), [scVelo](../guides/12_velocity.qmd) |
+
+## Questions about conditions
+
+| Question | Step | Read |
+|---|---|---|
+| Which genes change with treatment, per cell type? | 07 | [Pseudobulk DE](../guides/07_pseudobulk_de.qmd) |
+| Which pathways? | 14 | [Enrichment](../guides/14_enrichment.qmd) (GSEA on the ranked list) |
+| Does the proportion of a cell type change? | 08 | propeller in [Differential abundance](../guides/08_diff_abundance.qmd) |
+| Does a *state* within a type change? | 08 | miloR in [Differential abundance](../guides/08_diff_abundance.qmd) |
+| Do co-expression modules track the condition? | 09 | [WGCNA](../guides/09_wgcna.qmd) (needs replicates) |
+| Does chromatin change? | A07 | [Differential accessibility](../guides/A07_atac_pseudobulk_da.qmd) |
+| Which transcription factors? | A08, A09 | [Motifs](../guides/A08_atac_motifs.qmd), [Footprints](../guides/A09_links_footprints.qmd) |
+| My design has more than one factor | 07, 08, A07 | `DE_DESIGN` in the [Config reference](../Config.qmd#cfg-design) |
+
+## Questions the pipeline does not answer
+
+- **Spatial location**: a separate workflow (planned).
+- **Clonal lineage, CRISPR screens, CITE-seq protein**: not covered; ask
+  before designing such an experiment.
+- **Causality**: velocity and trajectories order cells; they do not prove
+  one state becomes another. See the caveats in each guide.
+
+If none of these fits, write the question as "does X differ between
+groups of samples / cells" and look at [Designing an experiment](design.qmd).

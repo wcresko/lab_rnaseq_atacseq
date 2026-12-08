@@ -1,0 +1,1642 @@
+% =====================================================================
+%  references.bib  —  Single Cell RNA-seq Workshop
+%
+%  Shared bibliography for the long-form reading material (the
+%  Resources_Folder "Chapter" pages and appendices). Cite with Quarto's
+%  Pandoc syntax, e.g.  [@love2014deseq2]  or  [@luecken2019bestpractices].
+%  Rendered in Nature style (superscript numbers) via nature.csl, wired in
+%  Resources_Folder/_metadata.yml. Each page that cites work gets its own
+%  numbered reference list under a "## References" heading.
+%
+%  Keys are lower-case author+year+slug so they read clearly in source.
+%  DOIs are taken from the curated list in Key_Papers.qmd; please keep the
+%  two in sync when adding entries.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Cross-cutting foundations, reviews & best practices
+% ---------------------------------------------------------------------
+
+@article{tang2009mrna,
+  author  = {Tang, Fuchou and Barbacioru, Catalin and Wang, Yangzhou and Nordman, Ellen and Lee, Clarence and Xu, Nanlan and Wang, Xiaohui and Bodeau, John and Tuch, Brian B. and Siddiqui, Asim and Lao, Kaiqin and Surani, M. Azim},
+  title   = {mRNA-Seq whole-transcriptome analysis of a single cell},
+  journal = {Nature Methods},
+  year    = {2009},
+  volume  = {6},
+  number  = {5},
+  pages   = {377--382},
+  doi     = {10.1038/nmeth.1315}
+}
+
+@article{macosko2015dropseq,
+  author  = {Macosko, Evan Z. and Basu, Anindita and Satija, Rahul and Nemesh, James and Shekhar, Karthik and Goldman, Melissa and Tirosh, Itay and Bialas, Allison R. and Kamitaki, Nolan and Martersteck, Emily M. and others},
+  title   = {Highly parallel genome-wide expression profiling of individual cells using nanoliter droplets},
+  journal = {Cell},
+  year    = {2015},
+  volume  = {161},
+  number  = {5},
+  pages   = {1202--1214},
+  doi     = {10.1016/j.cell.2015.05.002}
+}
+
+@article{klein2015indrop,
+  author  = {Klein, Allon M. and Mazutis, Linas and Akartuna, Ilke and Tallapragada, Naren and Veres, Adrian and Li, Victor and Peshkin, Leonid and Weitz, David A. and Kirschner, Marc W.},
+  title   = {Droplet barcoding for single-cell transcriptomics applied to embryonic stem cells},
+  journal = {Cell},
+  year    = {2015},
+  volume  = {161},
+  number  = {5},
+  pages   = {1187--1201},
+  doi     = {10.1016/j.cell.2015.04.044}
+}
+
+@article{zheng2017chromium,
+  author  = {Zheng, Grace X. Y. and Terry, Jessica M. and Belgrader, Phillip and Ryvkin, Paul and Bent, Zachary W. and Wilson, Ryan and Ziraldo, Solongo B. and Wheeler, Tobias D. and McDermott, Geoff P. and Zhu, Junjie and others},
+  title   = {Massively parallel digital transcriptional profiling of single cells},
+  journal = {Nature Communications},
+  year    = {2017},
+  volume  = {8},
+  pages   = {14049},
+  doi     = {10.1038/ncomms14049}
+}
+
+@article{luecken2019bestpractices,
+  author  = {Luecken, Malte D. and Theis, Fabian J.},
+  title   = {Current best practices in single-cell {RNA}-seq analysis: a tutorial},
+  journal = {Molecular Systems Biology},
+  year    = {2019},
+  volume  = {15},
+  number  = {6},
+  pages   = {e8746},
+  doi     = {10.15252/msb.20188746}
+}
+
+@article{kharchenko2021triumphs,
+  author  = {Kharchenko, Peter V.},
+  title   = {The triumphs and limitations of computational methods for scRNA-seq},
+  journal = {Nature Methods},
+  year    = {2021},
+  volume  = {18},
+  number  = {7},
+  pages   = {723--732},
+  doi     = {10.1038/s41592-021-01171-x}
+}
+
+@article{heumos2023bestpractices,
+  author  = {Heumos, Lukas and Schaar, Anna C. and Lance, Christopher and Litinetskaya, Anastasia and Drost, Felix and Zappia, Luke and Lücken, Malte D. and Strobl, Daniel C. and Henao, Juan and Curion, Fabiola and others},
+  title   = {Best practices for single-cell analysis across modalities},
+  journal = {Nature Reviews Genetics},
+  year    = {2023},
+  volume  = {24},
+  number  = {8},
+  pages   = {550--572},
+  doi     = {10.1038/s41576-023-00586-w}
+}
+
+@article{lahnemann2020challenges,
+  author  = {Lähnemann, David and Köster, Johannes and Szczurek, Ewa and McCarthy, Davis J. and Hicks, Stephanie C. and Robinson, Mark D. and Vallejos, Catalina A. and Campbell, Kieran R. and Beerenwinkel, Niko and Mahfouz, Ahmed and others},
+  title   = {Eleven grand challenges in single-cell data science},
+  journal = {Genome Biology},
+  year    = {2020},
+  volume  = {21},
+  pages   = {31},
+  doi     = {10.1186/s13059-020-1926-6}
+}
+
+@article{ziegenhain2017comparison,
+  author  = {Ziegenhain, Christoph and Vieth, Beate and Parekh, Swati and Reinius, Björn and Guillaumet-Adkins, Amy and Smets, Martha and Leonhardt, Heinrich and Heyn, Holger and Hellmann, Ines and Enard, Wolfgang},
+  title   = {Comparative analysis of single-cell {RNA} sequencing methods},
+  journal = {Molecular Cell},
+  year    = {2017},
+  volume  = {65},
+  number  = {4},
+  pages   = {631--643},
+  doi     = {10.1016/j.molcel.2017.01.023}
+}
+
+@article{svensson2018exponential,
+  author  = {Svensson, Valentine and Vento-Tormo, Roser and Teichmann, Sarah A.},
+  title   = {Exponential scaling of single-cell {RNA}-seq in the past decade},
+  journal = {Nature Protocols},
+  year    = {2018},
+  volume  = {13},
+  number  = {4},
+  pages   = {599--604},
+  doi     = {10.1038/nprot.2017.149}
+}
+
+@article{kang2017multiplexed,
+  author  = {Kang, Hyun Min and Subramaniam, Meena and Targ, Sasha and Nguyen, Michelle and Maliskova, Lenka and McCarthy, Elizabeth and Wan, Eunice and Wong, Simon and Byrnes, Lauren and Lanata, Cristina M. and others},
+  title   = {Multiplexed droplet single-cell {RNA}-sequencing using natural genetic variation},
+  journal = {Nature Biotechnology},
+  year    = {2018},
+  volume  = {36},
+  number  = {1},
+  pages   = {89--94},
+  doi     = {10.1038/nbt.4042}
+}
+
+% ---------------------------------------------------------------------
+% Toolkits & frameworks (Seurat, Scanpy, Bioconductor)
+% ---------------------------------------------------------------------
+
+@article{satija2015spatial,
+  author  = {Satija, Rahul and Farrell, Jeffrey A. and Gennert, David and Schier, Alexander F. and Regev, Aviv},
+  title   = {Spatial reconstruction of single-cell gene expression data},
+  journal = {Nature Biotechnology},
+  year    = {2015},
+  volume  = {33},
+  number  = {5},
+  pages   = {495--502},
+  doi     = {10.1038/nbt.3192}
+}
+
+@article{satija2015,
+  author  = {Satija, Rahul and Farrell, Jeffrey A. and Gennert, David and Schier, Alexander F. and Regev, Aviv},
+  title   = {Spatial reconstruction of single-cell gene expression data},
+  journal = {Nature Biotechnology},
+  year    = {2015},
+  volume  = {33},
+  number  = {5},
+  pages   = {495--502},
+  doi     = {10.1038/nbt.3192}
+}
+
+@article{stuart2019integration,
+  author  = {Stuart, Tim and Butler, Andrew and Hoffman, Paul and Hafemeister, Christoph and Papalexi, Efthymia and Mauck, William M. and Hao, Yuhan and Stoeckius, Marlon and Smibert, Peter and Satija, Rahul},
+  title   = {Comprehensive integration of single-cell data},
+  journal = {Cell},
+  year    = {2019},
+  volume  = {177},
+  number  = {7},
+  pages   = {1888--1902},
+  doi     = {10.1016/j.cell.2019.05.031}
+}
+
+@article{hao2021integrated,
+  author  = {Hao, Yuhan and Hao, Stephanie and Andersen-Nissen, Erica and Mauck, William M. and Zheng, Shiwei and Butler, Andrew and Lee, Maddie J. and Wilk, Aaron J. and Darby, Charlotte and Zager, Michael and others},
+  title   = {Integrated analysis of multimodal single-cell data},
+  journal = {Cell},
+  year    = {2021},
+  volume  = {184},
+  number  = {13},
+  pages   = {3573--3587},
+  doi     = {10.1016/j.cell.2021.04.048}
+}
+
+@article{hao2024dictionary,
+  author  = {Hao, Yuhan and Stuart, Tim and Kowalski, Madeline H. and Choudhary, Saket and Hoffman, Paul and Hartman, Austin and Srivastava, Avi and Molla, Gesmira and Madad, Shaista and Fernandez-Granda, Carlos and Satija, Rahul},
+  title   = {Dictionary learning for integrative, multimodal and scalable single-cell analysis},
+  journal = {Nature Biotechnology},
+  year    = {2024},
+  volume  = {42},
+  number  = {2},
+  pages   = {293--304},
+  doi     = {10.1038/s41587-023-01767-y}
+}
+
+@article{wolf2018scanpy,
+  author  = {Wolf, F. Alexander and Angerer, Philipp and Theis, Fabian J.},
+  title   = {{SCANPY}: large-scale single-cell gene expression data analysis},
+  journal = {Genome Biology},
+  year    = {2018},
+  volume  = {19},
+  pages   = {15},
+  doi     = {10.1186/s13059-017-1382-0}
+}
+
+@manual{rcoreteam,
+  author       = {{R Core Team}},
+  title        = {R: A Language and Environment for Statistical Computing},
+  organization = {R Foundation for Statistical Computing},
+  address      = {Vienna, Austria},
+  year         = {2024},
+  url          = {https://www.R-project.org/}
+}
+
+@article{wickham2019tidyverse,
+  author  = {Wickham, Hadley and Averick, Mara and Bryan, Jennifer and Chang, Winston and McGowan, Lucy D'Agostino and François, Romain and Grolemund, Garrett and Hayes, Alex and Henry, Lionel and Hester, Jim and Kuhn, Max and Pedersen, Thomas Lin and Miller, Evan and Bache, Stephan Milton and Müller, Kirill and Ooms, Jeroen and Robinson, David and Seidel, Dana Paige and Spinu, Vitalie and Takahashi, Kohske and Vaughan, Davis and Wilke, Claus and Woo, Kara and Yutani, Hiroaki},
+  title   = {Welcome to the tidyverse},
+  journal = {Journal of Open Source Software},
+  year    = {2019},
+  volume  = {4},
+  number  = {43},
+  pages   = {1686},
+  doi     = {10.21105/joss.01686}
+}
+
+@article{amezquita2020orchestrating,
+  author  = {Amezquita, Robert A. and Lun, Aaron T. L. and Becht, Etienne and Carey, Vince J. and Carpp, Lindsay N. and Geistlinger, Ludwig and Marini, Federico and Rue-Albrecht, Kevin and Risso, Davide and Soneson, Charlotte and others},
+  title   = {Orchestrating single-cell analysis with {Bioconductor}},
+  journal = {Nature Methods},
+  year    = {2020},
+  volume  = {17},
+  number  = {2},
+  pages   = {137--145},
+  doi     = {10.1038/s41592-019-0654-x}
+}
+
+% ---------------------------------------------------------------------
+% Module 01 — QC, ambient RNA, doublets, normalization
+% ---------------------------------------------------------------------
+
+@article{lun2019emptydrops,
+  author  = {Lun, Aaron T. L. and Riesenfeld, Samantha and Andrews, Tallulah and Dao, The Phuong and Gomes, Tomas and {participants in the 1st Human Cell Atlas Jamboree} and Marioni, John C.},
+  title   = {{EmptyDrops}: distinguishing cells from empty droplets in droplet-based single-cell {RNA} sequencing data},
+  journal = {Genome Biology},
+  year    = {2019},
+  volume  = {20},
+  pages   = {63},
+  doi     = {10.1186/s13059-019-1662-y}
+}
+
+@article{young2020soupx,
+  author  = {Young, Matthew D. and Behjati, Sam},
+  title   = {{SoupX} removes ambient {RNA} contamination from droplet-based single-cell {RNA} sequencing data},
+  journal = {GigaScience},
+  year    = {2020},
+  volume  = {9},
+  number  = {12},
+  pages   = {giaa151},
+  doi     = {10.1093/gigascience/giaa151}
+}
+
+@article{fleming2023cellbender,
+  author  = {Fleming, Stephen J. and Chaffin, Mark D. and Arduini, Alessandro and Akkad, Amer-Denis and Banks, Eric and Marioni, John C. and Philippakis, Anthony A. and Ellinor, Patrick T. and Babadi, Mehrtash},
+  title   = {Unsupervised removal of systematic background noise from droplet-based single-cell experiments using {CellBender}},
+  journal = {Nature Methods},
+  year    = {2023},
+  volume  = {20},
+  number  = {9},
+  pages   = {1323--1335},
+  doi     = {10.1038/s41592-023-01943-7}
+}
+
+@article{yang2020decontx,
+  author  = {Yang, Shiyi and Corbett, Sean E. and Koga, Yusuke and Wang, Zhe and Johnson, W. Evan and Yajima, Masanao and Campbell, Joshua D.},
+  title   = {Decontamination of ambient {RNA} in single-cell {RNA}-seq with {DecontX}},
+  journal = {Genome Biology},
+  year    = {2020},
+  volume  = {21},
+  pages   = {57},
+  doi     = {10.1186/s13059-020-1950-6}
+}
+
+@article{mcginnis2019doubletfinder,
+  author  = {McGinnis, Christopher S. and Murrow, Lyndsay M. and Gartner, Zev J.},
+  title   = {{DoubletFinder}: doublet detection in single-cell {RNA} sequencing data using artificial nearest neighbors},
+  journal = {Cell Systems},
+  year    = {2019},
+  volume  = {8},
+  number  = {4},
+  pages   = {329--337},
+  doi     = {10.1016/j.cels.2019.03.003}
+}
+
+@article{wolock2019scrublet,
+  author  = {Wolock, Samuel L. and Lopez, Romain and Klein, Allon M.},
+  title   = {{Scrublet}: computational identification of cell doublets in single-cell transcriptomic data},
+  journal = {Cell Systems},
+  year    = {2019},
+  volume  = {8},
+  number  = {4},
+  pages   = {281--291},
+  doi     = {10.1016/j.cels.2018.11.005}
+}
+
+@article{germain2021scdblfinder,
+  author  = {Germain, Pierre-Luc and Lun, Aaron and Garcia Meixide, Carlos and Macnair, Will and Robinson, Mark D.},
+  title   = {Doublet identification in single-cell sequencing data using {scDblFinder}},
+  journal = {F1000Research},
+  year    = {2021},
+  volume  = {10},
+  pages   = {979},
+  doi     = {10.12688/f1000research.73600.2}
+}
+
+@article{xi2021benchmarking,
+  author  = {Xi, Nan Miles and Li, Jingyi Jessica},
+  title   = {Benchmarking computational doublet-detection methods for single-cell {RNA} sequencing data},
+  journal = {Cell Systems},
+  year    = {2021},
+  volume  = {12},
+  number  = {2},
+  pages   = {176--194},
+  doi     = {10.1016/j.cels.2020.11.008}
+}
+
+@article{hafemeister2019sctransform,
+  author  = {Hafemeister, Christoph and Satija, Rahul},
+  title   = {Normalization and variance stabilization of single-cell {RNA}-seq data using regularized negative binomial regression},
+  journal = {Genome Biology},
+  year    = {2019},
+  volume  = {20},
+  pages   = {296},
+  doi     = {10.1186/s13059-019-1874-1}
+}
+
+@article{lun2016pooling,
+  author  = {Lun, Aaron T. L. and Bach, Karsten and Marioni, John C.},
+  title   = {Pooling across cells to normalize single-cell {RNA} sequencing data with many zero counts},
+  journal = {Genome Biology},
+  year    = {2016},
+  volume  = {17},
+  pages   = {75},
+  doi     = {10.1186/s13059-016-0947-7}
+}
+
+@article{ahlmanneltze2023comparison,
+  author  = {Ahlmann-Eltze, Constantin and Huber, Wolfgang},
+  title   = {Comparison of transformations for single-cell {RNA}-seq data},
+  journal = {Nature Methods},
+  year    = {2023},
+  volume  = {20},
+  number  = {5},
+  pages   = {665--672},
+  doi     = {10.1038/s41592-023-01814-1}
+}
+
+@article{ilicic2016classification,
+  author  = {Ilicic, Tomislav and Kim, Jong Kyoung and Kolodziejczyk, Aleksandra A. and Bagger, Frederik Otzen and McCarthy, Davis James and Marioni, John C. and Teichmann, Sarah A.},
+  title   = {Classification of low quality cells from single-cell {RNA}-seq data},
+  journal = {Genome Biology},
+  year    = {2016},
+  volume  = {17},
+  pages   = {29},
+  doi     = {10.1186/s13059-016-0888-1}
+}
+
+% ---------------------------------------------------------------------
+% Module 02 — Dimensionality reduction & clustering
+% ---------------------------------------------------------------------
+
+@article{vandermaaten2008tsne,
+  author  = {van der Maaten, Laurens and Hinton, Geoffrey},
+  title   = {Visualizing data using t-{SNE}},
+  journal = {Journal of Machine Learning Research},
+  year    = {2008},
+  volume  = {9},
+  pages   = {2579--2605}
+}
+
+@article{becht2019umap,
+  author  = {Becht, Etienne and McInnes, Leland and Healy, John and Dutertre, Charles-Antoine and Kwok, Immanuel W. H. and Ng, Lai Guan and Ginhoux, Florent and Newell, Evan W.},
+  title   = {Dimensionality reduction for visualizing single-cell data using {UMAP}},
+  journal = {Nature Biotechnology},
+  year    = {2019},
+  volume  = {37},
+  number  = {1},
+  pages   = {38--44},
+  doi     = {10.1038/nbt.4314}
+}
+
+@article{mcinnes2018umap,
+  author  = {McInnes, Leland and Healy, John and Melville, James},
+  title   = {{UMAP}: Uniform Manifold Approximation and Projection for dimension reduction},
+  journal = {arXiv},
+  year    = {2018},
+  doi     = {10.48550/arXiv.1802.03426}
+}
+
+@article{kobak2019art,
+  author  = {Kobak, Dmitry and Berens, Philipp},
+  title   = {The art of using t-{SNE} for single-cell transcriptomics},
+  journal = {Nature Communications},
+  year    = {2019},
+  volume  = {10},
+  pages   = {5416},
+  doi     = {10.1038/s41467-019-13056-x}
+}
+
+@article{kobak2021initialization,
+  author  = {Kobak, Dmitry and Linderman, George C.},
+  title   = {Initialization is critical for preserving global data structure in both t-{SNE} and {UMAP}},
+  journal = {Nature Biotechnology},
+  year    = {2021},
+  volume  = {39},
+  number  = {2},
+  pages   = {156--157},
+  doi     = {10.1038/s41587-020-00809-z}
+}
+
+@article{blondel2008louvain,
+  author  = {Blondel, Vincent D. and Guillaume, Jean-Loup and Lambiotte, Renaud and Lefebvre, Etienne},
+  title   = {Fast unfolding of communities in large networks},
+  journal = {Journal of Statistical Mechanics: Theory and Experiment},
+  year    = {2008},
+  volume  = {2008},
+  number  = {10},
+  pages   = {P10008},
+  doi     = {10.1088/1742-5468/2008/10/P10008}
+}
+
+@article{traag2019leiden,
+  author  = {Traag, V. A. and Waltman, L. and van Eck, N. J.},
+  title   = {From {Louvain} to {Leiden}: guaranteeing well-connected communities},
+  journal = {Scientific Reports},
+  year    = {2019},
+  volume  = {9},
+  pages   = {5233},
+  doi     = {10.1038/s41598-019-41695-z}
+}
+
+@article{kiselev2019challenges,
+  author  = {Kiselev, Vladimir Yu. and Andrews, Tallulah S. and Hemberg, Martin},
+  title   = {Challenges in unsupervised clustering of single-cell {RNA}-seq data},
+  journal = {Nature Reviews Genetics},
+  year    = {2019},
+  volume  = {20},
+  number  = {5},
+  pages   = {273--282},
+  doi     = {10.1038/s41576-018-0088-9}
+}
+
+@article{duo2018systematic,
+  author  = {Duò, Angelo and Robinson, Mark D. and Soneson, Charlotte},
+  title   = {A systematic performance evaluation of clustering methods for single-cell {RNA}-seq data},
+  journal = {F1000Research},
+  year    = {2018},
+  volume  = {7},
+  pages   = {1141},
+  doi     = {10.12688/f1000research.15666.3}
+}
+
+@article{yu2022benchmarking,
+  author  = {Yu, Lijia and Cao, Yue and Yang, Jean Y. H. and Yang, Pengyi},
+  title   = {Benchmarking clustering algorithms on estimating the number of cell types from single-cell {RNA}-sequencing data},
+  journal = {Genome Biology},
+  year    = {2022},
+  volume  = {23},
+  pages   = {49},
+  doi     = {10.1186/s13059-022-02622-0}
+}
+
+% ---------------------------------------------------------------------
+% Module 03 — Markers & manual annotation
+% ---------------------------------------------------------------------
+
+@article{clarke2021tutorial,
+  author  = {Clarke, Zoe A. and Andrews, Tallulah S. and Atif, Jawairia and Pouyabahar, Delaram and Innes, Brendan T. and MacParland, Sonya A. and Bader, Gary D.},
+  title   = {Tutorial: guidelines for annotating single-cell transcriptomic maps using automated and manual methods},
+  journal = {Nature Protocols},
+  year    = {2021},
+  volume  = {16},
+  number  = {6},
+  pages   = {2749--2764},
+  doi     = {10.1038/s41596-021-00534-0}
+}
+
+@article{soneson2018bias,
+  author  = {Soneson, Charlotte and Robinson, Mark D.},
+  title   = {Bias, robustness and scalability in single-cell differential expression analysis},
+  journal = {Nature Methods},
+  year    = {2018},
+  volume  = {15},
+  number  = {4},
+  pages   = {255--261},
+  doi     = {10.1038/nmeth.4612}
+}
+
+@article{franzen2019panglaodb,
+  author  = {Franzén, Oscar and Gan, Li-Ming and Björkegren, Johan L. M.},
+  title   = {{PanglaoDB}: a web server for exploration of mouse and human single-cell {RNA} sequencing data},
+  journal = {Database},
+  year    = {2019},
+  volume  = {2019},
+  pages   = {baz046},
+  doi     = {10.1093/database/baz046}
+}
+
+@article{hu2023cellmarker2,
+  author  = {Hu, Congxue and Li, Tengyue and Xu, Yingqi and Zhang, Xinxin and Li, Feng and Bai, Jing and Chen, Jing and Jiang, Wenqi and Yang, Kaiyue and Ou, Qi and others},
+  title   = {{CellMarker} 2.0: an updated database of manually curated cell markers in human/mouse and web tools based on scRNA-seq data},
+  journal = {Nucleic Acids Research},
+  year    = {2023},
+  volume  = {51},
+  number  = {D1},
+  pages   = {D870--D876},
+  doi     = {10.1093/nar/gkac947}
+}
+
+% ---------------------------------------------------------------------
+% Module 04 — Reference-based annotation
+% ---------------------------------------------------------------------
+
+@article{aran2019singler,
+  author  = {Aran, Dvir and Looney, Agnieszka P. and Liu, Leqian and Wu, Esther and Fong, Valerie and Hsu, Austin and Chak, Suzanna and Naikawadi, Ram P. and Wolters, Paul J. and Abate, Adam R. and Butte, Atul J. and Bhattacharya, Mallar},
+  title   = {Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage},
+  journal = {Nature Immunology},
+  year    = {2019},
+  volume  = {20},
+  number  = {2},
+  pages   = {163--172},
+  doi     = {10.1038/s41590-018-0276-y}
+}
+
+@article{dominguezconde2022crosstissue,
+  author  = {Domínguez Conde, C. and Xu, C. and Jarvis, L. B. and Rainbow, D. B. and Wells, S. B. and Gomes, T. and Howlett, S. K. and Suchanek, O. and Polanski, K. and King, H. W. and others},
+  title   = {Cross-tissue immune cell analysis reveals tissue-specific features in humans},
+  journal = {Science},
+  year    = {2022},
+  volume  = {376},
+  number  = {6594},
+  pages   = {eabl5197},
+  doi     = {10.1126/science.abl5197}
+}
+
+@article{abdelaal2019comparison,
+  author  = {Abdelaal, Tamim and Michielsen, Lieke and Cats, Davy and Hoogduin, Dylan and Mei, Hailiang and Reinders, Marcel J. T. and Mahfouz, Ahmed},
+  title   = {A comparison of automatic cell identification methods for single-cell {RNA} sequencing data},
+  journal = {Genome Biology},
+  year    = {2019},
+  volume  = {20},
+  pages   = {194},
+  doi     = {10.1186/s13059-019-1795-z}
+}
+
+@article{pasquini2021automated,
+  author  = {Pasquini, Giovanni and Rojo Arias, Jesus Eduardo and Schäfer, Patrick and Busskamp, Volker},
+  title   = {Automated methods for cell type annotation on scRNA-seq data},
+  journal = {Computational and Structural Biotechnology Journal},
+  year    = {2021},
+  volume  = {19},
+  pages   = {961--969},
+  doi     = {10.1016/j.csbj.2021.01.015}
+}
+
+% ---------------------------------------------------------------------
+% Module 05 — Integration / batch correction
+% ---------------------------------------------------------------------
+
+@article{korsunsky2019harmony,
+  author  = {Korsunsky, Ilya and Millard, Nghia and Fan, Jean and Slowikowski, Kamil and Zhang, Fan and Wei, Kevin and Baglaenko, Yuriy and Brenner, Michael and Loh, Po-ru and Raychaudhuri, Soumya},
+  title   = {Fast, sensitive and accurate integration of single-cell data with {Harmony}},
+  journal = {Nature Methods},
+  year    = {2019},
+  volume  = {16},
+  number  = {12},
+  pages   = {1289--1296},
+  doi     = {10.1038/s41592-019-0619-0}
+}
+
+@article{haghverdi2018mnn,
+  author  = {Haghverdi, Laleh and Lun, Aaron T. L. and Morgan, Michael D. and Marioni, John C.},
+  title   = {Batch effects in single-cell {RNA}-sequencing data are corrected by matching mutual nearest neighbors},
+  journal = {Nature Biotechnology},
+  year    = {2018},
+  volume  = {36},
+  number  = {5},
+  pages   = {421--427},
+  doi     = {10.1038/nbt.4091}
+}
+
+@article{lopez2018scvi,
+  author  = {Lopez, Romain and Regier, Jeffrey and Cole, Michael B. and Jordan, Michael I. and Yosef, Nir},
+  title   = {Deep generative modeling for single-cell transcriptomics},
+  journal = {Nature Methods},
+  year    = {2018},
+  volume  = {15},
+  number  = {12},
+  pages   = {1053--1058},
+  doi     = {10.1038/s41592-018-0229-2}
+}
+
+@article{xu2021scanvi,
+  author  = {Xu, Chenling and Lopez, Romain and Mehlman, Edouard and Regier, Jeffrey and Jordan, Michael I. and Yosef, Nir},
+  title   = {Probabilistic harmonization and annotation of single-cell transcriptomics data with deep generative models},
+  journal = {Molecular Systems Biology},
+  year    = {2021},
+  volume  = {17},
+  number  = {1},
+  pages   = {e9620},
+  doi     = {10.15252/msb.20209620}
+}
+
+@article{tran2020benchmark,
+  author  = {Tran, Hoa Thi Nhu and Ang, Kok Siong and Chevrier, Marion and Zhang, Xiaomeng and Lee, Nicole Yee Shin and Goh, Michelle and Chen, Jinmiao},
+  title   = {A benchmark of batch-effect correction methods for single-cell {RNA} sequencing data},
+  journal = {Genome Biology},
+  year    = {2020},
+  volume  = {21},
+  pages   = {12},
+  doi     = {10.1186/s13059-019-1850-9}
+}
+
+@article{luecken2022benchmarking,
+  author  = {Luecken, Malte D. and Büttner, Maren and Chaichoompu, Kridsadakorn and Danese, Anna and Interlandi, Marta and Müller, Michaela F. and Strobl, Daniel C. and Zappia, Luke and Dugas, Martin and Colomé-Tatché, Maria and Theis, Fabian J.},
+  title   = {Benchmarking atlas-level data integration in single-cell genomics},
+  journal = {Nature Methods},
+  year    = {2022},
+  volume  = {19},
+  number  = {1},
+  pages   = {41--50},
+  doi     = {10.1038/s41592-021-01336-8}
+}
+
+% ---------------------------------------------------------------------
+% Module 06 — Differential expression (bulk & pseudobulk)
+% ---------------------------------------------------------------------
+
+@article{love2014deseq2,
+  author  = {Love, Michael I. and Huber, Wolfgang and Anders, Simon},
+  title   = {Moderated estimation of fold change and dispersion for {RNA}-seq data with {DESeq2}},
+  journal = {Genome Biology},
+  year    = {2014},
+  volume  = {15},
+  number  = {12},
+  pages   = {550},
+  doi     = {10.1186/s13059-014-0550-8}
+}
+
+@article{robinson2010edger,
+  author  = {Robinson, Mark D. and McCarthy, Davis J. and Smyth, Gordon K.},
+  title   = {{edgeR}: a {Bioconductor} package for differential expression analysis of digital gene expression data},
+  journal = {Bioinformatics},
+  year    = {2010},
+  volume  = {26},
+  number  = {1},
+  pages   = {139--140},
+  doi     = {10.1093/bioinformatics/btp616}
+}
+
+@article{law2014voom,
+  author  = {Law, Charity W. and Chen, Yunshun and Shi, Wei and Smyth, Gordon K.},
+  title   = {voom: precision weights unlock linear model analysis tools for {RNA}-seq read counts},
+  journal = {Genome Biology},
+  year    = {2014},
+  volume  = {15},
+  number  = {2},
+  pages   = {R29},
+  doi     = {10.1186/gb-2014-15-2-r29}
+}
+
+@article{ritchie2015limma,
+  author  = {Ritchie, Matthew E. and Phipson, Belinda and Wu, Di and Hu, Yifang and Law, Charity W. and Shi, Wei and Smyth, Gordon K.},
+  title   = {{limma} powers differential expression analyses for {RNA}-sequencing and microarray studies},
+  journal = {Nucleic Acids Research},
+  year    = {2015},
+  volume  = {43},
+  number  = {7},
+  pages   = {e47},
+  doi     = {10.1093/nar/gkv007}
+}
+
+@article{rapaport2013comprehensive,
+  author  = {Rapaport, Franck and Khanin, Raya and Liang, Yupu and Pirun, Mono and Krek, Azra and Zumbo, Paul and Mason, Christopher E. and Socci, Nicholas D. and Betel, Doron},
+  title   = {Comprehensive evaluation of differential gene expression analysis methods for {RNA}-seq data},
+  journal = {Genome Biology},
+  year    = {2013},
+  volume  = {14},
+  number  = {9},
+  pages   = {R95},
+  doi     = {10.1186/gb-2013-14-9-r95}
+}
+
+@article{squair2021confronting,
+  author  = {Squair, Jordan W. and Gautier, Matthieu and Kathe, Claudia and Anderson, Mark A. and James, Nicholas D. and Hutson, Thomas H. and Hudelle, Rémi and Qaiser, Taha and Matson, Kaya J. E. and Barraud, Quentin and others},
+  title   = {Confronting false discoveries in single-cell differential expression},
+  journal = {Nature Communications},
+  year    = {2021},
+  volume  = {12},
+  pages   = {5692},
+  doi     = {10.1038/s41467-021-25960-2}
+}
+
+@article{crowell2020muscat,
+  author  = {Crowell, Helena L. and Soneson, Charlotte and Germain, Pierre-Luc and Calini, Daniela and Collin, Ludovic and Raposo, Catarina and Malhotra, Dheeraj and Robinson, Mark D.},
+  title   = {muscat detects subpopulation-specific state transitions from multi-sample multi-condition single-cell transcriptomics data},
+  journal = {Nature Communications},
+  year    = {2020},
+  volume  = {11},
+  pages   = {6077},
+  doi     = {10.1038/s41467-020-19894-4}
+}
+
+@article{zhu2019apeglm,
+  author  = {Zhu, Anqi and Ibrahim, Joseph G. and Love, Michael I.},
+  title   = {Heavy-tailed prior distributions for sequence count data: removing the noise and preserving large differences},
+  journal = {Bioinformatics},
+  year    = {2019},
+  volume  = {35},
+  number  = {12},
+  pages   = {2084--2092},
+  doi     = {10.1093/bioinformatics/bty895}
+}
+
+@article{zimmerman2021practical,
+  author  = {Zimmerman, Kip D. and Espeland, Mark A. and Langefeld, Carl D.},
+  title   = {A practical solution to pseudoreplication bias in single-cell studies},
+  journal = {Nature Communications},
+  year    = {2021},
+  volume  = {12},
+  pages   = {738},
+  doi     = {10.1038/s41467-021-21038-1}
+}
+
+@article{benjamini1995controlling,
+  author  = {Benjamini, Yoav and Hochberg, Yosef},
+  title   = {Controlling the false discovery rate: a practical and powerful approach to multiple testing},
+  journal = {Journal of the Royal Statistical Society: Series B},
+  year    = {1995},
+  volume  = {57},
+  number  = {1},
+  pages   = {289--300},
+  doi     = {10.1111/j.2517-6161.1995.tb02031.x}
+}
+
+% ---------------------------------------------------------------------
+% Module 07 — Functional / pathway enrichment
+% ---------------------------------------------------------------------
+
+@article{subramanian2005gsea,
+  author  = {Subramanian, Aravind and Tamayo, Pablo and Mootha, Vamsi K. and Mukherjee, Sayan and Ebert, Benjamin L. and Gillette, Michael A. and Paulovich, Amanda and Pomeroy, Scott L. and Golub, Todd R. and Lander, Eric S. and Mesirov, Jill P.},
+  title   = {Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles},
+  journal = {Proceedings of the National Academy of Sciences},
+  year    = {2005},
+  volume  = {102},
+  number  = {43},
+  pages   = {15545--15550},
+  doi     = {10.1073/pnas.0506580102}
+}
+
+@article{ashburner2000go,
+  author  = {Ashburner, Michael and Ball, Catherine A. and Blake, Judith A. and Botstein, David and Butler, Heather and Cherry, J. Michael and Davis, Allan P. and Dolinski, Kara and Dwight, Selina S. and Eppig, Janan T. and others},
+  title   = {Gene Ontology: tool for the unification of biology},
+  journal = {Nature Genetics},
+  year    = {2000},
+  volume  = {25},
+  number  = {1},
+  pages   = {25--29},
+  doi     = {10.1038/75556}
+}
+
+@article{kanehisa2000kegg,
+  author  = {Kanehisa, Minoru and Goto, Susumu},
+  title   = {{KEGG}: Kyoto Encyclopedia of Genes and Genomes},
+  journal = {Nucleic Acids Research},
+  year    = {2000},
+  volume  = {28},
+  number  = {1},
+  pages   = {27--30},
+  doi     = {10.1093/nar/28.1.27}
+}
+
+@article{khatri2012ten,
+  author  = {Khatri, Purvesh and Sirota, Marina and Butte, Atul J.},
+  title   = {Ten years of pathway analysis: current approaches and outstanding challenges},
+  journal = {PLoS Computational Biology},
+  year    = {2012},
+  volume  = {8},
+  number  = {2},
+  pages   = {e1002375},
+  doi     = {10.1371/journal.pcbi.1002375}
+}
+
+@article{yu2012clusterprofiler,
+  author  = {Yu, Guangchuang and Wang, Li-Gen and Han, Yanyan and He, Qing-Yu},
+  title   = {{clusterProfiler}: an {R} package for comparing biological themes among gene clusters},
+  journal = {OMICS: A Journal of Integrative Biology},
+  year    = {2012},
+  volume  = {16},
+  number  = {5},
+  pages   = {284--287},
+  doi     = {10.1089/omi.2011.0118}
+}
+
+@article{wu2021clusterprofiler,
+  author  = {Wu, Tianzhi and Hu, Erqiang and Xu, Shuangbin and Chen, Meijun and Guo, Pingfan and Dai, Zehan and Feng, Tingze and Zhou, Lang and Tang, Wenli and Zhan, Li and others},
+  title   = {{clusterProfiler} 4.0: a universal enrichment tool for interpreting omics data},
+  journal = {The Innovation},
+  year    = {2021},
+  volume  = {2},
+  number  = {3},
+  pages   = {100141},
+  doi     = {10.1016/j.xinn.2021.100141}
+}
+
+@article{korotkevich2021fgsea,
+  author  = {Korotkevich, Gennady and Sukhov, Vladimir and Budin, Nikolay and Shpak, Boris and Artyomov, Maxim N. and Sergushichev, Alexey},
+  title   = {Fast gene set enrichment analysis},
+  journal = {bioRxiv},
+  year    = {2021},
+  doi     = {10.1101/060012}
+}
+
+@article{gillespie2022reactome,
+  author  = {Gillespie, Marc and Jassal, Bijay and Stephan, Ralf and Milacic, Marija and Rothfels, Karen and Senff-Ribeiro, Andrea and Griss, Johannes and Sevilla, Cristoffer and Matthews, Lisa and Gong, Chuqiao and others},
+  title   = {The {Reactome} pathway knowledgebase 2022},
+  journal = {Nucleic Acids Research},
+  year    = {2022},
+  volume  = {50},
+  number  = {D1},
+  pages   = {D687--D692},
+  doi     = {10.1093/nar/gkab1028}
+}
+
+@article{geistlinger2021toward,
+  author  = {Geistlinger, Ludwig and Csaba, Gergely and Santarelli, Mara and Ramos, Marcel and Schiffer, Lucas and Turaga, Nitesh and Law, Charity and Davis, Sean and Carey, Vincent and Morgan, Martin and Zimmer, Ralf and Waldron, Levi},
+  title   = {Toward a gold standard for benchmarking gene set enrichment analysis},
+  journal = {Briefings in Bioinformatics},
+  year    = {2021},
+  volume  = {22},
+  number  = {1},
+  pages   = {545--556},
+  doi     = {10.1093/bib/bbz158}
+}
+
+@article{liberzon2015msigdb,
+  author  = {Liberzon, Arthur and Birger, Chet and Thorvaldsdóttir, Helga and Ghandi, Mahmoud and Mesirov, Jill P. and Tamayo, Pablo},
+  title   = {The Molecular Signatures Database (MSigDB) hallmark gene set collection},
+  journal = {Cell Systems},
+  year    = {2015},
+  volume  = {1},
+  number  = {6},
+  pages   = {417--425},
+  doi     = {10.1016/j.cels.2015.12.004}
+}
+
+% ---------------------------------------------------------------------
+% Module 08 — Differential abundance
+% ---------------------------------------------------------------------
+
+@article{dann2022milo,
+  author  = {Dann, Emma and Henderson, Neil C. and Teichmann, Sarah A. and Morgan, Michael D. and Marioni, John C.},
+  title   = {Differential abundance testing on single-cell data using k-nearest neighbor graphs},
+  journal = {Nature Biotechnology},
+  year    = {2022},
+  volume  = {40},
+  number  = {2},
+  pages   = {245--253},
+  doi     = {10.1038/s41587-021-01033-z}
+}
+
+@article{buttner2021sccoda,
+  author  = {Büttner, Maren and Ostner, Johannes and Müller, Christian L. and Theis, Fabian J. and Schubert, Benjamin},
+  title   = {{scCODA} is a {Bayesian} model for compositional single-cell data analysis},
+  journal = {Nature Communications},
+  year    = {2021},
+  volume  = {12},
+  pages   = {6876},
+  doi     = {10.1038/s41467-021-27150-6}
+}
+
+@article{mangiola2023sccomp,
+  author  = {Mangiola, Stefano and Roth-Schulze, Alexandra J. and Trussart, Marie and Zozaya-Valdés, Enrique and Ma, Mengyao and Gao, Zijie and Rubin, Alan F. and Speed, Terence P. and Shim, Heejung and Papenfuss, Anthony T.},
+  title   = {sccomp: robust differential composition and variability analysis for single-cell data},
+  journal = {Proceedings of the National Academy of Sciences},
+  year    = {2023},
+  volume  = {120},
+  number  = {33},
+  pages   = {e2203828120},
+  doi     = {10.1073/pnas.2203828120}
+}
+
+@article{phipson2022propeller,
+  author  = {Phipson, Belinda and Sim, Choon Boon and Porrello, Enzo R. and Hewitt, Alex W. and Powell, Joseph and Oshlack, Alicia},
+  title   = {propeller: testing for differences in cell type proportions in single cell data},
+  journal = {Bioinformatics},
+  year    = {2022},
+  volume  = {38},
+  number  = {20},
+  pages   = {4720--4726},
+  doi     = {10.1093/bioinformatics/btac582}
+}
+
+@article{yi2024benchmarking,
+  author  = {Yi, Xiaobo and Liu, Hong and others},
+  title   = {Benchmarking of differential abundance analysis methods for single-cell data},
+  journal = {Genome Biology},
+  year    = {2024},
+  volume  = {25},
+  pages   = {15},
+  doi     = {10.1186/s13059-023-03143-0}
+}
+
+% ---------------------------------------------------------------------
+% Modules 09-10 — HPC / SLURM / reproducibility
+% ---------------------------------------------------------------------
+
+@article{yoo2003slurm,
+  author  = {Yoo, Andy B. and Jette, Morris A. and Grondona, Mark},
+  title   = {{SLURM}: Simple Linux Utility for Resource Management},
+  journal = {Lecture Notes in Computer Science},
+  year    = {2003},
+  volume  = {2862},
+  pages   = {44--60},
+  doi     = {10.1007/10968987_3}
+}
+
+@article{merkel2014docker,
+  author  = {Merkel, Dirk},
+  title   = {Docker: lightweight Linux containers for consistent development and deployment},
+  journal = {Linux Journal},
+  year    = {2014},
+  volume  = {2014},
+  number  = {239},
+  pages   = {2}
+}
+
+@article{kurtzer2017singularity,
+  author  = {Kurtzer, Gregory M. and Sochat, Vanessa and Bauer, Michael W.},
+  title   = {Singularity: scientific containers for mobility of compute},
+  journal = {PLoS ONE},
+  year    = {2017},
+  volume  = {12},
+  number  = {5},
+  pages   = {e0177459},
+  doi     = {10.1371/journal.pone.0177459}
+}
+
+@article{molder2021snakemake,
+  author  = {Mölder, Felix and Jablonski, Kim Philipp and Letcher, Brice and Hall, Michael B. and Tomkins-Tinch, Christopher H. and Sochat, Vanessa and Forster, Jan and Lee, Soohyun and Twardziok, Sven O. and Kanitz, Alexander and Wilm, Andreas and Holtgrewe, Manuel and Rahmann, Sven and Nahnsen, Sven and Köster, Johannes},
+  title   = {Sustainable data analysis with {Snakemake}},
+  journal = {F1000Research},
+  year    = {2021},
+  volume  = {10},
+  pages   = {33},
+  doi     = {10.12688/f1000research.29032.2}
+}
+
+@article{ditommaso2017nextflow,
+  author  = {Di Tommaso, Paolo and Chatzou, Maria and Floden, Evan W. and Barja, Pablo Prieto and Palumbo, Emilio and Notredame, Cedric},
+  title   = {Nextflow enables reproducible computational workflows},
+  journal = {Nature Biotechnology},
+  year    = {2017},
+  volume  = {35},
+  number  = {4},
+  pages   = {316--319},
+  doi     = {10.1038/nbt.3820}
+}
+
+@article{gruning2018bioconda,
+  author  = {Grüning, Björn and Dale, Ryan and Sjödin, Andreas and Chapman, Brad A. and Rowe, Jillian and Tomkins-Tinch, Christopher H. and Valieris, Renan and Köster, Johannes and {The Bioconda Team}},
+  title   = {Bioconda: sustainable and comprehensive software distribution for the life sciences},
+  journal = {Nature Methods},
+  year    = {2018},
+  volume  = {15},
+  number  = {7},
+  pages   = {475--476},
+  doi     = {10.1038/s41592-018-0046-7}
+}
+
+% ---------------------------------------------------------------------
+% Modules 11-12 — Cell Ranger / raw data processing
+% ---------------------------------------------------------------------
+
+@article{dobin2013star,
+  author  = {Dobin, Alexander and Davis, Carrie A. and Schlesinger, Felix and Drenkow, Jorg and Zaleski, Chris and Jha, Sonali and Batut, Philippe and Chaisson, Mark and Gingeras, Thomas R.},
+  title   = {{STAR}: ultrafast universal {RNA}-seq aligner},
+  journal = {Bioinformatics},
+  year    = {2013},
+  volume  = {29},
+  number  = {1},
+  pages   = {15--21},
+  doi     = {10.1093/bioinformatics/bts635}
+}
+
+@article{kaminow2021starsolo,
+  author  = {Kaminow, Benjamin and Yunusov, Dinar and Dobin, Alexander},
+  title   = {{STARsolo}: accurate, fast and versatile mapping/quantification of single-cell and single-nucleus {RNA}-seq data},
+  journal = {bioRxiv},
+  year    = {2021},
+  doi     = {10.1101/2021.05.05.442755}
+}
+
+@article{melsted2021kallistobustools,
+  author  = {Melsted, Páll and Booeshaghi, A. Sina and Liu, Lauren and Gao, Fan and Lu, Lambda and Min, Kyung Hoi (Joseph) and da Veiga Beltrame, Eduardo and Hjörleifsson, Kristján Eldjárn and Gehring, Jase and Pachter, Lior},
+  title   = {Modular, efficient and constant-memory single-cell {RNA}-seq preprocessing},
+  journal = {Nature Biotechnology},
+  year    = {2021},
+  volume  = {39},
+  number  = {7},
+  pages   = {813--818},
+  doi     = {10.1038/s41587-021-00870-2}
+}
+
+@article{srivastava2019alevin,
+  author  = {Srivastava, Avi and Malik, Laraib and Smith, Tom and Sudbery, Ian and Patro, Rob},
+  title   = {Alevin efficiently estimates accurate gene abundances from dscRNA-seq data},
+  journal = {Genome Biology},
+  year    = {2019},
+  volume  = {20},
+  pages   = {65},
+  doi     = {10.1186/s13059-019-1670-y}
+}
+
+@article{smith2017umitools,
+  author  = {Smith, Tom and Heger, Andreas and Sudbery, Ian},
+  title   = {{UMI}-tools: modeling sequencing errors in Unique Molecular Identifiers to improve quantification accuracy},
+  journal = {Genome Research},
+  year    = {2017},
+  volume  = {27},
+  number  = {3},
+  pages   = {491--499},
+  doi     = {10.1101/gr.209601.116}
+}
+
+% ---------------------------------------------------------------------
+% Module 13 — WGCNA / co-expression networks
+% ---------------------------------------------------------------------
+
+@article{zhang2005general,
+  author  = {Zhang, Bin and Horvath, Steve},
+  title   = {A general framework for weighted gene co-expression network analysis},
+  journal = {Statistical Applications in Genetics and Molecular Biology},
+  year    = {2005},
+  volume  = {4},
+  number  = {1},
+  pages   = {Article 17},
+  doi     = {10.2202/1544-6115.1128}
+}
+
+@article{langfelder2008wgcna,
+  author  = {Langfelder, Peter and Horvath, Steve},
+  title   = {{WGCNA}: an {R} package for weighted correlation network analysis},
+  journal = {BMC Bioinformatics},
+  year    = {2008},
+  volume  = {9},
+  pages   = {559},
+  doi     = {10.1186/1471-2105-9-559}
+}
+
+@article{vandam2018gene,
+  author  = {van Dam, Sipko and Võsa, Urmo and van der Graaf, Adriaan and Franke, Lude and de Magalhães, João Pedro},
+  title   = {Gene co-expression analysis for functional classification and gene-disease predictions},
+  journal = {Briefings in Bioinformatics},
+  year    = {2018},
+  volume  = {19},
+  number  = {4},
+  pages   = {575--592},
+  doi     = {10.1093/bib/bbw139}
+}
+
+@article{morabito2023hdwgcna,
+  author  = {Morabito, Samuel and Reese, Fairlie and Rahimzadeh, Negin and Miyoshi, Emily and Swarup, Vivek},
+  title   = {{hdWGCNA} identifies co-expression networks in high-dimensional transcriptomics data},
+  journal = {Cell Reports Methods},
+  year    = {2023},
+  volume  = {3},
+  number  = {6},
+  pages   = {100498},
+  doi     = {10.1016/j.crmeth.2023.100498}
+}
+
+% ---------------------------------------------------------------------
+% Module 14 — Trajectory, velocity & cell-cell communication
+% ---------------------------------------------------------------------
+
+@article{saelens2019comparison,
+  author  = {Saelens, Wouter and Cannoodt, Robrecht and Todorov, Helena and Saeys, Yvan},
+  title   = {A comparison of single-cell trajectory inference methods},
+  journal = {Nature Biotechnology},
+  year    = {2019},
+  volume  = {37},
+  number  = {5},
+  pages   = {547--554},
+  doi     = {10.1038/s41587-019-0071-9}
+}
+
+@article{trapnell2014monocle,
+  author  = {Trapnell, Cole and Cacchiarelli, Davide and Grimsby, Jonna and Pokharel, Prapti and Li, Shuqiang and Morse, Michael and Lennon, Niall J. and Livak, Kenneth J. and Mikkelsen, Tarjei S. and Rinn, John L.},
+  title   = {The dynamics and regulators of cell fate decisions are revealed by pseudotemporal ordering of single cells},
+  journal = {Nature Biotechnology},
+  year    = {2014},
+  volume  = {32},
+  number  = {4},
+  pages   = {381--386},
+  doi     = {10.1038/nbt.2859}
+}
+
+@article{cao2019monocle3,
+  author  = {Cao, Junyue and Spielmann, Malte and Qiu, Xiaojie and Huang, Xingfan and Ibrahim, Daniel M. and Hill, Andrew J. and Zhang, Fan and Mundlos, Stefan and Christiansen, Lena and Steemers, Frank J. and Trapnell, Cole and Shendure, Jay},
+  title   = {The single-cell transcriptional landscape of mammalian organogenesis},
+  journal = {Nature},
+  year    = {2019},
+  volume  = {566},
+  number  = {7745},
+  pages   = {496--502},
+  doi     = {10.1038/s41586-019-0969-x}
+}
+
+@article{street2018slingshot,
+  author  = {Street, Kelly and Risso, Davide and Fletcher, Russell B. and Das, Diya and Ngai, John and Yosef, Nir and Purdom, Elizabeth and Dudoit, Sandrine},
+  title   = {{Slingshot}: cell lineage and pseudotime inference for single-cell transcriptomics},
+  journal = {BMC Genomics},
+  year    = {2018},
+  volume  = {19},
+  pages   = {477},
+  doi     = {10.1186/s12864-018-4772-0}
+}
+
+@article{lamanno2018rnavelocity,
+  author  = {La Manno, Gioele and Soldatov, Ruslan and Zeisel, Amit and Braun, Emelie and Hochgerner, Hannah and Petukhov, Viktor and Lidschreiber, Katja and Kastriti, Maria E. and Lönnerberg, Peter and Furlan, Alessandro and others},
+  title   = {{RNA} velocity of single cells},
+  journal = {Nature},
+  year    = {2018},
+  volume  = {560},
+  number  = {7719},
+  pages   = {494--498},
+  doi     = {10.1038/s41586-018-0414-6}
+}
+
+@article{bergen2020scvelo,
+  author  = {Bergen, Volker and Lange, Marius and Peidli, Stefan and Wolf, F. Alexander and Theis, Fabian J.},
+  title   = {Generalizing {RNA} velocity to transient cell states through dynamical modeling},
+  journal = {Nature Biotechnology},
+  year    = {2020},
+  volume  = {38},
+  number  = {12},
+  pages   = {1408--1414},
+  doi     = {10.1038/s41587-020-0591-3}
+}
+
+@article{armingol2021deciphering,
+  author  = {Armingol, Erick and Officer, Adam and Harismendy, Olivier and Lewis, Nathan E.},
+  title   = {Deciphering cell-cell interactions and communication from gene expression},
+  journal = {Nature Reviews Genetics},
+  year    = {2021},
+  volume  = {22},
+  number  = {2},
+  pages   = {71--88},
+  doi     = {10.1038/s41576-020-00292-x}
+}
+
+@article{armingol2024diversifying,
+  author  = {Armingol, Erick and Baghdassarian, Hratch M. and Lewis, Nathan E.},
+  title   = {The diversification of methods for studying cell-cell interactions and communication},
+  journal = {Nature Reviews Genetics},
+  year    = {2024},
+  volume  = {25},
+  number  = {6},
+  pages   = {381--400},
+  doi     = {10.1038/s41576-023-00685-8}
+}
+
+@article{dimitrov2022comparison,
+  author  = {Dimitrov, Daniel and Türei, Dénes and Garrido-Rodriguez, Martin and Burmedi, Paul L. and Nagai, James S. and Boys, Charlotte and Ramirez Flores, Ricardo O. and Kim, Hyojin and Szalai, Bence and Costa, Ivan G. and Valdeolivas, Alberto and Dugourd, Aurélien and Saez-Rodriguez, Julio},
+  title   = {Comparison of methods and resources for cell-cell communication inference from single-cell {RNA}-Seq data},
+  journal = {Nature Communications},
+  year    = {2022},
+  volume  = {13},
+  pages   = {3224},
+  doi     = {10.1038/s41467-022-30755-0}
+}
+
+@article{jin2021cellchat,
+  author  = {Jin, Suoqin and Guerrero-Juarez, Christian F. and Zhang, Lihua and Chang, Ivan and Ramos, Raul and Kuan, Chen-Hsiang and Myung, Peggy and Plikus, Maksim V. and Nie, Qing},
+  title   = {Inference and analysis of cell-cell communication using {CellChat}},
+  journal = {Nature Communications},
+  year    = {2021},
+  volume  = {12},
+  pages   = {1088},
+  doi     = {10.1038/s41467-021-21246-9}
+}
+
+% ---------------------------------------------------------------------
+% Module 15 — ATAC-seq & chromatin accessibility
+% ---------------------------------------------------------------------
+
+@article{buenrostro2013atacseq,
+  author  = {Buenrostro, Jason D. and Giresi, Paul G. and Zaba, Lisa C. and Chang, Howard Y. and Greenleaf, William J.},
+  title   = {Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin, {DNA}-binding proteins and nucleosome position},
+  journal = {Nature Methods},
+  year    = {2013},
+  volume  = {10},
+  number  = {12},
+  pages   = {1213--1218},
+  doi     = {10.1038/nmeth.2688}
+}
+
+@article{klemm2019chromatin,
+  author  = {Klemm, Sandy L. and Shipony, Zohar and Greenleaf, William J.},
+  title   = {Chromatin accessibility and the regulatory epigenome},
+  journal = {Nature Reviews Genetics},
+  year    = {2019},
+  volume  = {20},
+  number  = {4},
+  pages   = {207--220},
+  doi     = {10.1038/s41576-018-0089-8}
+}
+
+@article{stuart2021signac,
+  author  = {Stuart, Tim and Srivastava, Avi and Madad, Shaista and Lareau, Caleb A. and Satija, Rahul},
+  title   = {Single-cell chromatin state analysis with {Signac}},
+  journal = {Nature Methods},
+  year    = {2021},
+  volume  = {18},
+  number  = {11},
+  pages   = {1333--1341},
+  doi     = {10.1038/s41592-021-01282-5}
+}
+
+@article{granja2021archr,
+  author  = {Granja, Jeffrey M. and Corces, M. Ryan and Pierce, Sarah E. and Bagdatli, S. Tansu and Choudhry, Hani and Chang, Howard Y. and Greenleaf, William J.},
+  title   = {{ArchR} is a scalable software package for integrative single-cell chromatin accessibility analysis},
+  journal = {Nature Genetics},
+  year    = {2021},
+  volume  = {53},
+  number  = {3},
+  pages   = {403--411},
+  doi     = {10.1038/s41588-021-00790-6}
+}
+
+@article{derop2024benchmark,
+  author  = {De Rop, Florian V. and Hulselmans, Gert and Flerin, Christopher and Soler-Vila, Paula and Rafels, Albert and Christiaens, Valerie and González-Blas, Carmen Bravo and Marchese, Domenica and Caratù, Ginevra and Poovathingal, Suresh and others},
+  title   = {Systematic benchmarking of single-cell {ATAC}-sequencing protocols},
+  journal = {Nature Biotechnology},
+  year    = {2024},
+  volume  = {42},
+  number  = {6},
+  pages   = {916--926},
+  doi     = {10.1038/s41587-023-01881-x}
+}
+
+@article{cusanovich2018cistopic,
+  author  = {Cusanovich, Darren A. and Hill, Andrew J. and Aghamirzaie, Delasa and Daza, Riza M. and Pliner, Hannah A. and Berletch, Joel B. and Filippova, Galina N. and Huang, Xingfan and Christiansen, Lena and DeWitt, William S. and others},
+  title   = {A single-cell atlas of in vivo mammalian chromatin accessibility},
+  journal = {Cell},
+  year    = {2018},
+  volume  = {174},
+  number  = {5},
+  pages   = {1309--1324},
+  doi     = {10.1016/j.cell.2018.06.052}
+}
+
+@article{schep2017chromvar,
+  author  = {Schep, Alicia N. and Wu, Beijing and Buenrostro, Jason D. and Greenleaf, William J.},
+  title   = {{chromVAR}: inferring transcription-factor-associated accessibility from single-cell epigenomic data},
+  journal = {Nature Methods},
+  year    = {2017},
+  volume  = {14},
+  number  = {10},
+  pages   = {975--978},
+  doi     = {10.1038/nmeth.4401}
+}
+
+@article{luo2024benchmark,
+  author  = {Luo, Zhen and others},
+  title   = {Benchmarking computational methods for single-cell chromatin accessibility data},
+  journal = {Genome Biology},
+  year    = {2024},
+  volume  = {25},
+  pages   = {225},
+  doi     = {10.1186/s13059-024-03356-x}
+}
+
+@article{zhang2008macs,
+  author  = {Zhang, Yong and Liu, Tao and Meyer, Clifford A. and Eeckhoute, Jérôme and Johnson, David S. and Bernstein, Bradley E. and Nusbaum, Chad and Myers, Richard M. and Brown, Myles and Li, Wei and Liu, X. Shirley},
+  title   = {Model-based analysis of {ChIP}-Seq ({MACS})},
+  journal = {Genome Biology},
+  year    = {2008},
+  volume  = {9},
+  number  = {9},
+  pages   = {R137},
+  doi     = {10.1186/gb-2008-9-9-r137}
+}
+
+% ---------------------------------------------------------------------
+% Module 16 — Spatial transcriptomics
+% ---------------------------------------------------------------------
+
+@article{stahl2016spatial,
+  author  = {Ståhl, Patrik L. and Salmén, Fredrik and Vickovic, Sanja and Lundmark, Anna and Navarro, José Fernández and Magnusson, Jens and Giacomello, Stefania and Asp, Michaela and Westholm, Jakub O. and Huss, Mikael and others},
+  title   = {Visualization and analysis of gene expression in tissue sections by spatial transcriptomics},
+  journal = {Science},
+  year    = {2016},
+  volume  = {353},
+  number  = {6294},
+  pages   = {78--82},
+  doi     = {10.1126/science.aaf2403}
+}
+
+@article{rao2021exploring,
+  author  = {Rao, Anjali and Barkley, Dalia and França, Gustavo S. and Yanai, Itai},
+  title   = {Exploring tissue architecture using spatial transcriptomics},
+  journal = {Nature},
+  year    = {2021},
+  volume  = {596},
+  number  = {7871},
+  pages   = {211--220},
+  doi     = {10.1038/s41586-021-03634-9}
+}
+
+@article{moses2022museum,
+  author  = {Moses, Lambda and Pachter, Lior},
+  title   = {Museum of spatial transcriptomics},
+  journal = {Nature Methods},
+  year    = {2022},
+  volume  = {19},
+  number  = {5},
+  pages   = {534--546},
+  doi     = {10.1038/s41592-022-01409-2}
+}
+
+@article{bressan2023dawn,
+  author  = {Bressan, Dario and Battistoni, Giorgia and Hannon, Gregory J.},
+  title   = {The dawn of spatial omics},
+  journal = {Science},
+  year    = {2023},
+  volume  = {381},
+  number  = {6657},
+  pages   = {eabq4964},
+  doi     = {10.1126/science.abq4964}
+}
+
+@article{palla2022squidpy,
+  author  = {Palla, Giovanni and Spitzer, Hannah and Klein, Michal and Fischer, David and Schaar, Anna Christina and Kuemmerle, Louis Benedikt and Rybakov, Sergei and Ibarra, Ignacio L. and Holmberg, Olle and Virshup, Isaac and others},
+  title   = {Squidpy: a scalable framework for spatial omics analysis},
+  journal = {Nature Methods},
+  year    = {2022},
+  volume  = {19},
+  number  = {2},
+  pages   = {171--178},
+  doi     = {10.1038/s41592-021-01358-2}
+}
+
+@article{cable2022rctd,
+  author  = {Cable, Dylan M. and Murray, Evan and Zou, Luli S. and Goeva, Aleksandrina and Macosko, Evan Z. and Chen, Fei and Irizarry, Rafael A.},
+  title   = {Robust decomposition of cell type mixtures in spatial transcriptomics},
+  journal = {Nature Biotechnology},
+  year    = {2022},
+  volume  = {40},
+  number  = {4},
+  pages   = {517--526},
+  doi     = {10.1038/s41587-021-00830-w}
+}
+
+@article{kleshchevnikov2022cell2location,
+  author  = {Kleshchevnikov, Vitalii and Shmatko, Artem and Dann, Emma and Aivazidis, Alexander and King, Hamish W. and Li, Tong and Elmentaite, Rasa and Lomakin, Artem and Kedlian, Veronika and Gayoso, Adam and others},
+  title   = {Cell2location maps fine-grained cell types in spatial transcriptomics},
+  journal = {Nature Biotechnology},
+  year    = {2022},
+  volume  = {40},
+  number  = {5},
+  pages   = {661--671},
+  doi     = {10.1038/s41587-021-01139-4}
+}
+
+@article{moffitt2018merfish,
+  author  = {Moffitt, Jeffrey R. and Bambah-Mukku, Dhananjay and Eichhorn, Stephen W. and Vaughn, Eric and Shekhar, Karthik and Perez, Julio D. and Rubinstein, Nimrod D. and Hao, Junjie and Regev, Aviv and Dulac, Catherine and Zhuang, Xiaowei},
+  title   = {Molecular, spatial, and functional single-cell profiling of the hypothalamic preoptic region},
+  journal = {Science},
+  year    = {2018},
+  volume  = {362},
+  number  = {6416},
+  pages   = {eaau5324},
+  doi     = {10.1126/science.aau5324}
+}
+
+% ---------------------------------------------------------------------
+% Module 17 — FAIR data & sharing
+% ---------------------------------------------------------------------
+
+@article{wilkinson2016fair,
+  author  = {Wilkinson, Mark D. and Dumontier, Michel and Aalbersberg, IJsbrand Jan and Appleton, Gabrielle and Axton, Myles and Baak, Arie and Blomberg, Niklas and Boiten, Jan-Willem and da Silva Santos, Luiz Bonino and Bourne, Philip E. and others},
+  title   = {The {FAIR} Guiding Principles for scientific data management and stewardship},
+  journal = {Scientific Data},
+  year    = {2016},
+  volume  = {3},
+  pages   = {160018},
+  doi     = {10.1038/sdata.2016.18}
+}
+
+@article{regev2017hca,
+  author  = {Regev, Aviv and Teichmann, Sarah A. and Lander, Eric S. and Amit, Ido and Benoist, Christophe and Birney, Ewan and Bodenmiller, Bernd and Campbell, Peter and Carninci, Piero and Clatworthy, Menna and others},
+  title   = {The Human Cell Atlas},
+  journal = {eLife},
+  year    = {2017},
+  volume  = {6},
+  pages   = {e27041},
+  doi     = {10.7554/eLife.27041}
+}
+
+@article{osumisutherland2021cell,
+  author  = {Osumi-Sutherland, David and Xu, Chuan and Keays, Maria and Levine, Adam P. and Kharchenko, Peter V. and Regev, Aviv and Lein, Ed and Teichmann, Sarah A.},
+  title   = {Cell type ontologies of the Human Cell Atlas},
+  journal = {Nature Cell Biology},
+  year    = {2021},
+  volume  = {23},
+  number  = {11},
+  pages   = {1129--1135},
+  doi     = {10.1038/s41556-021-00787-7}
+}
+
+@article{czi2025cellxgene,
+  author  = {{CZI Cell Science Program} and Abdulla, Shibla and Aevermann, Brian and Assis, Pedro and Badajoz, Seve and Bell, Sidney M. and Bezzi, Emanuele and Cakir, Batuhan and Chaffer, Jennifer and Chambers, Signe and others},
+  title   = {{CZ CELLxGENE} Discover: a single-cell data platform for scalable exploration, analysis and modeling of aggregated data},
+  journal = {Nucleic Acids Research},
+  year    = {2025},
+  volume  = {53},
+  number  = {D1},
+  pages   = {D886--D900},
+  doi     = {10.1093/nar/gkae1142}
+}
+
+@article{leinonen2011sra,
+  author  = {Leinonen, Rasko and Sugawara, Hideaki and Shumway, Martin and {International Nucleotide Sequence Database Collaboration}},
+  title   = {The Sequence Read Archive},
+  journal = {Nucleic Acids Research},
+  year    = {2011},
+  volume  = {39},
+  number  = {suppl\_1},
+  pages   = {D19--D21},
+  doi     = {10.1093/nar/gkq1019}
+}
+
+@article{li2009samtools,
+  author  = {Li, Heng and Handsaker, Bob and Wysoker, Alec and Fennell, Tim and Ruan, Jue and Homer, Nils and Marth, Gabor and Abecasis, Goncalo and Durbin, Richard and {1000 Genome Project Data Processing Subgroup}},
+  title   = {The Sequence Alignment/Map format and {SAMtools}},
+  journal = {Bioinformatics},
+  year    = {2009},
+  volume  = {25},
+  number  = {16},
+  pages   = {2078--2079},
+  doi     = {10.1093/bioinformatics/btp352}
+}
+
+@article{danecek2021twelve,
+  author  = {Danecek, Petr and Bonfield, James K. and Liddle, Jennifer and Marshall, John and Ohan, Valeriu and Pollard, Martin O. and Whitwham, Andrew and Keane, Thomas and McCarthy, Shane A. and Davies, Robert M. and Li, Heng},
+  title   = {Twelve years of {SAMtools} and {BCFtools}},
+  journal = {GigaScience},
+  year    = {2021},
+  volume  = {10},
+  number  = {2},
+  pages   = {giab008},
+  doi     = {10.1093/gigascience/giab008}
+}
+
+@article{frankish2021gencode,
+  author  = {Frankish, Adam and Diekhans, Mark and Jungreis, Irwin and Lagarde, Julien and Loveland, Jane E. and Mudge, Jonathan M. and Sisu, Cristina and Wright, James C. and Armstrong, Joel and Barnes, If and others},
+  title   = {{GENCODE} 2021},
+  journal = {Nucleic Acids Research},
+  year    = {2021},
+  volume  = {49},
+  number  = {D1},
+  pages   = {D916--D923},
+  doi     = {10.1093/nar/gkaa1087}
+}
+
+@book{chacon2014progit,
+  author    = {Chacon, Scott and Straub, Ben},
+  title     = {Pro Git},
+  edition   = {2nd},
+  publisher = {Apress},
+  year      = {2014},
+  isbn      = {978-1484200773},
+  url       = {https://git-scm.com/book}
+}
+
+@book{friedl2006regex,
+  author    = {Friedl, Jeffrey E. F.},
+  title     = {Mastering Regular Expressions},
+  edition   = {3rd},
+  publisher = {O'Reilly Media},
+  year      = {2006},
+  isbn      = {978-0596528126}
+}
+
+@article{barrett2013geo,
+  author  = {Barrett, Tanya and Wilhite, Stephen E. and Ledoux, Pierre and Evangelista, Carlos and Kim, Irene F. and Tomashevsky, Maxim and Marshall, Kimberly A. and Phillippy, Katherine H. and Sherman, Patti M. and Holko, Michelle and others},
+  title   = {{NCBI GEO}: archive for functional genomics data sets---update},
+  journal = {Nucleic Acids Research},
+  year    = {2013},
+  volume  = {41},
+  number  = {D1},
+  pages   = {D991--D995},
+  doi     = {10.1093/nar/gks1193}
+}
+
+% ---------------------------------------------------------------------
+% Atlases, multi-omics & additional foundations
+% ---------------------------------------------------------------------
+
+@article{argelaguet2021mofa,
+  author  = {Argelaguet, Ricard and Arnol, Damien and Bredikhin, Danila and Deloro, Yonatan and Velten, Britta and Marioni, John C. and Stegle, Oliver},
+  title   = {{MOFA}+: a statistical framework for comprehensive integration of multi-modal single-cell data},
+  journal = {Genome Biology},
+  year    = {2020},
+  volume  = {21},
+  pages   = {111},
+  doi     = {10.1186/s13059-020-02015-1}
+}
+
+@article{tabulasapiens2022,
+  author  = {{Tabula Sapiens Consortium}},
+  title   = {The Tabula Sapiens: a multiple-organ, single-cell transcriptomic atlas of humans},
+  journal = {Science},
+  year    = {2022},
+  volume  = {376},
+  number  = {6594},
+  pages   = {eabl4896},
+  doi     = {10.1126/science.abl4896}
+}
+
+@article{regev2011integrative,
+  author  = {Stegle, Oliver and Teichmann, Sarah A. and Marioni, John C.},
+  title   = {Computational and analytical challenges in single-cell transcriptomics},
+  journal = {Nature Reviews Genetics},
+  year    = {2015},
+  volume  = {16},
+  number  = {3},
+  pages   = {133--145},
+  doi     = {10.1038/nrg3833}
+}
+
+@article{gulati2020cytotrace,
+  author  = {Gulati, Gunsagar S. and Sikandar, Shaheen S. and Wesche, Daniel J. and Manjunath, Anoop and Bhosale, Anusha and Kim, Carter and Gue, Benjamin and Nguyen, Lisa V. and Weissman, Irving L. and Quake, Stephen R. and Clarke, Michael F.},
+  title   = {Single-cell transcriptional diversity is a hallmark of developmental potential},
+  journal = {Science},
+  year    = {2020},
+  volume  = {367},
+  number  = {6476},
+  pages   = {405--411},
+  doi     = {10.1126/science.aax0249}
+}
+
+@article{browaeys2020nichenet,
+  author  = {Browaeys, Robin and Saelens, Wouter and Saeys, Yvan},
+  title   = {{NicheNet}: modeling intercellular communication by linking ligands to target genes},
+  journal = {Nature Methods},
+  year    = {2020},
+  volume  = {17},
+  pages   = {159--162},
+  doi     = {10.1038/s41592-019-0667-5}
+}
+
+@article{vandenberge2020tradeseq,
+  author  = {Van den Berge, Koen and Roux de B{\'e}zieux, Hector and Street, Kelly and Saelens, Wouter and Cannoodt, Robrecht and Saeys, Yvan and Dudoit, Sandrine and Clement, Lieven},
+  title   = {Trajectory-based differential expression analysis for single-cell sequencing data},
+  journal = {Nature Communications},
+  year    = {2020},
+  volume  = {11},
+  pages   = {1201},
+  doi     = {10.1038/s41467-020-14766-3}
+}
+
+% Added for the pipeline knowledge base (not in the workshop bibliography)
+@article{cantalapiedra2021eggnog,
+  author  = {Cantalapiedra, Carlos P. and Hern{\'a}ndez-Plaza, Ana and Letunic, Ivica and Bork, Peer and Huerta-Cepas, Jaime},
+  title   = {{eggNOG-mapper} v2: functional annotation, orthology assignments, and domain prediction at the metagenomic scale},
+  journal = {Molecular Biology and Evolution},
+  year    = {2021},
+  volume  = {38},
+  number  = {12},
+  pages   = {5825--5829},
+  doi     = {10.1093/molbev/msab293}
+}
+
+@article{huertacepas2019eggnog5,
+  author  = {Huerta-Cepas, Jaime and Szklarczyk, Damian and Heller, Davide and Hern{\'a}ndez-Plaza, Ana and Forslund, Sofia K. and Cook, Helen and Mende, Daniel R. and Letunic, Ivica and Rattei, Thomas and Jensen, Lars J. and von Mering, Christian and Bork, Peer},
+  title   = {{eggNOG} 5.0: a hierarchical, functionally and phylogenetically annotated orthology resource based on 5090 organisms and 2502 viruses},
+  journal = {Nucleic Acids Research},
+  year    = {2019},
+  volume  = {47},
+  number  = {D1},
+  pages   = {D309--D314},
+  doi     = {10.1093/nar/gky1085}
+}
+
+% ---- added 2026-12-08 for pipeline 0.9.0 pages ------------------------------
+@article{dimitrov2024liana,
+  title={LIANA+ provides an all-in-one framework for cell--cell communication inference},
+  author={Dimitrov, Daniel and Sch{\"a}fer, Philipp Sven Lars and Farr, Elias and Rodriguez-Mier, Pablo and Lobentanzer, Sebastian and Badia-i-Mompel, Pau and Dugourd, Aurelien and Tanevski, Jovan and Ramirez Flores, Ricardo Omar and Saez-Rodriguez, Julio},
+  journal={Nature Cell Biology},
+  volume={26}, pages={1613--1622}, year={2024},
+  doi={10.1038/s41556-024-01469-w}
+}
+@article{tarashansky2021samap,
+  title={Mapping single-cell atlases throughout Metazoa unravels cell type evolution},
+  author={Tarashansky, Alexander J and Musser, Jacob M and Khariton, Margarita and Li, Pengyang and Arendt, Detlev and Quake, Stephen R and Wang, Bo},
+  journal={eLife}, volume={10}, pages={e66747}, year={2021},
+  doi={10.7554/eLife.66747}
+}
+@article{thibodeau2021amulet,
+  title={AMULET: a novel read count-based method for effective multiplet detection from single nucleus ATAC-seq data},
+  author={Thibodeau, Asa and Eroglu, Alper and McGinnis, Christopher S and Lawlor, Nathan and Nehar-Belaid, Djamel and Kursawe, Romy and Marches, Radu and Conrad, Daniel N and Kuchel, George A and Gartner, Zev J and Banchereau, Jacques and Stitzel, Michael L and Cicek, A Ercument and Ucar, Duygu},
+  journal={Genome Biology}, volume={22}, pages={252}, year={2021},
+  doi={10.1186/s13059-021-02469-x}
+}
+@article{zolotarov2024geneext,
+  title={GeneExt: a gene model extension tool for enhanced single-cell RNA-seq analysis in non-model organisms},
+  author={Zolotarov, Grygoriy and Tarashansky, Alexander J and Wang, Bo and Sebe-Pedros, Arnau},
+  journal={Bioinformatics}, volume={40}, number={12}, pages={btae701}, year={2024},
+  doi={10.1093/bioinformatics/btae701}
+}
+@article{zhang2024snapatac2,
+  title={A fast, scalable and versatile tool for analysis of single-cell omics data},
+  author={Zhang, Kai and Zemke, Nathan R and Armand, Ethan J and Ren, Bing},
+  journal={Nature Methods}, volume={21}, pages={217--227}, year={2024},
+  doi={10.1038/s41592-023-02139-9}
+}
+@article{tirosh2016cellcycle,
+  title={Dissecting the multicellular ecosystem of metastatic melanoma by single-cell RNA-seq},
+  author={Tirosh, Itay and Izar, Benjamin and Prakadan, Sanjay M and Wadsworth, Marc H and Treacy, Daniel and Trombetta, John J and Rotem, Asaf and Rodman, Christopher and Lian, Christine and Murphy, George and others},
+  journal={Science}, volume={352}, number={6282}, pages={189--196}, year={2016},
+  doi={10.1126/science.aad0501}
+}
+@article{bergen2021velocity,
+  title={RNA velocity---current challenges and future perspectives},
+  author={Bergen, Volker and Soldatov, Ruslan A and Kharchenko, Peter V and Theis, Fabian J},
+  journal={Molecular Systems Biology}, volume={17}, number={8}, pages={e10282}, year={2021},
+  doi={10.15252/msb.202110282}
+}

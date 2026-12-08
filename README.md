@@ -23,7 +23,8 @@ cd scripts
 ```
 
 Open `analysis/run_report.html` when it finishes. Full instructions:
-`RUN_GUIDE.qmd` (or the rendered site).
+`RUN_GUIDE.qmd` (or the rendered site). New analysis: `bash tools/new_project.sh <name>`.
+Version: see `VERSION` and `CHANGELOG.md`; contributing: `CONTRIBUTING.md`.
 
 ## Building the website
 
@@ -49,20 +50,38 @@ Steps.qmd         per-step descriptions + script downloads
 Reference.qmd     per-step inputs/outputs/checkpoints + data-flow diagram
 Config.qmd        every config.sh variable: default, readers, rerun point
 Troubleshooting.qmd  rerun recipes, resuming failed chains, gotchas
-guides/           one guide page per script (RNA 00-14, ATAC A01-A08, J01)
-learn/            background: glossary, concepts, Talapas, conda, methods,
-                  GEO deposit, cheat sheets
+guides/           one guide page per script (RNA 00-16, ATAC A01-A09, J01, J02,
+                  tools), plus _template.qmd for new guides
+learn/            background: onboarding, concepts, glossary, file formats,
+                  reading list, design, which analysis, data management,
+                  worked example, ATAC alternatives, Talapas, conda, Git,
+                  containers, practice path, sample sheet, methods, GEO,
+                  cheat sheets, help, validated runs, contributing, changelog
+VERSION           pipeline version (also _variables.yml); CHANGELOG.md; CONTRIBUTING.md;
+                  LICENSE (MIT); CITATION.cff; TODO_v1.0.md (what remains before 1.0)
+.github/          pull-request and issue templates
+images/diagrams/  SVG diagrams from the lab workshop, used in Learn and guides
+references.bib    bibliography (workshop + pipeline); cite with [@key]
 _variables.yml    site variables (workshop URL used by the guides)
 report.qmd        per-run report template (NOT rendered into the site;
                   rendered on Talapas by scripts/render_report.sbatch)
 custom.scss       lab accent colors over the cerulean theme
 styles.css        house callout styles
-config/           config.sh + samples.tsv (edit per run); samples_atac.tsv
-                  for scATAC; geo_metadata_template.tsv for GEO deposits
-envs/             conda recipes (R, Python, eggNOG, ATAC)
-scripts/          numbered pipeline steps 00-14 + orchestration (submit_all.sh);
-                  scATAC track A01-A08 + submit_atac.sh, run_ATAC_steps.sbatch,
-                  wf_atac.R; RNA+ATAC join J01 (join_rna_atac.sbatch)
+config/           config.sh + samples.tsv (edit per run); presets/ (one file
+                  per lab species, SPECIES_PRESET); samples_atac.tsv,
+                  samples_multiome.tsv; annotation_log_template.tsv;
+                  mito_genes/; geo_metadata_template.tsv for GEO deposits
+envs/             conda recipes (R, Python, eggNOG, ATAC, SAMap) + make_lockfiles.sh
+scripts/          numbered pipeline steps 00-14 (+ optional 09b, 10b, 15, 16) and
+                  orchestration (submit_all.sh, run_R_steps.sbatch); scATAC track
+                  A01-A09 + submit_atac.sh, run_ATAC_steps.sbatch, wf_atac.R;
+                  joins J01 (join_rna_atac.sbatch) and J02 (join_multiome.sbatch);
+                  templates/step_template.R; preflight.sh (static checks)
+tools/            helpers run by hand: ortholog table, cell-cycle genes, mito
+                  genes, sub-clustering, ShinyCell, GeneExt, CIS-BP, SAMap BLAST,
+                  cross-run integration, compare_runs.R, new_project.sh
+validate/         test-data download, test config, acceptance check, expected/
+containers/       Apptainer definitions (r, atac, python) + build script
 logs/             SLURM job logs (contents git-ignored)
 ```
 

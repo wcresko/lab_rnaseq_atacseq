@@ -1,0 +1,91 @@
+---
+title: "Designing a single-cell experiment"
+subtitle: "Replicates, cells per sample, sequencing depth, and the decisions that cannot be fixed later"
+---
+
+Most single-cell studies that fail do so before the first FASTQ exists. This
+page is what to settle **before** tissue is dissociated. The pipeline
+enforces the minimum (steps [07](../guides/07_pseudobulk_de.qmd) and
+[08](../guides/08_diff_abundance.qmd) refuse to test conditions without
+replicates), but it cannot invent replicates afterwards.
+
+## Replicates are samples, not cells {#replicates}
+
+The unit of replication is the **biological sample** (one animal, one pool
+of animals, one culture), never the cell. Ten thousand cells from one
+*Daphnia* clone are one observation of that clone. Pseudobulk DE
+[@squair2021confronting; @crowell2020muscat] and differential abundance
+[@dann2022milo; @phipson2022propeller] both test *between samples*.
+
+| Replicates per condition | What you can do |
+|:--:|---|
+| 1 | Describe cell types. No statistics between conditions. |
+| 2 | The pipeline runs DE and DA, with a loud warning. Power is very low; expect few hits and many false ones. |
+| 3 | The usual minimum for a publishable comparison. |
+| 4 to 6 | Comfortable for moderate effects; needed for WGCNA module-trait tests ([step 09](../guides/09_wgcna.qmd)). |
+
+One Illumina lane with four 10x samples is a **two-versus-two** design.
+Plan for **three versus three** (six samples, two lanes or a NovaSeq X lane)
+whenever the question is a comparison.
+
+## Cells per sample and depth {#cells-depth}
+
+- **Cells.** 5,000 to 8,000 recovered cells per sample is the 10x sweet
+  spot (`EXPECT_CELLS`). More cells raise the doublet rate (about 0.8 % per
+  1,000 cells loaded). Rare cell types need total cell numbers, not depth:
+  to see 50 cells of a 1 % population you need 5,000 cells.
+- **Depth.** 20,000 to 50,000 reads per cell for cells; 25,000 or more for
+  nuclei (more intronic reads). Below 20,000, "Sequencing Saturation" in the
+  Cell Ranger metrics falls under 50 % and lowly expressed genes drop out.
+  Check saturation in the run report after the first lane before deciding
+  to top up.
+- **Non-model genome caveat.** A draft annotation can lose 10 to 40 % of
+  reads to unannotated 3' ends ([GeneExt](../guides/tools.qmd#geneext));
+  budget depth with that in mind.
+
+## Cells or nuclei {#cells-nuclei}
+
+Nuclei avoid the dissociation stress response (immediate-early genes,
+heat-shock genes) and work on frozen tissue, at the cost of fewer UMIs per
+nucleus and no cytoplasmic mRNA. For whole small animals (*Daphnia*) and
+hard tissues (fish fin, bone) nuclei are often the only clean option. Set
+`SAMPLE_TYPE=nuclei` and keep `CR_INCLUDE_INTRONS=true`.
+
+## Batch and confounding {#batch}
+
+Process conditions **together**: same day, same dissociation, same chip.
+Two conditions on two days are confounded and no integration method can
+rescue that. If samples must be split across chips or days, spread each
+condition across both. Record it in the sample sheet (a `batch` column
+works with `DE_DESIGN="~ batch + condition"`).
+
+## Sex, stage, and other covariates {#covariates}
+
+Sex and developmental stage drive large expression differences in fish and
+*Daphnia*. Either fix them (all females, one stage) or balance and record
+them so they can enter the design. Mixed-sex pools hide these effects in
+every cluster.
+
+## Pilot first {#pilot}
+
+For a new species, one sample through the whole pipeline
+(`TEST_MODE=0`, one lane shared with another project) answers the
+questions that decide the real design: does the reference work, what
+fraction of reads map, how many cells and genes per cell, is there a
+mitochondrial contig, does the dissociation produce damaged cells (the MAD
+QC in [step 03](../guides/03_qc_merge.qmd) shows it).
+
+## A design checklist
+
+1. Question stated as a contrast between groups of **samples**.
+2. At least three biological replicates per group.
+3. Conditions processed together, batch recorded.
+4. Cells or nuclei decided, `SAMPLE_TYPE` set.
+5. Expected cells and depth per sample, checked against the budget.
+6. Reference genome and GTF chosen, mito contig known.
+7. The sample sheet filled before the FASTQs arrive
+   ([The lab sample sheet](sample_sheet.qmd)).
+
+Further reading: the best-practice reviews [@luecken2019bestpractices;
+@heumos2023bestpractices] and the comparison of design choices in
+[@zimmerman2021practical].

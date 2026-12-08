@@ -13,8 +13,16 @@ subtitle: "scripts/00_stage_check.sh"
 
 ## What it does
 
-Before any compute is spent, this script answers two questions about the
-FASTQ files GC3F delivered:
+Before any compute is spent, this script checks `config.sh` and answers two
+questions about the FASTQ files GC3F delivered:
+
+0. **Is the config sane?** It prints the PIRG, run directory, species and
+   preset, checks that the genome FASTA, GTF and Cell Ranger binary exist,
+   that every optional file that is set (`ORTHOLOG_TABLE`, `CC_GENES_TSV`,
+   `MITO_GENES_FILE`, `CELLTYPE_MAP`, …) exists, that the sample sheet has
+   the columns `DE_DESIGN` uses, prints the levels of `DE_FACTOR`, and
+   looks for the two conda environments. A problem here stops the script
+   before any job is submitted.
 
 1. **Did every file arrive intact?** If GC3F included a checksum file
    (`md5sum.txt`, `*.md5` and similar), every FASTQ is checked against it.
@@ -33,6 +41,8 @@ does not say "your file was cut short". Two minutes here saves a day.
 
 ## What to check
 
+- `== config OK`, after one `OK` line per path and a `design:` line that
+  names the factor levels and how many samples each has.
 - `== ALL CHECKSUMS OK` (or the note that there was no checksum file).
 - One `OK` line per sample, each with at least one R1 file. Several R1 files
   for one sample is normal: it means the sample ran on several lanes

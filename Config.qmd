@@ -23,6 +23,8 @@ too (`grep -l 'account=' scripts/*.sbatch`).
 | `PIRG` | `creskolab` | paths below | Your Talapas PIRG. | — |
 | `WORK` | `/projects/${PIRG}/${USER}/scrnaseq_daphnia_run1` | everything | Run directory. Use a fresh one per run or species. | new run |
 | `WF` | `${WORK}/workflow` | `SAMPLES_TSV` | Where this repo is staged on Talapas. | — |
+| `SLURM_MAIL` | `""` | [submit_all](Reference.qmd#submit-all), [submit_atac](Reference.qmd#submit-atac) | E-mail address for SLURM `--mail-type=FAIL` notices. Empty = no mail. | — |
+| `SPECIES_PRESET` | `""` | end of config.sh | Name of a file in `config/presets/` (`daphnia_lumholtzi`, `stickleback`, `pipefish`). Sourced **last**, so it overrides the species, mito, cell-cycle, ortholog and motif values. See [Presets](guides/tools.qmd#presets). | 01 |
 
 ## Species and reference {#cfg-reference}
 
@@ -40,6 +42,9 @@ too (`grep -l 'account=' scripts/*.sbatch`).
 | `FASTQ_DIR` | `${WORK}/fastq` | [00](Reference.qmd#s00), [02](Reference.qmd#s02) | The GC3F delivery folder. | 02 |
 | `SAMPLES_TSV` | `${WF}/config/samples.tsv` | [00](Reference.qmd#s00), [02](Reference.qmd#s02), [03](Reference.qmd#s03), [07](Reference.qmd#s07), [08](Reference.qmd#s08), [11](Reference.qmd#s11), [submit_all](Reference.qmd#submit-all) | Columns `sample_id`, `fastq_sample`, `condition`, `replicate` (header required, tab-separated; Excel CRLF line endings are tolerated). | 02 |
 | `EXPECT_CELLS` | `8000` | [02](Reference.qmd#s02) | Per-sample loading estimate passed to Cell Ranger. | 02 |
+| `SAMPLE_TYPE` | `cells` | [report](Reference.qmd#report) | `cells` or `nuclei`; recorded in the run report. Nuclei need `CR_INCLUDE_INTRONS=true`. | — |
+| `CR_CHEMISTRY` | `auto` | [02](Reference.qmd#s02) | Cell Ranger `--chemistry`. Set `SC3Pv3`, `SC3Pv4`, `SC5P-R2` when auto-detection fails. | 02 |
+| `CR_INCLUDE_INTRONS` | `true` | [02](Reference.qmd#s02) | Cell Ranger `--include-introns`; `false` counts exons only. The flags used are written to `outs/cellranger_flags_used.txt`. | 02 |
 
 ## Software {#cfg-software}
 
@@ -51,6 +56,12 @@ too (`grep -l 'account=' scripts/*.sbatch`).
 | `PY_ENV_PATH` | `${HOME}/.conda/envs/${PY_ENV}` | [run_R_steps](Reference.qmd#run-r-steps) ([10](Reference.qmd#s10)) | Sets `RETICULATE_PYTHON` for the `.h5ad` export. Change it if the env was built with `--prefix`. |
 | `CELLRANGER` | `/projects/${PIRG}/${USER}/software/cellranger-9.0.0/cellranger` | [01](Reference.qmd#s01), [02](Reference.qmd#s02) | Full path to the binary, not the module. |
 | `EGGNOG_ENV` | `scrnaseq-wf-eggnog` | [13](Reference.qmd#s13) | |
+| `SAMAP_ENV` | `scrnaseq-wf-samap-20261208` | [16](Reference.qmd#s16) | Built from `envs/environment_samap.yml`. |
+| `R_CONTAINER` | `""` | [run_R_steps](Reference.qmd#run-r-steps) | Path to an Apptainer `.sif`; when set and present, R steps run inside it instead of `R_ENV`. See [Containers](learn/containers.qmd). |
+| `ATAC_CONTAINER` | `""` | [run_ATAC_steps](Reference.qmd#run-atac-steps), [J02](Reference.qmd#j02) | Same for the ATAC track. |
+| `PY_CONTAINER` | `""` | [12](Reference.qmd#s12), [15](Reference.qmd#s15) | Same for the Python steps. |
+
+The `#SBATCH --account=creskolab` line in every script header is only a fallback: the submit scripts pass `--account=${PIRG}` (and the mail options when `SLURM_MAIL` is set) on the command line through the derived variable `SB_OPTS`, which overrides the header. To submit a script by hand with the same options: `source ../config/config.sh && sbatch ${SB_OPTS} join_rna_atac.sbatch`.
 
 ## QC {#cfg-qc}
 
@@ -60,13 +71,21 @@ too (`grep -l 'account=' scripts/*.sbatch`).
 | `QC_MAX_FEATURES` | `0` | [03](Reference.qmd#s03) | Maximum genes per cell; `0` means no cap. | 03 |
 | `QC_MAX_MT` | `0` | [03](Reference.qmd#s03) | Maximum percent mito; `0` skips the mito filter. | 03 |
 | `MITO_PATTERN` | `""` | [03](Reference.qmd#s03) | Regex on gene names, e.g. `^MT-`. Wins over `MITO_GENES_FILE` when both are set. | 03 |
-| `MITO_GENES_FILE` | `""` | [03](Reference.qmd#s03) | One gene ID per line. Recipe in the Run Guide species notes. | 03 |
+| `MITO_GENES_FILE` | `""` | [03](Reference.qmd#s03) | One gene ID per line; [tools/find_mito_genes.sh](guides/tools.qmd#mito) builds one. | 03 |
+| `RIBO_PATTERN` | `^RP[SL]\\d` | [03](Reference.qmd#s03) | Ribosomal-protein regex for `percent.ribo` (reported, not filtered). `""` skips it. | 03 |
+| `QC_MODE` | `fixed` | [03](Reference.qmd#s03) | `fixed` uses the thresholds above; `mad` uses per-sample adaptive thresholds (median ± `QC_MADS` MADs on log counts, genes and mito); `both` requires passing both. Thresholds used are written to `qc_thresholds.tsv`. | 03 |
+| `QC_MADS` | `3` | [03](Reference.qmd#s03) | Number of MADs for `QC_MODE=mad`/`both`. | 03 |
+| `CELL_CALLING` | `cellranger` | [03](Reference.qmd#s03) | `emptydrops` re-calls cells from the raw matrix with `DropletUtils::emptyDrops` instead of trusting Cell Ranger's filtered matrix. Knee plots are written either way. | 03 |
+| `EMPTYDROPS_FDR` | `0.01` | [03](Reference.qmd#s03) | FDR for `emptyDrops`. | 03 |
+| `EMPTYDROPS_LOWER` | `100` | [03](Reference.qmd#s03) | Barcodes with at most this many UMIs define the ambient profile. | 03 |
 
 ## Ambient RNA and doublets {#cfg-ambient}
 
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `SOUPX` | `0` | [03](Reference.qmd#s03) | `1` turns on SoupX correction. Needs `raw_feature_bc_matrix` and Cell Ranger's graphclust clusters. | 03 |
+| `SOUPX_CONTAMINATION` | `""` | [03](Reference.qmd#s03) | A fixed contamination fraction (e.g. `0.1`) used when SoupX's automatic estimate fails, or always when `SOUPX_FORCE_MANUAL=1`. | 03 |
+| `SOUPX_FORCE_MANUAL` | `0` | [03](Reference.qmd#s03) | `1` skips the automatic estimate. | 03 |
 | `DOUBLETS_REMOVE` | `1` | [04](Reference.qmd#s04) | `1` drops doublets, `0` only annotates them. | 04 |
 
 ## Analysis {#cfg-analysis}
@@ -74,10 +93,53 @@ too (`grep -l 'account=' scripts/*.sbatch`).
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `N_PCS` | `30` | [05](Reference.qmd#s05), [08](Reference.qmd#s08), [10](Reference.qmd#s10) | Harmony dims for neighbours, UMAP, miloR. Step 12 uses a fixed 30. | 05 |
-| `CLUSTER_RES` | `0.5` | [05](Reference.qmd#s05) | Higher gives more clusters. | 05 |
-| `CELLTYPE_MAP` | `""` | [06](Reference.qmd#s06) | TSV with header: cluster, cell type. Fill after reviewing 06 markers. | 06 |
+| `NORM_METHOD` | `lognorm` | [05](Reference.qmd#s05), [06](Reference.qmd#s06) | `sct` uses SCTransform v2 (glmGamPoi) instead of LogNormalize; 06 then calls `PrepSCTFindMarkers`. | 05 |
+| `N_VARIABLE` | `2000` | [05](Reference.qmd#s05) | Variable features. | 05 |
+| `HARMONY_THETA` | `2` | [05](Reference.qmd#s05) | Harmony diversity penalty; higher mixes samples harder (risk of erasing real condition differences). | 05 |
+| `INTEGRATION_METRIC` | `1` | [05](Reference.qmd#s05) | Writes `integration_metrics.tsv` (kNN sample-mixing entropy; LISI when the `lisi` package is installed). | 05 |
+| `RES_SWEEP` | `0.2,0.4,0.6,0.8,1.0,1.2` | [05](Reference.qmd#s05) | Resolutions tried for `resolution_sweep.tsv` (clusters, silhouette) and the clustree plot. `""` skips the sweep. | 05 |
+| `CLUSTER_RES` | `0.5` | [05](Reference.qmd#s05) | The resolution used. Pick it from the sweep. | 05 |
+| `CC_GENES_TSV` | `""` | [05](Reference.qmd#s05) | `phase<TAB>gene` for this species (made by [tools/make_cc_genes.R](guides/tools.qmd#cell-cycle)). When set, S/G2M scores and `phase` are added. | 05 |
+| `CC_REGRESS` | `0` | [05](Reference.qmd#s05) | `1` regresses the cell-cycle difference score out before PCA. | 05 |
+| `ORTHOLOG_TABLE` | `""` | tools, [15](Reference.qmd#s15), [A08](Reference.qmd#a08) | `gene`, `human`, … from [tools/make_ortholog_table.R](guides/tools.qmd#orthologs). | — |
+| `CELLTYPE_MAP` | `""` | [06](Reference.qmd#s06) | TSV with header; the first two columns are cluster and cell type, so a filled **annotation log** (`config/annotation_log_template.tsv`, prefilled by 06 as `annotation_log_prefilled.tsv`) can be used directly. | 06 |
 | `MARKER_SETS_TSV` | `""` | [06](Reference.qmd#s06) | TSV with header: cell type, gene (one gene per row). | 06 |
 | `TRAJ_START_CLUSTER` | `""` | [10](Reference.qmd#s10) | A `celltype` value (e.g. `C3`). | 10, then 12 |
+
+## Design and statistics {#cfg-design}
+
+Used by [07](Reference.qmd#s07), [08](Reference.qmd#s08) and [A07](Reference.qmd#a07) through `design_spec()` in `wf_common.R`. With the defaults the behaviour is the original: `~ condition`, every level against the alphabetically first.
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `DE_DESIGN` | `~ condition` | 07, 08, A07 | Any DESeq2/limma-style formula over sample-sheet columns, e.g. `~ batch + condition`, `~ sex + condition`, `~ condition + time`. The last term is the one tested unless `DE_FACTOR` says otherwise. | 07 |
+| `DE_FACTOR` | `condition` | 07, 08, A07 | The sample-sheet column whose levels are contrasted. | 07 |
+| `DE_REFERENCE` | `""` | 07, 08, A07 | Reference level of `DE_FACTOR`; empty means alphabetically first. | 07 |
+| `DE_CONTRASTS` | `""` | 07, 08, A07 | `alt_vs_ref;alt2_vs_ref` to choose contrasts; empty means every level against the reference. Each contrast gets its own table (`de_<celltype>_<alt>_vs_<ref>.tsv`, `da_results_<alt>_vs_<ref>.tsv`). | 07 |
+| `PB_MIN_CELLS` | `10` | 07, A07 | A cell type × sample aggregate with fewer cells is dropped (listed in `pseudobulk_dropped_small_samples.tsv`). | 07 |
+| `LFC_SHRINK` | `1` | 07 | `apeglm` shrinkage; adds `log2FoldChange_shrunk`. | 07 |
+| `PROPELLER` | `1` | 08 | Cell-type proportion test (speckle `propeller`, logit) next to miloR. | 08 |
+
+`check_design()` prints a loud warning when any level has fewer than three replicates and skips the test below two.
+
+## Optional downstream steps {#cfg-optional}
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `HDWGCNA` | `0` | [run_R_steps](Reference.qmd#run-r-steps), [09b](Reference.qmd#s09b) | `1` runs hdWGCNA metacell co-expression per cell type (GitHub package). | 09b |
+| `HDWGCNA_MIN_CELLS` | `500` | 09b | Cell types with fewer cells are skipped. | 09b |
+| `HDWGCNA_GROUPS` | `""` | 09b | Comma-separated cell types to restrict to. | 09b |
+| `TRADESEQ` | `0` | run_R_steps, [10b](Reference.qmd#s10b) | `1` fits tradeSeq GAMs along slingshot lineages. | 10b |
+| `TRADESEQ_GENES` | `2000` | 10b | Variable genes tested. | 10b |
+| `TRADESEQ_MAX_CELLS` | `10000` | 10b | Cells are subsampled above this. | 10b |
+| `VELOCITY_MODE` | `stochastic` | [12](Reference.qmd#s12) | `dynamical` fits the full kinetics (latent time; several times slower). | 12 |
+| `LIANA` | `0` | [submit_all](Reference.qmd#submit-all), [15](Reference.qmd#s15) | `1` runs LIANA cell-cell communication (needs `ORTHOLOG_TABLE` with a `human` column). | 15 |
+| `LIANA_RESOURCE` | `consensus` | 15 | Ligand-receptor resource. | 15 |
+| `SAMAP_H5AD_A`, `SAMAP_H5AD_B` | `""` | [16](Reference.qmd#s16) | The two runs' `10_for_velocity.h5ad`. | 16 |
+| `SAMAP_ID_A`, `SAMAP_ID_B` | `dl`, `ga` | 16 | Two-letter ids used in the BLAST file names. | 16 |
+| `SAMAP_BLAST_DIR` | `""` | 16 | Output of `tools/samap_blast.sh`. | 16 |
+| `GSEA` | `1` | [14](Reference.qmd#s14) | fgsea on each contrast's ranked Wald statistics, next to ORA. | 14 |
+| `SHINYCELL` | `0` | report | Reminder flag; the export itself is [tools/export_shinycell.R](guides/tools.qmd#shinycell). | — |
 
 ## Functional annotation {#cfg-function}
 
@@ -120,16 +182,27 @@ the RNA scripts. The ATAC track also uses `WORK`, `SPECIES`, `GENOME_FASTA`,
 | `ATAC_MAX_NUC` | `4` | [A03](Reference.qmd#a03) | Max nucleosome signal. | A03 |
 | `ATAC_MIN_FRIP` | `0.15` | [A03](Reference.qmd#a03) | Min fraction of fragments in peaks. | A03 |
 | `ATAC_DOUBLETS_REMOVE` | `1` | [A04](Reference.qmd#a04) | `1` drop, `0` label only. | A04 |
+| `ATAC_DOUBLET_METHOD` | `scdblfinder` | [A04](Reference.qmd#a04) | `scdblfinder`, `amulet` (read-count multiplets from the fragment files) or `both` (doublet if either calls it). | A04 |
 | `ATAC_N_LSI` | `30` | [A05](Reference.qmd#a05), [J01](Reference.qmd#j01) | Component 1 is always dropped. | A05 |
 | `ATAC_CLUSTER_RES` | `0.5` | [A05](Reference.qmd#a05) | | A05 |
+| `ATAC_PEAKS` | `cellranger` | [A05](Reference.qmd#a05) | `macs3` re-calls peaks per cluster with MACS3 after a first clustering, rebuilds the counts on the union (`macs3` assay) and clusters again. Downstream steps use the new assay. | A05 |
+| `ATAC_GENOME_SIZE` | `""` | [A05](Reference.qmd#a05) | Effective genome size for MACS3; empty means 0.8 × the FASTA length. | A05 |
 | `ATAC_CELLTYPE_MAP` | empty | [A06](Reference.qmd#a06) | Optional TSV `cluster<TAB>celltype`. | A06 |
+| `ATAC_MOTIF_SOURCE` | `jaspar` | [A08](Reference.qmd#a08) | `cisbp` loads `${ATAC_CISBP_DIR}/cisbp_${SPECIES}.rds` built by [tools/cisbp_to_pfm.R](guides/tools.qmd#cisbp) instead of JASPAR. | A08 |
 | `ATAC_JASPAR_TAXGROUP` | `vertebrates` | [A08](Reference.qmd#a08) | `vertebrates` for fish; try `insects` for *Daphnia*. | A08 |
+| `ATAC_CISBP_DIR` | `""` | [A08](Reference.qmd#a08) | Folder with the CIS-BP download and the converted `.rds`. | A08 |
+| `ATAC_LINKS` | `1` | [run_ATAC_steps](Reference.qmd#run-atac-steps), [A09](Reference.qmd#a09) | `0` skips peak-gene links and footprints. | A09 |
+| `ATAC_FOOTPRINT_N` | `6` | [A09](Reference.qmd#a09) | Top enriched motifs per cluster to footprint. | A09 |
+| `MULTIOME_DIR` | `""` | [J02](Reference.qmd#j02) | Folder with one `cellranger-arc` `<sample_id>/outs/` per sample. | J02 |
+| `MULTIOME_SAMPLES_TSV` | `config/samples_multiome.tsv` | [J02](Reference.qmd#j02) | Same four columns. | J02 |
 | `JOIN_RNA_OBJECT` | `${DATA}/06_annotated.rds` | [J01](Reference.qmd#j01) | Annotated RNA object to take labels from. | J01 |
 | `COUNTS_ATAC` | `${WORK}/counts_atac` | derived | cellranger-atac output, one folder per sample. | — |
 | `ATAC_DATA` | `${ANALYSIS}/atac/data` | derived | ATAC checkpoints. | — |
 | `ATAC_OUT` | `${ANALYSIS}/atac/output` | derived | ATAC figures and tables. | — |
 
 ## Derived paths (do not edit) {#cfg-derived}
+
+`SB_OPTS` (the sbatch options built from `PIRG` and `SLURM_MAIL`) is derived here too.
 
 | Variable | Value | Holds |
 |---|---|---|

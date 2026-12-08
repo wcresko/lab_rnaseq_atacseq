@@ -72,8 +72,21 @@ In `${OUT}/14_enrichment/`:
 | Very generic terms only ("cellular process") | Lower the maximum gene-set size; split up/down lists. |
 | 14 did not run | `EGGNOG_ANNOTATIONS` unset, or points at an empty or missing file (the log says so). |
 
+## New in 0.9: GSEA, term names, more gene sets
+
+- **GSEA** (`GSEA=1`): `fgsea` [@korotkevich2021fgsea] runs on each
+  contrast's full ranked list (DESeq2 Wald statistic), so pathways that
+  shift coherently without many genes passing padj < 0.05 are found
+  (`gsea_<celltype>_<contrast>.tsv`, enrichment plots for the top terms).
+  ORA and GSEA on the same contrast should agree on the strongest terms.
+- **Term names** from `GO.db`, so tables read `GO:0006955 immune response`.
+- **Gene sets**: every contrast from `DE_CONTRASTS` separately (keys
+  `DE_<celltype>_<alt>_vs_<ref>`), WGCNA modules, and hdWGCNA modules when
+  [09b](09b_hdwgcna.qmd) ran.
+
 ## Go deeper
 
 - Workshop: [Chapter 7, functional analysis]({{< var workshop >}}/Resources_Folder/Chapter_07_FunctionalAnalysis.html) (§7.2 ORA vs GSEA, §7.3 the hypergeometric test, §7.6 redundancy, §7.9 pitfalls) and [Tutorial 07]({{< var workshop >}}/Exercise_Folder/Tutorial_07_FunctionalAnalysis.html). Skip its ENTREZ ID sections; they are human-specific.
 - Papers: [Wu *et al.* 2021, *The Innovation*](https://doi.org/10.1016/j.xinn.2021.100141) (clusterProfiler 4); [Khatri *et al.* 2012, *PLoS Comput Biol*](https://doi.org/10.1371/journal.pcbi.1002375) (pathway analysis review).
 - Glossary: [Over-representation analysis](../learn/glossary.qmd#o), [Gene Ontology](../learn/glossary.qmd#g), [GSEA](../learn/glossary.qmd#g).
+- Key papers: [@wu2021clusterprofiler; @ashburner2000go; @benjamini1995controlling].

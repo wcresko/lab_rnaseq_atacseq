@@ -26,6 +26,8 @@ negative-binomial model, again using samples as replicates. Because
 neighbourhoods overlap, p-values are corrected with **SpatialFDR**. Each
 neighbourhood is labelled with its most common cell type.
 
+![Differential abundance asks whether a cell population changes in proportion between conditions, not whether its genes change. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_use_compositional_analysis.svg){fig-alt="Differential abundance asks whether a cell population changes in proportion between conditions, not whether its genes change." width="100%"}
+
 ## Why it matters
 
 Testing cluster proportions directly is misleading: proportions must sum to
@@ -69,8 +71,22 @@ strong shifts to reach significance.
 | Nothing significant, but the UMAP looks different | Often true with few replicates; per-sample variation may be as large as the treatment effect. Look at per-sample proportions before concluding. |
 | One sample drives everything | Check that sample's QC and cell numbers; a sample with far fewer cells skews neighbourhood counts. |
 
+## New in 0.9: propeller and per-contrast miloR
+
+Two questions hide in "does abundance change": whether a **cell type's
+proportion** shifts, and whether a **state within a type** does. The step
+now answers both. `propeller` [@phipson2022propeller] tests cell-type
+proportions per sample (logit transform, moderated t-test;
+`propeller_celltype_composition.tsv`, `celltype_proportions_boxplot.pdf`);
+it is the right test when the question is "more hemocytes after
+infection". miloR then tests neighbourhoods, per contrast from
+`DE_CONTRASTS`, with the full `DE_DESIGN`
+(`da_results_<alt>_vs_<ref>.tsv`). The replicate rules are the same as in
+[07](07_pseudobulk_de.qmd).
+
 ## Go deeper
 
 - Workshop: [Chapter 8, differential abundance]({{< var workshop >}}/Resources_Folder/Chapter_08_DifferentialAbundance.html) (§8.2 why cluster tests fail, §8.5 the miloR approach, §8.6 neighbourhood size, §8.10 reading the output) and [Tutorial 08]({{< var workshop >}}/Exercise_Folder/Tutorial_08_DifferentialAbundance.html).
 - Papers: [Dann *et al.* 2022, *Nature Biotechnology*](https://doi.org/10.1038/s41587-021-01033-z) (Milo); [Büttner *et al.* 2021, *Nat Commun*](https://doi.org/10.1038/s41467-021-27150-6) (scCODA, a compositional alternative).
 - Glossary: [Differential abundance](../learn/glossary.qmd#d), [Neighbourhood](../learn/glossary.qmd#n), [SpatialFDR](../learn/glossary.qmd#s).
+- Key papers: [@dann2022milo; @yi2024benchmarking].

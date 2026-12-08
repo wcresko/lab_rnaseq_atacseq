@@ -1,0 +1,5 @@
+cluster	celltype	n_cells	top_markers	evidence	who	date
+# Copy ${OUT}/06_markers/annotation_log_prefilled.tsv here, fill celltype +
+# evidence, save as config/annotation_log_<run>.tsv and point CELLTYPE_MAP at it.
+# The first two columns are what 06 reads; the rest are the lab's record of WHY.
+0	unassigned	0	gene1;gene2;gene3	e.g. ND1 marker set, matches Daphnia hemocytes (Author 2023 Fig 2)	initials	2026-12-08

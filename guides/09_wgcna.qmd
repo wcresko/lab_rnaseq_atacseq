@@ -22,6 +22,8 @@ the resulting tree into modules (`M1`, `M2`, …; `M0` holds unassigned genes).
 Each module is summarized by its **eigengene** (its first principal
 component), which is then correlated with condition.
 
+![WGCNA: gene–gene similarity, modules from hierarchical clustering, and each module's eigengene related to the conditions. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_wgcna_concept.svg){fig-alt="WGCNA: gene–gene similarity, modules from hierarchical clustering, and each module's eigengene related to the conditions." width="100%"}
+
 ## Why it matters, and its limits here
 
 Modules turn thousands of genes into a handful of coordinated programs,
@@ -63,8 +65,15 @@ In `${OUT}/09_wgcna/`:
 | Nearly all genes in M0 | Too few samples or too little variation; lower `minModuleSize`, or wait for a bigger design. |
 | Strange correlation results in your own R session after loading WGCNA | WGCNA replaces R's `cor()`. Not a problem in the pipeline (each step is a fresh R process), but restore `cor <- stats::cor` in interactive sessions. |
 
+## New in 0.9: hdWGCNA
+
+For modules **within** a cell type, with hundreds of metacells instead of
+four samples, turn on [09b hdWGCNA](09b_hdwgcna.qmd) (`HDWGCNA=1`). Step 14
+enriches its modules alongside these.
+
 ## Go deeper
 
 - Workshop: [Chapter 14, WGCNA]({{< var workshop >}}/Resources_Folder/Chapter_14_WGCNA.html) (§14.2 network construction, §14.5 picking the power, §14.6 why classic WGCNA struggles on single-cell data, §14.7 module–trait heatmaps) and [Tutorial 14]({{< var workshop >}}/Exercise_Folder/Tutorial_14_WGCNA.html).
 - Papers: [Langfelder & Horvath 2008, *BMC Bioinformatics*](https://doi.org/10.1186/1471-2105-9-559) (WGCNA); [Morabito *et al.* 2023, *Cell Reports Methods*](https://doi.org/10.1016/j.crmeth.2023.100498) (hdWGCNA, a single-cell-aware alternative worth considering).
 - Glossary: [WGCNA](../learn/glossary.qmd#w), [Module eigengene](../learn/glossary.qmd#m), [Soft threshold](../learn/glossary.qmd#s).
+- Key papers: [@zhang2005general; @langfelder2008wgcna; @morabito2023hdwgcna].

@@ -30,7 +30,7 @@ analysis steps are checkpointed so re-runs skip finished work.
 | [`00_stage_check.sh`](Reference.qmd#s00) | — | Verify GC3F FASTQ checksums + samples.tsv prefixes | [guide](guides/00_stage_check.qmd) |
 | [`01_build_reference.sbatch`](Reference.qmd#s01) | 12 | `cellranger mkref` from FASTA + GTF (non-model species) | [guide](guides/01_build_reference.qmd) |
 | [`02_cellranger_count.sbatch`](Reference.qmd#s02) | 12 | FASTQs → counts matrix, one array task per sample | [guide](guides/02_cellranger_count.qmd) |
-| [`run_R_steps.sbatch`](Reference.qmd#run-r-steps) | 09–10 | Runs 03–10 (+14) in one job, with checkpoints and provenance | [guide](guides/run_R_steps.qmd) |
+| [`run_R_steps.sbatch`](Reference.qmd#run-r-steps) | 09–10 | Runs 03–10 (+09b, 10b, 14 when enabled) in one job, with checkpoints and provenance | [guide](guides/run_R_steps.qmd) |
 | [`wf_common.R`](Reference.qmd#wf-common) | — | Shared paths and helpers sourced by every R step | [guide](guides/run_R_steps.qmd) |
 | [`03_qc_merge.R`](Reference.qmd#s03) | 01 | QC per sample, optional SoupX ambient-RNA correction, merge | [guide](guides/03_qc_merge.qmd) |
 | [`04_doublets.R`](Reference.qmd#s04) | — (lab addition) | scDblFinder doublet calling | [guide](guides/04_doublets.qmd) |
@@ -39,20 +39,25 @@ analysis steps are checkpointed so re-runs skip finished work.
 | [`07_pseudobulk_de.R`](Reference.qmd#s07) | 06 | Pseudobulk DESeq2 per cell type | [guide](guides/07_pseudobulk_de.qmd) |
 | [`08_diff_abundance.R`](Reference.qmd#s08) | 08 | miloR differential abundance | [guide](guides/08_diff_abundance.qmd) |
 | [`09_wgcna.R`](Reference.qmd#s09) | 14 | Co-expression networks on pseudobulk | [guide](guides/09_wgcna.qmd) |
+| [`09b_hdwgcna.R`](Reference.qmd#s09b) | 14 | Optional (`HDWGCNA=1`): metacell co-expression per cell type | [guide](guides/09b_hdwgcna.qmd) |
 | [`10_trajectory_export.R`](Reference.qmd#s10) | 15 | Slingshot trajectories + `.h5ad` export | [guide](guides/10_trajectory_export.qmd) |
+| [`10b_tradeseq.R`](Reference.qmd#s10b) | 15 | Optional (`TRADESEQ=1`): genes along pseudotime | [guide](guides/10b_tradeseq.qmd) |
 | [`11_velocyto.sbatch`](Reference.qmd#s11) | 15 | Spliced/unspliced looms from Cell Ranger BAMs | [guide](guides/11_velocyto.qmd) |
 | [`12_velocity.sbatch`](Reference.qmd#s12) | 15 | SLURM wrapper that runs `12_velocity.py` | [guide](guides/12_velocity.qmd) |
 | [`12_velocity.py`](Reference.qmd#s12) | 15 | scVelo RNA velocity | [guide](guides/12_velocity.qmd) |
 | [`13_eggnog_mapper.sbatch`](Reference.qmd#s13) | — | eggNOG-mapper GO annotation of the proteome (once per species) | [guide](guides/13_eggnog_mapper.qmd) |
-| [`14_enrichment.R`](Reference.qmd#s14) | 07 (non-model remake) | `enricher()` GO enrichment on DE lists + WGCNA modules | [guide](guides/14_enrichment.qmd) |
+| [`14_enrichment.R`](Reference.qmd#s14) | 07 (non-model remake) | `enricher()` GO enrichment + fgsea on DE lists and (hd)WGCNA modules | [guide](guides/14_enrichment.qmd) |
+| [`15_cell_communication.py`](Reference.qmd#s15) | — | Optional (`LIANA=1`): ligand–receptor communication via human orthologs | [guide](guides/15_cell_communication.qmd) |
+| [`16_samap.py`](Reference.qmd#s16) | — | Optional, by hand: SAMap cross-species cell-type mapping | [guide](guides/16_samap.qmd) |
+| `tools/*` | — | Helpers run by hand: orthologs, cell-cycle genes, mito genes, sub-clustering, ShinyCell, GeneExt, new project | [guide](guides/tools.qmd) |
 | [`submit_all.sh`](Reference.qmd#submit-all) | — | One-command run: the whole chain, dependency-ordered | [guide](guides/submit_all.qmd) |
 | [`render_report.sbatch`](Reference.qmd#report) | — | Renders the run report on Talapas | [guide](guides/render_report.qmd) |
 | [`report.qmd`](Reference.qmd#report) | — | The run report template: one self-contained HTML per run | [guide](guides/render_report.qmd) |
 
 Deliberately **absent** relative to the workshop: Azimuth reference
-annotation (human-only) and CellChat (its ligand–receptor databases cover
-human, mouse, and zebrafish only — a zebrafish-ortholog CellChat is a
-sensible add-on *for the fish datasets*; see *Species notes*).
+annotation (human-only). CellChat is replaced by LIANA through human
+orthologs ([step 15](guides/15_cell_communication.qmd)); read its results as
+pathway families for *Daphnia* (see *Species notes*).
 
 ## 0 · One-time setup
 
@@ -120,16 +125,25 @@ reference exists). Checkpoints make finished R steps, finished Cell Ranger
 samples, and finished velocyto samples a no-op; mkref (unless skipped),
 scVelo, and the report always run again.
 
-**Stage by stage** (equivalent, for manual control):
+**Stage by stage** (equivalent, for manual control; `SB_OPTS` adds
+`--account=${PIRG}` and the failure e-mail from `config.sh`):
 
 ```bash
-sbatch 01_build_reference.sbatch                       # reference (once/species)
-sbatch --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 02_cellranger_count.sbatch
-sbatch run_R_steps.sbatch                               # steps 03-10 (+14), checkpointed
-sbatch --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 11_velocyto.sbatch
-sbatch 12_velocity.sbatch                              # after both lines above
-sbatch render_report.sbatch                             # the HTML run report
+source ../config/config.sh
+sbatch ${SB_OPTS} 01_build_reference.sbatch                       # reference (once/species)
+sbatch ${SB_OPTS} --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 02_cellranger_count.sbatch
+sbatch ${SB_OPTS} run_R_steps.sbatch                               # steps 03-10 (+09b/10b/14 when enabled), checkpointed
+sbatch ${SB_OPTS} --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 11_velocyto.sbatch
+sbatch ${SB_OPTS} 12_velocity.sbatch                              # after both lines above
+sbatch ${SB_OPTS} render_report.sbatch                             # the HTML run report
+# optional, by hand: sbatch ${SB_OPTS} 15_cell_communication.sbatch (LIANA=1), sbatch ${SB_OPTS} 16_samap.sbatch
 ```
+
+**Starting a new analysis:** `bash tools/new_project.sh <name>` copies the
+workflow into a fresh run folder with its own git history and records the
+pipeline version ([Tools](guides/tools.qmd#new-project), [Data management](learn/data_management.qmd)).
+Before the first real run read [Designing an experiment](learn/design.qmd):
+three replicates per condition is the floor for any comparison.
 
 **First time with real data?** Set `TEST_MODE=1` in config.sh and run the
 chain once with `SKIP_REF=1` after 02 has finished — every R/Python step
@@ -186,10 +200,21 @@ cluster number.
 **Mitochondrial QC.** Non-model GTFs rarely name mito genes `MT-...`. Either
 find the pattern your annotation uses and set `MITO_PATTERN`, or extract the
 gene IDs on the mitochondrial scaffold into a file and set
-`MITO_GENES_FILE`:
-`awk '$1=="<mito_scaffold>" && $3=="gene"' genes.gtf | sed -n 's/.*gene_id "\([^"]*\)".*/\1/p' | sort -u > mito_genes.txt`.
-If the assembly has no mito scaffold, leave both unset — QC runs on
-features/counts only.
+`MITO_GENES_FILE`; `bash tools/find_mito_genes.sh genes.gtf [<mito_scaffold>]`
+does the search and prints the config lines ([Tools](guides/tools.qmd#mito)).
+If the assembly has no mito scaffold, leave both unset — 03 warns and QC runs
+on features/counts only; `QC_MODE=mad` then catches most damaged cells.
+
+**Annotation quality.** 10x reads are 3'-biased and draft GTFs often end
+genes at the stop codon, losing 10–40 % of reads. After a first Cell Ranger
+run, `tools/extend_gene_ends.sbatch` (GeneExt) extends the 3' ends from the
+data; compare median genes per cell before and after
+([Tools](guides/tools.qmd#geneext)).
+
+**Ortholog table.** Several options need a species → human ortholog table
+(`ORTHOLOG_TABLE`, from `tools/make_ortholog_table.R` after step 13): the
+cell-cycle gene list (`CC_GENES_TSV`), LIANA (15) and CIS-BP motifs (A08).
+Build it once per species ([Tools](guides/tools.qmd#orthologs)).
 
 **Genome sources.** *Daphnia lumholtzi*: NCBI assembly (download FASTA +
 GTF via `datasets download genome accession <GCA_...> --include genome,gtf`
@@ -218,15 +243,22 @@ each (`MARKER_SETS_TSV` → per-cluster module scores in 06):
 - ***Gasterosteus aculeatus* / *Syngnathus scovelli*** — the zebrafish atlas
   ecosystem is close enough to work through orthologs. Practical ladder:
   (1) zebrafish marker sets via Ensembl orthology → `MARKER_SETS_TSV` (cheap,
-  built in); (2) **SAMap** cross-species mapping against a zebrafish atlas
-  (the proper tool for cross-species cell-type transfer — a natural future script
-  when the fish data arrive); (3) a zebrafish-ortholog **CellChat** run for
-  cell–cell communication, defensible for fish, impossible for *Daphnia*.
+  built in); (2) **SAMap** cross-species mapping against a zebrafish atlas or between
+  our own species ([step 16](guides/16_samap.qmd), the proper tool for
+  cross-species cell-type transfer); (3) ligand–receptor communication through
+  human orthologs with **LIANA** ([step 15](guides/15_cell_communication.qmd)),
+  defensible for fish, to be read as families of pathways for *Daphnia*.
 
 **WGCNA power.** With one lane (≈4 samples) module-trait correlations are
 exploratory sketches. The modules themselves are still useful for marker
 discovery; treat the condition correlations seriously only when the design
-reaches ~8+ samples.
+reaches ~8+ samples. For modules within a cell type use
+[09b hdWGCNA](guides/09b_hdwgcna.qmd) (`HDWGCNA=1`).
+
+**Design.** `DE_DESIGN`, `DE_FACTOR`, `DE_REFERENCE` and `DE_CONTRASTS`
+([Config](Config.qmd#cfg-design)) handle batches, covariates and more than
+two conditions in 07, 08 and A07. Every level needs at least two replicates
+(three for anything you would publish): [Designing an experiment](learn/design.qmd).
 
 **Velocity for non-model species** works unchanged — velocyto needs only the
 GTF — but interpretation leans on the annotation quality: a sparse GTF means
@@ -278,7 +310,7 @@ cd scripts
 ./submit_atac.sh                         # first time, with TEST_MODE=1 in config.sh (500 cells/sample)
 rm -f ${ATAC_DATA}/A0[3-8]_*.rds         # clear test checkpoints, then set TEST_MODE=0
 SKIP_REF=1 ./submit_atac.sh              # the real run
-sbatch join_rna_atac.sbatch              # optional, after RNA step 06 and ATAC A06
+sbatch ${SB_OPTS} join_rna_atac.sbatch   # optional, after RNA step 06 and ATAC A06
 ```
 
 **Two-pass QC, again.** As with RNA, look at `${ATAC_OUT}/A03_qc/` after the
