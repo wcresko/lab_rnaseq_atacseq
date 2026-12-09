@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>14 · GO enrichment – Cresko Lab scRNA-seq Pipeline</title>
+<title>14 · GO enrichment – Cresko Lab bulk and single cell analysis</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -4231,7 +4231,7 @@ display: none;
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Cresko Lab scRNA-seq Pipeline</span>
+    <span class="navbar-title">Cresko Lab bulk and single cell analysis</span>
     </a>
   </div>
             <div id="quarto-search" class title="Search"></div>
@@ -4245,32 +4245,13 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Run</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
-        <li>
-    <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide: the procedure</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Steps</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">All steps on one page</span></a>
+ <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4295,7 +4276,7 @@ display: none;
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_R_steps.html">
+    <a class="dropdown-item" href="../guides/submit_all.html#r-job">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
@@ -4381,7 +4362,7 @@ display: none;
  <span class="dropdown-text">A02 · cellranger-atac count</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
+    <a class="dropdown-item" href="../guides/submit_atac.html#r-job">
  <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
@@ -4439,7 +4420,7 @@ display: none;
  <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk.html#r-job">
  <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4477,7 +4458,7 @@ display: none;
  <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html#r-job">
  <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4495,11 +4476,47 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
-        <li class="dropdown-header">Getting set up</li>
+        <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
  <span class="dropdown-text">Onboarding: your first two weeks</span></a>
@@ -4509,12 +4526,8 @@ display: none;
  <span class="dropdown-text">Getting started on Talapas</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/gc3f.html">
- <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../learn/conda.html">
- <span class="dropdown-text">Conda environments</span></a>
+ <span class="dropdown-text">Conda environments and containers</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/git.html">
@@ -4525,11 +4538,15 @@ display: none;
  <span class="dropdown-text">Practice on a small dataset</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/containers.html">
- <span class="dropdown-text">Containers (Apptainer)</span></a>
+    <a class="dropdown-item" href="../learn/interactive.html">
+ <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/lab_rules.html">
+ <span class="dropdown-text">Lab rules</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Planning</li>
+        <li class="dropdown-header">Plan</li>
         <li>
     <a class="dropdown-item" href="../learn/design.html">
  <span class="dropdown-text">Designing an experiment</span></a>
@@ -4539,16 +4556,64 @@ display: none;
  <span class="dropdown-text">Which analysis answers my question?</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/sample_sheet.html">
+ <span class="dropdown-text">The lab sample sheet</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/data_management.html">
- <span class="dropdown-text">Data management</span></a>
+ <span class="dropdown-text">Data management and the run registry</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Understand</li>
+        <li>
+    <a class="dropdown-item" href="../learn/concepts.html">
+ <span class="dropdown-text">Core concepts, biology and statistics</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/registry.html">
- <span class="dropdown-text">The run registry</span></a>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/nfcore.html">
- <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+    <a class="dropdown-item" href="../learn/bulk_concepts.html">
+ <span class="dropdown-text">Bulk RNA-seq and ATAC-seq: how they work</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading_figures.html">
+ <span class="dropdown-text">Reading the figures</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/worked_example.html">
+ <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Species: Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Species: threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Species: Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Publish</li>
+        <li>
+    <a class="dropdown-item" href="../learn/methods.html">
+ <span class="dropdown-text">Writing the methods and citing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis and the decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/geo.html">
+ <span class="dropdown-text">Depositing data in GEO</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Beyond the pipeline</li>
@@ -4564,81 +4629,9 @@ display: none;
     <a class="dropdown-item" href="../learn/conserved_elements.html">
  <span class="dropdown-text">Conserved regulatory elements</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Understanding</li>
         <li>
-    <a class="dropdown-item" href="../learn/concepts.html">
- <span class="dropdown-text">Core concepts, biology and statistics</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/worked_example.html">
- <span class="dropdown-text">A worked example</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_concepts.html">
- <span class="dropdown-text">scATAC-seq: how it works</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_alternatives.html">
- <span class="dropdown-text">scATAC alternatives</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Species</li>
-        <li>
-    <a class="dropdown-item" href="../learn/species/pipefish.html">
- <span class="dropdown-text">Gulf pipefish</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/stickleback.html">
- <span class="dropdown-text">Threespine stickleback</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/daphnia.html">
- <span class="dropdown-text">Daphnia lumholtzi</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Publishing</li>
-        <li>
-    <a class="dropdown-item" href="../learn/sample_sheet.html">
- <span class="dropdown-text">The lab sample sheet</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/methods.html">
- <span class="dropdown-text">Writing the methods</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/geo.html">
- <span class="dropdown-text">Depositing data in GEO</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/decisions.html">
- <span class="dropdown-text">The decision log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/review.html">
- <span class="dropdown-text">Reviewing an analysis</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/help.html">
- <span class="dropdown-text">Getting help</span></a>
+    <a class="dropdown-item" href="../learn/other_toolchains.html">
+ <span class="dropdown-text">Other toolchains: nf-core, scATAC alternatives</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">The project</li>
@@ -4651,8 +4644,8 @@ display: none;
  <span class="dropdown-text">Contributing</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
+    <a class="dropdown-item" href="../learn/help.html">
+ <span class="dropdown-text">Getting help</span></a>
   </li>  
     </ul>
   </li>
@@ -4686,8 +4679,8 @@ display: none;
   <li><a href="#what-to-check" id="toc-what-to-check" class="nav-link" data-scroll-target="#what-to-check">What to check</a></li>
   <li><a href="#settings-you-might-change-in-the-script" id="toc-settings-you-might-change-in-the-script" class="nav-link" data-scroll-target="#settings-you-might-change-in-the-script">Settings you might change (in the script)</a></li>
   <li><a href="#common-problems" id="toc-common-problems" class="nav-link" data-scroll-target="#common-problems">Common problems</a></li>
-  <li><a href="#new-in-0.9-gsea-term-names-more-gene-sets" id="toc-new-in-0.9-gsea-term-names-more-gene-sets" class="nav-link" data-scroll-target="#new-in-0.9-gsea-term-names-more-gene-sets">New in 0.9: GSEA, term names, more gene sets</a></li>
-  <li><a href="#collections" id="toc-collections" class="nav-link" data-scroll-target="#collections">New in 0.10: KEGG, your own gene sets, cluster markers, bulk</a></li>
+  <li><a href="#gsea-term-names-and-more-gene-sets" id="toc-gsea-term-names-and-more-gene-sets" class="nav-link" data-scroll-target="#gsea-term-names-and-more-gene-sets">GSEA, term names and more gene sets</a></li>
+  <li><a href="#collections" id="toc-collections" class="nav-link" data-scroll-target="#collections">KEGG, your own gene sets, cluster markers and bulk mode</a></li>
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
@@ -4733,11 +4726,12 @@ display: none;
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Script:</strong> <a href="../scripts/14_enrichment.R" download><code>14_enrichment.R</code></a></li>
-<li><strong>How it runs:</strong> inside <a href="../guides/run_R_steps.html">run_R_steps</a>, only when <code>EGGNOG_ANNOTATIONS</code> is set</li>
+<li><strong>How it runs:</strong> inside <a href="../guides/submit_all.html#r-job">run_R_steps</a>, only when <code>EGGNOG_ANNOTATIONS</code> is set</li>
 <li><strong>Comes after:</strong> <a href="../guides/07_pseudobulk_de.html">07</a>, <a href="../guides/09_wgcna.html">09</a> and <a href="../guides/13_eggnog_mapper.html">13</a></li>
 <li><strong>Feeds:</strong> the run report</li>
 <li><strong>Settings:</strong> <a href="../Config.html#cfg-function"><code>EGGNOG_ANNOTATIONS</code></a></li>
 <li><strong>Checkpoint:</strong> <code>${DATA}/14_enrichment.rds</code></li>
+<li><strong>Expected:</strong> GO (and KEGG) tables per DE list, module and cluster; specific terms at the top, not only “metabolic process”.</li>
 <li><strong>To rerun:</strong> delete <code>${DATA}/14_*</code> and every later checkpoint, then resubmit <code>run_R_steps.sbatch</code> (<a href="../Troubleshooting.html#rerun-recipes">recipes</a>)</li>
 <li><strong>Exact inputs, outputs and options:</strong> <a href="#details">below</a></li>
 </ul>
@@ -4840,8 +4834,8 @@ display: none;
 </tbody>
 </table>
 </section>
-<section id="new-in-0.9-gsea-term-names-more-gene-sets" class="level2">
-<h2 class="anchored" data-anchor-id="new-in-0.9-gsea-term-names-more-gene-sets">New in 0.9: GSEA, term names, more gene sets</h2>
+<section id="gsea-term-names-and-more-gene-sets" class="level2">
+<h2 class="anchored" data-anchor-id="gsea-term-names-and-more-gene-sets">GSEA, term names and more gene sets</h2>
 <ul>
 <li><strong>GSEA</strong> (<code>GSEA=1</code>): <code>fgsea</code> <span class="citation" data-cites="korotkevich2021fgsea">(<a href="#ref-korotkevich2021fgsea" role="doc-biblioref">Korotkevich et al. 2021</a>)</span> runs on each contrast’s full ranked list (DESeq2 Wald statistic), so pathways that shift coherently without many genes passing padj &lt; 0.05 are found (<code>gsea_&lt;celltype&gt;_&lt;contrast&gt;.tsv</code>, enrichment plots for the top terms). ORA and GSEA on the same contrast should agree on the strongest terms.</li>
 <li><strong>Term names</strong> from <code>GO.db</code>, so tables read <code>GO:0006955 immune response</code>.</li>
@@ -4849,7 +4843,7 @@ display: none;
 </ul>
 </section>
 <section id="collections" class="level2">
-<h2 class="anchored" data-anchor-id="collections">New in 0.10: KEGG, your own gene sets, cluster markers, bulk</h2>
+<h2 class="anchored" data-anchor-id="collections">KEGG, your own gene sets, cluster markers and bulk mode</h2>
 <ul>
 <li><strong>KEGG pathways</strong> (<code>KEGG=1</code>). KEGG has few non-model species, so the step follows the 2024 paper’s route: map our genes to a model species through <code>ORTHOLOG_TABLE</code> (<code>KEGG_VIA</code>, zebrafish <code>dre</code> by default; <code>hsa</code>, <code>dme</code>) and fetch that species’ pathways with KEGGREST (network needed once; cached in the output folder). <code>KEGG_ORG</code> uses the species’ own code when KEGG has it. Results carry a <code>KEGG_</code> prefix.</li>
 <li><strong>Your own sets</strong> (<code>GENE_SETS_GMT</code>): a <code>.gmt</code> file in this species’ ids (MSigDB hallmarks renamed through orthologs, lab-curated sets); <code>GMT_</code> prefix.</li>
@@ -5312,7 +5306,7 @@ Korotkevich, Gennady, Vladimir Sukhov, Nikolay Budin, Boris Shpak, Maxim N. Arty
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
 </div>   
     <div class="nav-footer-center">
        

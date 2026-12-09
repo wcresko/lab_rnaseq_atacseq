@@ -1,102 +1,149 @@
 ---
-title: "Cresko Lab scRNA-seq Pipeline"
-subtitle: "One Illumina lane of 10x FASTQs → counts → annotated clusters → DE, differential abundance, networks, trajectories, and RNA velocity — on Talapas2"
+title: "Cresko Lab bulk and single cell analysis"
+subtitle: "Single-cell RNA-seq, single-cell ATAC-seq, bulk RNA-seq and bulk ATAC-seq on Talapas2, built for non-model species"
+toc: false
 ---
 
-This site documents the Cresko Laboratory's production single-cell RNA-seq
-pipeline for **our own data** on the University of Oregon's **Talapas2**
-cluster, starting from raw FASTQs delivered by
-[GC3F](https://gc3f.uoregon.edu/). It is the lab-hardened descendant of our
-[scRNA-seq workshop](https://github.com/wcresko/scRNAseq_tutorial): the same
-analytical backbone, re-engineered for **non-model species** — *Daphnia
-lumholtzi* first, with *Gasterosteus aculeatus* (threespine stickleback) and
-*Syngnathus scovelli* (Gulf pipefish) to follow — and wrapped in the
-plumbing a real pipeline needs: one config file, checkpointed steps,
-dependency-chained submission, provenance capture, and a per-run HTML report.
+This site documents the Cresko Laboratory's analysis pipeline for our own
+sequencing data on the University of Oregon's Talapas2 cluster, from the
+FASTQs that [GC3F](https://gc3f.uoregon.edu/) delivers to the tables and
+figures a paper is built on. It descends from the lab's
+[scRNA-seq workshop](https://github.com/wcresko/scRNAseq_tutorial): the
+same analytical backbone, re-engineered for species without a reference
+atlas (*Daphnia lumholtzi*, threespine stickleback, Gulf pipefish) and
+wrapped in what a real pipeline needs: one configuration file, one
+reference and one experimental design shared by four tracks, checkpointed
+steps, dependency-chained submission, provenance capture and a per-run
+report.
 
-## The pipeline at a glance
-
-| Stage | Scripts | What happens |
-|---|---|---|
-| **Stage & verify** | [`00`](guides/00_stage_check.qmd) | md5-check the GC3F delivery; match sample sheet to FASTQs |
-| **Reference** | [`01`](guides/01_build_reference.qmd) | `cellranger mkref` from the species' FASTA + GTF (once per species) |
-| **Counts** | [`02`](guides/02_cellranger_count.qmd) | `cellranger count`, one SLURM array task per sample (or [STARsolo](guides/02b_starsolo.qmd), `COUNTER=starsolo`) |
-| **Core analysis** | [`03`–`08`](Steps.qmd#rna) | QC (knee plots, MAD thresholds, SoupX) → doublets → Harmony integration & clustering (cell cycle, resolution sweep) → markers & annotation log → pseudobulk DESeq2 with flexible designs → propeller + miloR differential abundance |
-| **Downstream** | [`09`–`12`](Steps.qmd#rna) | WGCNA (+ optional hdWGCNA) → Slingshot trajectories (+ optional tradeSeq) → velocyto → scVelo RNA velocity |
-| **Function** | [`13`–`14`](Steps.qmd#rna) | eggNOG-mapper GO annotation → ORA and GSEA on DE lists & modules |
-| **Optional** | [`15`](guides/15_cell_communication.qmd), [`16`](guides/16_samap.qmd) | LIANA cell–cell communication; SAMap cross-species mapping |
-| **Bulk RNA-seq** | [`B01`–`B07`](Steps.qmd#bulk) | A thin track on the same config and design: salmon/STAR → the shared DE engine → enrichment → bulk versus summed single-cell → deconvolution |
-| **Bulk ATAC-seq** | [`BA01`–`BA06`](Steps.qmd#bulk-atac) | bowtie2 → filtering and QC → MACS3 or Genrich peaks → differential accessibility → motifs → overlap with scATAC |
-| **scATAC-seq** | [`A01`–`A09`, `J01`, `J02`](Steps.qmd#atac) | A parallel track: reference, counts, QC, doublets, LSI, gene activity, accessibility, motifs, links and footprints; joins with RNA and 10x Multiome |
-| **Orchestration** | [`submit_all.sh`](guides/submit_all.qmd), [`submit_atac.sh`](guides/submit_atac.qmd), [`submit_bulk.sh`](guides/submit_bulk.qmd), [`submit_bulk_atac.sh`](guides/submit_bulk_atac.qmd) | The whole chain, dependency-ordered, in one command |
-| **Report** | [`report.qmd`](guides/render_report.qmd) | Self-contained HTML summary rendered on-cluster per run, stamped with the pipeline version |
-| **Tools** | [`tools/`](guides/tools.qmd) | Ortholog tables, cell-cycle genes, mito genes, sub-clustering, ShinyCell, GeneExt, new projects |
-
-Every analysis step is **checkpointed** — reruns skip finished work — and
-every run ends with a **provenance folder** (config used, sample sheet,
-`sessionInfo`, environment snapshot + lockfile): the methods-section receipt,
-automated.
-
-## Quickstart
-
-```bash
-git clone https://github.com/wcresko/scrnaseq_pipeline
-# stage it on Talapas, then:
-#  1. edit config/config.sh  (PIRG, run dir, species FASTA/GTF, FASTQ path)
-#  2. fill  config/samples.tsv
-#  3. build the conda environments (envs/ — see the Run Guide)
-cd scripts
-./00_stage_check.sh     # verify the FASTQ delivery
-./submit_all.sh         # launch the dependency-ordered chain
-# ...and open analysis/run_report.html when it finishes
+```{mermaid}
+flowchart LR
+  subgraph IN[Raw data]
+    R1[10x scRNA-seq]
+    R2[10x scATAC-seq]
+    R3[bulk RNA-seq]
+    R4[bulk ATAC-seq]
+  end
+  subgraph SHARED[One config, one reference, one design, one enrichment step]
+    C[config.sh]
+  end
+  R1 --> T1[scRNA-seq track<br/>00 to 17]
+  R2 --> T2[scATAC-seq track<br/>A01 to A09]
+  R3 --> T3[bulk RNA-seq track<br/>B01 to B07]
+  R4 --> T4[bulk ATAC-seq track<br/>BA01 to BA06]
+  C -.-> T1
+  C -.-> T2
+  C -.-> T3
+  C -.-> T4
+  T1 <-->|J01, J02| T2
+  T1 <-->|B06, B07| T3
+  T2 <-->|BA06| T4
+  T1 --> OUT[run report, tables,<br/>figures, provenance]
+  T2 --> OUT
+  T3 --> OUT
+  T4 --> OUT
 ```
 
-## Find your way around
+::: {.grid}
 
-The site has three menus, one per question:
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note}
+## scRNA-seq
 
-- **Run: how do I run it?** The [Run Guide](RUN_GUIDE.qmd) is the
-  procedure from a fresh Talapas account to a finished run (also as a PDF).
-  The [Config Reference](Config.qmd) explains every `config.sh` setting, and
-  [Troubleshooting](Troubleshooting.qmd) tells you how to rerun from any
-  step when something goes wrong.
-- **Steps: what does each step do?** [All steps on one page](Steps.qmd)
-  lists the pipeline in order, with one line per step, a link to the
-  step's own page, the workshop chapter that teaches the method, and the
-  script to download. Each step page has the same shape: what it does and
-  why, what to check, settings, common problems, exact inputs and outputs,
-  and where to go deeper. The menu lists the scRNA-seq steps, then the
-  [scATAC-seq steps](Steps.qmd#atac).
-- **Learn: what do I need to understand?** Setting up
-  ([Onboarding](learn/onboarding.qmd), [Talapas](learn/talapas.qmd),
-  [Conda](learn/conda.qmd), [Git](learn/git.qmd),
-  [Practice on a small dataset](learn/practice.qmd)); planning an
-  experiment; the [Core concepts](learn/concepts.qmd),
-  [scATAC-seq: how it works](learn/atac_concepts.qmd), the
-  [Glossary](learn/glossary.qmd) and the [Reading list](learn/reading.qmd);
-  publishing ([methods](learn/methods.qmd), [GEO](learn/geo.qmd)); and
-  [Getting help](learn/help.qmd).
+QC, doublets, integration and clustering, markers and annotation,
+pseudobulk DE, differential abundance, co-expression networks,
+trajectories, RNA velocity, GO enrichment; cross-species options.
 
-**New to the lab's pipeline?** Follow [Onboarding: your first two weeks](learn/onboarding.qmd).
-In short: read [Core concepts](learn/concepts.qmd), work through
-[Practice on a small dataset](learn/practice.qmd), set up with
-[Getting started on Talapas](learn/talapas.qmd), then follow the
-[Run Guide](RUN_GUIDE.qmd), opening each step's page as you reach it.
+```bash
+cd scripts && ./00_stage_check.sh && ./submit_all.sh
+```
 
-## Design principles
+[Steps 00 to 17](Steps.qmd#rna) · [Launching a run](guides/submit_all.qmd) · [Core concepts](learn/concepts.qmd)
+:::
+:::
 
-- **One config file.** Species, paths, QC thresholds, and toggles all live in
-  `config/config.sh`; switching species is a four-line edit plus one
-  reference build.
-- **Non-model first.** No human-only shortcuts: references are built from
-  FASTA+GTF, mitochondrial QC is pattern- or list-driven, annotation is
-  marker-based (with ortholog marker-set scoring), and functional enrichment
-  runs on eggNOG GO terms rather than org.Hs databases.
-- **Environments are recipes.** Two conda environments (R and Python) built
-  from versioned `environment_*.yml` files; the recipe, snapshot, and
-  lockfile travel with every run.
-- **Fail loudly, resume cheaply.** `set -euo pipefail` everywhere, SLURM
-  dependency chaining, and per-step checkpoints.
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note}
+## scATAC-seq
+
+Fragments to peaks, QC, doublets, LSI and clustering, gene activity and
+labels, differential accessibility, motifs, peak-gene links and
+footprints; joins with RNA and 10x Multiome.
+
+```bash
+cd scripts && ./00_stage_check.sh atac && ./submit_atac.sh
+```
+
+[Steps A01 to A09](Steps.qmd#atac) · [Launching an ATAC run](guides/submit_atac.qmd) · [How scATAC works](learn/atac_concepts.qmd)
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note}
+## Bulk RNA-seq
+
+fastp, salmon or STAR, the shared DE engine on the shared design,
+enrichment, bulk versus summed single cells, deconvolution.
+
+```bash
+cd scripts && ./00_stage_check.sh bulk && ./submit_bulk.sh
+```
+
+[Steps B01 to B07](Steps.qmd#bulk) · [Launching a bulk run](guides/submit_bulk.qmd) · [How bulk works](learn/bulk_concepts.qmd)
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note}
+## Bulk ATAC-seq
+
+bowtie2, filtering and QC, MACS3 or Genrich peaks, differential
+accessibility, motifs in changed peaks, overlap with the scATAC peaks.
+
+```bash
+cd scripts && ./00_stage_check.sh bulk_atac && ./submit_bulk_atac.sh
+```
+
+[Steps BA01 to BA06](Steps.qmd#bulk-atac) · [Launching a bulk ATAC run](guides/submit_bulk_atac.qmd) · [How bulk works](learn/bulk_concepts.qmd#atac)
+:::
+:::
+
+:::
+
+## Where to start
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+**New here?** Follow [Onboarding: your first two weeks](learn/onboarding.qmd),
+or the shorter [path for your role](learn/onboarding.qmd#roles). It goes
+through [Core concepts](learn/concepts.qmd), [Practice on a small dataset](learn/practice.qmd),
+[Getting started on Talapas](learn/talapas.qmd) and the [lab rules](learn/lab_rules.qmd)
+before the first real run.
+
+[Start onboarding](learn/onboarding.qmd){.btn .btn-primary}
+:::
+
+::: {.g-col-12 .g-col-md-6}
+**Ready to run?** [Steps](Steps.qmd) is the hub: one-time setup, the
+three commands of every track, what each step does, what comes out, and
+what each job asks of the cluster. The [Config Reference](Config.qmd)
+starts with the dozen settings that matter; [Troubleshooting](Troubleshooting.qmd)
+starts with a table of error messages.
+
+[Open Steps](Steps.qmd){.btn .btn-primary}
+:::
+
+:::
+
+The site has three menus beyond Home. **Steps** holds the hub page and one
+page per step, all with the same shape. **Reference** holds the Config
+Reference, Troubleshooting, file formats, the glossary, the reading list,
+cheat sheets and the changelog. **Learn** holds the background, in order:
+start here, plan, understand, publish, beyond the pipeline, and the project
+itself. Every run ends with a provenance folder and a citable version
+([How to cite](learn/methods.qmd#cite)); the design principles behind the
+pipeline are in [Contributing](learn/contributing.qmd#principles).
 
 ------------------------------------------------------------------------
 

@@ -13,6 +13,7 @@ subtitle: "scripts/16_samap.py · optional, by hand"
 - **Comes after:** two finished runs (two species)
 - **Settings:** [`SAMAP_*`](../Config.qmd#cfg-optional)
 - **Output:** `${OUT}/16_samap/`
+- **Expected:** A mapping table in which each cell type of one species has one or two strong partners in the other, and immune or neural types map across species before anything else.
 - **To rerun:** runs again on every submission (no checkpoint)
 - **Exact inputs, outputs and options:** [below](#details)
 :::

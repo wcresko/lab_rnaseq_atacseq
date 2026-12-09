@@ -25,9 +25,7 @@
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 source "${SLURM_SUBMIT_DIR}/wf_ref.sh"
-module purge; module load "${CONDA_MODULE}"
-eval "$(conda shell.bash hook)" 2>/dev/null || true
-conda activate "${BULK_ENV}"
+source "${SLURM_SUBMIT_DIR}/wf_env.sh"; use_env "${BULK_ENV}" "${BULK_CONTAINER:-}" BA01_build_bowtie2_index.sbatch
 if [ -s "${BOWTIE2_INDEX}.1.bt2" ] || [ -s "${BOWTIE2_INDEX}.1.bt2l" ]; then
   echo "==== SKIP BA01 (${BOWTIE2_INDEX}.1.bt2 exists) ===="; exit 0; fi
 prepare_reference            # exports REF_FASTA_USE (mito appended when MITO_FASTA is set)

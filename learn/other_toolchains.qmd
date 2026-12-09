@@ -1,0 +1,155 @@
+---
+title: "Other toolchains: nf-core, ArchR, SnapATAC2 and when to use them"
+subtitle: "What exists outside this workflow for the same data, what it costs to switch, and how to bring results back"
+aliases:
+  - /learn/nfcore.html
+  - /learn/atac_alternatives.html
+---
+
+This workflow is one `config.sh`, one reference and one design for four
+kinds of data, written so a result from one track can sit next to a result
+from another. It is not the fastest or the only option for any one of
+them. This page says what else exists and when leaving the track is worth
+it: [nf-core](#nfcore) pipelines for bulk data, and [ArchR, SnapATAC2 and
+friends](#scatac) for single-cell ATAC.
+
+## nf-core pipelines: when to use them instead {#nfcore}
+[nf-core](https://nf-co.re) is a community collection of Nextflow pipelines
+with the same conventions: containers for every tool, a test profile, a
+MultiQC report, and versioned releases that reviewers recognise. Three of
+them cover ground this workflow also covers.
+
+### The short answer
+
+- **Use this workflow** when the data is from one of the lab's species, when
+  you want the bulk result to be directly comparable with the single-cell
+  result (same reference, same design, same enrichment tables), or when you
+  will hand the analysis to the next student. One `config.sh`, one place to
+  look.
+- **Use nf-core/rnaseq** when you have a large standard bulk RNA-seq project
+  with no single-cell counterpart, a collaborator who runs it already, or a
+  reviewer who asks for it. It is more thoroughly tested than our B track
+  and offers more aligners and QC modules.
+- **Use nf-core/atacseq** for the same reasons on bulk ATAC, when you do not
+  need the overlap with the scATAC peaks (BA06) or the Genrich option.
+- **nf-core/scrnaseq** replaces only steps 01 and 02 (Cell Ranger, STARsolo,
+  alevin, kallisto). Everything after counting is still this workflow.
+
+### What is the same and what is not
+
+| | This workflow (B / BA tracks) | nf-core/rnaseq, atacseq |
+|---|---|---|
+| Reference | the single-cell reference, mito appended, shared `REF_DIR` | its own, built per run (or `--igenomes`) |
+| Quantification | salmon decoys or STAR; bowtie2 + MACS3 / Genrich | STAR + salmon (default), HISAT2, RSEM; bwa / bowtie2 + MACS2 |
+| Statistics | `design_spec()` + `run_de()` (DESeq2 / edgeR / limma), the same enrichment as step 14 | none in rnaseq (counts only; `differentialabundance` is a separate pipeline); DESeq2 QC in atacseq |
+| Single-cell link | B06 bulk vs summed cells, B07 deconvolution, BA06 bulk vs scATAC | none |
+| Reproducibility | conda envs + lockfiles, `config_used`, `VERSION` | containers, pinned pipeline release |
+| Reviewer recognition | cite this pipeline ([how](methods.qmd#cite)) | widely recognised |
+
+### Running nf-core on Talapas
+
+Nextflow is available as a module (`module load nextflow`); pipelines run
+with Apptainer. The pattern is:
+
+```bash
+module load nextflow apptainer
+nextflow run nf-core/rnaseq -r 3.18.0 -profile singularity \
+  --input samplesheet.csv --outdir results \
+  --fasta ${GENOME_FASTA} --gtf ${GENOME_GTF} \
+  -c talapas.config          # process.executor = 'slurm', clusterOptions = "--account=${PIRG}"
+```
+
+Pin `-r` to a release and record it in the methods. Use the same FASTA and
+GTF as this workflow (`REFERENCE_USED.md` in `REF_DIR` says which) so the
+gene ids match if you later compare with the single-cell tables.
+
+### Bringing nf-core results back into this workflow
+
+- rnaseq writes `salmon.merged.gene_counts.tsv` (genes × samples). Save it
+  as `BULK_DECONV_EXTRA` to deconvolve it (B07), or place each sample's
+  `quant.sf` under `${COUNTS_BULK}/<sample_id>/salmon/` and run
+  `run_bulk_steps.sbatch` with `SKIP` for B02/B03 to get the shared DE and
+  enrichment.
+- atacseq writes a consensus peak set and counts; copy them to
+  `${COUNTS_BATAC}/peaks/counts_peaks.tsv` (header: `peak` then sample ids;
+  peak ids as `chr:start-end`) and run `run_bulk_atac_steps.sbatch`.
+
+References: nf-core [@ewels2020nfcore]; Nextflow [@ditommaso2017nextflow]. The bulk tracks: [Steps](../Steps.qmd#bulk).
+
+## scATAC-seq: alternatives to the Signac track {#scatac}
+The ATAC track ([A01 to A09](../Steps.qmd#atac)) uses
+**Signac** because it shares the Seurat object with the RNA track, which
+keeps one set of helpers, one join step and one annotation workflow. It is
+not the fastest or the only option. This page says what else exists and
+when it is worth leaving the track.
+
+### ArchR {#archr}
+
+[ArchR](https://www.archrproject.com) [@granja2021archr] stores fragments
+in on-disk Arrow files, so it handles hundreds of thousands of cells on a
+laptop, and it ships iterative LSI, per-cluster MACS2 peak calling, gene
+scores, trajectories, peak-gene links and co-accessibility in one package.
+
+- **Use it when** you have more than about 100,000 nuclei, or want its
+  trajectory and co-accessibility tools.
+- **Cost for us:** ArchR needs a `BSgenome` and `TxDb` for the species.
+  For a non-model genome you build them with `BSgenomeForge` and
+  `txdbmaker` from the FASTA and GTF (a few hours of work the first time).
+  Objects do not convert to Seurat; label transfer is done inside ArchR.
+
+### SnapATAC2 {#snapatac2}
+
+[SnapATAC2](https://kzhang.org/SnapATAC2/) [@zhang2024snapatac2] is a
+Python package (AnnData-based, Rust core) with spectral embedding instead
+of LSI, very fast peak calling and a clean scanpy-like API.
+
+- **Use it when** the analysis will be in Python anyway (scVelo,
+  LIANA, SAMap) or at very large scale.
+- **Cost:** a separate environment, and gene activity needs a GTF in the
+  format it expects (standard GTFs work). Export to Seurat via `.h5ad` and
+  `sceasy`, as step 10 does in reverse.
+
+### cisTopic / pycisTopic {#cistopic}
+
+Topic modelling of peaks [@cusanovich2018cistopic]: each cell is a mixture
+of "topics" (sets of co-accessible regions), which often correspond to
+regulatory programs more directly than LSI components. Slower, and mostly
+worth it as the front end of **SCENIC+** for gene-regulatory-network
+inference, which also needs the motif databases for the species.
+
+### Doublets: AMULET {#amulet}
+
+AMULET [@thibodeau2021amulet] uses a property no simulation needs: a
+diploid nucleus cannot have more than two reads at one position, so a
+nucleus with many such sites is a multiplet. It is available in the track
+(`ATAC_DOUBLET_METHOD=amulet` or `both` in [A04](../guides/A04_atac_doublets.qmd))
+and works best at high depth (over 20,000 fragments per nucleus). For
+polyploid or very shallow data stick with scDblFinder.
+
+### Peak calling: Cell Ranger versus MACS3 per cluster {#peaks}
+
+Cell Ranger calls peaks on all cells together, so peaks of rare cell types
+are diluted and missed. `ATAC_PEAKS=macs3` in [A05](../guides/A05_atac_integrate_cluster.qmd)
+re-calls peaks per cluster with MACS3 and takes the union, then rebuilds
+the count matrix. Expect 20 to 50 % more peaks and better resolution of
+small populations, at the cost of about an hour. Use it for any final
+analysis.
+
+### Multiome and other joint methods {#joint}
+
+For 10x Multiome, [J02](../guides/J02_multiome_wnn.qmd) uses WNN. The
+alternatives are MOFA+ [@argelaguet2021mofa] (factor analysis across
+modalities, good for interpreting *what* the shared variation is) and
+multiVI in scvi-tools (deep generative, GPU). ArchR and SnapATAC2 both
+also accept Multiome input.
+
+### Summary for scATAC
+
+| Need | Use |
+|---|---|
+| Default, shares objects with RNA | Signac track (here) |
+| Over 100k nuclei, or trajectories on ATAC | ArchR |
+| Python stack, speed | SnapATAC2 |
+| Gene regulatory networks | pycisTopic + SCENIC+ |
+| Doublets at high depth | AMULET (`ATAC_DOUBLET_METHOD`) |
+| Rare cell types | `ATAC_PEAKS=macs3` |

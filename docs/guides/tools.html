@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Tools: helpers you run by hand – Cresko Lab scRNA-seq Pipeline</title>
+<title>Tools: helpers you run by hand – Cresko Lab bulk and single cell analysis</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -4266,7 +4266,7 @@ display: none;
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Cresko Lab scRNA-seq Pipeline</span>
+    <span class="navbar-title">Cresko Lab bulk and single cell analysis</span>
     </a>
   </div>
             <div id="quarto-search" class title="Search"></div>
@@ -4280,32 +4280,13 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Run</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
-        <li>
-    <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide: the procedure</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Steps</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">All steps on one page</span></a>
+ <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4330,7 +4311,7 @@ display: none;
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_R_steps.html">
+    <a class="dropdown-item" href="../guides/submit_all.html#r-job">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
@@ -4416,7 +4397,7 @@ display: none;
  <span class="dropdown-text">A02 · cellranger-atac count</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
+    <a class="dropdown-item" href="../guides/submit_atac.html#r-job">
  <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
@@ -4474,7 +4455,7 @@ display: none;
  <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk.html#r-job">
  <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4512,7 +4493,7 @@ display: none;
  <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html#r-job">
  <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4530,11 +4511,47 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
-        <li class="dropdown-header">Getting set up</li>
+        <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
  <span class="dropdown-text">Onboarding: your first two weeks</span></a>
@@ -4544,12 +4561,8 @@ display: none;
  <span class="dropdown-text">Getting started on Talapas</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/gc3f.html">
- <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../learn/conda.html">
- <span class="dropdown-text">Conda environments</span></a>
+ <span class="dropdown-text">Conda environments and containers</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/git.html">
@@ -4560,11 +4573,15 @@ display: none;
  <span class="dropdown-text">Practice on a small dataset</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/containers.html">
- <span class="dropdown-text">Containers (Apptainer)</span></a>
+    <a class="dropdown-item" href="../learn/interactive.html">
+ <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/lab_rules.html">
+ <span class="dropdown-text">Lab rules</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Planning</li>
+        <li class="dropdown-header">Plan</li>
         <li>
     <a class="dropdown-item" href="../learn/design.html">
  <span class="dropdown-text">Designing an experiment</span></a>
@@ -4574,16 +4591,64 @@ display: none;
  <span class="dropdown-text">Which analysis answers my question?</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/sample_sheet.html">
+ <span class="dropdown-text">The lab sample sheet</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/data_management.html">
- <span class="dropdown-text">Data management</span></a>
+ <span class="dropdown-text">Data management and the run registry</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Understand</li>
+        <li>
+    <a class="dropdown-item" href="../learn/concepts.html">
+ <span class="dropdown-text">Core concepts, biology and statistics</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/registry.html">
- <span class="dropdown-text">The run registry</span></a>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/nfcore.html">
- <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+    <a class="dropdown-item" href="../learn/bulk_concepts.html">
+ <span class="dropdown-text">Bulk RNA-seq and ATAC-seq: how they work</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading_figures.html">
+ <span class="dropdown-text">Reading the figures</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/worked_example.html">
+ <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Species: Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Species: threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Species: Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Publish</li>
+        <li>
+    <a class="dropdown-item" href="../learn/methods.html">
+ <span class="dropdown-text">Writing the methods and citing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis and the decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/geo.html">
+ <span class="dropdown-text">Depositing data in GEO</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Beyond the pipeline</li>
@@ -4599,81 +4664,9 @@ display: none;
     <a class="dropdown-item" href="../learn/conserved_elements.html">
  <span class="dropdown-text">Conserved regulatory elements</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Understanding</li>
         <li>
-    <a class="dropdown-item" href="../learn/concepts.html">
- <span class="dropdown-text">Core concepts, biology and statistics</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/worked_example.html">
- <span class="dropdown-text">A worked example</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_concepts.html">
- <span class="dropdown-text">scATAC-seq: how it works</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_alternatives.html">
- <span class="dropdown-text">scATAC alternatives</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Species</li>
-        <li>
-    <a class="dropdown-item" href="../learn/species/pipefish.html">
- <span class="dropdown-text">Gulf pipefish</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/stickleback.html">
- <span class="dropdown-text">Threespine stickleback</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/daphnia.html">
- <span class="dropdown-text">Daphnia lumholtzi</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Publishing</li>
-        <li>
-    <a class="dropdown-item" href="../learn/sample_sheet.html">
- <span class="dropdown-text">The lab sample sheet</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/methods.html">
- <span class="dropdown-text">Writing the methods</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/geo.html">
- <span class="dropdown-text">Depositing data in GEO</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/decisions.html">
- <span class="dropdown-text">The decision log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/review.html">
- <span class="dropdown-text">Reviewing an analysis</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/help.html">
- <span class="dropdown-text">Getting help</span></a>
+    <a class="dropdown-item" href="../learn/other_toolchains.html">
+ <span class="dropdown-text">Other toolchains: nf-core, scATAC alternatives</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">The project</li>
@@ -4686,8 +4679,8 @@ display: none;
  <span class="dropdown-text">Contributing</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
+    <a class="dropdown-item" href="../learn/help.html">
+ <span class="dropdown-text">Getting help</span></a>
   </li>  
     </ul>
   </li>
@@ -4714,7 +4707,10 @@ display: none;
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#why-these-exist" id="toc-why-these-exist" class="nav-link active" data-scroll-target="#why-these-exist">Why these exist</a></li>
+  <li><a href="#tools-before" id="toc-tools-before" class="nav-link active" data-scroll-target="#tools-before">Before a run: once per species</a></li>
+  <li><a href="#tools-after" id="toc-tools-after" class="nav-link" data-scroll-target="#tools-after">After a run: once per question</a></li>
+  <li><a href="#tools-housekeeping" id="toc-tools-housekeeping" class="nav-link" data-scroll-target="#tools-housekeeping">Housekeeping: the project and the lab</a></li>
+  <li><a href="#why-these-exist" id="toc-why-these-exist" class="nav-link" data-scroll-target="#why-these-exist">Why these exist</a></li>
   <li><a href="#orthologs" id="toc-orthologs" class="nav-link" data-scroll-target="#orthologs">Ortholog table</a></li>
   <li><a href="#rename" id="toc-rename" class="nav-link" data-scroll-target="#rename">Renaming genes to another species</a></li>
   <li><a href="#cell-cycle" id="toc-cell-cycle" class="nav-link" data-scroll-target="#cell-cycle">Cell-cycle genes</a></li>
@@ -4773,6 +4769,8 @@ display: none;
 
 
 <p>The <code>tools/</code> folder holds scripts that are not steps of the chain: you run them once per species, or when a question comes up. All take their settings from <code>config/config.sh</code> where it makes sense. Run the R ones <strong>from <code>scripts/</code></strong> inside the R env so <code>wf_common.R</code> is found.</p>
+<section id="tools-before" class="level3">
+<h3 class="anchored" data-anchor-id="tools-before">Before a run: once per species</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -4783,38 +4781,38 @@ display: none;
 </thead>
 <tbody>
 <tr class="odd">
+<td><a href="#mito"><code>find_mito_genes.sh</code></a></td>
+<td>before step 03</td>
+<td><code>MITO_PATTERN</code> / <code>MITO_GENES_FILE</code> lines for <code>config.sh</code></td>
+</tr>
+<tr class="even">
 <td><a href="#orthologs"><code>make_ortholog_table.R</code></a></td>
-<td>once per species, after step 13</td>
+<td>after step 13 (or from GENESPACE)</td>
 <td><code>ORTHOLOG_TABLE</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#cell-cycle"><code>make_cc_genes.R</code></a></td>
-<td>once per species</td>
+<td>after the ortholog table</td>
 <td><code>CC_GENES_TSV</code></td>
 </tr>
-<tr class="odd">
-<td><a href="#mito"><code>find_mito_genes.sh</code></a></td>
-<td>once per species, before step 03</td>
-<td><code>MITO_PATTERN</code> / <code>MITO_GENES_FILE</code></td>
-</tr>
 <tr class="even">
-<td><a href="#subcluster"><code>subcluster.R</code></a></td>
-<td>when a cluster looks heterogeneous</td>
-<td><code>${OUT}/sub_&lt;label&gt;/</code></td>
+<td><a href="#stress"><code>make_stress_genes.R</code></a></td>
+<td>after the ortholog table</td>
+<td><code>STRESS_GENES_TSV</code></td>
 </tr>
 <tr class="odd">
-<td><a href="#shinycell"><code>export_shinycell.R</code></a></td>
-<td>after annotation, to share</td>
-<td><code>${ANALYSIS}/shinycell/</code></td>
+<td><a href="#atlas-markers"><code>make_atlas_markers.R</code></a></td>
+<td>fish species, before annotation</td>
+<td><code>MARKER_SETS_TSV</code></td>
 </tr>
 <tr class="even">
 <td><a href="#geneext"><code>extend_gene_ends.sbatch</code></a></td>
-<td>once per species, after a first step 02</td>
+<td>after a first step 02</td>
 <td>an extended GTF</td>
 </tr>
 <tr class="odd">
 <td><a href="#cisbp"><code>cisbp_to_pfm.R</code></a></td>
-<td>once per species, for <code>ATAC_MOTIF_SOURCE=cisbp</code></td>
+<td>for <code>ATAC_MOTIF_SOURCE=cisbp</code></td>
 <td><code>cisbp_&lt;SPECIES&gt;.rds</code></td>
 </tr>
 <tr class="even">
@@ -4823,29 +4821,38 @@ display: none;
 <td>BLAST maps</td>
 </tr>
 <tr class="odd">
-<td><a href="#cross-species"><code>cross_species_integrate.R</code></a></td>
-<td>two runs of the same or close species</td>
-<td>a joint object</td>
+<td><a href="#power"><code>power_pseudobulk.R</code></a></td>
+<td>before sequencing</td>
+<td>replicates, cells per sample, saturation</td>
 </tr>
 <tr class="even">
-<td><a href="#new-project"><code>new_project.sh</code></a></td>
-<td>starting an analysis</td>
-<td>a project folder</td>
+<td><a href="#contamination"><code>contamination_screen.sbatch</code></a></td>
+<td>with the chain (<code>CONTAM_SCREEN=1</code>)</td>
+<td>reads per source per sample</td>
 </tr>
 <tr class="odd">
-<td><a href="#rename"><code>rename_matrix.R</code></a></td>
-<td>“merge my species with zebrafish”</td>
-<td>object with zebrafish gene symbols</td>
+<td><a href="#presets"><code>config/presets/*.sh</code></a></td>
+<td>switching species</td>
+<td>overrides in <code>config.sh</code></td>
 </tr>
-<tr class="even">
-<td><a href="#cross-species"><code>cross_species_integrate.R</code></a></td>
-<td>“which cell types are shared?”</td>
-<td>joint object, overlap tables</td>
+</tbody>
+</table>
+</section>
+<section id="tools-after" class="level3">
+<h3 class="anchored" data-anchor-id="tools-after">After a run: once per question</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>When</th>
+<th>Output</th>
 </tr>
+</thead>
+<tbody>
 <tr class="odd">
-<td><a href="#nhoods"><code>compare_nhoods.R</code></a></td>
-<td>“are the cell states the same?”</td>
-<td>neighbourhood correlations</td>
+<td><a href="#subcluster"><code>subcluster.R</code></a></td>
+<td>a cluster looks heterogeneous</td>
+<td><code>${OUT}/sub_&lt;label&gt;/</code></td>
 </tr>
 <tr class="even">
 <td><a href="#sweep"><code>sweep.sh</code></a></td>
@@ -4853,24 +4860,73 @@ display: none;
 <td>sub-runs to compare</td>
 </tr>
 <tr class="odd">
-<td><a href="#methods-text"><code>methods_text.R</code></a></td>
-<td>“write the methods”</td>
-<td>methods draft with the run’s numbers</td>
-</tr>
-<tr class="even">
-<td><a href="#package"><code>package_results.sh</code></a></td>
-<td>“what do I upload to Dryad?”</td>
-<td>one bundle with README and md5</td>
-</tr>
-<tr class="odd">
 <td><a href="#compare-runs"><code>compare_runs.R</code></a></td>
 <td>“why does my rerun look different?”</td>
 <td>config diff + headline numbers</td>
 </tr>
 <tr class="even">
-<td><a href="#presets"><code>config/presets/*.sh</code></a></td>
-<td>switching species</td>
-<td>overrides in config.sh</td>
+<td><a href="#rename"><code>rename_matrix.R</code></a></td>
+<td>“merge my species with zebrafish”</td>
+<td>object with zebrafish gene symbols</td>
+</tr>
+<tr class="odd">
+<td><a href="#cross-species"><code>cross_species_integrate.R</code></a></td>
+<td>“which cell types are shared?”</td>
+<td>joint object, overlap tables</td>
+</tr>
+<tr class="even">
+<td><a href="#nhoods"><code>compare_nhoods.R</code></a></td>
+<td>“are the cell states the same?”</td>
+<td>neighbourhood correlations</td>
+</tr>
+<tr class="odd">
+<td><a href="#shinycell"><code>export_shinycell.R</code></a></td>
+<td>to share an annotated object</td>
+<td><code>${ANALYSIS}/shinycell/</code></td>
+</tr>
+<tr class="even">
+<td><a href="#methods-text"><code>methods_text.R</code></a></td>
+<td>“write the methods”</td>
+<td>methods draft with the run’s numbers</td>
+</tr>
+<tr class="odd">
+<td><a href="#package"><code>package_results.sh</code></a></td>
+<td>“what do I upload to Dryad?”</td>
+<td>one bundle with README and md5</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tools-housekeeping" class="level3">
+<h3 class="anchored" data-anchor-id="tools-housekeeping">Housekeeping: the project and the lab</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>When</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#new-project"><code>new_project.sh</code></a></td>
+<td>starting an analysis</td>
+<td>a project folder with git history and a decision log</td>
+</tr>
+<tr class="even">
+<td><a href="#shared-area"><code>make_shared_area.sh</code></a></td>
+<td>once per lab</td>
+<td><code>${LAB_SHARED}/</code> layout</td>
+</tr>
+<tr class="odd">
+<td><a href="#registry"><code>registry_add.sh</code></a></td>
+<td>every run, and when its status changes</td>
+<td>a row in the run registry</td>
+</tr>
+<tr class="even">
+<td><a href="#storage"><code>storage_report.sh</code></a></td>
+<td>when space runs short</td>
+<td>what takes the space and what can go</td>
 </tr>
 <tr class="odd">
 <td><a href="#preflight"><code>scripts/preflight.sh</code></a></td>
@@ -4884,6 +4940,7 @@ display: none;
 </tr>
 </tbody>
 </table>
+</section>
 <section id="why-these-exist" class="level2">
 <h2 class="anchored" data-anchor-id="why-these-exist">Why these exist</h2>
 <p>The pipeline steps run the same way on every project. The tools below cover the things that happen once per species (ortholog tables, cell-cycle genes, mitochondrial genes, motifs, GTF repair) or once per question (sub-clustering a cell type, comparing two runs, an interactive viewer). None of them run automatically; each page section says when you need it, what it needs from you, and what it writes.</p>
@@ -4983,7 +5040,7 @@ display: none;
 </section>
 <section id="registry" class="level2">
 <h2 class="anchored" data-anchor-id="registry">The run registry</h2>
-<p><a href="../tools/registry_add.sh" download><code>registry_add.sh</code></a> appends a run to <code>runs/registry.tsv</code> and to <code>${LAB_SHARED}/registry/runs.tsv</code>, or updates its status. <code>new_project.sh</code> registers a new run with <code>status=test</code>. Columns and the naming rule: <a href="../learn/registry.html">The run registry</a>.</p>
+<p><a href="../tools/registry_add.sh" download><code>registry_add.sh</code></a> appends a run to <code>runs/registry.tsv</code> and to <code>${LAB_SHARED}/registry/runs.tsv</code>, or updates its status. <code>new_project.sh</code> registers a new run with <code>status=test</code>. Columns and the naming rule: <a href="../learn/data_management.html#registry">The run registry</a>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/registry_add.sh                     <span class="co"># interactive, fields prefilled from config.sh</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/registry_add.sh <span class="at">--status</span> analysed   <span class="co"># this run (WORK) is analysed</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/registry_add.sh <span class="at">--status</span> published <span class="at">--geo-accession</span> GSE123456</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -5019,7 +5076,7 @@ display: none;
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scripts</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../tools/sweep.sh</span> 05 CLUSTER_RES=0.3 CLUSTER_RES=0.8 <span class="st">&quot;N_PCS=20,CLUSTER_RES=0.5&quot;</span>   <span class="co"># three sub-runs from step 05</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/compare_runs.R <span class="va">${WORK}</span> <span class="va">${WORK}</span>/sweeps/CLUSTER_RES_0.8                 <span class="co"># when they finish</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Record the choice in <code>config.sh</code> and in the <a href="../learn/decisions.html">decision log</a>, then delete the sub-runs.</p>
+<p>Record the choice in <code>config.sh</code> and in the <a href="../learn/review.html#decisions">decision log</a>, then delete the sub-runs.</p>
 </section>
 <section id="compare-runs" class="level2">
 <h2 class="anchored" data-anchor-id="compare-runs">Comparing two runs</h2>
@@ -5031,7 +5088,7 @@ display: none;
 <h2 class="anchored" data-anchor-id="methods-text">Methods draft from provenance</h2>
 <p><a href="../tools/methods_text.R" download><code>methods_text.R</code></a> reads a run’s <code>provenance/</code> folder (config used, sample sheet, versions, sessionInfo) and the result tables, and writes <code>methods_draft.md</code>: a methods section with the real thresholds, cell counts, cluster counts and package versions filled in, and ‹angle brackets› where only you know the answer. It follows the <a href="../learn/methods.html">methods template</a> and the options you turned on (Scrublet, SCT, CCA, cells-mode WGCNA, CytoTRACE, cross-species DE, KEGG) change the text.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/methods_text.R <span class="va">${WORK}</span>                      <span class="co"># -&gt; ${OUT}/methods_draft.md</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Regenerate it after any rerun; the paper’s methods are the edited draft plus the <a href="../learn/decisions.html">decision log</a>.</p>
+<p>Regenerate it after any rerun; the paper’s methods are the edited draft plus the <a href="../learn/review.html#decisions">decision log</a>.</p>
 </section>
 <section id="package" class="level2">
 <h2 class="anchored" data-anchor-id="package">Packaging results for Dryad</h2>
@@ -5491,7 +5548,7 @@ Lovell, John T., Avinash Sreedasyam, M. Eric Schranz, et al. 2022. <span>“<spa
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
 </div>   
     <div class="nav-footer-center">
        

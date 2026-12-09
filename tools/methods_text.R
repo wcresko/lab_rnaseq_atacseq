@@ -31,6 +31,8 @@ vfile <- function(f, d = ph("version")) if (file.exists(file.path(prov, f))) tri
 pipe_ver <- vfile("pipeline_version.txt"); pipe_commit <- substr(vfile("pipeline_git_commit.txt", ph("commit")), 1, 8)
 si <- if (file.exists(file.path(prov, "sessionInfo.txt"))) paste(readLines(file.path(prov, "sessionInfo.txt"), warn = FALSE), collapse = " ") else ""
 pkgv <- function(p) { m <- regmatches(si, regexpr(paste0("(^|[ \\[])", p, "_[0-9][0-9.\\-]*"), si)); if (length(m)) sub(".*_", "", m) else ph(paste0(p, " version")) }
+pv <- if (file.exists(file.path(prov, "package_versions.tsv"))) read.delim(file.path(prov, "package_versions.tsv"), header = FALSE, col.names = c("pkg", "version")) else NULL
+pkgv0 <- pkgv; pkgv <- function(p) { if (!is.null(pv) && p %in% pv$pkg) return(pv$version[match(p, pv$pkg)]); pkgv0(p) }
 rver <- { m <- regmatches(si, regexpr("R version [0-9.]+", si)); if (length(m)) sub("R version ", "", m) else ph("R version") }
 # tool versions from the conda lock (cellranger is a module; recorded by 02 if present)
 lock <- if (file.exists(file.path(prov, "environment_r_lock.txt"))) readLines(file.path(prov, "environment_r_lock.txt"), warn = FALSE) else character()
@@ -41,13 +43,13 @@ crv <- { f <- list.files(file.path(run, "counts"), pattern = "cellranger_version
 rt <- function(f) { p <- file.path(od, f); if (file.exists(p)) read.delim(p, check.names = FALSE) else NULL }
 samples <- if (file.exists(file.path(prov, "samples_used.tsv"))) read.delim(file.path(prov, "samples_used.tsv")) else NULL
 n_samples <- if (is.null(samples)) ph("n") else nrow(samples)
-qc <- rt("03_qc/qc_summary.tsv"); if (is.null(qc)) qc <- rt("03_qc/cells_per_sample.tsv")
+qc <- rt("03_qc/qc_summary.tsv")
 cells_before <- if (!is.null(qc) && "cells_before" %in% names(qc)) sum(qc$cells_before) else ph("cells before QC")
 cells_after  <- if (!is.null(qc) && "cells_after" %in% names(qc)) sum(qc$cells_after) else ph("cells after QC")
-dbl <- rt("04_doublets/doublets_per_sample.tsv"); n_dbl <- if (!is.null(dbl) && "n_doublets" %in% names(dbl)) sum(dbl$n_doublets) else ph("doublets removed")
-cl <- rt("05_integrate/cells_per_cluster.tsv"); n_clusters <- if (!is.null(cl)) nrow(cl) else ph("k")
+dbl <- rt("04_doublets/doublet_summary.tsv"); n_dbl <- if (!is.null(dbl) && "n_doublets" %in% names(dbl)) sum(dbl$n_doublets) else ph("doublets removed")
+cl <- rt("05_cluster/cluster_by_sample_counts.tsv"); n_clusters <- if (!is.null(cl)) nrow(cl) else ph("k")
 ann <- rt("06_markers/annotation_log_prefilled.tsv"); n_types <- if (!is.null(ann) && "celltype" %in% names(ann)) length(unique(na.omit(ann$celltype[ann$celltype != ""]))) else ph("n cell types")
-de <- rt("07_pseudobulk_de/de_summary.tsv"); de_line <- if (!is.null(de)) sprintf(" In total %s genes were differentially expressed (padj < %s) across %s cell types.", sum(de$n_sig, na.rm = TRUE), g("DE_PADJ", "0.05"), length(unique(de$celltype))) else ""
+de <- rt("07_de/de_summary.tsv"); de_line <- if (!is.null(de) && "n_sig_padj05" %in% names(de)) sprintf(" In total %s genes were differentially expressed (padj < %s) across %s cell types.", sum(de$n_sig_padj05, na.rm = TRUE), g("DE_PADJ", "0.05"), length(unique(de$celltype))) else ""
 set_or <- function(k, d) { v <- g(k); if (is.na(v)) d else v }
 
 # ---- the text -------------------------------------------------------------------

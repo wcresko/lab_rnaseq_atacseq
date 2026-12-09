@@ -17,7 +17,7 @@ hand-off is so a student knows what remains after the last job finishes.
 | Annotation of the genome | reference build from a GTF (01) | extended the annotation with single-cell Iso-Seq before any of the above | [Iso-Seq annotation](annotation_isoseq.qmd) |
 | Trajectories | pseudotime, CytoTRACE scores, velocity | argued the direction from known developmental sequence and in situ data | [10](../guides/10_trajectory_export.qmd) |
 | Validation | nothing | in situ hybridisation, imaging, morphology | the wet lab |
-| The paper | methods draft, provenance, Dryad bundle | the story, figures, response to reviewers | [methods](methods.qmd), [review](review.qmd), [decision log](decisions.qmd) |
+| The paper | methods draft, provenance, Dryad bundle | the story, figures, response to reviewers | [methods](methods.qmd), [review](review.qmd), [decision log](review.qmd#decisions) |
 
 Three habits make the hand-off smooth:
 

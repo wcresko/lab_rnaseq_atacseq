@@ -12,6 +12,7 @@ subtitle: "scripts/B01_build_bulk_index.sbatch"
 - **Input:** the same FASTA and GTF as step 01, prepared by `wf_ref.sh` (mito genome appended when [`MITO_FASTA`](../Config.qmd#cfg-reference) is set)
 - **Settings:** [`BULK_QUANT`](../Config.qmd#cfg-bulk), [`SALMON_INDEX`](../Config.qmd#cfg-bulk), [`BULK_STAR_INDEX`](../Config.qmd#cfg-bulk)
 - **Checkpoint:** `${SALMON_INDEX}/versionInfo.json` (salmon) or `${BULK_STAR_INDEX}/SA` (STAR)
+- **Expected:** Minutes to an hour; `${SALMON_INDEX}` with `versionInfo.json` and a `tx2gene.tsv` with as many rows as transcripts.
 - **To rerun:** delete the index folder, then `./submit_bulk.sh`
 - **Exact inputs, outputs and options:** [below](#details)
 :::

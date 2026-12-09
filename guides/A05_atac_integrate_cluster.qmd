@@ -7,11 +7,12 @@ subtitle: "scripts/A05_atac_integrate_cluster.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/A05_atac_integrate_cluster.R" download>`A05_atac_integrate_cluster.R`</a>
-- **How it runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd)
+- **How it runs:** inside [run_ATAC_steps](submit_atac.qmd#r-job)
 - **Comes after:** [A04 · ATAC doublets](A04_atac_doublets.qmd)
 - **Feeds:** [A06 · Gene activity and annotation](A06_atac_gene_activity.qmd)
 - **Settings:** [`ATAC_N_LSI`, `ATAC_CLUSTER_RES`](../Config.qmd#cfg-atac)
 - **Output:** `${ATAC_DATA}/A05_integrated.rds`
+- **Expected:** LSI component 1 correlated with depth and dropped, samples mixed after Harmony, and 10 to 30 clusters; with `ATAC_PEAKS=macs3`, 20 to 50 % more peaks.
 - **To rerun:** delete `${ATAC_DATA}/A05_*` and every later checkpoint, then resubmit `run_ATAC_steps.sbatch` ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -58,7 +59,7 @@ partitions on large sparse graphs. More on
 | `ATAC_N_LSI` | 30 | 20–50 is typical. More for complex tissues. |
 | `ATAC_CLUSTER_RES` | 0.5 | ATAC clusters are usually coarser than RNA clusters. Try 0.3–1.0. |
 
-## New in 0.9: per-cluster MACS3 peaks
+## Per-cluster MACS3 peaks
 
 Cell Ranger calls peaks on all cells pooled, so a peak open only in a rare
 cell type is diluted below the threshold. `ATAC_PEAKS=macs3` clusters once

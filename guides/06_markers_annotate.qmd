@@ -7,11 +7,12 @@ subtitle: "scripts/06_markers_annotate.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/06_markers_annotate.R" download>`06_markers_annotate.R`</a>
-- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **How it runs:** inside [run_R_steps](submit_all.qmd#r-job)
 - **Comes after:** [05 · Integration and clustering](05_integrate_cluster.qmd)
 - **Feeds:** [07 · Pseudobulk DE](07_pseudobulk_de.qmd), [08 · Differential abundance](08_diff_abundance.qmd), [10 · Trajectories](10_trajectory_export.qmd)
 - **Settings:** [`CELLTYPE_MAP`, `MARKER_SETS_TSV`](../Config.qmd#cfg-analysis)
 - **Checkpoint:** `${DATA}/06_annotated.rds`
+- **Expected:** Every cluster with at least a few specific markers in `markers_specific.tsv`, a prefilled annotation log with suggestions, and on the second pass cell-type names everywhere downstream.
 - **To rerun:** delete `${DATA}/06_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -92,7 +93,7 @@ fewer than 3 genes present in the data are dropped.
 | `MARKER_SETS_TSV given but <3 genes/set matched` | Gene IDs in your sets don't match the matrix (gene ID vs symbol, or species). |
 | Labels didn't change after editing the map | The 06 checkpoint was reused. Delete 06 onward. |
 
-## New in 0.9: the annotation log
+## The annotation log
 
 Without a map, 06 now writes `annotation_log_prefilled.tsv`: one row per
 cluster with its size and top markers, and empty `celltype`, `evidence`,
@@ -106,7 +107,7 @@ like two populations, run [tools/subcluster.R](tools.qmd#subcluster) and
 add rows for the sub-clusters. With `NORM_METHOD=sct`, markers run after
 `PrepSCTFindMarkers`.
 
-## New in 0.10: specific markers, suggestions, conserved markers, UCell {#specific}
+## Specific markers, suggestions, conserved markers and UCell {#specific}
 
 - **The 60/10 rule.** `markers_specific.tsv` keeps markers expressed in at least `MARKER_SPECIFIC_IN` % of the cluster and at most `MARKER_SPECIFIC_OUT` % of other cells (60 and 10 by default, the DotPlot rule of Healey et al. 2024); `best_marker_per_cluster.tsv` lists the top three per cluster and `dotplot_specific_markers.pdf` draws them. A cluster with no specific marker is a candidate for merging or a sub-state of its neighbour.
 - **`annotation_suggestions.tsv`.** With `MARKER_SETS_TSV`, the best-scoring marker set per cluster, z-scored across clusters, with its margin over the runner-up and a confidence (`high`, `medium`, `low`). It is prefilled into the annotation log as a starting point; the decision and the evidence are still yours.
@@ -127,7 +128,7 @@ The precise inputs, outputs, config variables and behaviour of the script, for w
 ## Go deeper
 
 - Workshop: [Chapter 3, markers and annotation]({{< var workshop >}}/Resources_Folder/Chapter_03_Markers_Annotation.html) (§3.4 the five marker plots, §3.6 the decision loop, §3.8 risks) and [Tutorial 03]({{< var workshop >}}/Exercise_Folder/Tutorial_03_Markers_Annotation.html). [Chapter 4]({{< var workshop >}}/Resources_Folder/Chapter_04_Reference_Annotation.html) explains reference-based annotation, which becomes possible for the fish via orthologs.
-- Species strategies: [Run Guide, cell-type annotation notes](../RUN_GUIDE.qmd#species-design-notes).
+- Species strategies: [Steps: cell-type annotation notes](../Steps.qmd#species-design-notes).
 - Papers: [Clarke *et al.* 2021, *Nature Protocols*](https://doi.org/10.1038/s41596-021-00534-0) (annotation guidelines); [Tarashansky *et al.* 2021, *eLife*](https://doi.org/10.7554/eLife.66747) (SAMap, cross-species mapping).
 - Glossary: [Marker gene](../learn/glossary.qmd#m), [Module score](../learn/glossary.qmd#m), [Ortholog](../learn/glossary.qmd#o).
 - Next: [07 · Pseudobulk DE](07_pseudobulk_de.qmd), [08 · Differential abundance](08_diff_abundance.qmd), [10 · Trajectories](10_trajectory_export.qmd).

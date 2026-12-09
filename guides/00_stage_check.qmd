@@ -11,6 +11,7 @@ subtitle: "scripts/00_stage_check.sh"
 - **Comes after:** —
 - **Feeds:** [01 · Build the reference](01_build_reference.qmd)
 - **Settings:** [`FASTQ_DIR`, `SAMPLES_TSV`](../Config.qmd#cfg-rawdata)
+- **Expected:** `== stage check complete` in seconds; every checksum `OK`, one line per sample prefix matched, `fastq_manifest.md5` written.
 - **To rerun:** runs again on every submission (no checkpoint)
 - **Exact inputs, outputs and options:** [below](#details)
 :::

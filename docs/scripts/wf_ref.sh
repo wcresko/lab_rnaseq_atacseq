@@ -12,6 +12,7 @@
 #   REF_FASTA_USE  the FASTA to index (original, or original + mito)
 #   REF_GTF_USE    the GTF to index (filtered / + mito genes)
 # and writes ${REF_DIR}/REFERENCE_USED.md recording what was done.
+# preflight: builtin REF_FASTA_USE REF_GTF_USE
 prepare_reference() {
   local fa="${GENOME_FASTA}" gtf="${GENOME_GTF}"
   mkdir -p "${REF_DIR}"

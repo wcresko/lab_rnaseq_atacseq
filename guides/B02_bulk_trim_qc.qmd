@@ -9,9 +9,10 @@ subtitle: "scripts/B02_bulk_trim_qc.sbatch"
 - **Script:** <a href="../scripts/B02_bulk_trim_qc.sbatch" download>`B02_bulk_trim_qc.sbatch`</a>
 - **How it runs:** one SLURM array task per row of `samples_bulk.tsv`, submitted by [submit_bulk.sh](submit_bulk.qmd)
 - **Comes after:** [B01 · index](B01_build_bulk_index.qmd)
-- **Feeds:** [B03 · quantify](B03_bulk_quant.qmd); MultiQC in [run_bulk_steps](run_bulk_steps.qmd)
+- **Feeds:** [B03 · quantify](B03_bulk_quant.qmd); MultiQC in [run_bulk_steps](submit_bulk.qmd#r-job)
 - **Input:** `${BULK_FASTQ_DIR}/<fastq_sample>_S*_R1_001.fastq.gz` (+ R2 when [`BULK_PAIRED=1`](../Config.qmd#cfg-bulk))
 - **Checkpoint:** `${COUNTS_BULK}/<sample_id>/fastp.json`
+- **Expected:** A `fastp.json` per sample with a few percent of reads trimmed and under 5 % discarded; MultiQC later shows them side by side.
 - **To rerun:** `rm -rf ${COUNTS_BULK}/<sample_id>` and resubmit
 - **Exact inputs, outputs and options:** [below](#details)
 :::

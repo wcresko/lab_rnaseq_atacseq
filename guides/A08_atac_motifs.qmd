@@ -7,11 +7,12 @@ subtitle: "scripts/A08_atac_motifs.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/A08_atac_motifs.R" download>`A08_atac_motifs.R`</a>
-- **How it runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd)
+- **How it runs:** inside [run_ATAC_steps](submit_atac.qmd#r-job)
 - **Comes after:** [A07 · Differential accessibility](A07_atac_pseudobulk_da.qmd)
 - **Feeds:** [A09 · Links and footprints](A09_links_footprints.qmd)
 - **Settings:** [`ATAC_JASPAR_TAXGROUP`](../Config.qmd#cfg-atac)
 - **Output:** `${ATAC_DATA}/A08_motifs.rds`, `${ATAC_OUT}/A08_motifs/`
+- **Expected:** Lineage transcription factors enriched in their clusters' marker peaks, and a chromVAR deviation matrix per cell.
 - **To rerun:** delete `${ATAC_DATA}/A08_*` and every later checkpoint, then resubmit `run_ATAC_steps.sbatch` ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -55,7 +56,7 @@ path rather than a HOMER genome name. The workshop's
 [Tutorial 16]({{< var workshop >}}/Exercise_Folder/Tutorial_16_scATACseq_Signac.html)
 has the full commands.
 
-## New in 0.9: CIS-BP motifs
+## CIS-BP motifs
 
 `ATAC_MOTIF_SOURCE=cisbp` uses motifs from CIS-BP for the species (or the
 closest one with data), converted once with

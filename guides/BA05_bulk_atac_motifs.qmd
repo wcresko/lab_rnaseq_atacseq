@@ -7,9 +7,10 @@ subtitle: "scripts/BA05_bulk_atac_motifs.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/BA05_bulk_atac_motifs.R" download>`BA05_bulk_atac_motifs.R`</a>
-- **How it runs:** inside [run_bulk_atac_steps](run_bulk_atac_steps.qmd) when [`BATAC_MOTIFS=1`](../Config.qmd#cfg-bulk-atac)
+- **How it runs:** inside [run_bulk_atac_steps](submit_bulk_atac.qmd#r-job) when [`BATAC_MOTIFS=1`](../Config.qmd#cfg-bulk-atac)
 - **Input:** `BA04_da.rds`, `GENOME_FASTA`, JASPAR 2020 or the CIS-BP set ([`ATAC_MOTIF_SOURCE`](../Config.qmd#cfg-atac))
 - **Checkpoint:** `${BATAC_DATA}/BA05_motifs.rds`
+- **Expected:** A ranked motif table for opened and for closed peaks; the factors you expect for the tissue near the top.
 - **To rerun:** `rm -f ${BATAC_DATA}/BA05_*` and resubmit
 :::
 

@@ -7,11 +7,12 @@ subtitle: "scripts/A03_atac_qc_merge.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/A03_atac_qc_merge.R" download>`A03_atac_qc_merge.R`</a>
-- **How it runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd)
+- **How it runs:** inside [run_ATAC_steps](submit_atac.qmd#r-job)
 - **Comes after:** [A02 · cellranger-atac count](A02_cellranger_atac_count.qmd)
 - **Feeds:** [A04 · ATAC doublets](A04_atac_doublets.qmd)
 - **Settings:** [`ATAC_MIN_FRAGS`, `ATAC_MAX_FRAGS`, `ATAC_MIN_TSS`, `ATAC_MAX_NUC`, `ATAC_MIN_FRIP`](../Config.qmd#cfg-atac)
 - **Output:** `${ATAC_DATA}/A03_merged_qc.rds`
+- **Expected:** One shared peak set of 50,000 to 150,000 peaks for a vertebrate, QC violins with one mode each, and most cells kept.
 - **To rerun:** delete `${ATAC_DATA}/A03_*` and every later checkpoint, then resubmit `run_ATAC_steps.sbatch` ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
 - **Exact inputs, outputs and options:** [below](#details)
 :::

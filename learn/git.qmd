@@ -42,7 +42,7 @@ git log -1 --oneline        # note this commit
 ```
 
 Then edit `config/config.sh` and `config/samples.tsv` as the
-[Run Guide](../RUN_GUIDE.qmd) describes.
+[Steps page](../Steps.qmd#run) describes.
 
 ## Getting fixes into a run that already exists
 

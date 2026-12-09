@@ -9,11 +9,12 @@ aliases:
 ## At a glance
 
 - **Script:** <a href="../scripts/10_trajectory_export.R" download>`10_trajectory_export.R`</a>
-- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **How it runs:** inside [run_R_steps](submit_all.qmd#r-job)
 - **Comes after:** [06 · Markers and annotation](06_markers_annotate.qmd)
 - **Feeds:** [12 · scVelo](12_velocity.qmd); optionally tradeSeq (below) and [15 · LIANA](15_cell_communication.qmd)
 - **Settings:** [`TRAJ_START_CLUSTER`, `N_PCS`](../Config.qmd#cfg-analysis)
 - **Checkpoint:** `${DATA}/10_for_velocity.h5ad`
+- **Expected:** Slingshot curves through the clusters from the chosen root, `pseudotime.tsv`, and `10_for_velocity.h5ad` that scanpy can open.
 - **To rerun:** delete `${DATA}/10_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -131,7 +132,7 @@ A trajectory is a hypothesis about a continuous process; it says nothing when th
 ## At a glance
 
 - **Script:** <a href="../scripts/10b_tradeseq.R" download>`10b_tradeseq.R`</a>
-- **Runs:** inside [run_R_steps](run_R_steps.qmd) right after 10 when `TRADESEQ=1`
+- **Runs:** inside [run_R_steps](submit_all.qmd#r-job) right after 10 when `TRADESEQ=1`
 - **Settings:** [`TRADESEQ`, `TRADESEQ_GENES`, `TRADESEQ_MAX_CELLS`](../Config.qmd#cfg-optional)
 - **Input:** the slingshot object from step 10
 - **Checkpoint:** `${DATA}/10b_tradeseq.rds`

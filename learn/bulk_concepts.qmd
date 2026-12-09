@@ -1,0 +1,177 @@
+---
+title: "Bulk RNA-seq and ATAC-seq: how they work"
+subtitle: "What a bulk library measures, how reads become counts and peaks, why the statistics are the same as pseudobulk, and where the bulk tracks meet the single-cell ones"
+---
+
+Bulk sequencing measures a whole sample at once: every transcript (RNA-seq)
+or every open stretch of chromatin (ATAC-seq) in a piece of tissue, pooled
+over all its cells. It is cheaper per sample than single-cell by an order
+of magnitude, it needs no dissociation, and it has decades of statistics
+behind it. What it cannot do is say which cells produced the signal. The
+lab's bulk tracks exist so that the two kinds of data answer each other:
+bulk for many samples, conditions and populations, single-cell for the
+cell-type resolution, both run through one configuration so the results
+line up gene for gene and peak for peak. If single-cell is new to you, read
+[Core concepts](concepts.qmd) first; if chromatin is, [scATAC-seq: how it works](atac_concepts.qmd).
+
+## What a bulk RNA-seq library measures {#rna}
+
+Tissue is lysed, RNA is extracted, and messenger RNA is selected either by
+its poly-A tail (most kits) or by removing ribosomal RNA (needed for
+degraded or non-polyadenylated samples). The RNA is reverse-transcribed,
+fragmented, ligated to adapters and sequenced, usually paired-end, 50 to
+150 bases per read. Most current kits, including the ones GC3F uses, are
+**stranded** by the dUTP method: the second read maps to the gene's strand,
+which is what salmon calls library type `ISR`. Strandedness matters for
+genes that overlap on opposite strands, which draft annotations have many
+of; the pipeline detects it (`BULK_LIBTYPE=A`) and you check the result.
+
+The count for a gene is the number of fragments that came from it. Because
+the fragments are sampled from a pool of millions, counts are proportional
+to abundance only after correcting for library size (how many fragments
+were sequenced) and, for comparisons across genes, for transcript length.
+The pipeline keeps both: raw counts for statistics, which need the sampling
+noise intact, and TPM (transcripts per million) for looking at one gene
+across samples.
+
+```{mermaid}
+flowchart LR
+  F[FASTQ pairs<br/>one library per sample] --> T[B02 fastp<br/>adapters, poly-G, quality]
+  T --> Q[B03 salmon<br/>selective alignment to transcripts<br/>+ genome decoys]
+  T -.->|BULK_QUANT=star| S[B03 STAR<br/>genome alignment, BAM]
+  Q --> X[B04 tximport<br/>transcripts summed to genes]
+  S --> X
+  X --> M[run_de: DESeq2 / edgeR / limma<br/>the same DE_* design as step 07]
+  M --> E[B05 enrichment<br/>14_enrichment.R --bulk]
+  M --> C[B06 bulk vs summed single cells]
+  M --> D[B07 deconvolution<br/>cell-type proportions per sample]
+```
+
+## From reads to counts {#quant}
+
+Two ways exist to decide which gene a fragment came from, and the pipeline
+offers both.
+
+**Alignment** (STAR) places every read on the genome base by base, writing
+a BAM. It is what Cell Ranger does inside, it gives you coverage tracks and
+the chance to look at splicing and variants, and it costs an hour and tens
+of gigabytes per sample.
+
+**Selective alignment** (salmon) matches reads to the transcript sequences
+built from the GTF, scoring candidate placements without writing a BAM. It
+is ten times faster and, with **decoys** (the genome sequence added so that
+a read from an unannotated region is not forced onto the nearest gene), as
+accurate for gene-level counts. Salmon reports per-transcript estimates;
+`tximport` sums them to genes using the transcript-to-gene table that B01
+writes, carrying the length information needed to turn estimates into
+counts that DESeq2 accepts. Salmon is the default because the result is a
+count matrix on the same gene ids as the single-cell matrix, which is all
+the downstream steps need.
+
+Before either, `fastp` trims adapters and poly-G tails (an artefact of
+two-colour sequencers) and reports per-sample quality; MultiQC gathers
+every report into one page, which is the first thing to open after a run.
+
+## The statistics are the same as pseudobulk {#model}
+
+A bulk count matrix has samples as columns, and the question is whether
+genes differ between conditions given the variation between replicates.
+That is exactly the question step 07 asks of the pseudobulk matrix it
+builds by summing single cells per sample and cell type, which is why one
+function, `run_de()` in `wf_common.R`, serves both. The model is a negative
+binomial: counts vary by sampling (Poisson) plus biological **dispersion**
+between replicates, estimated per gene and shrunk towards the trend across
+genes so that a gene with three replicates borrows strength from the
+thousands of others. `DE_DESIGN`, `DE_FACTOR`, `DE_REFERENCE` and
+`DE_CONTRASTS` describe the experiment once, in `config.sh`, and the same
+tables (`log2FoldChange`, `padj`, shrunk fold changes) come out of 07, B04
+and BA04. `DE_METHOD` swaps the engine (DESeq2, edgeR quasi-likelihood,
+limma-voom) without changing the columns.
+
+What bulk needs is replicates: **three per condition** is the floor for a
+publishable comparison, two is a pilot, one cannot be tested. A bulk
+sample is one biological unit (one animal, one pool), so four treated and
+four control fish are eight libraries; cells from one sample are never
+replicates of each other, in bulk or in single-cell
+([Designing an experiment](design.qmd)).
+
+Enrichment (B05) runs the same step 14 code as the single-cell track on
+the bulk contrasts, through the species' eggNOG annotation, so a GO term
+found in a cell type's DE list and in the bulk contrast is the same term
+from the same universe.
+
+## Where bulk meets single-cell {#links}
+
+- **B06, bulk versus summed single cells.** For each bulk library with a matching 10x sample (`sc_sample` in the sample sheet), sum every cell's counts and compare with the bulk counts: a correlation and a joint PCA. The two should agree closely for well-expressed genes; the genes where they do not are the ones dissociation loses (stressed, fragile or large cell types) or the ones a 3'-biased 10x library under-counts. This is the honest check on a single-cell atlas.
+- **B07, deconvolution.** The annotated single-cell object is a reference of cell-type expression profiles; MuSiC or BayesPrism estimates what mixture of those profiles each bulk sample is. Cell-type proportions across many bulk samples (populations, time points, treatments) for the price of bulk libraries, tested between conditions with the same design. It works only as well as the annotation and only for cell types present in the reference.
+- **BA06, bulk versus single-cell ATAC.** The overlap of the two peak sets, and for every bulk differential peak, which cell types have it open.
+
+## What a bulk ATAC-seq library measures {#atac}
+
+ATAC-seq (assay for transposase-accessible chromatin) uses the Tn5
+transposase to cut and tag DNA wherever the chromatin is open enough for
+the enzyme to reach, which is where regulatory proteins are bound or could
+bind: promoters, enhancers, insulators. A bulk library is made from about
+50,000 nuclei of a tissue, in the lab (GC3F does not prepare ATAC
+libraries), and sequenced paired-end so that each fragment's two ends mark
+one Tn5 cut pair. The fragment-length distribution is the first quality
+check: a large peak below 100 bases (nucleosome-free DNA), then smaller
+peaks around 200 and 400 (one and two nucleosomes), is the signature of a
+good library. The second check is **TSS enrichment**: reads pile up at
+transcription start sites, and the ratio of that pile-up to the flanking
+background (above 5 for a usable library, above 10 for a good one) says
+whether the enzyme found open chromatin or just cut everywhere.
+
+```{mermaid}
+flowchart LR
+  F[FASTQ pairs] --> T[BA02 fastp, bowtie2<br/>MAPQ filter, mito removal,<br/>Picard duplicates, blacklist]
+  T --> P[BA03 peaks<br/>MACS3 per sample + consensus<br/>or Genrich on all replicates]
+  P --> K[BA03 featureCounts<br/>fragments per peak per sample]
+  K --> M[BA04 run_de on peaks<br/>same DE_* design]
+  M --> A[nearest gene, promoter / proximal / distal]
+  M --> O[BA05 motifs enriched<br/>in opened and closed peaks]
+  M --> V[BA06 overlap with scATAC peaks]
+```
+
+**Filtering** removes what is not signal: alignments with low mapping
+quality (`BATAC_MIN_MAPQ`, the papers' q10, which drops reads in repeats),
+reads on the mitochondrial contig (mitochondria have no nucleosomes and
+soak up a third of the reads in some tissues; this is why the mito genome
+is appended to the reference and named in `ATAC_NON_NUCLEAR`), PCR
+duplicates (Picard MarkDuplicates), and optionally regions on a blacklist.
+The fraction removed at each step is in `qc_all_samples.tsv`.
+
+**Peak calling** finds the regions where fragments pile up above
+background. MACS3 is run per sample and the peaks found in at least
+`BATAC_CONSENSUS_MIN` samples form the **consensus set**, so that every
+sample is counted against the same regions; Genrich instead calls peaks on
+all replicates at once, which is what Healey et al. 2026 did
+(`ATAC_BULK_PEAKS=genrich`). `both` runs both for comparison. The
+consensus peaks are written as a SAF table and `featureCounts` counts
+fragments (not reads) per peak per sample: a peaks × samples matrix with
+exactly the shape of a gene count matrix.
+
+From there the statistics are the gene statistics with peaks as rows:
+`run_de()` on the same design, a PCA of samples on accessibility, and a
+table per contrast of peaks that opened or closed. Each peak is annotated
+with its nearest gene and classed as promoter, proximal or distal, and
+BA05 asks which transcription-factor motifs are enriched in the peaks that
+changed, against GC-matched background peaks, which is the first hint at
+the regulators behind the difference.
+
+## What you need {#plan}
+
+| | Bulk RNA-seq | Bulk ATAC-seq |
+|---|---|---|
+| Input | 100 ng to 1 µg total RNA, RIN above 7 | about 50,000 fresh or cryopreserved nuclei |
+| Depth | 20 to 30 million read pairs per sample for DE | 50 million pairs or more; after mito and duplicate removal, 20 million usable |
+| Replicates | three per condition (floor), more for subtle effects | three per condition |
+| Reads | paired-end 100 or 150, stranded | paired-end, 50 to 100 bases |
+| First QC to look at | MultiQC: mapping rate, duplication, GC | TSS enrichment, fragment sizes, mito fraction |
+| Cost of a mistake | low: resequence or re-extract | library prep is the hard part; pilot one sample first |
+
+## Go deeper
+
+- Steps: [bulk RNA-seq](../Steps.qmd#bulk), [bulk ATAC-seq](../Steps.qmd#bulk-atac); step pages [B04](../guides/B04_bulk_de.qmd), [BA02](../guides/BA02_bulk_atac_align.qmd), [BA03](../guides/BA03_bulk_atac_peaks.qmd).
+- [Reading the figures](reading_figures.qmd) for the plots these tracks make; [File formats](file_formats.qmd#bulk) for `quant.sf`, `narrowPeak` and SAF.
+- Reading: salmon [@patro2017salmon], tximport [@soneson2015tximport], DESeq2 [@love2014deseq2], ATAC-seq [@buenrostro2013atacseq], MACS [@zhang2008macs], the lab's bulk ATAC across three fishes [@healey2026cnc]; [Other toolchains](other_toolchains.qmd#nfcore) for nf-core/rnaseq and atacseq.

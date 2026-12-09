@@ -60,7 +60,8 @@ if (mode == "de") {
   cat("\nAbove ~0.7 saturation, doubling reads adds few genes: spend on samples, not depth.\n")
 } else if (mode == "pilot") {
   pb <- readRDS(file.path(DATA, "07_dds.rds")); suppressPackageStartupMessages(library(DESeq2))
-  d <- dispersions(pb$dds_all); cat("Dispersion from your pseudobulk (07): median", round(median(d, na.rm = TRUE), 3), "; use --disp", round(median(d, na.rm = TRUE), 3), "with mode de\n")
+  dds <- pb$dds_all; if (is.null(dispersions(dds))) { dds <- estimateSizeFactors(dds); dds <- estimateDispersions(dds, quiet = TRUE) }
+  d <- dispersions(dds); cat("Dispersion from your pseudobulk (07): median", round(median(d, na.rm = TRUE), 3), "; use --disp", round(median(d, na.rm = TRUE), 3), "with mode de\n")
   obj <- readRDS(file.path(DATA, "06_annotated.rds")); p <- sort(prop.table(table(obj$celltype)), decreasing = TRUE)
   cat("Cell-type proportions from your data (06): use with mode cells --props", paste(round(p, 3), collapse = ","), "\n")
 } else stop("mode: de | cells | saturation | pilot")

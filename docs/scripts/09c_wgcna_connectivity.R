@@ -20,14 +20,16 @@ od <- outdir("09c_connectivity")
 w <- readRDS(file.path(DATA, "09_wgcna.rds"))
 if (!identical(w$mode, "cells")) { msg("09c needs WGCNA_MODE=cells; nothing to do"); saveRDS(NULL, file.path(DATA, "09c_connectivity.rds")); quit(save = "no") }
 obj <- JoinLayers(readRDS(file.path(DATA, "06_annotated.rds")))
-top_n <- evn("WGCNA_DROPOUT_N", 20)
+top_n <- evn("WGCNA_DROPOUT_N", 20); max_genes <- evn("WGCNA_DROPOUT_MAX_GENES", 500)
 all <- list()
 for (g in names(w$groups)) {
   G <- w$groups[[g]]; X <- t(as.matrix(LayerData(obj, layer = "data")[G$genes, G$cells]))
   rows <- list()
   for (m in setdiff(unique(G$colors), 0)) {
     genes <- G$genes[G$colors == m]; if (length(genes) < 10) next
-    k <- G$kME[genes, paste0("kME_M", m)]; hubs <- genes[order(k, decreasing = TRUE)][1:min(top_n, length(genes))]
+    k <- G$kME[genes, paste0("kME_M", m)]
+    if (length(genes) > max_genes) { keep <- order(k, decreasing = TRUE)[1:max_genes]; genes <- genes[keep]; k <- k[keep]; msg("module M", m, ": top", max_genes, "genes by kME used for the drop-out") }
+    hubs <- genes[order(k, decreasing = TRUE)][1:min(top_n, length(genes))]
     adj <- adjacency(X[, genes], power = G$power, type = "signed", corFnc = "bicor")
     base <- mean(rowSums(adj) - 1)
     for (h in hubs) { a2 <- adj[genes != h, genes != h]; rows[[paste(m, h)]] <- data.frame(group = g, module = paste0("M", m), gene = h, kME = round(k[genes == h], 3),

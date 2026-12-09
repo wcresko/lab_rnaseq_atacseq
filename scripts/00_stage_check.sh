@@ -25,6 +25,7 @@
 # 6. On /scratch, check the files carry the PIRG group, or the purge rule
 #    will not find them and quota accounting breaks (learn/talapas).
 # =============================================================================
+# preflight: builtin STAGE_SKIP_RECORD
 set -euo pipefail
 cd "$(dirname "$0")"
 export SLURM_SUBMIT_DIR="$PWD"
@@ -50,6 +51,9 @@ for v in GENOME_FASTA GENOME_GTF ${tools}; do
   else echo "   !!  ${v}=${!v} does not exist"; cfg_fail=1; fi
 done
 [ -e "${FASTQ_DIR}" ]   || { echo "   !!  FASTQ_DIR=${FASTQ_DIR} does not exist"; cfg_fail=1; }
+if [ "${mode}" = rna ] && [ "${COUNTER:-cellranger}" = "starsolo" ]; then
+  [ -s "${STARSOLO_WHITELIST:-}" ] && echo "   OK  STARSOLO_WHITELIST=${STARSOLO_WHITELIST}" || { echo "   !!  COUNTER=starsolo but STARSOLO_WHITELIST='${STARSOLO_WHITELIST:-}' is not a file (the 10x barcode whitelist; see guides/02b_starsolo)"; cfg_fail=1; }
+fi
 [ -s "${SAMPLES_TSV}" ] || { echo "   !!  SAMPLES_TSV=${SAMPLES_TSV} missing or empty"; cfg_fail=1; }
 for f in ORTHOLOG_TABLE CC_GENES_TSV MITO_GENES_FILE CELLTYPE_MAP MARKER_SETS_TSV EGGNOG_ANNOTATIONS MITO_FASTA MITO_GTF STRESS_GENES_TSV SEX_GENES_TSV GENE_SETS_GMT BATAC_BLACKLIST BULK_DECONV_EXTRA; do
   [ -n "${!f:-}" ] && [ ! -e "${!f}" ] && { echo "   !!  ${f}=${!f} is set but does not exist"; cfg_fail=1; }

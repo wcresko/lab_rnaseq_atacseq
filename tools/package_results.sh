@@ -12,6 +12,7 @@
 #
 # Usage, from scripts/:   ../tools/package_results.sh [out_dir] [--tar]
 #   out_dir default: ${WORK}/deposit      --tar also writes <bundle>.tar (no compression; .rds are already compressed)
+# preflight: builtin PACKAGE_GTF
 set -euo pipefail
 cd "$(dirname "$0")/../scripts"; source ../config/config.sh
 out="${WORK}/deposit"; tar_it=0
@@ -27,7 +28,9 @@ rsync_like() { (cd "${OUT}" && find . -type f \( -name '*.tsv' -o -name '*.csv' 
 rsync_like; echo "  + output tables/figures: $(find "${b}/tables" -type f | wc -l) files"
 [ -d "${WORK}/analysis/atac/output" ] && { mkdir -p "${b}/tables/atac"; (cd "${WORK}/analysis/atac/output" && find . -type f -size -200M -print0 | tar --null -T - -cf -) | tar -C "${b}/tables/atac" -xf -; }
 # provenance + config
-copy "${ANALYSIS}/provenance" "${b}/"; copy "${WORK}/analysis/atac/provenance" "${b}/provenance_atac"
+[ -d "${ANALYSIS}/provenance" ] && { cp -r "${ANALYSIS}/provenance/." "${b}/provenance/"; echo "  + provenance/"; }
+[ -d "${WORK}/analysis/atac/provenance" ] && { mkdir -p "${b}/provenance_atac"; cp -r "${WORK}/analysis/atac/provenance/." "${b}/provenance_atac/"; echo "  + provenance_atac/"; }
+copy ../config/decisions.md "${b}/config/"
 copy ../config/config.sh "${b}/config/"; copy "${SAMPLES_TSV}" "${b}/config/"; copy ../VERSION "${b}/config/pipeline_version.txt"
 [ -n "${ORTHOLOG_TABLE:-}" ] && copy "${ORTHOLOG_TABLE}" "${b}/config/"
 [ -n "${GENOME_GTF:-}" ] && [ "${PACKAGE_GTF:-0}" = "1" ] && copy "${GENOME_GTF}" "${b}/config/"
@@ -44,7 +47,7 @@ https://github.com/wcresko/scrnaseq_pipeline, on the University of Oregon Talapa
                 06_annotated.rds carries per-cell metadata (sample, condition, cluster, celltype, QC) and the integrated embedding.
 - tables/       every results table and figure the run produced, in the pipeline's step folders (03_qc ... 14_enrichment).
 - provenance/   config_used.sh, samples_used.tsv, sessionInfo.txt, environment lockfile, pipeline version and commit.
-- config/       the config and sample sheet, the ortholog table used (if any).
+- config/       the config, sample sheet, decision log (decisions.md) and the ortholog table used (if any).
 - md5sum.txt    checksums of every file in this bundle.
 
 Raw reads and count matrices are in GEO (accession in the paper). Column meanings: see the step pages of the workflow site.

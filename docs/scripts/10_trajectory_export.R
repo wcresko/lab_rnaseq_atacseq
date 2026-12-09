@@ -1,6 +1,6 @@
 # 10_trajectory_export.R — slingshot trajectories + export .h5ad for
 # scVelo. (Module 15, R half. CellChat is intentionally absent: its
-# ligand-receptor databases cover human/mouse/zebrafish only — see RUN_GUIDE.)
+# ligand-receptor databases cover human/mouse/zebrafish only — see the Steps page.)
 #
 # In plain words:
 #   Orders cells along continuous paths (lineages) when the data contain a

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>▶ submit_bulk.sh · Launching a bulk RNA-seq run – Cresko Lab scRNA-seq Pipeline</title>
+<title>▶ Launching a bulk RNA-seq run · submit_bulk.sh and run_bulk_steps.sbatch – Cresko Lab bulk and single cell analysis</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -19,6 +19,41 @@ ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -4212,7 +4247,7 @@ display: none;
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Cresko Lab scRNA-seq Pipeline</span>
+    <span class="navbar-title">Cresko Lab bulk and single cell analysis</span>
     </a>
   </div>
             <div id="quarto-search" class title="Search"></div>
@@ -4226,32 +4261,13 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Run</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
-        <li>
-    <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide: the procedure</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Steps</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">All steps on one page</span></a>
+ <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4276,7 +4292,7 @@ display: none;
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_R_steps.html">
+    <a class="dropdown-item" href="../guides/submit_all.html#r-job">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
@@ -4362,7 +4378,7 @@ display: none;
  <span class="dropdown-text">A02 · cellranger-atac count</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
+    <a class="dropdown-item" href="../guides/submit_atac.html#r-job">
  <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
@@ -4420,7 +4436,7 @@ display: none;
  <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk.html#r-job">
  <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4458,7 +4474,7 @@ display: none;
  <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html#r-job">
  <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4476,11 +4492,47 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
-        <li class="dropdown-header">Getting set up</li>
+        <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
  <span class="dropdown-text">Onboarding: your first two weeks</span></a>
@@ -4490,12 +4542,8 @@ display: none;
  <span class="dropdown-text">Getting started on Talapas</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/gc3f.html">
- <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../learn/conda.html">
- <span class="dropdown-text">Conda environments</span></a>
+ <span class="dropdown-text">Conda environments and containers</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/git.html">
@@ -4506,11 +4554,15 @@ display: none;
  <span class="dropdown-text">Practice on a small dataset</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/containers.html">
- <span class="dropdown-text">Containers (Apptainer)</span></a>
+    <a class="dropdown-item" href="../learn/interactive.html">
+ <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/lab_rules.html">
+ <span class="dropdown-text">Lab rules</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Planning</li>
+        <li class="dropdown-header">Plan</li>
         <li>
     <a class="dropdown-item" href="../learn/design.html">
  <span class="dropdown-text">Designing an experiment</span></a>
@@ -4520,16 +4572,64 @@ display: none;
  <span class="dropdown-text">Which analysis answers my question?</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/sample_sheet.html">
+ <span class="dropdown-text">The lab sample sheet</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/data_management.html">
- <span class="dropdown-text">Data management</span></a>
+ <span class="dropdown-text">Data management and the run registry</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Understand</li>
+        <li>
+    <a class="dropdown-item" href="../learn/concepts.html">
+ <span class="dropdown-text">Core concepts, biology and statistics</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/registry.html">
- <span class="dropdown-text">The run registry</span></a>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/nfcore.html">
- <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+    <a class="dropdown-item" href="../learn/bulk_concepts.html">
+ <span class="dropdown-text">Bulk RNA-seq and ATAC-seq: how they work</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading_figures.html">
+ <span class="dropdown-text">Reading the figures</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/worked_example.html">
+ <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Species: Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Species: threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Species: Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Publish</li>
+        <li>
+    <a class="dropdown-item" href="../learn/methods.html">
+ <span class="dropdown-text">Writing the methods and citing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis and the decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/geo.html">
+ <span class="dropdown-text">Depositing data in GEO</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Beyond the pipeline</li>
@@ -4545,81 +4645,9 @@ display: none;
     <a class="dropdown-item" href="../learn/conserved_elements.html">
  <span class="dropdown-text">Conserved regulatory elements</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Understanding</li>
         <li>
-    <a class="dropdown-item" href="../learn/concepts.html">
- <span class="dropdown-text">Core concepts, biology and statistics</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/worked_example.html">
- <span class="dropdown-text">A worked example</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_concepts.html">
- <span class="dropdown-text">scATAC-seq: how it works</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_alternatives.html">
- <span class="dropdown-text">scATAC alternatives</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Species</li>
-        <li>
-    <a class="dropdown-item" href="../learn/species/pipefish.html">
- <span class="dropdown-text">Gulf pipefish</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/stickleback.html">
- <span class="dropdown-text">Threespine stickleback</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/daphnia.html">
- <span class="dropdown-text">Daphnia lumholtzi</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Publishing</li>
-        <li>
-    <a class="dropdown-item" href="../learn/sample_sheet.html">
- <span class="dropdown-text">The lab sample sheet</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/methods.html">
- <span class="dropdown-text">Writing the methods</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/geo.html">
- <span class="dropdown-text">Depositing data in GEO</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/decisions.html">
- <span class="dropdown-text">The decision log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/review.html">
- <span class="dropdown-text">Reviewing an analysis</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/help.html">
- <span class="dropdown-text">Getting help</span></a>
+    <a class="dropdown-item" href="../learn/other_toolchains.html">
+ <span class="dropdown-text">Other toolchains: nf-core, scATAC alternatives</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">The project</li>
@@ -4632,8 +4660,8 @@ display: none;
  <span class="dropdown-text">Contributing</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
+    <a class="dropdown-item" href="../learn/help.html">
+ <span class="dropdown-text">Getting help</span></a>
   </li>  
     </ul>
   </li>
@@ -4662,6 +4690,9 @@ display: none;
   <ul>
   <li><a href="#what-it-does" id="toc-what-it-does" class="nav-link active" data-scroll-target="#what-it-does">What it does</a></li>
   <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it matters</a></li>
+  <li><a href="#before-you-run-it" id="toc-before-you-run-it" class="nav-link" data-scroll-target="#before-you-run-it">Before you run it</a></li>
+  <li><a href="#how-to-use-it" id="toc-how-to-use-it" class="nav-link" data-scroll-target="#how-to-use-it">How to use it</a></li>
+  <li><a href="#r-job" id="toc-r-job" class="nav-link" data-scroll-target="#r-job">The bulk R job: run_bulk_steps.sbatch</a></li>
   <li><a href="#what-to-check" id="toc-what-to-check" class="nav-link" data-scroll-target="#what-to-check">What to check</a></li>
   <li><a href="#settings-you-might-change" id="toc-settings-you-might-change" class="nav-link" data-scroll-target="#settings-you-might-change">Settings you might change</a></li>
   <li><a href="#common-problems" id="toc-common-problems" class="nav-link" data-scroll-target="#common-problems">Common problems</a></li>
@@ -4680,8 +4711,8 @@ display: none;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">▶ submit_bulk.sh · Launching a bulk RNA-seq run</h1>
-<p class="subtitle lead">scripts/submit_bulk.sh</p>
+<h1 class="title">▶ Launching a bulk RNA-seq run · submit_bulk.sh and run_bulk_steps.sbatch</h1>
+<p class="subtitle lead">scripts/submit_bulk.sh · scripts/run_bulk_steps.sbatch</p>
 </div>
 
 
@@ -4709,12 +4740,14 @@ display: none;
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong>Script:</strong> <a href="../scripts/submit_bulk.sh" download><code>submit_bulk.sh</code></a></li>
-<li><strong>How it runs:</strong> by hand on a login node, from <code>scripts/</code>, after <code>./00_stage_check.sh bulk</code> passes</li>
-<li><strong>Submits:</strong> <a href="../guides/B01_build_bulk_index.html">B01 · index</a> → <a href="../guides/B02_bulk_trim_qc.html">B02 · fastp</a> (array) → <a href="../guides/B03_bulk_quant.html">B03 · quantify</a> (array) → <a href="../guides/run_bulk_steps.html">run_bulk_steps</a> (B04 to B07)</li>
+<li><strong>Scripts:</strong> <a href="../scripts/submit_bulk.sh" download><code>submit_bulk.sh</code></a>, <a href="../scripts/run_bulk_steps.sbatch" download><code>run_bulk_steps.sbatch</code></a></li>
+<li><strong>How it runs:</strong> the launcher by hand on a login node, from <code>scripts/</code>, after <code>./00_stage_check.sh bulk</code> passes; the bulk R job is the last job of the chain</li>
+<li><strong>Submits:</strong> <a href="../guides/B01_build_bulk_index.html">B01 · index</a> → <a href="../guides/B02_bulk_trim_qc.html">B02 · fastp</a> (array) → <a href="../guides/B03_bulk_quant.html">B03 · quantify</a> (array) → the <a href="#r-job">bulk R job</a> (B04 to B07)</li>
 <li><strong>Input:</strong> <code>config/samples_bulk.tsv</code>, <a href="../Config.html#cfg-bulk"><code>BULK_*</code></a> in <code>config.sh</code></li>
 <li><strong>Settings:</strong> <code>SKIP_REF=1</code> skips the index build; <a href="../Config.html#cfg-where"><code>PART_BULK</code></a> picks the partition</li>
+<li><strong>Expected:</strong> four job ids (three with <code>SKIP_REF=1</code>); an hour or two later for a typical lane, <code>${BULK_OUT}/B02_qc/multiqc_report.html</code> and <code>B04_de/de_summary.tsv</code>.</li>
 <li><strong>Snapshot:</strong> <code>${WORK}/logs/submitted_bulk_&lt;timestamp&gt;/</code> keeps the config and sample sheet used</li>
+<li><strong>To rerun:</strong> delete the checkpoint of the step to redo and every later one (<a href="../Troubleshooting.html#rerun-bulk">bulk recipes</a>)</li>
 <li><strong>Exact inputs, outputs and options:</strong> <a href="#details">below</a></li>
 </ul>
 </div>
@@ -4727,12 +4760,66 @@ display: none;
 <h2 class="anchored" data-anchor-id="why-it-matters">Why it matters</h2>
 <p>Most lab projects pair a few 10x samples with many cheaper bulk libraries, or revisit bulk data from an earlier paper. Running bulk through the same settings file means the bulk and pseudobulk results share genes, model, contrasts and output columns, so they can be put side by side in a figure without reconciling two pipelines.</p>
 </section>
+<section id="before-you-run-it" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-run-it">Before you run it</h2>
+<ol type="1">
+<li>Build the env: <code>conda env create --solver=libmamba -f envs/environment_bulk.yml</code> (fastp, salmon, STAR, bowtie2, Picard, MACS3, Genrich, featureCounts, MultiQC).</li>
+<li>Install the GitHub R packages your options need (MuSiC for <code>BULK_DECONV=1</code>; commands in <code>envs/environment_r.yml</code>).</li>
+<li>Fill in <code>config/samples_bulk.tsv</code> (<code>sc_sample</code> = the matching 10x <code>sample_id</code>, when there is one) and the <code>BULK_*</code> block of <code>config.sh</code>.</li>
+<li>Put <code>delivery_record.txt</code> in the FASTQ folder, as for every delivery (<a href="../learn/gc3f.html">GC3F</a>).</li>
+</ol>
+</section>
+<section id="how-to-use-it" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-use-it">How to use it</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scripts</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./00_stage_check.sh</span> bulk</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./submit_bulk.sh</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">SKIP_REF</span><span class="op">=</span>1 <span class="ex">./submit_bulk.sh</span>              <span class="co"># reruns, once the index exists</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>What to look at first.</strong> <code>${BULK_OUT}/B02_qc/multiqc_report.html</code> and <code>${BULK_OUT}/B04_de/pca_samples.pdf</code>.</p>
+</section>
+<section id="r-job" class="level2">
+<h2 class="anchored" data-anchor-id="r-job">The bulk R job: run_bulk_steps.sbatch</h2>
+<p>One SLURM job that runs the bulk statistics in order. It first gathers all fastp and salmon/STAR reports into one MultiQC page (from <code>BULK_ENV</code>, or <code>BULK_CONTAINER</code>), then runs the R steps in <code>R_ENV</code> (or <code>R_CONTAINER</code>), skipping any whose checkpoint exists. At the end it copies the config and sample sheet used and writes <code>sessionInfo</code>. Same pattern as <a href="../guides/submit_all.html#r-job">run_R_steps</a>: one job, one log, resumable. A failed step leaves no checkpoint, so resubmitting picks up where it stopped.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Checkpoint in <code>${BULK_DATA}</code></th>
+<th>Runs when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../guides/B04_bulk_de.html">B04</a></td>
+<td><code>B04_dds.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="even">
+<td><a href="../guides/B05_bulk_enrichment.html">B05</a> (<code>14_enrichment.R --bulk</code>)</td>
+<td><code>B05_enrichment.rds</code></td>
+<td><code>EGGNOG_ANNOTATIONS</code> set</td>
+</tr>
+<tr class="odd">
+<td><a href="../guides/B06_bulk_vs_pseudobulk.html">B06</a></td>
+<td><code>B06_compare.rds</code></td>
+<td><code>BULK_COMPARE_SC=1</code> and <code>${DATA}/06_annotated.rds</code> exists</td>
+</tr>
+<tr class="even">
+<td><a href="../guides/B07_bulk_deconvolution.html">B07</a></td>
+<td><code>B07_deconv.rds</code></td>
+<td><code>BULK_DECONV=1</code></td>
+</tr>
+</tbody>
+</table>
+<p>By hand: <code>sbatch ${SB_OPTS} run_bulk_steps.sbatch</code> from <code>scripts/</code>.</p>
+</section>
 <section id="what-to-check" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-check">What to check</h2>
 <ul>
 <li>The printed job ids: four lines (three when <code>SKIP_REF=1</code>). <code>squeue -u $USER</code> should show them pending on each other.</li>
 <li><code>bulk samples: N</code> matches the data rows of <code>samples_bulk.tsv</code>.</li>
-<li>After the chain: <code>${BULK_OUT}/B02_qc/multiqc_report.html</code> first, then <code>${BULK_OUT}/B04_de/de_summary.tsv</code>.</li>
+<li>The R log: <code>==== RUNNING ... ====</code> and <code>==== SKIP ... ====</code> lines say what was reused.</li>
+<li><code>${BULK_OUT}/B02_qc/multiqc_report.html</code>: the whole run’s QC on one page; then <code>B04_de/de_summary.tsv</code>.</li>
 </ul>
 </section>
 <section id="settings-you-might-change" class="level2">
@@ -4757,16 +4844,21 @@ display: none;
 <td><code>star</code> when you need a BAM (variant calling, coverage tracks) or exact Cell Ranger-like gene counts.</td>
 </tr>
 <tr class="odd">
+<td><a href="../Config.html#cfg-bulk"><code>BULK_LIBTYPE</code></a></td>
+<td><code>A</code></td>
+<td><code>ISR</code> for dUTP stranded kits when auto-detection reports something else.</td>
+</tr>
+<tr class="even">
 <td><a href="../Config.html#cfg-bulk"><code>BULK_COMPARE_SC</code></a></td>
 <td><code>1</code></td>
 <td><code>0</code> when there is no matching single-cell run.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="../Config.html#cfg-bulk"><code>BULK_DECONV</code></a></td>
 <td><code>0</code></td>
 <td><code>1</code> to estimate cell-type proportions in the bulk samples from the annotated single-cell object.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="../Config.html#cfg-where"><code>PART_BULK</code></a></td>
 <td><code>SLURM_PARTITION</code></td>
 <td><code>computelong</code> for very deep libraries.</td>
@@ -4780,22 +4872,22 @@ display: none;
 <li><strong><code>No row N in samples_bulk.tsv</code>:</strong> the sample sheet has blank or Windows line endings. <code>tr -d &#39;\r&#39;</code> is applied, but blank lines are not allowed.</li>
 <li><strong>B02 fails with <code>no R1 files for prefix</code>:</strong> <code>fastq_sample</code> in the sheet must be the exact GC3F prefix before <code>_S</code>.</li>
 <li><strong>The R job skips B06:</strong> needs <code>${DATA}/06_annotated.rds</code> and a filled <code>sc_sample</code> column.</li>
+<li><strong><code>multiqc failed (non-fatal)</code>:</strong> the bulk env is missing MultiQC; the R steps still run.</li>
 </ul>
 </section>
 <section id="details" class="level2">
 <h2 class="anchored" data-anchor-id="details">Exactly what it reads, writes and checks</h2>
 <ul>
-<li><strong>Reads:</strong> <code>config/config.sh</code>, <code>wf_slurm.sh</code> (partition per step), <code>${BULK_SAMPLES_TSV}</code>, <code>VERSION</code>, the git commit.</li>
-<li><strong>Does:</strong> <code>sbatch --parsable ${SB_OPTS} $(part_for 01|BULK)</code> for B01 (unless <code>SKIP_REF=1</code>), <code>--array=1-N</code> for B02 and B03 with <code>afterok</code> dependencies, then <code>run_bulk_steps.sbatch</code>.</li>
-<li><strong>Writes:</strong> <code>${LOGS}/submitted_bulk_&lt;timestamp&gt;/</code> (config.sh, samples_bulk.tsv, pipeline_version.txt, pipeline_git_commit.txt); job logs in <code>${WF}/logs/</code>.</li>
+<li><strong><code>submit_bulk.sh</code></strong> reads <code>config/config.sh</code>, <code>wf_slurm.sh</code> (partition per step), <code>${BULK_SAMPLES_TSV}</code>, <code>VERSION</code>, the git commit. Does <code>sbatch --parsable ${SB_OPTS} $(part_for BULK)</code> for B01 (unless <code>SKIP_REF=1</code>), <code>--array=1-N</code> for B02 and B03 with <code>afterok</code> dependencies, then <code>run_bulk_steps.sbatch</code>. Writes <code>${LOGS}/submitted_bulk_&lt;timestamp&gt;/</code> (config.sh, samples_bulk.tsv, pipeline_version.txt, pipeline_git_commit.txt); job logs in <code>${WF}/logs/</code>.</li>
+<li><strong><code>run_bulk_steps.sbatch</code></strong>: MultiQC into <code>${BULK_OUT}/B02_qc/</code>, then the checkpoint map above; writes <code>${BULK_OUT}/config_used_bulk.sh</code>, <code>samples_bulk_used.tsv</code>, <code>sessionInfo_bulk.txt</code>. Fails if a step ends without writing its checkpoint.</li>
 </ul>
 </section>
 <section id="go-deeper" class="level2">
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>
 <ul>
-<li>Next: <a href="../guides/B01_build_bulk_index.html">B01 · Build the salmon/STAR index</a>.</li>
+<li>Next: <a href="../guides/B01_build_bulk_index.html">B01 · Build the salmon/STAR index</a>; <a href="../learn/bulk_concepts.html">Bulk RNA-seq and ATAC-seq: how they work</a>.</li>
 <li>The design shared with the single-cell track: <a href="../guides/07_pseudobulk_de.html#design">07 · Pseudobulk DE</a>.</li>
-<li>When to use nf-core/rnaseq instead: <a href="../learn/nfcore.html">nf-core pipelines</a>.</li>
+<li>When to use nf-core/rnaseq instead: <a href="../learn/other_toolchains.html#nfcore">Other toolchains</a>.</li>
 </ul>
 
 
@@ -5219,7 +5311,7 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
 </div>   
     <div class="nav-footer-center">
        

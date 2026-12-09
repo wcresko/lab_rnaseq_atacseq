@@ -30,10 +30,14 @@ module purge; module load "${CONDA_MODULE}"
 eval "$(conda shell.bash hook)" 2>/dev/null || true
 
 # MultiQC (bulk env), one page over every sample's fastp and quant report
-conda activate "${BULK_ENV}"
+if [ -n "${BULK_CONTAINER:-}" ] && [ -s "${BULK_CONTAINER}" ]; then
+  multiqc() { apptainer exec --bind "${WORK}" --bind "${WF}" "${BULK_CONTAINER}" multiqc "$@"; }
+else
+  conda activate "${BULK_ENV}"
+fi
 mkdir -p "${BULK_OUT}/B02_qc"
 multiqc -q -f -o "${BULK_OUT}/B02_qc" "${COUNTS_BULK}" || echo "multiqc failed (non-fatal)"
-conda deactivate
+conda deactivate 2>/dev/null || true
 
 if [ -n "${R_CONTAINER:-}" ] && [ -s "${R_CONTAINER}" ]; then
   run_r() { apptainer exec --bind "${WORK}" --bind "${WF}" "${R_CONTAINER}" Rscript "$@"; }

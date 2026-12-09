@@ -12,6 +12,7 @@ subtitle: "scripts/01_build_reference.sbatch"
 - **Comes after:** [00 · Stage check](00_stage_check.qmd)
 - **Feeds:** [02 · Cell Ranger count](02_cellranger_count.qmd)
 - **Settings:** [`SPECIES`, `GENOME_FASTA`, `GENOME_GTF`, `CR_REF`](../Config.qmd#cfg-reference), [`CELLRANGER`](../Config.qmd#cfg-software)
+- **Expected:** One to several hours; a `${CR_REF}` folder with `star/` and `genes/genes.gtf`; `REFERENCE_USED.md` in `${REF_DIR}` saying what was filtered or appended.
 - **To rerun:** runs again only when submitted without `SKIP_REF=1`
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -45,7 +46,7 @@ weak counts in non-model species.
 
 ## Before you submit
 
-Two checks from the Run Guide that save hours:
+Two checks that save hours:
 
 ```bash
 grep -c $'\tgene\t' ${GENOME_GTF}        # must be > 0
@@ -94,6 +95,6 @@ The precise inputs, outputs, config variables and behaviour of the script, for w
 - Workshop: [Chapter 12 §12.5, the reference genome]({{< var workshop >}}/Resources_Folder/Chapter_12_CellRanger.html) and [Tutorial 12]({{< var workshop >}}/Exercise_Folder/Tutorial_12_CellRanger_RawData.html); [Appendix F]({{< var workshop >}}/Resources_Folder/Appendix_F_Bioinformatics_File_Formats.html) explains FASTA and GTF line by line.
 - 10x docs: [Creating a reference for a non-model organism](https://www.10xgenomics.com/support/software/cell-ranger/latest/tutorials/cr-tutorial-mr).
 - Glossary: [GTF](../learn/glossary.qmd#g), [Reference genome](../learn/glossary.qmd#r), [mkref](../learn/glossary.qmd#m).
-- Species sources: [Run Guide, species notes](../RUN_GUIDE.qmd#species-design-notes).
+- Species sources: [Steps: species and design notes](../Steps.qmd#species-design-notes).
 - Next step: [02 · Counting reads](02_cellranger_count.qmd).
 - Key papers: [@zheng2017chromium].

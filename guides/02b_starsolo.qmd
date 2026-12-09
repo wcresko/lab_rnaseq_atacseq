@@ -12,6 +12,7 @@ subtitle: "scripts/01b_starsolo_index.sbatch · scripts/02b_starsolo_count.sbatc
 - **Settings:** [`STAR_INDEX`, `STARSOLO_WHITELIST`, `STARSOLO_UMI_LEN`](../Config.qmd#cfg-reference), `EXPECT_CELLS`, `CR_INCLUDE_INTRONS`
 - **Environment:** [`BULK_ENV`](../Config.qmd#cfg-bulk) (STAR lives there)
 - **Checkpoints:** `${STAR_INDEX}/SA`; `${COUNTS}/<sample_id>/outs/metrics_summary.csv`
+- **Expected:** The same `filtered_feature_bc_matrix/` layout as Cell Ranger, with STARsolo's `Summary.csv`; cell numbers and genes per cell close to what Cell Ranger would give on the same data.
 :::
 
 ## What it does

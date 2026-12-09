@@ -117,6 +117,8 @@ cp "${SAMPLES_TSV}" "${prov}/samples_used.tsv"
 cp "${WF}/VERSION" "${prov}/pipeline_version.txt" 2>/dev/null || true
 ( cd "${WF}" && git rev-parse HEAD 2>/dev/null || echo "not a git checkout" ) > "${prov}/pipeline_git_commit.txt"
 run_r -e 'writeLines(capture.output(sessionInfo()), file.path(Sys.getenv("ANALYSIS"), "provenance", "sessionInfo.txt"))'
+# versions of every package a step may load (also the optional ones loaded with ::), for the methods draft
+run_r -e 'p <- c("Seurat","SeuratObject","harmony","SoupX","scDblFinder","DESeq2","edgeR","limma","miloR","WGCNA","hdWGCNA","slingshot","tradeSeq","clusterProfiler","fgsea","KEGGREST","UCell","lisi","CytoTRACE2","sctransform","scran","speckle","tximport","MuSiC","BayesPrism","reticulate"); v <- vapply(p, function(x) if (requireNamespace(x, quietly = TRUE)) as.character(packageVersion(x)) else NA_character_, ""); writeLines(paste(p, v, sep = "\t")[!is.na(v)], file.path(Sys.getenv("ANALYSIS"), "provenance", "package_versions.tsv"))'
 if [ -n "${R_CONTAINER:-}" ] && [ -s "${R_CONTAINER}" ]; then
   echo "container: ${R_CONTAINER}" > "${prov}/environment_r_snapshot.yml"
   sha256sum "${R_CONTAINER}" > "${prov}/environment_r_lock.txt"

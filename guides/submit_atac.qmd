@@ -1,16 +1,18 @@
 ---
-title: "submit_atac.sh · launching an scATAC run"
-subtitle: "scripts/submit_atac.sh"
+title: "▶ Launching an scATAC run · submit_atac.sh and run_ATAC_steps.sbatch"
+subtitle: "scripts/submit_atac.sh · scripts/run_ATAC_steps.sbatch · scripts/wf_atac.R"
+aliases:
+  - /guides/run_ATAC_steps.html
 ---
 
 ::: callout-note
 ## At a glance
 
-- **Script:** <a href="../scripts/submit_atac.sh" download>`submit_atac.sh`</a>
-- **How it runs:** on a login node, from `scripts/`
-- **Settings:** [ATAC block of config.sh](../Config.qmd#cfg-atac)
-- **Output:** three chained SLURM jobs
-- **To rerun:** runs again on every submission (no checkpoint)
+- **Scripts:** <a href="../scripts/submit_atac.sh" download>`submit_atac.sh`</a>, <a href="../scripts/run_ATAC_steps.sbatch" download>`run_ATAC_steps.sbatch`</a>, <a href="../scripts/wf_atac.R" download>`wf_atac.R`</a>
+- **How it runs:** the launcher by hand on a login node, from `scripts/`; the ATAC R job is one SLURM job after A02 (16 CPU · 128G · 24h · ATAC env)
+- **Settings:** [ATAC block of config.sh](../Config.qmd#cfg-atac); `SKIP_REF=1` on the command line
+- **Expected:** three job ids (two with `SKIP_REF=1`); checkpoints `A03_…` to `A09_…` in `${ATAC_DATA}` when the chain finishes.
+- **To rerun:** the launcher runs again on every call; the R job skips steps whose checkpoint exists ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
 
@@ -19,25 +21,80 @@ subtitle: "scripts/submit_atac.sh"
 The scATAC equivalent of [submit_all.sh](submit_all.qmd). It submits
 [A01](A01_build_reference_atac.qmd) (the ATAC reference),
 [A02](A02_cellranger_atac_count.qmd) (one array task per sample) and
-[run_ATAC_steps](run_ATAC_steps.qmd) (A03–A09), each waiting on the one
-before with `--dependency=afterok`. If a job fails, the jobs after it never
-start. It snapshots `config.sh` and `samples_atac.tsv` into `${WORK}/logs/`
-so you can tell later exactly what was run.
+the [ATAC R job](#r-job) (A03 to A09), each waiting on the one before with
+`--dependency=afterok`. If a job fails, the jobs after it never start. It
+snapshots `config.sh` and `samples_atac.tsv` into `${WORK}/logs/` so you can
+tell later exactly what was run.
 
 The [RNA + ATAC join](J01_join_rna_atac.qmd) is **not** chained, because it
 needs the RNA track to have finished too. Submit it by hand.
 
 ## Why it matters
 
-Same reasons as `submit_all.sh`: the ATAC chain is three jobs with strict order, and the snapshot of `config.sh` and `samples_atac.tsv` is what lets you say later exactly what a run used.
+Same reasons as `submit_all.sh`: the ATAC chain is three jobs with strict
+order, and the snapshot of `config.sh` and `samples_atac.tsv` is what lets
+you say later exactly what a run used.
 
 ## Before you run it
 
-1. Fill in the ATAC block of `config/config.sh` (paths, `ATAC_NON_NUCLEAR`).
-2. Fill in `config/samples_atac.tsv` (same four columns as `samples.tsv`).
-3. Build the ATAC conda environment once: see [Conda on Talapas](../learn/conda.qmd).
-4. Check the FASTQs: `./00_stage_check.sh atac`.
-5. First run on a new species: set `TEST_MODE=1` in `config.sh` to check the wiring on 500 cells per sample, then delete the A03–A09 checkpoints and set it back to 0 for the real run. (`config.sh` sets `TEST_MODE`, so putting it on the command line has no effect.)
+1. Fill in the ATAC block of `config/config.sh` (`ATAC_FASTQ_DIR`, `CELLRANGER_ATAC`, `ATAC_NON_NUCLEAR`).
+2. Install cellranger-atac 2.2 next to Cell Ranger in your PIRG software folder.
+3. Build the ATAC conda environment once: `conda env create --solver=libmamba -f envs/environment_atac.yml` ([Conda on Talapas](../learn/conda.qmd)).
+4. Fill in `config/samples_atac.tsv` (same four columns as `samples.tsv`).
+5. Check the FASTQs: `./00_stage_check.sh atac`.
+6. First run on a new species: set `TEST_MODE=1` in `config.sh` to check the wiring on 500 cells per sample, then delete the A03–A09 checkpoints and set it back to 0 for the real run. (`config.sh` sets `TEST_MODE`, so putting it on the command line has no effect.)
+
+## How to use it
+
+```bash
+cd scripts
+./00_stage_check.sh atac                 # check the scATAC FASTQs
+./submit_atac.sh                         # first time, with TEST_MODE=1 in config.sh
+rm -f ${ATAC_DATA}/A0[3-9]_*.rds         # clear test checkpoints, then set TEST_MODE=0
+SKIP_REF=1 ./submit_atac.sh              # the real run
+sbatch ${SB_OPTS} join_rna_atac.sbatch   # optional, after RNA step 06 and ATAC A06
+```
+
+**Two-pass QC, again.** As with RNA, look at `${ATAC_OUT}/A03_qc/` after the
+first run, tighten the `ATAC_MIN_*`/`ATAC_MAX_*` thresholds, delete
+`A03`–`A09` checkpoints and rerun. Then fill `ATAC_CELLTYPE_MAP` (or use the
+J01 labels), delete `A06`–`A09` and rerun.
+
+## The ATAC R job: run_ATAC_steps.sbatch {#r-job}
+
+Runs the ATAC R scripts in order in the ATAC conda environment (or
+`ATAC_CONTAINER`). Like [run_R_steps](submit_all.qmd#r-job), each step saves
+a checkpoint (`.rds`) and is skipped if that checkpoint exists. It reuses
+`wf_common.R` from the RNA track unchanged: it simply points `DATA`, `OUT`,
+`SAMPLES_TSV` and `COUNTS` at the ATAC locations first. ATAC-only helpers
+live in `wf_atac.R`.
+
+| Script | Checkpoint in `${ATAC_DATA}` | Runs when |
+|---|---|---|
+| [A03](A03_atac_qc_merge.qmd) | `A03_merged_qc.rds` | always |
+| [A04](A04_atac_doublets.qmd) | `A04_dedoub.rds` | always |
+| [A05](A05_atac_integrate_cluster.qmd) | `A05_integrated.rds` | always |
+| [A06](A06_atac_gene_activity.qmd) | `A06_annotated.rds` | always |
+| [A07](A07_atac_pseudobulk_da.qmd) | `A07_da.rds` | always |
+| [A08](A08_atac_motifs.qmd) | `A08_motifs.rds` | always |
+| [A09](A09_links_footprints.qmd) | `A09_links.rds` | `ATAC_LINKS=1` (default) |
+
+To redo clustering after changing `ATAC_CLUSTER_RES`, for example:
+
+```bash
+rm -f ${ATAC_DATA}/A0[5-9]_*.rds
+sbatch ${SB_OPTS} run_ATAC_steps.sbatch
+```
+
+Provenance (`config_used.sh`, `samples_used.tsv`, `sessionInfo.txt`, the env
+lock or container checksum, `pipeline_version.txt`, `pipeline_git_commit.txt`)
+goes to `${ANALYSIS}/atac/provenance/`.
+
+## wf_atac.R: the ATAC helper {#wf-atac}
+
+Sourced after `wf_common.R` by every ATAC step.
+
+- **Provides:** `atac_annotation()` (gene annotation for Signac built from `GENOME_GTF`; `gene_name` falls back to `gene_id`), `atac_genome()` (indexed FASTA for motifs and GC content), `atac_non_nuclear()` (mito contigs from `ATAC_NON_NUCLEAR`), `safe_plot()` (log and continue if a plot fails).
 
 ## Settings you might change
 
@@ -45,6 +102,8 @@ Same reasons as `submit_all.sh`: the ATAC chain is three jobs with strict order,
 |---|---|---|
 | `SKIP_REF=1` (on the command line) | off | The ATAC reference for this genome already exists. |
 | `TEST_MODE=1` (in `config.sh`) | 0 | First run of a new species or a new lab member's first run. |
+| [`ATAC_PEAKS`](../Config.qmd#cfg-atac) | `cellranger` | `macs3` for any final analysis (peaks of rare cell types). |
+| [`PART_ATAC`](../Config.qmd#cfg-where) | `SLURM_PARTITION` | `memory` when `ATAC_PEAKS=macs3` on many clusters. |
 
 ## Common problems
 
@@ -52,16 +111,15 @@ Same reasons as `submit_all.sh`: the ATAC chain is three jobs with strict order,
 |---|---|
 | `DependencyNeverSatisfied` in `squeue` | An earlier job failed. Read its log in `logs/`, fix, cancel the waiting jobs (`scancel`), resubmit with `SKIP_REF=1` if A01 had finished. |
 | `ATAC_SAMPLES_TSV: unbound variable` | The ATAC block was never appended to `config.sh`. |
+| `ATAC_PEAKS=macs3 but neither macs3 nor macs2 is on PATH` | The ATAC env was built without MACS3; rebuild from `envs/environment_atac.yml`. |
 
 ## Exactly what it reads, writes and checks {#details}
 
-The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
-
-- **Runs:** on a login node from `scripts/`. Chains A01 → A02 (array, one task per row of `samples_atac.tsv`) → run_ATAC_steps with `--dependency=afterok`. `SKIP_REF=1` skips A01.
-- **Writes:** a snapshot of `config.sh` and `samples_atac.tsv` in `${LOGS}/submitted_atac_<timestamp>/`.
+- **`submit_atac.sh`**: on a login node from `scripts/`. Chains A01 → A02 (array, one task per row of `samples_atac.tsv`) → run_ATAC_steps with `--dependency=afterok`, through `wf_slurm.sh` (`PART_ATAC`). `SKIP_REF=1` skips A01. Writes a snapshot of `config.sh` and `samples_atac.tsv` in `${LOGS}/submitted_atac_<timestamp>/`.
+- **`run_ATAC_steps.sbatch`**: 16 CPU · 128G · 24h · [`ATAC_ENV`](../Config.qmd#cfg-atac) or `ATAC_CONTAINER`. Runs A03–A08, then A09 when `ATAC_LINKS=1`, skipping any step whose checkpoint exists. Sets `DATA`, `OUT`, `SAMPLES_TSV`, `COUNTS` to the ATAC locations so `wf_common.R` is reused unchanged. Writes provenance to `${ANALYSIS}/atac/provenance/`.
 
 ## Go deeper
 
-- [Talapas and SLURM](../learn/talapas.qmd) for dependencies and arrays.
+- [Talapas and SLURM](../learn/talapas.qmd) for dependencies and arrays; [Troubleshooting](../Troubleshooting.qmd#rerun-atac).
 - Next: [A01 · Building the ATAC reference](A01_build_reference_atac.qmd).
-- Workshop: [Tutorial 13]({{< var workshop >}}/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html) (step 7, a SLURM array for many ATAC samples).
+- Workshop: [Tutorial 13]({{< var workshop >}}/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html) (step 7, a SLURM array for many ATAC samples), [Chapter 10]({{< var workshop >}}/Resources_Folder/Chapter_10_Talapas_Pipeline.html) (the checkpoint pattern) and [Chapter 16, scATAC-seq analysis]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html).

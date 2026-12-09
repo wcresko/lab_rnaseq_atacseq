@@ -7,9 +7,10 @@ subtitle: "scripts/B06_bulk_vs_pseudobulk.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/B06_bulk_vs_pseudobulk.R" download>`B06_bulk_vs_pseudobulk.R`</a>
-- **How it runs:** inside [run_bulk_steps](run_bulk_steps.qmd) when [`BULK_COMPARE_SC=1`](../Config.qmd#cfg-bulk) and `${DATA}/06_annotated.rds` exists
+- **How it runs:** inside [run_bulk_steps](submit_bulk.qmd#r-job) when [`BULK_COMPARE_SC=1`](../Config.qmd#cfg-bulk) and `${DATA}/06_annotated.rds` exists
 - **Input:** `B04_dds.rds`, the annotated single-cell object, the `sc_sample` column of `samples_bulk.tsv`
 - **Checkpoint:** `${BULK_DATA}/B06_compare.rds`
+- **Expected:** A correlation above 0.8 between each bulk library and its summed 10x sample; the genes off the diagonal listed as dissociation-sensitive.
 - **To rerun:** `rm -f ${BULK_DATA}/B06_*` and resubmit
 - **Exact inputs, outputs and options:** [below](#details)
 :::

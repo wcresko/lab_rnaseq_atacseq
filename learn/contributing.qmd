@@ -7,6 +7,15 @@ The pipeline is used by several people on live data, so changes follow a
 small set of rules. The short form is `CONTRIBUTING.md` in the repo; this
 page explains the why and shows the templates.
 
+## Design principles {#principles}
+
+- **One config file.** Species, paths, QC thresholds, the design and every toggle live in `config/config.sh`; switching species is a preset plus one reference build.
+- **Non-model first.** No human-only shortcuts: references are built from FASTA and GTF, mitochondrial QC is pattern- or list-driven, annotation is marker-based with ortholog marker-set scoring, and enrichment runs on eggNOG GO terms rather than organism databases.
+- **One design, four tracks.** The same `DE_*` formula and the same DE engine serve pseudobulk, bulk RNA and bulk ATAC, so results line up without reconciling pipelines.
+- **Environments are recipes.** Conda environments built from versioned `environment_*.yml` files, with lock files and optional containers; the recipe, snapshot and lockfile travel with every run.
+- **Fail loudly, resume cheaply.** `set -euo pipefail` everywhere, SLURM dependency chaining, per-step checkpoints, and a preflight that checks the workflow before a run.
+- **Every run is citable.** The version and commit are written into the provenance folder and the report.
+
 ## Branch and pull request {#pr}
 
 Never commit to `main` directly. `git checkout -b bc/mad-qc`, commit,
@@ -28,7 +37,7 @@ says so in its description and bumps the version.
 
 Every version gets a `CHANGELOG.md` entry and a git tag. The version is
 written into every run's provenance folder, so a methods section can say
-"lab scRNA-seq workflow v0.9.0 (commit abc1234)".
+"Cresko Lab bulk and single cell analysis workflow v{{< var version >}} (commit abc1234)".
 
 ## Adding a step {#new-step}
 

@@ -12,6 +12,7 @@ subtitle: "scripts/13_eggnog_mapper.sbatch"
 - **Comes after:** the species proteome (once per species)
 - **Feeds:** [14 · Enrichment](14_enrichment.qmd)
 - **Settings:** [`PROTEIN_FASTA`, `EGGNOG_DATA`, `EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function)
+- **Expected:** Hours; an `.emapper.annotations` file with GO terms for 60 to 80 % of proteins in a vertebrate, less in *Daphnia*.
 - **To rerun:** runs again on every submission (no checkpoint)
 - **Exact inputs, outputs and options:** [below](#details)
 :::

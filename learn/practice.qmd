@@ -76,6 +76,23 @@ Tutorial 16 comes first because it runs on a laptop and shows every ATAC
 plot the pipeline makes; Tutorial 13 needs a Talapas account, the
 cellranger-atac download and about 30 GB of reference.
 
+## What to expect {#expected}
+
+Rough numbers for `ifnb`, so you know whether a tutorial step went right.
+They vary with package versions and random seeds; the shape matters, not
+the digits.
+
+| Step | Expect roughly |
+|---|---|
+| QC (Tutorial 01) | About 14,000 cells in the object; with the workshop's thresholds a few hundred are removed; median around 800 genes and 2,000 UMIs per cell; mito under 5 % for most cells (the kit was a 3' v1 chemistry, counts are modest). |
+| Clustering (Tutorial 02) | Without integration, control and stimulated cells form two separate copies of every cell type. Resolution 0.5 gives 15 to 20 clusters. |
+| Integration (Tutorial 05) | After Harmony the two conditions overlap inside each cluster; the published 13 labels map onto 12 to 16 clusters. The mixing entropy is near 1. |
+| Markers (Tutorial 03) | CD14 monocytes (`LYZ`, `S100A8`), CD16 monocytes (`FCGR3A`), B (`MS4A1`), CD4 T (`IL7R`, `CCR7`), CD8 T (`CD8A`), NK (`GNLY`, `NKG7`), dendritic (`FCER1A`), pDC, megakaryocytes (`PPBP`). Interferon genes (`ISG15`, `IFI6`) mark the stimulated cells in every type. |
+| Pseudobulk DE (Tutorial 06) | With donors as replicates, more than 1,000 genes significant in monocytes and several hundred in T cells; interferon-response genes at the top of every list. A per-cell Wilcoxon test calls several times more "significant" genes: that is the pseudoreplication the pipeline avoids. |
+| Abundance (Tutorial 08) | Little change in composition (the stimulation changes state, not proportions); miloR finds few significant neighbourhoods. |
+| Enrichment (Tutorial 07) | "response to type I interferon", "defense response to virus" at the top. |
+| WGCNA (Tutorial 14) | A handful of modules; one interferon module that correlates with condition in every cell type. |
+
 ## What to try as you go
 
 Each of these is a decision you'll make on real data. Try it on `ifnb`
@@ -90,4 +107,4 @@ first, where the answer is known:
   ([why](concepts.qmd#cells-are-not-replicates)).
 
 When this all makes sense, run the pipeline in `TEST_MODE` on your own data
-([Run Guide](../RUN_GUIDE.qmd)).
+([How to run](../Steps.qmd#run)).

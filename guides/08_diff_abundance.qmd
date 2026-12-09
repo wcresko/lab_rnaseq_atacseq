@@ -7,11 +7,12 @@ subtitle: "scripts/08_diff_abundance.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/08_diff_abundance.R" download>`08_diff_abundance.R`</a>
-- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **How it runs:** inside [run_R_steps](submit_all.qmd#r-job)
 - **Comes after:** [06 · Markers and annotation](06_markers_annotate.qmd)
 - **Feeds:** the run report
 - **Settings:** [`N_PCS`](../Config.qmd#cfg-analysis), `condition` in [`samples.tsv`](../Config.qmd#cfg-rawdata)
 - **Checkpoint:** `${DATA}/08_milo.rds`
+- **Expected:** A propeller table and a miloR beeswarm; significant neighbourhoods concentrated in a few cell types, not everywhere.
 - **To rerun:** delete `${DATA}/08_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -75,7 +76,7 @@ strong shifts to reach significance.
 | Nothing significant, but the UMAP looks different | Often true with few replicates; per-sample variation may be as large as the treatment effect. Look at per-sample proportions before concluding. |
 | One sample drives everything | Check that sample's QC and cell numbers; a sample with far fewer cells skews neighbourhood counts. |
 
-## New in 0.9: propeller and per-contrast miloR
+## propeller and per-contrast miloR
 
 Two questions hide in "does abundance change": whether a **cell type's
 proportion** shifts, and whether a **state within a type** does. The step

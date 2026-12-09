@@ -14,6 +14,7 @@ subtitle: "scripts/15_cell_communication.py · optional, LIANA=1"
 - **Input:** `${DATA}/10_for_velocity.h5ad`, the ortholog table
 - **Settings:** [`LIANA`, `LIANA_RESOURCE`, `ORTHOLOG_TABLE`](../Config.qmd#cfg-optional)
 - **Output:** `${OUT}/15_communication/`
+- **Expected:** A ranked ligand-receptor table per cell-type pair; interactions that make sense for the tissue at the top.
 - **To rerun:** runs again on every submission (no checkpoint)
 - **Exact inputs, outputs and options:** [below](#details)
 :::

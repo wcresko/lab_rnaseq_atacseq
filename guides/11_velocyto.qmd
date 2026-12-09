@@ -12,6 +12,7 @@ subtitle: "scripts/11_velocyto.sbatch"
 - **Comes after:** [02 · Cell Ranger count](02_cellranger_count.qmd)
 - **Feeds:** [12 · scVelo](12_velocity.qmd)
 - **Settings:** [`GENOME_GTF`](../Config.qmd#cfg-reference), [`REPEATS_GTF`](../Config.qmd#cfg-velocity)
+- **Expected:** One `.loom` per sample with 10 to 30 % unspliced counts for whole cells (more for nuclei).
 - **To rerun:** delete `${COUNTS}/<sample_id>/velocyto/` and resubmit the array
 - **Exact inputs, outputs and options:** [below](#details)
 :::

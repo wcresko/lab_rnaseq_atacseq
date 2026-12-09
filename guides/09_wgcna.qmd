@@ -9,11 +9,12 @@ aliases:
 ## At a glance
 
 - **Script:** <a href="../scripts/09_wgcna.R" download>`09_wgcna.R`</a>
-- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **How it runs:** inside [run_R_steps](submit_all.qmd#r-job)
 - **Comes after:** [07 · Pseudobulk DE](07_pseudobulk_de.qmd)
 - **Feeds:** [14 · Enrichment](14_enrichment.qmd)
 - **Input:** the sample-level pseudobulk matrix from [step 07](07_pseudobulk_de.qmd)
 - **Checkpoint:** `${DATA}/09_wgcna.rds`
+- **Expected:** A soft-threshold plot crossing R² 0.8, a few dozen modules with grey in the minority, and a module-trait heatmap that is a sketch with four samples and a result with eight.
 - **To rerun:** delete `${DATA}/09_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -109,7 +110,7 @@ module's mean intramodular connectivity falls (`dropout_<group>.tsv`, column
 ## At a glance
 
 - **Script:** <a href="../scripts/09b_hdwgcna.R" download>`09b_hdwgcna.R`</a>
-- **Runs:** inside [run_R_steps](run_R_steps.qmd) right after 09 when `HDWGCNA=1`
+- **Runs:** inside [run_R_steps](submit_all.qmd#r-job) right after 09 when `HDWGCNA=1`
 - **Settings:** [`HDWGCNA`, `HDWGCNA_MIN_CELLS`, `HDWGCNA_GROUPS`](../Config.qmd#cfg-optional)
 - **Input:** `${DATA}/06_annotated.rds`
 - **Checkpoint:** `${DATA}/09b_hdwgcna.rds`

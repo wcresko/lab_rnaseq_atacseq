@@ -24,12 +24,16 @@ set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 module purge; module load "${CONDA_MODULE}"
 eval "$(conda shell.bash hook)" 2>/dev/null || true
-conda activate "${BULK_ENV}"
+if [ -n "${BULK_CONTAINER:-}" ] && [ -s "${BULK_CONTAINER}" ]; then
+  multiqc() { apptainer exec --bind "${WORK}" --bind "${WF}" "${BULK_CONTAINER}" multiqc "$@"; }
+else
+  conda activate "${BULK_ENV}"
+fi
 mkdir -p "${BATAC_OUT}/BA02_qc"
 multiqc -q -f -o "${BATAC_OUT}/BA02_qc" "${COUNTS_BATAC}" || echo "multiqc failed (non-fatal)"
 # one QC table over all samples
 { head -1 "$(ls "${COUNTS_BATAC}"/*/qc.tsv | head -1)"; for f in "${COUNTS_BATAC}"/*/qc.tsv; do tail -n +2 "$f"; done; } > "${BATAC_OUT}/BA02_qc/qc_all_samples.tsv"
-conda deactivate
+conda deactivate 2>/dev/null || true
 if [ -n "${R_CONTAINER:-}" ] && [ -s "${R_CONTAINER}" ]; then
   run_r() { apptainer exec --bind "${WORK}" --bind "${WF}" "${R_CONTAINER}" Rscript "$@"; }
 else
@@ -44,7 +48,7 @@ declare -A checkpoint=(
 )
 steps=(BA04_bulk_atac_da.R)
 [ "${BATAC_MOTIFS:-0}" = "1" ] && steps+=(BA05_bulk_atac_motifs.R)
-[ "${BATAC_COMPARE_SC:-0}" = "1" ] && [ -s "${DATA}/A05_clustered.rds" ] && steps+=(BA06_bulk_vs_scatac.R)
+[ "${BATAC_COMPARE_SC:-0}" = "1" ] && { [ -s "${ATAC_DATA}/A06_annotated.rds" ] || [ -s "${ATAC_DATA}/A05_integrated.rds" ]; } && steps+=(BA06_bulk_vs_scatac.R)
 for step in "${steps[@]}"; do
   if [ -e "${checkpoint[$step]}" ]; then echo "==== SKIP ${step} (checkpoint exists) ===="; continue; fi
   echo "==== RUNNING ${step} ===="

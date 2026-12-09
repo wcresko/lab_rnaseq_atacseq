@@ -13,6 +13,7 @@ subtitle: "scripts/A02_cellranger_atac_count.sbatch"
 - **Feeds:** [A03 · ATAC QC and merging](A03_atac_qc_merge.qmd)
 - **Settings:** [`ATAC_FASTQ_DIR`, `ATAC_SAMPLES_TSV`, `CR_ATAC_REF`](../Config.qmd#cfg-atac)
 - **Output:** `${COUNTS_ATAC}/<sample_id>/outs/`
+- **Expected:** Hours per sample; `summary.csv` with several thousand cells, a median of 10,000 to 30,000 fragments per cell, TSS enrichment above 5 and FRiP above 0.3.
 - **To rerun:** runs again on every submission (no checkpoint)
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -87,4 +88,4 @@ The precise inputs, outputs, config variables and behaviour of the script, for w
 - [10x: interpreting the ATAC web summary](https://www.10xgenomics.com/support/software/cell-ranger-atac/latest)
 - Workshop: [Chapter 13, raw scATAC-seq processing]({{< var workshop >}}/Resources_Folder/Chapter_13_scATAC_CellRanger.html), [Lecture 13]({{< var workshop >}}/Lecture_Folder/Lecture_13_scATAC_CellRanger.html) and [Tutorial 13]({{< var workshop >}}/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html) (steps 4 to 7: one sample, the output folder, the hand-off to Signac, a SLURM array).
 - Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd#files) (what every output file holds and which step reads it).
-- Next: [run_ATAC_steps](run_ATAC_steps.qmd) and [A03 · QC and merging](A03_atac_qc_merge.qmd).
+- Next: [run_ATAC_steps](submit_atac.qmd#r-job) and [A03 · QC and merging](A03_atac_qc_merge.qmd).

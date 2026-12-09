@@ -70,7 +70,7 @@ safe_plot(save_plot(DotPlot(obj, features = unique(top3$gene)) + RotatedAxis(),
 
 # Optional annotation assist: curated marker sets (MARKER_SETS_TSV, two
 # columns: celltype<TAB>gene, one gene per row — for the fish, zebrafish-
-# ortholog sets; see RUN_GUIDE species notes). Each set becomes a module
+# ortholog sets; see the species notes on the Steps page). Each set becomes a module
 # score; the per-cluster score matrix is the annotation cheat sheet.
 ms_file <- ev("MARKER_SETS_TSV")
 if (nzchar(ms_file) && file.exists(ms_file)) {

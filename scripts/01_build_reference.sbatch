@@ -14,7 +14,7 @@
 # NON-MODEL species from FASTA + GTF. Run ONCE per species.
 # Prereqs: GENOME_FASTA and GENOME_GTF staged where config.sh points (+ MITO_FASTA/
 # MITO_GTF when the assembly lacks a mitochondrial contig, e.g. pipefish)
-# (NCBI/Ensembl download; see RUN_GUIDE "Reference" section for the Daphnia/
+# (NCBI/Ensembl download; see the species notes on the Steps page for the Daphnia/
 # stickleback/pipefish sources and GTF sanity checks).
 #
 # In plain words:

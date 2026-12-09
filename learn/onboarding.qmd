@@ -19,7 +19,7 @@ read the outputs with someone who has done it before.
 4. **Build the environments.** [Conda environments](conda.qmd); building
    the R env takes an hour of waiting.
 5. **Run the practice data.** [Practice on a small dataset](practice.qmd)
-   (the workshop's human PBMC data) through the Run Guide. Expect to hit
+   (the workshop's human PBMC data) following [How to run](../Steps.qmd#run). Expect to hit
    the two-pass QC loop; that is the design, not a failure.
 6. **Read your outputs with a lab member.** Bring `run_report.html` and the
    `05_cluster/` and `06_markers/` folders.
@@ -30,7 +30,7 @@ read the outputs with someone who has done it before.
 8. **How we name and record samples.** [The lab sample sheet](sample_sheet.qmd)
    and [Data management](data_management.qmd).
 9. **The species specifics.** The species notes in the
-   [Run Guide](../RUN_GUIDE.qmd#species-design-notes); mito genes,
+   [Steps](../Steps.qmd#species-design-notes); mito genes,
    ortholog tables and GeneExt in [Tools](../guides/tools.qmd).
 10. **Annotation.** Fill an annotation log for the practice run
     ([Markers and annotation](../guides/06_markers_annotate.qmd)) and have it
@@ -38,6 +38,17 @@ read the outputs with someone who has done it before.
 11. **Which analysis for which question.** [Which analysis](which_analysis.qmd).
 12. **Git.** [Git for the lab pipeline](git.qmd) and [Contributing](contributing.qmd);
     make one small documentation pull request.
+
+## Paths by role {#roles}
+
+Not everyone needs the whole two weeks. Pick the list that fits and come
+back for the rest when you need it.
+
+- **Rotation student (three weeks, one question).** [Core concepts](concepts.qmd) · [Practice on a small dataset](practice.qmd) through step 06 · [Reading the figures](reading_figures.qmd) · [Working interactively](interactive.qmd) on an existing run's `06_annotated.rds` · one filled annotation log, reviewed. Skip the environment build: use an existing run.
+- **Graduate student or postdoc who will run the pipeline.** All of weeks 1 and 2, then [Lab rules](lab_rules.qmd), [Designing an experiment](design.qmd) before the first delivery, [Steps: setting up](../Steps.qmd#one-time-setup) on your own `WORK`, and [Contributing](contributing.qmd) for the first fix you make.
+- **Collaborator reading our results.** [Reading the figures](reading_figures.qmd) · [What comes out](../Steps.qmd#outputs) · [Writing the methods](methods.qmd) · the [glossary](glossary.qmd). The run report is self-contained; the tables are TSV.
+- **Reviewer or PI checking a run.** [Reviewing an analysis](review.qmd) with the run report open · [the decision log](review.qmd#decisions) · [Validated runs](validated_runs.qmd) for what the pipeline has been shown to do · [Lab rules](lab_rules.qmd) for what was expected.
+- **Bulk data only.** [Bulk RNA-seq and ATAC-seq](bulk_concepts.qmd) · [Steps: bulk](../Steps.qmd#bulk) · [Designing an experiment](design.qmd) · [Reading the figures](reading_figures.qmd#bulk). The single-cell steps can wait.
 
 ## Then
 

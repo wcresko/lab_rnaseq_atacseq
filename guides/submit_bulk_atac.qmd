@@ -1,16 +1,20 @@
 ---
-title: "▶ submit_bulk_atac.sh · Launching a bulk ATAC-seq run"
-subtitle: "scripts/submit_bulk_atac.sh"
+title: "▶ Launching a bulk ATAC-seq run · submit_bulk_atac.sh and run_bulk_atac_steps.sbatch"
+subtitle: "scripts/submit_bulk_atac.sh · scripts/run_bulk_atac_steps.sbatch"
+aliases:
+  - /guides/run_bulk_atac_steps.html
 ---
 
 ::: callout-note
 ## At a glance
 
-- **Script:** <a href="../scripts/submit_bulk_atac.sh" download>`submit_bulk_atac.sh`</a>
-- **How it runs:** by hand on a login node, from `scripts/`, after `./00_stage_check.sh bulk_atac` passes
-- **Submits:** [BA01 · bowtie2 index](BA01_build_bowtie2_index.qmd) → [BA02 · align and filter](BA02_bulk_atac_align.qmd) (array) → [BA03 · peaks and counts](BA03_bulk_atac_peaks.qmd) → [run_bulk_atac_steps](run_bulk_atac_steps.qmd) (BA04 to BA06)
+- **Scripts:** <a href="../scripts/submit_bulk_atac.sh" download>`submit_bulk_atac.sh`</a>, <a href="../scripts/run_bulk_atac_steps.sbatch" download>`run_bulk_atac_steps.sbatch`</a>
+- **How it runs:** the launcher by hand on a login node, from `scripts/`, after `./00_stage_check.sh bulk_atac` passes; the R job is the last job of the chain
+- **Submits:** [BA01 · bowtie2 index](BA01_build_bowtie2_index.qmd) → [BA02 · align and filter](BA02_bulk_atac_align.qmd) (array) → [BA03 · peaks and counts](BA03_bulk_atac_peaks.qmd) → the [bulk ATAC R job](#r-job) (BA04 to BA06)
 - **Input:** `config/samples_bulk_atac.tsv`, [`BATAC_*`](../Config.qmd#cfg-bulk-atac) in `config.sh`
-- **Settings:** `SKIP_REF=1` skips the index; [`PART_ATAC`](../Config.qmd#cfg-where) picks the partition
+- **Settings:** `SKIP_REF=1` skips the index; [`PART_BULK`](../Config.qmd#cfg-where) picks the partition
+- **Expected:** four job ids (three with `SKIP_REF=1`); `${BATAC_OUT}/BA02_qc/qc_all_samples.tsv` with TSS enrichment above 5 for a good library, and tens of thousands of consensus peaks for a vertebrate genome.
+- **To rerun:** delete the checkpoint and every later one ([bulk recipes](../Troubleshooting.qmd#rerun-bulk))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
 
@@ -30,10 +34,45 @@ from this chain can be compared directly with the scATAC peaks
 ([BA06](BA06_bulk_vs_scatac.qmd)) and lifted across species
 ([conserved elements](../learn/conserved_elements.qmd)).
 
+## Before you run it
+
+1. Build the bulk env (`envs/environment_bulk.yml`) and the ATAC env (`envs/environment_atac.yml`, for the R steps).
+2. Fill in `config/samples_bulk_atac.tsv` and the `BATAC_*` block of `config.sh`; check `ATAC_NON_NUCLEAR` names the mitochondrial contig exactly as the FASTA does.
+3. Put `delivery_record.txt` in the FASTQ folder ([GC3F](../learn/gc3f.qmd)).
+
+## How to use it
+
+```bash
+cd scripts
+./00_stage_check.sh bulk_atac
+./submit_bulk_atac.sh
+SKIP_REF=1 ./submit_bulk_atac.sh         # reruns, once the index exists
+```
+
+**What to look at first.** `${BATAC_OUT}/BA02_qc/qc_all_samples.tsv` (TSS
+enrichment, mito fraction, duplication) and `${BATAC_OUT}/BA04_da/pca_samples.pdf`.
+
+## The bulk ATAC R job: run_bulk_atac_steps.sbatch {#r-job}
+
+Gathers the BA02 reports into a MultiQC page and one QC table, then runs
+the bulk ATAC statistics in order in the ATAC environment (Signac and
+motifmatchr are needed) or `R_CONTAINER`: differential accessibility, motif
+enrichment in the changed peaks (when `BATAC_MOTIFS=1`), and the overlap
+with the scATAC peaks (when `BATAC_COMPARE_SC=1` and the scATAC run exists).
+
+| Script | Checkpoint in `${BATAC_DATA}` | Runs when |
+|---|---|---|
+| [BA04](BA04_bulk_atac_da.qmd) | `BA04_da.rds` | always |
+| [BA05](BA05_bulk_atac_motifs.qmd) | `BA05_motifs.rds` | `BATAC_MOTIFS=1` |
+| [BA06](BA06_bulk_vs_scatac.qmd) | `BA06_compare.rds` | `BATAC_COMPARE_SC=1` and `${ATAC_DATA}/A06_annotated.rds` (or `A05_integrated.rds`) exists |
+
+By hand: `sbatch ${SB_OPTS} run_bulk_atac_steps.sbatch` from `scripts/`.
+
 ## What to check
 
 - Four job ids (three with `SKIP_REF=1`).
-- After the chain: `${BATAC_OUT}/BA02_qc/qc_all_samples.tsv` (TSS enrichment, mito fraction, duplication) before anything else.
+- `${BATAC_OUT}/BA02_qc/qc_all_samples.tsv` before anything else: TSS enrichment, mitochondrial fraction, duplication rate per sample.
+- The BA03 log: peaks per sample and the size of the consensus set. A consensus of zero peaks means `BATAC_CONSENSUS_MIN` exceeds the number of samples with peaks.
 
 ## Settings you might change
 
@@ -43,12 +82,19 @@ from this chain can be compared directly with the scATAC peaks
 | [`BATAC_CONSENSUS_MIN`](../Config.qmd#cfg-bulk-atac) | `2` | `1` for a union set with few samples; higher with many replicates. |
 | [`BATAC_MOTIFS`](../Config.qmd#cfg-bulk-atac), [`BATAC_COMPARE_SC`](../Config.qmd#cfg-bulk-atac) | `1` | `0` to skip BA05 / BA06. |
 
+## Common problems
+
+- **`need paired R1/R2 for <prefix>`:** bulk ATAC must be paired-end; check the prefix matches the file names before `_S`.
+- **Mitochondrial fraction near zero when it should not be:** `ATAC_NON_NUCLEAR` does not match the contig name in the FASTA (`grep '>' genome.fa`).
+- **`consensus (>= N samples): 0 peaks`:** lower `BATAC_CONSENSUS_MIN`, or check the per-sample peak counts in the same log.
+
 ## Exactly what it reads, writes and checks {#details}
 
-- **Does:** the same chain logic as [submit_bulk.sh](submit_bulk.qmd) with `part_for ATAC`; BA03 is a single job over all samples (consensus and Genrich need every BAM).
-- **Writes:** `${LOGS}/submitted_bulk_atac_<timestamp>/` snapshot.
+- **`submit_bulk_atac.sh`**: the same chain logic as [submit_bulk.sh](submit_bulk.qmd) with `part_for BULK`; BA03 is a single job over all samples (consensus and Genrich need every BAM). Writes the `${LOGS}/submitted_bulk_atac_<timestamp>/` snapshot.
+- **`run_bulk_atac_steps.sbatch`**: MultiQC and the QC table into `${BATAC_OUT}/BA02_qc/` (`multiqc_report.html`, `qc_all_samples.tsv`), then the checkpoint map above; writes `config_used_bulk_atac.sh`, `samples_bulk_atac_used.tsv`, `sessionInfo_bulk_atac.txt`.
 
 ## Go deeper
 
 - Next: [BA01 · bowtie2 index](BA01_build_bowtie2_index.qmd).
-- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd) covers the same biology.
+- Background: [Bulk RNA-seq and ATAC-seq: how they work](../learn/bulk_concepts.qmd) and [scATAC-seq: how it works](../learn/atac_concepts.qmd).
+- When to use nf-core/atacseq instead: [Other toolchains](../learn/other_toolchains.qmd#nfcore).

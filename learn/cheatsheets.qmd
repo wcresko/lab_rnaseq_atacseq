@@ -65,3 +65,18 @@ with a section added for the tools this pipeline uses.
 -   [Slingshot vignette](https://bioconductor.org/packages/release/bioc/vignettes/slingshot/inst/doc/vignette.html) — lineages and pseudotime (step 10).
 -   [scVelo documentation](https://scvelo.readthedocs.io/) — RNA velocity (step 12).
 -   [eggNOG-mapper wiki](https://github.com/eggnogdb/eggnog-mapper/wiki) — options and output columns (step 13).
+
+## Bulk RNA-seq and ATAC-seq tools
+
+-   [salmon documentation](https://salmon.readthedocs.io/) — `index` with decoys, `quant`, library types (`ISR`, `IU`), `quant.sf` columns (B01, B03).
+-   [tximport vignette](https://bioconductor.org/packages/release/bioc/vignettes/tximport/inst/doc/tximport.html) — transcripts to genes, and why `lengthScaledTPM` versus counts matters (B04).
+-   [STAR manual](https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf) — `genomeGenerate`, `--quantMode GeneCounts`, STARsolo options (01b, 02b, B03).
+-   [fastp README](https://github.com/OpenGene/fastp) — trimming flags and the JSON report fields (B02, BA02).
+-   [MultiQC modules](https://multiqc.info/modules/) — what each panel of the report means.
+-   [bowtie2 manual](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml) — `-X`, `--very-sensitive`, MAPQ (BA02).
+-   [Picard MarkDuplicates](https://gatk.broadinstitute.org/hc/en-us/articles/360037052812-MarkDuplicates-Picard) — duplicate metrics (BA02).
+-   [MACS3 callpeak](https://macs3-project.github.io/MACS/docs/callpeak.html) — `-f BAMPE`, `-g`, `-q`, the `narrowPeak` columns (A05, BA03).
+-   [Genrich README](https://github.com/jsh58/Genrich) — ATAC mode (`-j`), replicates, mito exclusion (BA03).
+-   [featureCounts in Subread](https://subread.sourceforge.net/featureCounts.html) — SAF input, `-p --countReadPairs` (BA03).
+-   [DESeq2 vignette](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html), [edgeR user guide](https://bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf), [limma user guide](https://bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf) — the three `DE_METHOD` engines (07, B04, BA04).
+-   [ENCODE ATAC-seq standards](https://www.encodeproject.org/atac-seq/) — the TSS enrichment and FRiP thresholds the QC tables are judged against.

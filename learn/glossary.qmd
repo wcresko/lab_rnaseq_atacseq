@@ -41,7 +41,7 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 : The HPC-safe successor to Singularity that runs OCI/Docker *container images* on shared clusters without requiring root; on Talapas it is loaded with `module load apptainer` and used to `apptainer pull` an image from Docker Hub and then `apptainer exec <image.sif> Rscript ...` inside a batch job, giving stronger environment isolation than *renv* alone. [Learn more →](https://apptainer.org/)
 
 **ArchR**
-: An R toolkit for scATAC-seq analysis (Granja *et al.* 2021), the main alternative to Signac. Works from fragment files with tiled genome bins instead of peaks for the first clustering, is fast and memory-light on large data, and includes peak calling, motif analysis, trajectory and RNA integration. The pipeline uses Signac; see [scATAC alternatives](atac_alternatives.qmd#archr).
+: An R toolkit for scATAC-seq analysis (Granja *et al.* 2021), the main alternative to Signac. Works from fragment files with tiled genome bins instead of peaks for the first clustering, is fast and memory-light on large data, and includes peak calling, motif analysis, trajectory and RNA integration. The pipeline uses Signac; see [scATAC alternatives](other_toolchains.qmd#archr).
 
 **Argument**
 : A value passed to a *function* or a shell *command* that tells it what to act on or how to behave. In R, arguments can be positional (order-matters) or named (e.g., `log(x, base = 10)`); named arguments are preferred in scRNA-seq code because function signatures are long. In the shell, arguments follow the command name after any *flags*, e.g., `grep "ACGT" sequences.txt`. [Learn more →](https://en.wikipedia.org/wiki/Parameter_(computer_programming))
@@ -111,6 +111,10 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Bulk RNA sequencing**
 : In contrast to single-cell sequencing, bulk sequencing measures the average expression values across many cells. Resolution is lost, but bulk sequencing is usually cheaper, less laborious, and faster to analyze. [Learn more →](https://en.wikipedia.org/wiki/RNA-Seq)
 
+**bowtie2**
+: Short-read aligner used by the bulk ATAC track (BA02) and by the contamination screen: fast, gapped alignment of paired reads to a genome index. Its MAPQ score is what `BATAC_MIN_MAPQ` filters on. [Learn more →](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml)
+
+
 ## C {#c}
 
 **Cache**
@@ -168,7 +172,7 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 : The Catalog of Inferred Sequence Binding Preferences: a database of transcription-factor motifs that, unlike *JASPAR*, includes motifs **inferred** for species without direct binding data from the TF's DNA-binding domain similarity. The pipeline converts a CIS-BP bulk download with `tools/cisbp_to_pfm.R` for [A08](../guides/A08_atac_motifs.qmd) (`ATAC_MOTIF_SOURCE=cisbp`), the better choice for a crustacean or fish than JASPAR's vertebrate set. [Learn more →](http://cisbp.ccbr.utoronto.ca/)
 
 **cisTopic / pycisTopic**
-: A scATAC-seq method that models each nucleus as a mixture of "topics" (sets of co-accessible regions) with latent Dirichlet allocation, giving regulatory programmes directly; the basis of the SCENIC+ workflow. See [scATAC alternatives](atac_alternatives.qmd#cistopic).
+: A scATAC-seq method that models each nucleus as a mixture of "topics" (sets of co-accessible regions) with latent Dirichlet allocation, giving regulatory programmes directly; the basis of the SCENIC+ workflow. See [scATAC alternatives](other_toolchains.qmd#cistopic).
 
 **Clock speed**
 : The rate at which a CPU executes its basic fetch-decode-execute cycle, measured in gigahertz (GHz). A higher clock speed means each individual operation completes faster, but for parallel single-cell workloads the number of *cores* is usually the more important spec. [Learn more →](https://en.wikipedia.org/wiki/Clock_rate)
@@ -251,7 +255,7 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 : R's primary tabular data structure — a rectangular table where each column is a *vector* of a single type and each row is an observation. Different columns may hold different types (character, numeric, factor). In Seurat, per-cell metadata (`seu@meta.data`) is a data frame with one row per cell. [Learn more →](https://r4ds.hadley.nz/data-frames)
 
 **Decision log**
-: The per-run table (`config/decisions.md`) of settings chosen, the evidence and what was rejected; the memory a methods section and a reviewer need. [The decision log](decisions.qmd).
+: The per-run table (`config/decisions.md`) of settings chosen, the evidence and what was rejected; the memory a methods section and a reviewer need. [The decision log](review.qmd#decisions).
 
 **Deconvolution (bulk)**
 : Estimating cell type proportions in a bulk RNA-seq sample from a single-cell reference of the same tissue (MuSiC, BayesPrism). [B07](../guides/B07_bulk_deconvolution.qmd) does it with the pipeline's own annotated object as the reference.
@@ -310,6 +314,13 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Duck ID**
 : The UO-issued university account identifier (the part of a `@uoregon.edu` email before the `@`) used as the login name for SSH access to Talapas, VS Code Remote-SSH connection, and Duo two-factor authentication. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
 
+**Decoy sequences**
+: In a salmon index, the genome sequence added alongside the transcripts so that a read from an unannotated or intronic region matches the decoy instead of being forced onto the nearest transcript. B01 builds a decoy-aware ("gentrome") index. [Learn more →](https://salmon.readthedocs.io/en/latest/salmon.html#preparing-transcriptome-indices-mapping-based-mode)
+
+**Duplicate removal**
+: Discarding read pairs with identical start and end positions, which in ATAC-seq and low-input RNA-seq are mostly PCR copies of one fragment. BA02 uses Picard MarkDuplicates; the duplication rate is a library-complexity metric.
+
+
 ## E {#e}
 
 **Edit distance**
@@ -350,6 +361,10 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **ExperimentHub cache**
 : A local Bioconductor disk cache populated by `ExperimentHub` or `AnnotationHub` on first data access; on Talapas, compute nodes may lack outbound internet, so running `Rscript -e 'invisible(muscData::Kang18_8vs8())'` on a *login node* (which has internet) before submitting jobs populates the cache so batch jobs can read the data without a network request. [Learn more →](https://bioconductor.org/packages/ExperimentHub)
+
+**edgeR**
+: Bioconductor package for count-based differential expression (negative binomial, quasi-likelihood F-tests). `DE_METHOD=edger` runs it through the same design and tables as DESeq2 in 07, B04 and BA04. [Learn more →](https://bioconductor.org/packages/edgeR/)
+
 
 ## F {#f}
 
@@ -397,6 +412,16 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Function**
 : A named, reusable block of code that takes *arguments*, performs a computation, and returns a result. In R, defined with `name <- function(args) { body }`; the last evaluated expression is returned. Writing small wrapper functions around Seurat or Bioconductor calls is a common pattern throughout the workshop. [Learn more →](https://r4ds.hadley.nz/functions.html)
+
+**fastp**
+: Read pre-processor for FASTQ files: adapter and poly-G trimming, quality filtering, and a JSON/HTML report per sample. Runs first in B02 and BA02. [Learn more →](https://github.com/OpenGene/fastp)
+
+**featureCounts**
+: Counts reads or fragments overlapping features (genes in a GTF, peaks in a SAF table). BA03 uses it to make the peaks × samples matrix. [Learn more →](https://subread.sourceforge.net/featureCounts.html)
+
+**Fragment-size distribution**
+: Histogram of insert lengths in a paired-end ATAC-seq library. A good library shows a large sub-100 bp peak (nucleosome-free) and smaller peaks near 200 and 400 bp (mono- and di-nucleosome). Written by A03 per cell and by BA02 per sample.
+
 
 ## G {#g}
 
@@ -608,6 +633,13 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Louvain**
 : A modularity-optimizing graph-clustering algorithm; Seurat's default in `FindClusters()` (`algorithm = 1`). Fast, but can occasionally produce poorly connected clusters — which *Leiden* fixes. [Learn more →](https://en.wikipedia.org/wiki/Louvain_method)
 
+**Library type (strandedness)**
+: Which read of a pair matches the transcript strand. dUTP kits (most current ones) give salmon type `ISR`; unstranded is `IU`. `BULK_LIBTYPE=A` detects it; the result is in `lib_format_counts.json`.
+
+**limma-voom**
+: Linear-model differential expression on log-counts with precision weights. `DE_METHOD=limma` in 07, B04 and BA04; fast and robust with many samples. [Learn more →](https://bioconductor.org/packages/limma/)
+
+
 ## M {#m}
 
 **MACS (MACS2, MACS3)**
@@ -673,6 +705,10 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Muon**
 : A Python package for multi-modal single-cell analysis in Python by scverse. [Learn more →](https://muon.readthedocs.io/)
 
+**MultiQC**
+: Gathers the reports of fastp, salmon, STAR, bowtie2, Picard and featureCounts for every sample into one HTML page. The first thing to open after a bulk run (`B02_qc/multiqc_report.html`). [Learn more →](https://multiqc.info/)
+
+
 ## N {#n}
 
 **Negative binomial distribution**
@@ -698,6 +734,10 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Nucleosome-free region (NFR)**
 : A stretch of DNA not wrapped around a nucleosome, and so reachable by Tn5 and by transcription factors. ATAC fragments shorter than about 147 bp come from such regions; the fraction of fragments that are nucleosome-free is a library-quality metric.
+
+**narrowPeak**
+: BED-like peak format written by MACS and Genrich: chromosome, start, end, name, score, strand, signal, p, q, summit offset. BA03 writes one per sample and one for Genrich.
+
 
 ## O {#o}
 
@@ -801,6 +841,10 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Push**
 : The Git operation (`git push`) that uploads local commits to a *remote* repository, making them available to collaborators and backing up the work to the cloud. [Learn more →](https://en.wikipedia.org/wiki/Git)
+
+**Picard**
+: Java toolkit for BAM files; the bulk ATAC track uses `MarkDuplicates` (BA02). Needs Java memory proportional to library size. [Learn more →](https://broadinstitute.github.io/picard/)
+
 
 ## Q {#q}
 
@@ -971,7 +1015,7 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 : A Python-based workflow manager that represents a pipeline as an explicit file-level dependency graph (rules with `input:` and `output:` files), automatically re-running only rules whose inputs have changed and parallelizing independent rules; a natural upgrade from shell wrappers for pipelines that must process many samples or restart robustly after partial failures. [Learn more →](https://snakemake.readthedocs.io/)
 
 **SnapATAC2**
-: A Python scATAC-seq toolkit (Zhang *et al.* 2024) built for very large data sets; uses genome bins and a spectral embedding instead of peaks and LSI. See [scATAC alternatives](atac_alternatives.qmd#snapatac2).
+: A Python scATAC-seq toolkit (Zhang *et al.* 2024) built for very large data sets; uses genome bins and a spectral embedding instead of peaks and LSI. See [scATAC alternatives](other_toolchains.qmd#snapatac2).
 
 **Soft-thresholding power (β)**
 : In WGCNA, the exponent applied to gene–gene correlations to build a weighted network; chosen as the smallest β giving an approximately scale-free topology (R² ≳ 0.8). [Learn more →](https://bioconductor.org/packages/WGCNA)
@@ -1030,6 +1074,19 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Synteny**
 : Conserved gene order between genomes. Synteny-aware orthology (GENESPACE) uses it to tell true orthologs from paralogues that look alike in sequence alone.
 
+**SAF**
+: Simplified annotation format for featureCounts: `GeneID`, `Chr`, `Start`, `End`, `Strand`. BA03 writes the consensus peaks as `peaks.saf` to count fragments per peak.
+
+**salmon**
+: Transcript quantifier that matches reads to transcript sequences ("selective alignment") without writing a BAM, with bias correction and decoys. The default `BULK_QUANT`; B03 writes `quant.sf` per sample. [Learn more →](https://salmon.readthedocs.io/)
+
+**Selective alignment (pseudoalignment)**
+: Deciding which transcript a read comes from by matching k-mers and scoring candidate placements, instead of aligning base by base to the genome. Ten times faster than STAR for gene-level counts; no coverage tracks.
+
+**STAR**
+: Splice-aware genome aligner. Cell Ranger uses it inside; `COUNTER=starsolo` (02b) and `BULK_QUANT=star` (B03) use it directly, with `ReadsPerGene.out.tab` as the count table. [Learn more →](https://github.com/alexdobin/STAR)
+
+
 ## T {#t}
 
 **Tagmentation**
@@ -1082,6 +1139,13 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **TSV**
 : Tab-Separated Values — a plain-text file format like *CSV* but using tab characters as delimiters. Common for gene count tables and annotation files in bioinformatics because gene names themselves may contain commas. Read with `read_tsv()` in the *tidyverse*. [Learn more →](https://en.wikipedia.org/wiki/Tab-separated_values)
+
+**TPM**
+: Transcripts per million: abundance normalised for transcript length and library size, comparable across genes within a sample. For statistics the pipeline uses raw counts (DESeq2 needs the sampling noise); TPM (`tpm_by_sample.tsv`) is for looking at one gene across samples.
+
+**tximport**
+: Reads salmon's per-transcript estimates and sums them to genes with the `tx2gene.tsv` table, carrying length offsets into DESeq2. Used by B04. [Learn more →](https://bioconductor.org/packages/tximport/)
+
 
 ## U {#u}
 

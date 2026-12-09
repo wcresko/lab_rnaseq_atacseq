@@ -1,93 +1,108 @@
-# Cresko Lab scRNA-seq Pipeline
+# Cresko Lab bulk and single cell analysis
 
-Production single-cell RNA-seq pipeline for the Cresko Laboratory (University
-of Oregon): one Illumina lane of 10x FASTQs from GC3F → Cell Ranger counts →
-QC / integration / clustering / annotation → pseudobulk DE → differential
-abundance → WGCNA → trajectories → RNA velocity → eggNOG GO enrichment, all
-on the Talapas2 HPC cluster. Built for **non-model species** (*Daphnia
-lumholtzi*, *Gasterosteus aculeatus*, *Syngnathus scovelli*) and configured
-per run through one file.
+The Cresko Laboratory's (University of Oregon) pipeline for our own
+sequencing data on the Talapas2 HPC cluster, from the FASTQs GC3F delivers
+to the tables and figures a paper is built on. Four tracks share one
+configuration file, one reference, one experimental design and one
+enrichment step:
 
-**📖 Documentation site:** rendered from this repo — start at the home page,
-then the **Run Guide** (also available as PDF) and **Steps** (all steps on one page).
+| Track | Steps | Launch |
+|---|---|---|
+| 10x scRNA-seq | 00 stage check, 01 reference, 02 Cell Ranger (or STARsolo), 03 QC, 04 doublets, 05 integration and clustering, 06 markers and annotation, 07 pseudobulk DE, 08 differential abundance, 09 WGCNA, 10 trajectories, 11 velocyto, 12 scVelo, 13 eggNOG, 14 enrichment; optional 15 LIANA, 16 SAMap, 17 cross-species DE | `scripts/submit_all.sh` |
+| 10x scATAC-seq | A01 reference, A02 cellranger-atac, A03 QC and merge, A04 doublets, A05 LSI and clustering, A06 gene activity and labels, A07 differential accessibility, A08 motifs, A09 links and footprints; J01 label transfer, J02 Multiome | `scripts/submit_atac.sh` |
+| Bulk RNA-seq | B01 salmon/STAR index, B02 fastp, B03 quantification, B04 DE, B05 enrichment, B06 bulk vs summed single cells, B07 deconvolution | `scripts/submit_bulk.sh` |
+| Bulk ATAC-seq | BA01 bowtie2 index, BA02 align and filter, BA03 peaks and counts, BA04 differential accessibility, BA05 motifs, BA06 overlap with scATAC | `scripts/submit_bulk_atac.sh` |
+
+Built for **non-model species** (*Daphnia lumholtzi*, *Gasterosteus
+aculeatus*, *Syngnathus scovelli*): references from FASTA and GTF,
+mitochondrial QC by pattern or list, marker-based annotation through
+orthologs, eggNOG GO enrichment. Every step is checkpointed, every run ends
+with a provenance folder and a citable version.
+
+**Documentation site:** rendered from this repository (`docs/`, served by
+GitHub Pages). Start at the home page, then **Steps** (setup, the commands
+of every track, every step, outputs, resources), the **Config Reference**
+and **Troubleshooting**.
 
 ## Using the pipeline
 
-Clone the repo onto Talapas, edit `config/config.sh` and
-`config/samples.tsv`, build the conda environments from `envs/`, then:
+Clone the repository onto Talapas (or `bash tools/new_project.sh <name>`
+for a versioned run folder), edit `config/config.sh` and the sample sheet,
+build the conda environments from `envs/`, then from `scripts/`:
 
 ```bash
-cd scripts
-./00_stage_check.sh     # verify the FASTQ delivery
-./submit_all.sh         # the whole chain, dependency-ordered
+./00_stage_check.sh [atac|bulk|bulk_atac]   # verify the delivery and the config
+./submit_all.sh                             # or submit_atac.sh / submit_bulk.sh / submit_bulk_atac.sh
+SKIP_REF=1 ./submit_all.sh                  # reruns, once the reference exists
 ```
 
-Open `analysis/run_report.html` when it finishes. Full instructions:
-`RUN_GUIDE.qmd` (or the rendered site). New analysis: `bash tools/new_project.sh <name>`.
-Version: see `VERSION` and `CHANGELOG.md`; contributing: `CONTRIBUTING.md`.
-Cite the pipeline with the `cresko2026pipeline` entry in `references.bib`
-(see the site's Methods page), giving the version from your run's
-`provenance/pipeline_version.txt`.
+Open `analysis/run_report.html` when it finishes. Full instructions: the
+site's Steps page (`Steps.qmd`). Version: `VERSION` and `CHANGELOG.md`;
+contributing: `CONTRIBUTING.md`. Cite the pipeline with the
+`cresko2026pipeline` entry in `references.bib` (site: Methods → How to
+cite), giving the version from your run's `provenance/pipeline_version.txt`.
 
 ## Building the website
 
 The site is a plain Quarto website; `docs/` is the publish directory.
 
 ```bash
-quarto render          # builds docs/ (html site + the Run Guide PDF)
-git add docs && git commit -m "render site" && git push
+python3 tools/config_doc.py   # regenerate the Config Reference tables if config.sh changed
+bash scripts/preflight.sh     # static checks
+quarto render                 # builds docs/
+git add -A && git commit -m "render site" && git push
 ```
 
 GitHub Pages setup (once): repo **Settings → Pages → Deploy from a branch →
-`main` / `docs`**. The `.nojekyll` file is copied into `docs/` automatically
-on every render. The Run Guide's PDF build requires a LaTeX installation
-(`quarto install tinytex` if you don't have one).
+`main` / `docs`**. The `.nojekyll` file is copied into `docs/` on every render.
 
 ## Layout
 
 ```
 _quarto.yml       site config (render list, nav, theme)
-index.qmd         home page
-RUN_GUIDE.qmd     the manual (renders to html + pdf)
-Steps.qmd         all steps on one page: what each does, step page, workshop
-                  chapter, script download; data-flow diagrams; checkpoints
-Config.qmd        every config.sh variable: default, readers, rerun point
-Troubleshooting.qmd  rerun recipes, resuming failed chains, gotchas
-guides/           one step page per script (RNA 00-16, ATAC A01-A09, J01, J02,
-                  tools), plus _template.qmd for new step pages
-learn/            background: onboarding, concepts, glossary, file formats,
-                  reading list, design, which analysis, data management,
-                  worked example, ATAC alternatives, Talapas, conda, Git,
-                  containers, practice path, sample sheet, methods, GEO,
-                  cheat sheets, help, validated runs, contributing, changelog
+index.qmd         home page: the four tracks and where to start
+Steps.qmd         the hub: one-time setup, how to run, every step of every track,
+                  species notes, what comes out, resources per job
+Config.qmd        every config.sh variable (tables generated by tools/config_doc.py
+                  from config.sh + config/config_doc_notes.tsv -> _config_tables.md)
+Troubleshooting.qmd  error-message table, checkpoint and rerun table, SLURM debugging, gotchas, FAQ
+guides/           one page per step (RNA 00-17, ATAC A01-A09, J01, J02, bulk B01-B07,
+                  BA01-BA06), four launch pages (submit_*), tools, render_report;
+                  _template.qmd for new step pages
+learn/            background: onboarding, Talapas, conda and containers, git, practice,
+                  interactive work, lab rules; design, which analysis, GC3F, sample sheet,
+                  data management and registry; concepts, ATAC concepts, bulk concepts,
+                  reading figures, worked example, species pages; methods, review and
+                  decision log, GEO; beyond the pipeline, Iso-Seq annotation, conserved
+                  elements, other toolchains; validated runs, contributing, changelog,
+                  help, cheat sheets, glossary, file formats, reading list
 VERSION           pipeline version (also _variables.yml); CHANGELOG.md; CONTRIBUTING.md;
                   LICENSE (MIT); TODO_v1.0.md (what remains before 1.0)
 .github/          pull-request and issue templates
 images/diagrams/  SVG diagrams from the lab workshop, used in Learn and guides
-references.bib    bibliography (workshop + pipeline); cite with [@key]
-_variables.yml    site variables (workshop URL used by the guides)
+references.bib    bibliography (workshop, pipeline, the lab's papers); cite with [@key]
+_variables.yml    site variables (workshop URL, version)
 report.qmd        per-run report template (NOT rendered into the site;
                   rendered on Talapas by scripts/render_report.sbatch)
-custom.scss       lab accent colors over the cerulean theme
-styles.css        house callout styles
-config/           config.sh + samples.tsv (edit per run); presets/ (one file
-                  per lab species, SPECIES_PRESET); samples_atac.tsv,
-                  samples_multiome.tsv; annotation_log_template.tsv;
-                  mito_genes/; geo_metadata_template.tsv for GEO deposits
-envs/             conda recipes (R, Python, eggNOG, ATAC, SAMap) + make_lockfiles.sh
-scripts/          numbered pipeline steps 00-14 (+ optional 09b, 10b, 15, 16) and
-                  orchestration (submit_all.sh, run_R_steps.sbatch); scATAC track
-                  A01-A09 + submit_atac.sh, run_ATAC_steps.sbatch, wf_atac.R;
-                  joins J01 (join_rna_atac.sbatch) and J02 (join_multiome.sbatch);
-                  templates/step_template.R; preflight.sh (static checks)
-tools/            helpers run by hand: ortholog table, cell-cycle genes, mito
-                  genes, sub-clustering, ShinyCell, GeneExt, CIS-BP, SAMap BLAST,
-                  cross-run integration, compare_runs.R, new_project.sh
-validate/         test-data download, test config, acceptance check, expected/
-containers/       Apptainer definitions (r, atac, python) + build script
+custom.scss, styles.css   theme and house callout styles
+config/           config.sh + samples.tsv (edit per run); samples_atac/bulk/bulk_atac/
+                  multiome.tsv; presets/ (one file per lab species, SPECIES_PRESET);
+                  annotation_log_template.tsv; delivery_record_template.txt;
+                  decisions_template.md; mito_genes/; geo_metadata_template.tsv;
+                  config_doc_notes.tsv + config_doc_sections.tsv (Config Reference text)
+envs/             conda recipes (R, Python, eggNOG, ATAC, SAMap, bulk) + make_lockfiles.sh
+scripts/          the numbered steps of all four tracks, the launchers (submit_*.sh),
+                  the R jobs (run_*_steps.sbatch), wf_common.R / wf_atac.R / wf_ref.sh /
+                  wf_slurm.sh / wf_env.sh helpers, preflight.sh, templates/step_template.R
+tools/            helpers run by hand (ortholog table, gene lists, sweeps, cross-species,
+                  methods text, packaging, registry, config_doc.py, ...)
+runs/             the project's copy of the run registry
+validate/         test-data download (10x PBMC, nf-core yeast bulk sets), test configs,
+                  acceptance check, expected/ ranges
+containers/       Apptainer definitions (r, atac, python, bulk) + build script
 logs/             SLURM job logs (contents git-ignored)
 ```
 
 Lineage: the analytical backbone follows the lab's
 [scRNA-seq workshop](https://github.com/wcresko/scRNAseq_tutorial); the
-Steps page maps every script to its workshop module.
+Steps page maps every script to its workshop chapter.

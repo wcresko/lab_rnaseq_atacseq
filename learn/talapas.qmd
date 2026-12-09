@@ -98,7 +98,7 @@ shows the current list and `scontrol show partition <name>` the limits.
 
 **Right-sizing** is the central skill: request a bit more than you expect,
 check `seff` afterwards, and tighten next time. The pipeline's requests per
-job are in the [Run Guide resources table](../RUN_GUIDE.qmd#resources-what-each-job-requests-and-when-to-change-it).
+job are in the [resources table](../Steps.qmd#resources).
 
 ## 6. Why is my job waiting?
 

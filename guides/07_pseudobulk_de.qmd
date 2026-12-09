@@ -7,11 +7,12 @@ subtitle: "scripts/07_pseudobulk_de.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/07_pseudobulk_de.R" download>`07_pseudobulk_de.R`</a>
-- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **How it runs:** inside [run_R_steps](submit_all.qmd#r-job)
 - **Comes after:** [06 · Markers and annotation](06_markers_annotate.qmd)
 - **Feeds:** [09 · WGCNA](09_wgcna.qmd) and [14 · Enrichment](14_enrichment.qmd)
 - **Settings:** `condition` and `replicate` columns of [`samples.tsv`](../Config.qmd#cfg-rawdata)
 - **Checkpoint:** `${DATA}/07_dds.rds`
+- **Expected:** One table per cell type and contrast; tens to thousands of significant genes depending on the effect; `check_design` quiet (three replicates) or warning (two).
 - **To rerun:** delete `${DATA}/07_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -82,7 +83,7 @@ In `${OUT}/07_de/`:
 | Very few significant genes anywhere | Expected with few replicates; look at effect sizes and consistency, and plan more replicates. |
 | Thousands of significant genes in one cell type | Check that samples don't separate by a batch that is confounded with condition. |
 
-## New in 0.9: flexible designs, pseudobulk QC, shrinkage
+## Flexible designs, pseudobulk QC and shrinkage
 
 - **Design.** `DE_DESIGN` (default `~ condition`) accepts any formula over
   sample-sheet columns, e.g. `~ batch + condition` or `~ sex + condition`;

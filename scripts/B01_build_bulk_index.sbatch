@@ -25,9 +25,7 @@
 # -----------------------------------------------------------------------------
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
-module purge; module load "${CONDA_MODULE}"
-eval "$(conda shell.bash hook)" 2>/dev/null || true
-conda activate "${BULK_ENV}"
+source "${SLURM_SUBMIT_DIR}/wf_env.sh"; use_env "${BULK_ENV}" "${BULK_CONTAINER:-}" B01_build_bulk_index.sbatch
 
 # shared reference-assembly step (mito append, GTF filter) lives in wf_ref.sh
 source "${SLURM_SUBMIT_DIR}/wf_ref.sh"

@@ -65,7 +65,7 @@ whether more depth would have helped: above ~70 % it would not.
 3. **Mark downloads his copy** for long-term storage. Tell him the run is ready if GC3F did not copy him, and send the sample metadata he asks for, with the barcode-to-sample map as the first item.
 4. **Fill `delivery_record.txt`** in the delivery folder (template: <a href="../config/delivery_record_template.txt" download>`delivery_record_template.txt`</a>): GC3F job id, e-mail date, who downloaded it, Mark's confirmation and where he put it, the barcode map file, the date the metadata went to Mark.
 5. **Run `./00_stage_check.sh`** (`atac`, `bulk` or `bulk_atac` for the other tracks). It verifies the checksums, writes the manifest, matches the sample sheet to the files and checks the delivery record. It fills `md5_verified` for you.
-6. **Register the run** in the lab registry ([Run registry](registry.qmd)) so the next person can find it.
+6. **Register the run** in the lab registry ([Run registry](data_management.qmd#registry)) so the next person can find it.
 
 GC3F keeps deliveries on its server for a limited time; do not treat it as
 storage. After the paper is published the FASTQs also go to GEO/SRA

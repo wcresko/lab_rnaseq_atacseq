@@ -12,6 +12,7 @@ subtitle: "scripts/BA02_bulk_atac_align.sbatch"
 - **Input:** paired FASTQs in [`BATAC_FASTQ_DIR`](../Config.qmd#cfg-bulk-atac)
 - **Settings:** [`BATAC_MIN_MAPQ`, `BATAC_MAX_FRAG`, `BATAC_BLACKLIST`](../Config.qmd#cfg-bulk-atac), [`ATAC_NON_NUCLEAR`](../Config.qmd#cfg-atac)
 - **Checkpoint:** `${COUNTS_BATAC}/<sample_id>/filtered.bam.bai`
+- **Expected:** Per sample: a `filtered.bam` with 40 to 70 % of raw pairs surviving MAPQ, mito and duplicate filters, TSS enrichment above 5, a nucleosome ladder in `fragment_sizes.txt`.
 - **To rerun:** `rm -rf ${COUNTS_BATAC}/<sample_id>` and resubmit
 - **Exact inputs, outputs and options:** [below](#details)
 :::

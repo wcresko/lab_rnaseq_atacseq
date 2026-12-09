@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Conda environments on Talapas – Cresko Lab scRNA-seq Pipeline</title>
+<title>Conda environments and containers on Talapas – Cresko Lab bulk and single cell analysis</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -55,7 +55,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
 
 
 <script>const headroomChanged = new CustomEvent("quarto-hrChanged", {
@@ -4247,7 +4266,7 @@ display: none;
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Cresko Lab scRNA-seq Pipeline</span>
+    <span class="navbar-title">Cresko Lab bulk and single cell analysis</span>
     </a>
   </div>
             <div id="quarto-search" class title="Search"></div>
@@ -4261,32 +4280,13 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Run</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
-        <li>
-    <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide: the procedure</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Steps</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">All steps on one page</span></a>
+ <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4311,7 +4311,7 @@ display: none;
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_R_steps.html">
+    <a class="dropdown-item" href="../guides/submit_all.html#r-job">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
@@ -4397,7 +4397,7 @@ display: none;
  <span class="dropdown-text">A02 · cellranger-atac count</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
+    <a class="dropdown-item" href="../guides/submit_atac.html#r-job">
  <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
@@ -4455,7 +4455,7 @@ display: none;
  <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk.html#r-job">
  <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4493,7 +4493,7 @@ display: none;
  <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html#r-job">
  <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4511,11 +4511,47 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
-        <li class="dropdown-header">Getting set up</li>
+        <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
  <span class="dropdown-text">Onboarding: your first two weeks</span></a>
@@ -4525,12 +4561,8 @@ display: none;
  <span class="dropdown-text">Getting started on Talapas</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/gc3f.html">
- <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../learn/conda.html">
- <span class="dropdown-text">Conda environments</span></a>
+ <span class="dropdown-text">Conda environments and containers</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/git.html">
@@ -4541,11 +4573,15 @@ display: none;
  <span class="dropdown-text">Practice on a small dataset</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/containers.html">
- <span class="dropdown-text">Containers (Apptainer)</span></a>
+    <a class="dropdown-item" href="../learn/interactive.html">
+ <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/lab_rules.html">
+ <span class="dropdown-text">Lab rules</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Planning</li>
+        <li class="dropdown-header">Plan</li>
         <li>
     <a class="dropdown-item" href="../learn/design.html">
  <span class="dropdown-text">Designing an experiment</span></a>
@@ -4555,16 +4591,64 @@ display: none;
  <span class="dropdown-text">Which analysis answers my question?</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/sample_sheet.html">
+ <span class="dropdown-text">The lab sample sheet</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/data_management.html">
- <span class="dropdown-text">Data management</span></a>
+ <span class="dropdown-text">Data management and the run registry</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Understand</li>
+        <li>
+    <a class="dropdown-item" href="../learn/concepts.html">
+ <span class="dropdown-text">Core concepts, biology and statistics</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/registry.html">
- <span class="dropdown-text">The run registry</span></a>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/nfcore.html">
- <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+    <a class="dropdown-item" href="../learn/bulk_concepts.html">
+ <span class="dropdown-text">Bulk RNA-seq and ATAC-seq: how they work</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading_figures.html">
+ <span class="dropdown-text">Reading the figures</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/worked_example.html">
+ <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Species: Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Species: threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Species: Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Publish</li>
+        <li>
+    <a class="dropdown-item" href="../learn/methods.html">
+ <span class="dropdown-text">Writing the methods and citing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis and the decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/geo.html">
+ <span class="dropdown-text">Depositing data in GEO</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Beyond the pipeline</li>
@@ -4580,81 +4664,9 @@ display: none;
     <a class="dropdown-item" href="../learn/conserved_elements.html">
  <span class="dropdown-text">Conserved regulatory elements</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Understanding</li>
         <li>
-    <a class="dropdown-item" href="../learn/concepts.html">
- <span class="dropdown-text">Core concepts, biology and statistics</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/worked_example.html">
- <span class="dropdown-text">A worked example</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_concepts.html">
- <span class="dropdown-text">scATAC-seq: how it works</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_alternatives.html">
- <span class="dropdown-text">scATAC alternatives</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Species</li>
-        <li>
-    <a class="dropdown-item" href="../learn/species/pipefish.html">
- <span class="dropdown-text">Gulf pipefish</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/stickleback.html">
- <span class="dropdown-text">Threespine stickleback</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/daphnia.html">
- <span class="dropdown-text">Daphnia lumholtzi</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Publishing</li>
-        <li>
-    <a class="dropdown-item" href="../learn/sample_sheet.html">
- <span class="dropdown-text">The lab sample sheet</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/methods.html">
- <span class="dropdown-text">Writing the methods</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/geo.html">
- <span class="dropdown-text">Depositing data in GEO</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/decisions.html">
- <span class="dropdown-text">The decision log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/review.html">
- <span class="dropdown-text">Reviewing an analysis</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/help.html">
- <span class="dropdown-text">Getting help</span></a>
+    <a class="dropdown-item" href="../learn/other_toolchains.html">
+ <span class="dropdown-text">Other toolchains: nf-core, scATAC alternatives</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">The project</li>
@@ -4667,8 +4679,8 @@ display: none;
  <span class="dropdown-text">Contributing</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
+    <a class="dropdown-item" href="../learn/help.html">
+ <span class="dropdown-text">Getting help</span></a>
   </li>  
     </ul>
   </li>
@@ -4702,6 +4714,13 @@ display: none;
   <li><a href="#where-to-keep-them" id="toc-where-to-keep-them" class="nav-link" data-scroll-target="#where-to-keep-them">Where to keep them</a></li>
   <li><a href="#updating" id="toc-updating" class="nav-link" data-scroll-target="#updating">Updating</a></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
+  <li><a href="#containers" id="toc-containers" class="nav-link" data-scroll-target="#containers">Containers (Apptainer)</a>
+  <ul class="collapse">
+  <li><a href="#containers-build" id="toc-containers-build" class="nav-link" data-scroll-target="#containers-build">Building the images</a></li>
+  <li><a href="#containers-use" id="toc-containers-use" class="nav-link" data-scroll-target="#containers-use">Using them</a></li>
+  <li><a href="#lockfiles" id="toc-lockfiles" class="nav-link" data-scroll-target="#lockfiles">Lock files versus containers</a></li>
+  <li><a href="#containers-caveats" id="toc-containers-caveats" class="nav-link" data-scroll-target="#containers-caveats">Caveats</a></li>
+  </ul></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
 </nav>
@@ -4716,8 +4735,8 @@ display: none;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Conda environments on Talapas</h1>
-<p class="subtitle lead">Building, checking, and fixing the pipeline’s four software environments</p>
+<h1 class="title">Conda environments and containers on Talapas</h1>
+<p class="subtitle lead">Building, checking and fixing the pipeline’s software environments, and freezing them as Apptainer images</p>
 </div>
 
 
@@ -4734,7 +4753,7 @@ display: none;
 </header>
 
 
-<p>The pipeline’s software lives in four <strong>conda environments</strong>, each built from a recipe file in <code>envs/</code>. This page is trimmed from the lab’s longer Talapas conda notes (<code>notes/Talapas_conda_environments.qmd</code> in the workshop repository) and <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_11_Environments.html">workshop Chapter 11</a>.</p>
+<p>The pipeline’s software lives in six <strong>conda environments</strong>, each built from a recipe file in <code>envs/</code>. This page is trimmed from the lab’s longer Talapas conda notes (<code>notes/Talapas_conda_environments.qmd</code> in the workshop repository) and <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_11_Environments.html">workshop Chapter 11</a>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -4747,7 +4766,7 @@ display: none;
 <tr class="odd">
 <td>R: <code>R_ENV</code></td>
 <td><code>envs/environment_r.yml</code></td>
-<td><a href="../guides/run_R_steps.html">run_R_steps</a> (03–10, 09b, 10b, 14), <a href="../guides/render_report.html">report</a>, the R <a href="../guides/tools.html">tools</a></td>
+<td><a href="../guides/submit_all.html#r-job">run_R_steps</a> (03–10, 09b, 10b, 14), <a href="../guides/render_report.html">report</a>, the R <a href="../guides/tools.html">tools</a></td>
 </tr>
 <tr class="even">
 <td>Python: <code>PY_ENV</code></td>
@@ -4762,16 +4781,21 @@ display: none;
 <tr class="even">
 <td>ATAC: <code>ATAC_ENV</code></td>
 <td><code>envs/environment_atac.yml</code></td>
-<td><a href="../guides/run_ATAC_steps.html">run_ATAC_steps</a> (A03–A09), <a href="../guides/J01_join_rna_atac.html">J01 join</a>, <a href="../guides/J02_multiome_wnn.html">J02 Multiome</a></td>
+<td><a href="../guides/submit_atac.html#r-job">run_ATAC_steps</a> (A03–A09), <a href="../guides/J01_join_rna_atac.html">J01 join</a>, <a href="../guides/J02_multiome_wnn.html">J02 Multiome</a></td>
 </tr>
 <tr class="odd">
 <td>SAMap: <code>SAMAP_ENV</code></td>
 <td><code>envs/environment_samap.yml</code></td>
 <td><a href="../guides/16_samap.html">16 SAMap</a> only (pins an older scanpy)</td>
 </tr>
+<tr class="even">
+<td>Bulk: <code>BULK_ENV</code></td>
+<td><code>envs/environment_bulk.yml</code></td>
+<td><a href="../guides/submit_bulk.html">B01–B03</a>, <a href="../guides/submit_bulk_atac.html">BA01–BA03</a>, <a href="../guides/02b_starsolo.html">02b STARsolo</a>, the contamination screen, MultiQC</td>
+</tr>
 </tbody>
 </table>
-<p>GitHub-only R packages (<code>sceasy</code>, <code>presto</code>, and the optional <code>hdWGCNA</code>, <code>lisi</code>, <code>ShinyCell</code>) are installed after the env is built; the commands are in the header of <code>environment_r.yml</code>. After building, run <code>bash envs/make_lockfiles.sh</code> to freeze exact versions, and see <a href="../learn/containers.html">Containers</a> for the Apptainer alternative.</p>
+<p>GitHub-only R packages (<code>sceasy</code>, <code>presto</code>, and the optional <code>hdWGCNA</code>, <code>lisi</code>, <code>ShinyCell</code>) are installed after the env is built; the commands are in the header of <code>environment_r.yml</code>. After building, run <code>bash envs/make_lockfiles.sh</code> to freeze exact versions, and see <a href="#containers">Containers</a> below for the Apptainer alternative.</p>
 <section id="why-environments" class="level2">
 <h2 class="anchored" data-anchor-id="why-environments">Why environments</h2>
 <p>A Talapas module gives you R, but not R <em>plus</em> Seurat, DESeq2, miloR and WGCNA at versions that work together. An environment is a folder you own holding one interpreter and an exact set of packages. Build it from the same recipe and you get the same stack, which is what makes a run reproducible. <strong>The recipe is the artifact</strong>: keep it in git, and change the recipe rather than installing things by hand.</p>
@@ -4884,6 +4908,40 @@ display: none;
 </tbody>
 </table>
 </section>
+<section id="containers" class="level2">
+<h2 class="anchored" data-anchor-id="containers">Containers (Apptainer)</h2>
+<p>Conda environments drift: a rebuild next year resolves to different versions, and <code>conda env export</code> records what you got, not what you can rebuild. A <strong>container image</strong> freezes the whole environment in one file that runs identically on Talapas, a laptop, or a reviewer’s cluster.</p>
+<p>The pipeline supports both. By default every job activates the conda env; set <code>R_CONTAINER</code>, <code>ATAC_CONTAINER</code>, <code>PY_CONTAINER</code> or <code>BULK_CONTAINER</code> in <code>config.sh</code> to a <code>.sif</code> file and the <code>run_*</code> scripts run <code>Rscript</code>/<code>python</code> inside it instead, binding <code>${WORK}</code> and <code>${WF}</code>.</p>
+<section id="containers-build" class="level3">
+<h3 class="anchored" data-anchor-id="containers-build">Building the images</h3>
+<p><code>containers/</code> holds one Apptainer definition per environment (<code>r.def</code>, <code>atac.def</code>, <code>python.def</code>, <code>bulk.def</code>), each built from the matching <code>envs/environment_*.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> containers</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> build_containers.sh /projects/nereus/shared/containers</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Building needs <code>--fakeroot</code> (ask RACS to enable it for your account) or a machine where you have root (a laptop with Apptainer, or Docker then <code>apptainer build x.sif docker-daemon://x:latest</code>). Each image is 2 to 4 GB. <code>CHECKSUMS</code> records the sha256 of each image; the run provenance writes the same checksum, so a run is tied to an exact image.</p>
+</section>
+<section id="containers-use" class="level3">
+<h3 class="anchored" data-anchor-id="containers-use">Using them</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># config.sh</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">R_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-r.sif</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">ATAC_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-atac.sif</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PY_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-py.sif</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">BULK_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-bulk.sif</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nothing else changes. The bulk command-line jobs (B01 to B03, BA01 to BA03, 02b, the contamination screen) re-run themselves inside <code>BULK_CONTAINER</code> through <code>scripts/wf_env.sh</code>. Cell Ranger, velocyto’s <code>samtools</code> and eggNOG-mapper are not containerised (Cell Ranger is a single binary; eggNOG needs the 50 GB database folder, which is bound anyway).</p>
+</section>
+<section id="lockfiles" class="level3">
+<h3 class="anchored" data-anchor-id="lockfiles">Lock files versus containers</h3>
+<p><code>envs/make_lockfiles.sh</code> writes <code>environment_*.lock.txt</code> (exact builds, <code>conda create --file</code>) and is the lightweight alternative: commit the lock files with every version. Containers are what you upload with the paper (Zenodo takes a <code>.sif</code>) and what guarantees the methods section.</p>
+</section>
+<section id="containers-caveats" class="level3">
+<h3 class="anchored" data-anchor-id="containers-caveats">Caveats</h3>
+<ul>
+<li>The Python env uses <code>reticulate</code> from R in step 10; inside the R container, <code>RETICULATE_PYTHON</code> must point at a Python with <code>anndata</code>. The R image installs <code>sceasy</code>; add <code>anndata</code> to <code>r.def</code> if the hand-off fails inside the container.</li>
+<li>GitHub packages (sceasy, presto, hdWGCNA, lisi) are installed in <code>r.def</code> at build time; rebuild the image to update them.</li>
+<li><code>quarto render</code> for the run report runs inside the R container too.</li>
+</ul>
+<p>Reference: Singularity/Apptainer <span class="citation" data-cites="kurtzer2017singularity">(<a href="#ref-kurtzer2017singularity" role="doc-biblioref">Kurtzer et al. 2017</a>)</span>.</p>
+</section>
+</section>
 <section id="go-deeper" class="level2">
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>
 <ul>
@@ -4893,9 +4951,14 @@ display: none;
 </ul>
 
 
+
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-kurtzer2017singularity" class="csl-entry" role="listitem">
+Kurtzer, Gregory M., Vanessa Sochat, and Michael W. Bauer. 2017. <span>“Singularity: Scientific Containers for Mobility of Compute.”</span> <em>PLoS ONE</em> 12 (5): e0177459. <a href="https://doi.org/10.1371/journal.pone.0177459">https://doi.org/10.1371/journal.pone.0177459</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -5313,7 +5376,7 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
 </div>   
     <div class="nav-footer-center">
        

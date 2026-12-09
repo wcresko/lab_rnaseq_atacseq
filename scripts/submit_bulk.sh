@@ -9,6 +9,7 @@
 #
 # Usage, from scripts/ on a login node:   ./submit_bulk.sh
 # =============================================================================
+# preflight: builtin SKIP_REF SKIP_SLURM_ARGS
 set -euo pipefail
 cd "$(dirname "$0")"
 export SLURM_SUBMIT_DIR="$PWD"

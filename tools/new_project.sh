@@ -7,7 +7,7 @@
 # Makes <dest_parent>/<project_name>/ with scripts/, config/, tools/, envs/,
 # validate/, VERSION, report.qmd and an empty logs/; sets WORK in config.sh to the
 # project name; initialises git so the project has its own history.
-# Edit config/config.sh and config/samples.tsv next (see RUN_GUIDE).
+# Edit config/config.sh and config/samples.tsv next (see the Steps page).
 set -euo pipefail
 name=${1:?run_id  (<species>_<tissue>_<year>_<initials>)}; parent=${2:-$PWD}
 echo "${name}" | grep -qE '^[a-z0-9]+_[a-z0-9]+_[0-9]{4}_[a-z]{2,4}$' || echo "note: '${name}' does not follow <species>_<tissue>_<year>_<initials> (learn/registry)"

@@ -13,6 +13,7 @@ subtitle: "scripts/J02_multiome_wnn.R · join_multiome.sbatch"
 - **Feeds:** [A09 · Links and footprints](A09_links_footprints.qmd)
 - **Settings:** [`MULTIOME_DIR`, `MULTIOME_SAMPLES_TSV`](../Config.qmd#cfg-atac)
 - **Checkpoint:** `${ATAC_DATA}/J02_multiome.rds`
+- **Expected:** A WNN clustering that agrees with the RNA clusters for most cells, and modality weights near 0.5 on average.
 - **To rerun:** delete `${ATAC_DATA}/J02_*` and resubmit the sbatch file
 - **Exact inputs, outputs and options:** [below](#details)
 :::

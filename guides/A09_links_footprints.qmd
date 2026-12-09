@@ -7,11 +7,12 @@ subtitle: "scripts/A09_links_footprints.R · ATAC_LINKS=1"
 ## At a glance
 
 - **Script:** <a href="../scripts/A09_links_footprints.R" download>`A09_links_footprints.R`</a>
-- **How it runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) when `ATAC_LINKS=1` (default)
+- **How it runs:** inside [run_ATAC_steps](submit_atac.qmd#r-job) when `ATAC_LINKS=1` (default)
 - **Comes after:** [A08 · Motifs](A08_atac_motifs.qmd) (and [J02](J02_multiome_wnn.qmd) when it exists)
 - **Input:** `${ATAC_DATA}/A08_motifs.rds` (and `J02_multiome.rds` if present)
 - **Settings:** [`ATAC_LINKS`, `ATAC_FOOTPRINT_N`](../Config.qmd#cfg-atac)
 - **Checkpoint:** `${ATAC_DATA}/A09_links.rds`
+- **Expected:** Hundreds to thousands of peak-gene links, and footprints with a dip at the motif for the top factors of each cluster.
 - **To rerun:** delete `${ATAC_DATA}/A09_*` and every later checkpoint, then resubmit `run_ATAC_steps.sbatch` ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
 - **Exact inputs, outputs and options:** [below](#details)
 :::

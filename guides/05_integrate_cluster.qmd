@@ -7,11 +7,12 @@ subtitle: "scripts/05_integrate_cluster.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/05_integrate_cluster.R" download>`05_integrate_cluster.R`</a>
-- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **How it runs:** inside [run_R_steps](submit_all.qmd#r-job)
 - **Comes after:** [04 · Doublets](04_doublets.qmd)
 - **Feeds:** [06 · Markers and annotation](06_markers_annotate.qmd)
 - **Settings:** [`N_PCS`, `CLUSTER_RES`](../Config.qmd#cfg-analysis)
 - **Checkpoint:** `${DATA}/05_integrated.rds`
+- **Expected:** Samples interleaved on the UMAP after integration, a mixing entropy near 1, and a resolution sweep where the chosen `CLUSTER_RES` gives 10 to 30 clusters for a whole tissue.
 - **To rerun:** delete `${DATA}/05_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -82,7 +83,7 @@ graph, not on the picture.
 | Conditions fully overlap where you expected a shift | Possible over-correction; check diagnostic 3 before trusting it. |
 | Many tiny clusters | Resolution too high, or leftover doublets/low-quality cells. |
 
-## New in 0.9: cell cycle, SCTransform, mixing metrics, resolution sweep
+## Cell cycle, SCTransform, mixing metrics and the resolution sweep
 
 - **Cell-cycle scores** when `CC_GENES_TSV` is set (built from Seurat's
   human lists through orthologs with [tools/make_cc_genes.R](tools.qmd#cell-cycle)
@@ -106,7 +107,7 @@ graph, not on the picture.
 - **Sample-dominated clusters**: `cluster_by_sample_counts.tsv` and a log
   warning when one sample holds over 80 % of a cluster.
 
-## New in 0.10: integration choices, the design guard, PC sweep, scran {#integration}
+## Integration choices, the design guard, the PC sweep and scran {#integration}
 
 - **`INTEGRATION_METHOD`**: `harmony` (default), `cca` or `rpca` (Seurat v5 anchor integration, what the lab's papers used with SCTransform), or `none` (no correction; everything downstream uses PCA). Whatever the method, the integrated reduction is stored as `harmony` so later steps are unchanged; `clustering_settings_used.txt` records the choice.
 - **`INTEGRATION_GROUP`** (default `sample`): the column integrated over. The step prints a loud warning when it equals `DE_FACTOR`, because integrating over the factor you test flattens the effect you test ([why](../learn/design.qmd#integration)).

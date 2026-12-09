@@ -7,8 +7,9 @@ subtitle: "Following one run through every step, with real numbers to compare ag
 ## This page is a placeholder
 
 - It is laid out for the first [validated run](validated_runs.qmd) on the 10x PBMC 1k test data.
-- Every number marked *tbd* will be filled in from that run's outputs when it is accepted.
-- Until then, use the shape of the page as a checklist of what to look at after each step.
+- Every number marked *tbd* will be filled in from that run's outputs when it is accepted, and the figures will be shown next to the numbers.
+- `bash tools/worked_example_fill.sh <WORK>` prints every number this page needs from a finished run and copies its figures into `images/worked_example/`; whoever accepts the first validated run pastes them in.
+- Until then, use the shape of the page as a checklist of what to look at after each step, with [Reading the figures](reading_figures.qmd) for what each plot means.
 :::
 
 ## The run
@@ -83,4 +84,6 @@ compare yours against is the clustering UMAP with eight to ten labelled
 types.
 
 When this page has numbers, the same run is the reference for
-`validate/expected/`.
+`validate/expected/`. The bulk tracks get their own worked example after
+the first accepted bulk run on the yeast test sets
+([Validated runs](validated_runs.qmd)).

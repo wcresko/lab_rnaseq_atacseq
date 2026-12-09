@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>submit_all.sh · Launching the whole run – Cresko Lab scRNA-seq Pipeline</title>
+<title>▶ Launching an scRNA-seq run · submit_all.sh and run_R_steps.sbatch – Cresko Lab bulk and single cell analysis</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -4247,7 +4247,7 @@ display: none;
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Cresko Lab scRNA-seq Pipeline</span>
+    <span class="navbar-title">Cresko Lab bulk and single cell analysis</span>
     </a>
   </div>
             <div id="quarto-search" class title="Search"></div>
@@ -4261,32 +4261,13 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Run</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
-        <li>
-    <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide: the procedure</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Steps</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">All steps on one page</span></a>
+ <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4311,7 +4292,7 @@ display: none;
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_R_steps.html">
+    <a class="dropdown-item" href="../guides/submit_all.html#r-job">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
@@ -4397,7 +4378,7 @@ display: none;
  <span class="dropdown-text">A02 · cellranger-atac count</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
+    <a class="dropdown-item" href="../guides/submit_atac.html#r-job">
  <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
@@ -4455,7 +4436,7 @@ display: none;
  <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk.html#r-job">
  <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4493,7 +4474,7 @@ display: none;
  <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html#r-job">
  <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4511,11 +4492,47 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
-        <li class="dropdown-header">Getting set up</li>
+        <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
  <span class="dropdown-text">Onboarding: your first two weeks</span></a>
@@ -4525,12 +4542,8 @@ display: none;
  <span class="dropdown-text">Getting started on Talapas</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/gc3f.html">
- <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../learn/conda.html">
- <span class="dropdown-text">Conda environments</span></a>
+ <span class="dropdown-text">Conda environments and containers</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/git.html">
@@ -4541,11 +4554,15 @@ display: none;
  <span class="dropdown-text">Practice on a small dataset</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/containers.html">
- <span class="dropdown-text">Containers (Apptainer)</span></a>
+    <a class="dropdown-item" href="../learn/interactive.html">
+ <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/lab_rules.html">
+ <span class="dropdown-text">Lab rules</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Planning</li>
+        <li class="dropdown-header">Plan</li>
         <li>
     <a class="dropdown-item" href="../learn/design.html">
  <span class="dropdown-text">Designing an experiment</span></a>
@@ -4555,16 +4572,64 @@ display: none;
  <span class="dropdown-text">Which analysis answers my question?</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/sample_sheet.html">
+ <span class="dropdown-text">The lab sample sheet</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/data_management.html">
- <span class="dropdown-text">Data management</span></a>
+ <span class="dropdown-text">Data management and the run registry</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Understand</li>
+        <li>
+    <a class="dropdown-item" href="../learn/concepts.html">
+ <span class="dropdown-text">Core concepts, biology and statistics</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/registry.html">
- <span class="dropdown-text">The run registry</span></a>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/nfcore.html">
- <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+    <a class="dropdown-item" href="../learn/bulk_concepts.html">
+ <span class="dropdown-text">Bulk RNA-seq and ATAC-seq: how they work</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading_figures.html">
+ <span class="dropdown-text">Reading the figures</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/worked_example.html">
+ <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Species: Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Species: threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Species: Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Publish</li>
+        <li>
+    <a class="dropdown-item" href="../learn/methods.html">
+ <span class="dropdown-text">Writing the methods and citing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis and the decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/geo.html">
+ <span class="dropdown-text">Depositing data in GEO</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Beyond the pipeline</li>
@@ -4580,81 +4645,9 @@ display: none;
     <a class="dropdown-item" href="../learn/conserved_elements.html">
  <span class="dropdown-text">Conserved regulatory elements</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Understanding</li>
         <li>
-    <a class="dropdown-item" href="../learn/concepts.html">
- <span class="dropdown-text">Core concepts, biology and statistics</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/worked_example.html">
- <span class="dropdown-text">A worked example</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_concepts.html">
- <span class="dropdown-text">scATAC-seq: how it works</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_alternatives.html">
- <span class="dropdown-text">scATAC alternatives</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Species</li>
-        <li>
-    <a class="dropdown-item" href="../learn/species/pipefish.html">
- <span class="dropdown-text">Gulf pipefish</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/stickleback.html">
- <span class="dropdown-text">Threespine stickleback</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/daphnia.html">
- <span class="dropdown-text">Daphnia lumholtzi</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Publishing</li>
-        <li>
-    <a class="dropdown-item" href="../learn/sample_sheet.html">
- <span class="dropdown-text">The lab sample sheet</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/methods.html">
- <span class="dropdown-text">Writing the methods</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/geo.html">
- <span class="dropdown-text">Depositing data in GEO</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/decisions.html">
- <span class="dropdown-text">The decision log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/review.html">
- <span class="dropdown-text">Reviewing an analysis</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/help.html">
- <span class="dropdown-text">Getting help</span></a>
+    <a class="dropdown-item" href="../learn/other_toolchains.html">
+ <span class="dropdown-text">Other toolchains: nf-core, scATAC alternatives</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">The project</li>
@@ -4667,8 +4660,8 @@ display: none;
  <span class="dropdown-text">Contributing</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
+    <a class="dropdown-item" href="../learn/help.html">
+ <span class="dropdown-text">Getting help</span></a>
   </li>  
     </ul>
   </li>
@@ -4698,10 +4691,14 @@ display: none;
   <li><a href="#what-it-does" id="toc-what-it-does" class="nav-link active" data-scroll-target="#what-it-does">What it does</a></li>
   <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it matters</a></li>
   <li><a href="#how-to-use-it" id="toc-how-to-use-it" class="nav-link" data-scroll-target="#how-to-use-it">How to use it</a></li>
+  <li><a href="#r-job" id="toc-r-job" class="nav-link" data-scroll-target="#r-job">The R job: run_R_steps.sbatch</a>
+  <ul class="collapse">
+  <li><a href="#the-two-pass-loop" id="toc-the-two-pass-loop" class="nav-link" data-scroll-target="#the-two-pass-loop">The two-pass loop</a></li>
+  </ul></li>
+  <li><a href="#wf-common" id="toc-wf-common" class="nav-link" data-scroll-target="#wf-common">wf_common.R: the shared helper</a></li>
   <li><a href="#what-to-check" id="toc-what-to-check" class="nav-link" data-scroll-target="#what-to-check">What to check</a></li>
   <li><a href="#when-something-fails" id="toc-when-something-fails" class="nav-link" data-scroll-target="#when-something-fails">When something fails</a></li>
   <li><a href="#common-problems" id="toc-common-problems" class="nav-link" data-scroll-target="#common-problems">Common problems</a></li>
-  <li><a href="#new-in-0.9" id="toc-new-in-0.9" class="nav-link" data-scroll-target="#new-in-0.9">New in 0.9</a></li>
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
@@ -4717,8 +4714,8 @@ display: none;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">submit_all.sh · Launching the whole run</h1>
-<p class="subtitle lead">scripts/submit_all.sh</p>
+<h1 class="title">▶ Launching an scRNA-seq run · submit_all.sh and run_R_steps.sbatch</h1>
+<p class="subtitle lead">scripts/submit_all.sh · scripts/run_R_steps.sbatch · scripts/wf_common.R</p>
 </div>
 
 
@@ -4746,21 +4743,22 @@ display: none;
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong>Script:</strong> <a href="../scripts/submit_all.sh" download><code>submit_all.sh</code></a></li>
-<li><strong>How it runs:</strong> by hand on a login node, from <code>scripts/</code>; it submits the jobs and exits</li>
+<li><strong>Scripts:</strong> <a href="../scripts/submit_all.sh" download><code>submit_all.sh</code></a> (the launcher), <a href="../scripts/run_R_steps.sbatch" download><code>run_R_steps.sbatch</code></a> (the R job it submits), <a href="../scripts/wf_common.R" download><code>wf_common.R</code></a> (the helper every R step sources)</li>
+<li><strong>How it runs:</strong> <code>submit_all.sh</code> by hand on a login node, from <code>scripts/</code>; it submits the jobs and exits. The R job is one SLURM job, 16 CPU, 128 GB, up to 24 h, in the R environment.</li>
 <li><strong>Settings:</strong> the whole <a href="../Config.html"><code>config.sh</code></a>; <code>SKIP_REF=1</code> on the command line</li>
-<li><strong>To rerun:</strong> runs again on every submission (no checkpoint)</li>
+<li><strong>Expected:</strong> six or seven job ids printed (five with <code>SKIP_REF=1</code>), then <code>squeue</code> showing them waiting on each other; a day later, <code>analysis/run_report.html</code>.</li>
+<li><strong>To rerun:</strong> the launcher runs again on every call; the R job skips every step whose checkpoint exists (<a href="../Troubleshooting.html#rerun-recipes">rerun recipes</a>)</li>
 <li><strong>Exact inputs, outputs and options:</strong> <a href="#details">below</a></li>
 </ul>
 </div>
 </div>
 <section id="what-it-does" class="level2">
 <h2 class="anchored" data-anchor-id="what-it-does">What it does</h2>
-<p>It submits every SLURM job in the pipeline at once and tells SLURM the order using dependencies, so each job waits for the ones it needs:</p>
-<pre><code>01 mkref ─► 02 count (array) ─┬─► run_R_steps (03–10, 14) ─┐
-                              └─► 11 velocyto (array) ─────┴─► 12 scVelo ─► report</code></pre>
-<p>Every <code>sbatch</code> call gets <code>--account=${PIRG}</code> and, when <code>SLURM_MAIL</code> is set, <code>--mail-type=FAIL --mail-user=…</code> (the <code>SB_OPTS</code> variable from <code>config.sh</code>), so a job that fails e-mails you instead of being discovered days later.</p>
-<p>Before submitting, it copies <code>config.sh</code> and <code>samples.tsv</code> into <code>${WORK}/logs/submitted_&lt;date_time&gt;/</code>, so you always know exactly which settings a run used, and it makes sure the <code>logs/</code> folder for job output exists. The array sizes for 02 and 11 are set from the number of rows in <code>samples.tsv</code>.</p>
+<p><code>submit_all.sh</code> submits every SLURM job in the scRNA-seq track at once and tells SLURM the order using dependencies, so each job waits for the ones it needs:</p>
+<pre><code>01 mkref ─► 02 count (array) ─┬─► run_R_steps (03–10, 14, optional 09b/09c/10b/17) ─┐
+                              └─► 11 velocyto (array) ───────────────────────────────┴─► 12 scVelo ─► [15 LIANA] ─► report</code></pre>
+<p>Every <code>sbatch</code> call gets <code>--account=${PIRG}</code> and, when <code>SLURM_MAIL</code> is set, <code>--mail-type=FAIL --mail-user=…</code> (the <code>SB_OPTS</code> variable from <code>config.sh</code>), and the partition from <code>SLURM_PARTITION</code> or a <code>PART_*</code> override, so a job that fails e-mails you instead of being discovered days later. Before submitting, it copies <code>config.sh</code>, <code>samples.tsv</code>, the pipeline <code>VERSION</code> and the git commit into <code>${WORK}/logs/submitted_&lt;date_time&gt;/</code>, so you always know exactly which settings a run used. The array sizes for 02 and 11 come from the number of rows in <code>samples.tsv</code>; with fewer than two samples it warns that DE and differential abundance will be skipped. With <code>COUNTER=starsolo</code> it submits <a href="../guides/02b_starsolo.html">01b/02b</a> instead of 01/02, with <code>CONTAM_SCREEN=1</code> it adds the <a href="../guides/tools.html#contamination">contamination screen</a>, and with <code>LIANA=1</code> it chains <a href="../guides/15_cell_communication.html">15</a> before the report.</p>
+<p>Step 13 (eggNOG) is never submitted here; run it by hand once per species (<a href="../guides/13_eggnog_mapper.html">13</a>).</p>
 </section>
 <section id="why-it-matters" class="level2">
 <h2 class="anchored" data-anchor-id="why-it-matters">Why it matters</h2>
@@ -4773,13 +4771,124 @@ display: none;
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./submit_all.sh</span>                <span class="co"># first run for a species: includes mkref</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="va">SKIP_REF</span><span class="op">=</span>1 <span class="ex">./submit_all.sh</span>     <span class="co"># reference already built (reruns, new samples)</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span>                <span class="co"># watch the chain</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Step 13 (eggNOG) is never submitted here; run it by hand once per species (<a href="../guides/13_eggnog_mapper.html">guide</a>).</p>
+<p><strong>Stage by stage</strong> (equivalent, for manual control; <code>SB_OPTS</code> adds <code>--account=${PIRG}</code> and the failure e-mail):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ../config/config.sh</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="va">${SB_OPTS}</span> 01_build_reference.sbatch                       <span class="co"># reference (once per species)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="va">${SB_OPTS}</span> <span class="at">--array</span><span class="op">=</span>1-<span class="va">$(($(</span><span class="fu">wc</span> <span class="at">-l</span> <span class="op">&lt;</span> ../config/samples.tsv<span class="va">)</span><span class="op">-</span><span class="dv">1</span><span class="va">))</span> 02_cellranger_count.sbatch</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="va">${SB_OPTS}</span> run_R_steps.sbatch                               <span class="co"># steps 03-10 (+ options, 14), checkpointed</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="va">${SB_OPTS}</span> <span class="at">--array</span><span class="op">=</span>1-<span class="va">$(($(</span><span class="fu">wc</span> <span class="at">-l</span> <span class="op">&lt;</span> ../config/samples.tsv<span class="va">)</span><span class="op">-</span><span class="dv">1</span><span class="va">))</span> 11_velocyto.sbatch</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="va">${SB_OPTS}</span> 12_velocity.sbatch                               <span class="co"># after both lines above</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="va">${SB_OPTS}</span> render_report.sbatch                             <span class="co"># the HTML run report</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>First time with real data?</strong> Set <code>TEST_MODE=1</code> in <code>config.sh</code> and run the chain once with <code>SKIP_REF=1</code> after 02 has finished: every R and Python step runs on about 500 cells per sample in minutes, proving the wiring before you spend a day of compute. Then <code>TEST_MODE=0</code>, <code>rm ${DATA}/*</code>, rerun.</p>
+</section>
+<section id="r-job" class="level2">
+<h2 class="anchored" data-anchor-id="r-job">The R job: run_R_steps.sbatch</h2>
+<p>Steps 03 to 10 (and 14 when <code>EGGNOG_ANNOTATIONS</code> is set; 09b, 09c, 10b and 17 when their flags are on) run one after another inside this single job. Each step reads the previous step’s saved object from <code>${DATA}</code> and writes its own. This is the workshop’s “chain of object hand-offs” design.</p>
+<p>Each step has a <strong>checkpoint</strong>: the file it writes to <code>${DATA}</code>. If that file already exists, the step is skipped (<code>==== SKIP … ====</code> in the log). That makes reruns cheap, but it also means <strong>the job never notices that settings changed</strong>. Delete checkpoints yourself when you change something (<a href="../Troubleshooting.html#rerun-recipes">rerun recipes</a>). This is the thing new users trip over most, and it is where most of a run’s analysis time and most of its reruns happen.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Checkpoint in <code>${DATA}</code></th>
+<th>Runs when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../guides/03_qc_merge.html">03</a></td>
+<td><code>03_merged_qc.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="even">
+<td><a href="../guides/04_doublets.html">04</a></td>
+<td><code>04_merged_dedoub.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="odd">
+<td><a href="../guides/05_integrate_cluster.html">05</a></td>
+<td><code>05_integrated.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="even">
+<td><a href="../guides/06_markers_annotate.html">06</a></td>
+<td><code>06_annotated.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="odd">
+<td><a href="../guides/07_pseudobulk_de.html">07</a></td>
+<td><code>07_dds.rds</code></td>
+<td>always (DE itself needs two levels with replicates)</td>
+</tr>
+<tr class="even">
+<td><a href="../guides/08_diff_abundance.html">08</a></td>
+<td><code>08_milo.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="odd">
+<td><a href="../guides/09_wgcna.html">09</a></td>
+<td><code>09_wgcna.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="even">
+<td><a href="../guides/09_wgcna.html#hdwgcna">09b</a></td>
+<td><code>09b_hdwgcna.rds</code></td>
+<td><code>HDWGCNA=1</code></td>
+</tr>
+<tr class="odd">
+<td><a href="../guides/09_wgcna.html#connectivity">09c</a></td>
+<td><code>09c_connectivity.rds</code></td>
+<td><code>WGCNA_CONNECTIVITY=1</code> and <code>WGCNA_MODE=cells</code></td>
+</tr>
+<tr class="even">
+<td><a href="../guides/10_trajectory_export.html">10</a></td>
+<td><code>10_for_velocity.h5ad</code></td>
+<td>always</td>
+</tr>
+<tr class="odd">
+<td><a href="../guides/10_trajectory_export.html#tradeseq">10b</a></td>
+<td><code>10b_tradeseq.rds</code></td>
+<td><code>TRADESEQ=1</code></td>
+</tr>
+<tr class="even">
+<td><a href="../guides/14_enrichment.html">14</a></td>
+<td><code>14_enrichment.rds</code></td>
+<td><code>EGGNOG_ANNOTATIONS</code> set and present</td>
+</tr>
+<tr class="odd">
+<td><a href="../guides/17_cross_species_de.html">17</a></td>
+<td><code>17_cross_species_de.rds</code></td>
+<td><code>CROSS_SPECIES_DE=1</code> and the joint object exists</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>R_CONTAINER</code> set to an Apptainer image, every <code>Rscript</code> runs inside it instead of the conda env (<a href="../learn/conda.html#containers">Containers</a>). The job sets <code>RETICULATE_PYTHON</code> from <code>PY_ENV_PATH</code> so step 10 can write the <code>.h5ad</code> file.</p>
+<p>At the end it writes <code>${ANALYSIS}/provenance/</code>: the config and sample sheet used, <code>sessionInfo.txt</code> and <code>package_versions.tsv</code> (every R package version), a full conda environment export and an exact lockfile (or the container checksum), <code>pipeline_version.txt</code>, <code>pipeline_git_commit.txt</code>, plus a line in <code>run_history.log</code>. This is what you cite in a methods section (<a href="../learn/methods.html">Writing the methods</a>).</p>
+<section id="the-two-pass-loop" class="level3">
+<h3 class="anchored" data-anchor-id="the-two-pass-loop">The two-pass loop</h3>
+<p>On a new species you cannot pick QC thresholds or cell-type names before seeing the data. The expected pattern is:</p>
+<ol type="1">
+<li>First pass with loose defaults. Look at <code>${OUT}/03_qc/</code> and <code>${OUT}/06_markers/</code>.</li>
+<li>Set QC thresholds (and later <code>CELLTYPE_MAP</code>) in <code>config.sh</code>.</li>
+<li>Delete the affected checkpoints and resubmit only this job: <code>sbatch ${SB_OPTS} run_R_steps.sbatch</code>.</li>
+</ol>
+<p>The full description is on <a href="../Steps.html#two-pass">Steps</a>.</p>
+</section>
+</section>
+<section id="wf-common" class="level2">
+<h2 class="anchored" data-anchor-id="wf-common">wf_common.R: the shared helper</h2>
+<p>Every R step starts by sourcing this file, so it is where paths, config reading and plotting helpers live. You rarely edit it.</p>
+<ul>
+<li><strong>Provides:</strong> the path variables <code>WORK</code>, <code>COUNTS</code>, <code>DATA</code>, <code>OUT</code> (from <a href="../Config.html#cfg-derived">Derived paths</a>); <code>ev()</code>/<code>evn()</code> to read config values; <code>read_samples()</code> (checks the four required <code>samples.tsv</code> columns and strips Excel line endings); <code>outdir()</code>; <code>save_plot()</code>, which writes every figure as both PDF (for papers) and PNG (for the run report); <code>safe_plot()</code> (log and continue when a plot fails); <code>write_tsv()</code>; <code>has_pkg()</code>; <code>PIPELINE_VERSION</code> (from <code>VERSION</code>); <code>read_orthologs()</code>; <code>species_col()</code>; the design helpers <code>design_spec()</code> (formula, factor, reference level and contrasts from <a href="../Config.html#cfg-design"><code>DE_*</code></a>) and <code>check_design()</code> (warns below three replicates per level, refuses below two); and <code>run_de()</code>, the one DE engine (<code>DE_METHOD</code>: DESeq2, edgeR or limma-voom) shared by 07, B04 and BA04.</li>
+<li><code>Rscript &lt;step&gt;.R --help</code> prints any step’s header: purpose, inputs, outputs, settings.</li>
+</ul>
 </section>
 <section id="what-to-check" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-check">What to check</h2>
 <ul>
-<li>It prints one job ID per stage. Note them; <code>seff &lt;jobid&gt;</code> after each finishes tells you whether it completed and how much memory it really used.</li>
+<li>The launcher prints one job id per stage. Note them; <code>seff &lt;jobid&gt;</code> after each finishes tells you whether it completed and how much memory it really used.</li>
 <li><code>squeue</code> shows later jobs as <code>(Dependency)</code> while they wait. That is normal.</li>
+<li>The R log lists each step as <code>RUNNING</code>/<code>FINISHED</code> or <code>SKIP</code>. A step you expected to rerun but which says <code>SKIP</code> means a checkpoint was left behind.</li>
+<li><code>${ANALYSIS}/provenance/</code> exists and <code>run_history.log</code> has a new line.</li>
 </ul>
 </section>
 <section id="when-something-fails" class="level2">
@@ -4798,38 +4907,45 @@ display: none;
 <tbody>
 <tr class="odd">
 <td><code>sbatch: error: Batch job submission failed: Invalid account</code></td>
-<td>The <code>#SBATCH --account=nereus</code> lines are fixed in each script; another PIRG must edit them.</td>
+<td><code>PIRG</code> in <code>config.sh</code> is not a PIRG you belong to, or you submitted by hand without <code>${SB_OPTS}</code> (the header’s fallback account is <code>nereus</code>).</td>
 </tr>
 <tr class="even">
 <td>Jobs fail instantly with no log</td>
-<td>The <code>logs/</code> folder is missing; this script now creates it. If you submit by hand, <code>mkdir -p ${WF}/logs</code> first.</td>
+<td>The <code>logs/</code> folder is missing; the launcher creates it. If you submit by hand, <code>mkdir -p ${WF}/logs</code> first.</td>
 </tr>
 <tr class="odd">
 <td>You changed settings but results didn’t change</td>
 <td>Checkpoints were reused. Delete the right ones first: <a href="../Troubleshooting.html#rerun-recipes">rerun recipes</a>.</td>
 </tr>
+<tr class="even">
+<td><code>Error: object &#39;WORK&#39; not found</code> or <code>stopifnot(nzchar(WORK))</code> fails</td>
+<td><code>config.sh</code> wasn’t sourced: submit from <code>scripts/</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>there is no package called …</code></td>
+<td>The R env is incomplete; rebuild it or install the missing package (<a href="../learn/conda.html">Conda on Talapas</a>). <code>sceasy</code> and <code>presto</code> are installed separately from GitHub.</td>
+</tr>
+<tr class="even">
+<td><code>OUT_OF_MEMORY</code> on the R job</td>
+<td>Memory scales with cell number. Raise <code>--mem</code> or set <code>PART_R=memory</code> above about 100k cells (<a href="../Steps.html#resources">resources</a>).</td>
+</tr>
 </tbody>
 </table>
 </section>
-<section id="new-in-0.9" class="level2">
-<h2 class="anchored" data-anchor-id="new-in-0.9">New in 0.9</h2>
-<p>The submission snapshot records the pipeline <code>VERSION</code> and git commit; a sample sheet with fewer than two samples prints a warning (DE and DA will be skipped); with <code>LIANA=1</code> the <a href="../guides/15_cell_communication.html">15 LIANA</a> job is chained after the R steps and the report waits for it.</p>
-</section>
 <section id="details" class="level2">
 <h2 class="anchored" data-anchor-id="details">Exactly what it reads, writes and checks</h2>
-<p>The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.</p>
 <ul>
-<li><strong>Script:</strong> <code>scripts/submit_all.sh</code>, run by hand on a login node from <code>scripts/</code>. Not a SLURM job itself.</li>
-<li><strong>Does:</strong> snapshots <code>config.sh</code> and <code>samples.tsv</code> into <code>${WORK}/logs/submitted_&lt;timestamp&gt;/</code>, creates <code>../logs/</code>, then submits <a href="../guides/01_build_reference.html">01</a> → <a href="../guides/02_cellranger_count.html">02</a> → (<a href="../guides/run_R_steps.html">run_R_steps</a> and <a href="../guides/11_velocyto.html">11</a> in parallel) → <a href="../guides/12_velocity.html">12</a> → <a href="../guides/render_report.html">report</a> with <code>--dependency=afterok</code>. Array sizes for 02 and 11 come from the number of rows in <code>samples.tsv</code>.</li>
-<li><strong>Options:</strong> <code>SKIP_REF=1 ./submit_all.sh</code> leaves out 01. Step 13 is never submitted. Every <code>sbatch</code> gets <code>${SB_OPTS}</code> (<code>--account=${PIRG}</code>, plus <code>--mail-type=FAIL --mail-user=${SLURM_MAIL}</code> when set).</li>
+<li><strong><code>submit_all.sh</code></strong>: run by hand on a login node from <code>scripts/</code>; not a SLURM job itself. Snapshots <code>config.sh</code>, <code>samples.tsv</code>, <code>VERSION</code> and the git commit into <code>${WORK}/logs/submitted_&lt;timestamp&gt;/</code>, creates <code>../logs/</code>, then submits <a href="../guides/01_build_reference.html">01</a> → <a href="../guides/02_cellranger_count.html">02</a> → (<a href="#r-job">run_R_steps</a> and <a href="../guides/11_velocyto.html">11</a> in parallel) → <a href="../guides/12_velocity.html">12</a> → <a href="../guides/render_report.html">report</a> with <code>--dependency=afterok</code>, through <code>wf_slurm.sh</code> for the partition. <code>SKIP_REF=1</code> leaves out 01. Step 13 is never submitted.</li>
+<li><strong><code>run_R_steps.sbatch</code></strong>: 16 CPU · 128G · 24h · R env or <code>R_CONTAINER</code>. Runs the steps in the table above in that order, skipping any step whose checkpoint exists. Writes <code>${ANALYSIS}/provenance/</code> at the end.</li>
+<li><strong><code>wf_common.R</code></strong>: sourced by every R step; see <a href="#wf-common">above</a>.</li>
 </ul>
 </section>
 <section id="go-deeper" class="level2">
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>
 <ul>
-<li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_09_SLURM_Basics.html">Chapter 9, SLURM basics</a> and <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_10_Talapas_Pipeline.html">Chapter 10, the Talapas pipeline</a> (§10.5b on one allocation vs per-step jobs).</li>
-<li>This site: <a href="../learn/talapas.html">Getting started on Talapas</a>.</li>
-<li>Glossary: <a href="../learn/glossary.html#j">Job dependency</a>, <a href="../learn/glossary.html#s">SLURM</a>, <a href="../learn/glossary.html#a">Array job</a>.</li>
+<li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_09_SLURM_Basics.html">Chapter 9, SLURM basics</a>, <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_10_Talapas_Pipeline.html">Chapter 10, the Talapas pipeline</a> (§10.3 the chain of hand-offs, §10.4 why <code>.rds</code> checkpoints, §10.5b one allocation vs per-step jobs) and <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_10_Talapas_Pipeline.html">Tutorial 10</a>.</li>
+<li>This site: <a href="../learn/talapas.html">Getting started on Talapas</a>, <a href="../Troubleshooting.html">Troubleshooting</a>.</li>
+<li>Glossary: <a href="../learn/glossary.html#j">Job dependency</a>, <a href="../learn/glossary.html#s">SLURM</a>, <a href="../learn/glossary.html#a">Array job</a>, <a href="../learn/glossary.html#c">Checkpoint</a>, <a href="../learn/glossary.html#p">Provenance</a>.</li>
 </ul>
 
 
@@ -5253,7 +5369,7 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
 </div>   
     <div class="nav-footer-center">
        

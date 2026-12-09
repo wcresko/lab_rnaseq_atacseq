@@ -7,12 +7,13 @@ subtitle: "scripts/17_cross_species_de.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/17_cross_species_de.R" download>`17_cross_species_de.R`</a>
-- **How it runs:** inside [run_R_steps](run_R_steps.qmd) when `CROSS_SPECIES_DE=1` and the cross-species object exists
+- **How it runs:** inside [run_R_steps](submit_all.qmd#r-job) when `CROSS_SPECIES_DE=1` and the cross-species object exists
 - **Comes after:** [tools/cross_species_integrate.R](tools.qmd#cross-species) (and [rename_matrix.R](tools.qmd#rename))
 - **Feeds:** [14 · Enrichment](14_enrichment.qmd) by hand on the tables; the methods
 - **Input:** [`CROSS_SPECIES_OBJECT`](../Config.qmd#cfg-design), `ORTHOLOG_TABLE`
 - **Settings:** [`CROSS_SPECIES_COL`, `CROSS_SPECIES_N`](../Config.qmd#cfg-design)
 - **Checkpoint:** `${DATA}/17_cross_species_de.rds`
+- **Expected:** Per matched cluster and species pair, a table of 1:1 orthologs that differ, with tens to hundreds of genes per cluster.
 - **To rerun:** `rm -f ${DATA}/17_*` and resubmit
 - **Exact inputs, outputs and options:** [below](#details)
 :::

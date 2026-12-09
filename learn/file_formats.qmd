@@ -26,6 +26,11 @@ and [Appendix E, databases and file formats]({{< var workshop >}}/Resources_Fold
 | `.emapper.annotations` | Orthologs and GO terms per protein | 13 | 14 |
 | `.tsv` / `.csv` | Sample sheets and result tables | You; most steps | Everything |
 | `.pdf` | Plots | 03–14 | You |
+| `quant.sf` | salmon transcript estimates per sample | B03 | B04 (tximport) |
+| `ReadsPerGene.out.tab` | STAR gene counts per sample | B03 (`BULK_QUANT=star`), 02b | B04 |
+| `.narrowPeak`, `consensus_peaks.bed`, `peaks.saf` | Bulk ATAC peaks per sample, the consensus set, and its featureCounts form | BA03 | BA03, BA04 |
+| `counts_peaks.tsv` | Peaks × samples fragment counts | BA03 | BA04 |
+| `fastp.json`, `multiqc_report.html` | Per-sample read QC and the run's one-page summary | B02, BA02; the bulk R jobs | You |
 
 ## Reference inputs
 
@@ -143,6 +148,40 @@ tab-delimited text; a spreadsheet can silently turn gene names like
 eggNOG-mapper's **`.emapper.annotations`** is a TSV with comment lines
 starting `##`. The columns step 14 uses are the query protein, the
 preferred name and the GO terms.
+
+## Bulk files {#bulk}
+
+**`quant.sf`** (salmon, one per sample in `${COUNTS_BULK}/<sample>/salmon/`)
+is a TSV of transcript, length, effective length, TPM and estimated reads.
+`lib_format_counts.json` next to it records the library type salmon
+detected (`ISR` for dUTP stranded kits); `meta_info.json` the mapping rate.
+B04 sums transcripts to genes with `${SALMON_INDEX}/tx2gene.tsv`
+(transcript, gene), which B01 builds from the GTF.
+
+**`ReadsPerGene.out.tab`** (STAR) has four columns: gene, unstranded
+count, count for reads on the gene's strand, count for the opposite
+strand. B04 picks the column from `BULK_LIBTYPE`. The first four rows are
+summary lines (unmapped, multimapping, no feature, ambiguous), not genes.
+
+**`.narrowPeak`** (MACS3 per sample, Genrich for all replicates) is BED
+with six extra columns: name, score, strand, signal value, -log10 p,
+-log10 q, summit offset from the start. **`consensus_peaks.bed`** is the
+three-column merge of per-sample peaks found in at least
+`BATAC_CONSENSUS_MIN` samples; **`peaks.saf`** is the same regions as
+`GeneID` (`chr:start-end`), `Chr`, `Start`, `End`, `Strand`, the format
+featureCounts takes. **`counts_peaks.tsv`** is what featureCounts wrote:
+one row per peak, one column per sample, fragments (pairs) not reads, with
+a `.summary` file giving assigned and unassigned totals.
+
+**`fastp.json`** per sample holds the before and after read counts, the
+adapter and poly-G trimming, duplication and insert size; `fastp.html` is
+the same as a page. **`multiqc_report.html`** gathers every sample's fastp,
+salmon or STAR, bowtie2, Picard and featureCounts reports.
+
+**`qc_all_samples.tsv`** (bulk ATAC, BA02) is one row per sample: raw
+pairs, pairs after MAPQ, after mito removal, after deduplication, TSS
+enrichment, mitochondrial and duplication fractions. The matching
+`fragment_sizes.txt` per sample is a two-column histogram.
 
 ## Coordinate conventions
 

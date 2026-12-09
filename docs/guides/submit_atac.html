@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>submit_atac.sh · launching an scATAC run – Cresko Lab scRNA-seq Pipeline</title>
+<title>▶ Launching an scATAC run · submit_atac.sh and run_ATAC_steps.sbatch – Cresko Lab bulk and single cell analysis</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -19,6 +19,41 @@ ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -4212,7 +4247,7 @@ display: none;
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Cresko Lab scRNA-seq Pipeline</span>
+    <span class="navbar-title">Cresko Lab bulk and single cell analysis</span>
     </a>
   </div>
             <div id="quarto-search" class title="Search"></div>
@@ -4226,32 +4261,13 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Run</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
-        <li>
-    <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide: the procedure</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Steps</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">All steps on one page</span></a>
+ <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4276,7 +4292,7 @@ display: none;
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_R_steps.html">
+    <a class="dropdown-item" href="../guides/submit_all.html#r-job">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
@@ -4362,7 +4378,7 @@ display: none;
  <span class="dropdown-text">A02 · cellranger-atac count</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
+    <a class="dropdown-item" href="../guides/submit_atac.html#r-job">
  <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
@@ -4420,7 +4436,7 @@ display: none;
  <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk.html#r-job">
  <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4458,7 +4474,7 @@ display: none;
  <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html#r-job">
  <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4476,11 +4492,47 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
-        <li class="dropdown-header">Getting set up</li>
+        <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
  <span class="dropdown-text">Onboarding: your first two weeks</span></a>
@@ -4490,12 +4542,8 @@ display: none;
  <span class="dropdown-text">Getting started on Talapas</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/gc3f.html">
- <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../learn/conda.html">
- <span class="dropdown-text">Conda environments</span></a>
+ <span class="dropdown-text">Conda environments and containers</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/git.html">
@@ -4506,11 +4554,15 @@ display: none;
  <span class="dropdown-text">Practice on a small dataset</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/containers.html">
- <span class="dropdown-text">Containers (Apptainer)</span></a>
+    <a class="dropdown-item" href="../learn/interactive.html">
+ <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/lab_rules.html">
+ <span class="dropdown-text">Lab rules</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Planning</li>
+        <li class="dropdown-header">Plan</li>
         <li>
     <a class="dropdown-item" href="../learn/design.html">
  <span class="dropdown-text">Designing an experiment</span></a>
@@ -4520,16 +4572,64 @@ display: none;
  <span class="dropdown-text">Which analysis answers my question?</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/sample_sheet.html">
+ <span class="dropdown-text">The lab sample sheet</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/data_management.html">
- <span class="dropdown-text">Data management</span></a>
+ <span class="dropdown-text">Data management and the run registry</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Understand</li>
+        <li>
+    <a class="dropdown-item" href="../learn/concepts.html">
+ <span class="dropdown-text">Core concepts, biology and statistics</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/registry.html">
- <span class="dropdown-text">The run registry</span></a>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/nfcore.html">
- <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+    <a class="dropdown-item" href="../learn/bulk_concepts.html">
+ <span class="dropdown-text">Bulk RNA-seq and ATAC-seq: how they work</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading_figures.html">
+ <span class="dropdown-text">Reading the figures</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/worked_example.html">
+ <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Species: Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Species: threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Species: Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Publish</li>
+        <li>
+    <a class="dropdown-item" href="../learn/methods.html">
+ <span class="dropdown-text">Writing the methods and citing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis and the decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/geo.html">
+ <span class="dropdown-text">Depositing data in GEO</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Beyond the pipeline</li>
@@ -4545,81 +4645,9 @@ display: none;
     <a class="dropdown-item" href="../learn/conserved_elements.html">
  <span class="dropdown-text">Conserved regulatory elements</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Understanding</li>
         <li>
-    <a class="dropdown-item" href="../learn/concepts.html">
- <span class="dropdown-text">Core concepts, biology and statistics</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/worked_example.html">
- <span class="dropdown-text">A worked example</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_concepts.html">
- <span class="dropdown-text">scATAC-seq: how it works</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_alternatives.html">
- <span class="dropdown-text">scATAC alternatives</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Species</li>
-        <li>
-    <a class="dropdown-item" href="../learn/species/pipefish.html">
- <span class="dropdown-text">Gulf pipefish</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/stickleback.html">
- <span class="dropdown-text">Threespine stickleback</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/daphnia.html">
- <span class="dropdown-text">Daphnia lumholtzi</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Publishing</li>
-        <li>
-    <a class="dropdown-item" href="../learn/sample_sheet.html">
- <span class="dropdown-text">The lab sample sheet</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/methods.html">
- <span class="dropdown-text">Writing the methods</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/geo.html">
- <span class="dropdown-text">Depositing data in GEO</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/decisions.html">
- <span class="dropdown-text">The decision log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/review.html">
- <span class="dropdown-text">Reviewing an analysis</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/help.html">
- <span class="dropdown-text">Getting help</span></a>
+    <a class="dropdown-item" href="../learn/other_toolchains.html">
+ <span class="dropdown-text">Other toolchains: nf-core, scATAC alternatives</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">The project</li>
@@ -4632,8 +4660,8 @@ display: none;
  <span class="dropdown-text">Contributing</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
+    <a class="dropdown-item" href="../learn/help.html">
+ <span class="dropdown-text">Getting help</span></a>
   </li>  
     </ul>
   </li>
@@ -4663,6 +4691,9 @@ display: none;
   <li><a href="#what-it-does" id="toc-what-it-does" class="nav-link active" data-scroll-target="#what-it-does">What it does</a></li>
   <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it matters</a></li>
   <li><a href="#before-you-run-it" id="toc-before-you-run-it" class="nav-link" data-scroll-target="#before-you-run-it">Before you run it</a></li>
+  <li><a href="#how-to-use-it" id="toc-how-to-use-it" class="nav-link" data-scroll-target="#how-to-use-it">How to use it</a></li>
+  <li><a href="#r-job" id="toc-r-job" class="nav-link" data-scroll-target="#r-job">The ATAC R job: run_ATAC_steps.sbatch</a></li>
+  <li><a href="#wf-atac" id="toc-wf-atac" class="nav-link" data-scroll-target="#wf-atac">wf_atac.R: the ATAC helper</a></li>
   <li><a href="#settings-you-might-change" id="toc-settings-you-might-change" class="nav-link" data-scroll-target="#settings-you-might-change">Settings you might change</a></li>
   <li><a href="#common-problems" id="toc-common-problems" class="nav-link" data-scroll-target="#common-problems">Common problems</a></li>
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
@@ -4680,8 +4711,8 @@ display: none;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">submit_atac.sh · launching an scATAC run</h1>
-<p class="subtitle lead">scripts/submit_atac.sh</p>
+<h1 class="title">▶ Launching an scATAC run · submit_atac.sh and run_ATAC_steps.sbatch</h1>
+<p class="subtitle lead">scripts/submit_atac.sh · scripts/run_ATAC_steps.sbatch · scripts/wf_atac.R</p>
 </div>
 
 
@@ -4709,18 +4740,18 @@ display: none;
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong>Script:</strong> <a href="../scripts/submit_atac.sh" download><code>submit_atac.sh</code></a></li>
-<li><strong>How it runs:</strong> on a login node, from <code>scripts/</code></li>
-<li><strong>Settings:</strong> <a href="../Config.html#cfg-atac">ATAC block of config.sh</a></li>
-<li><strong>Output:</strong> three chained SLURM jobs</li>
-<li><strong>To rerun:</strong> runs again on every submission (no checkpoint)</li>
+<li><strong>Scripts:</strong> <a href="../scripts/submit_atac.sh" download><code>submit_atac.sh</code></a>, <a href="../scripts/run_ATAC_steps.sbatch" download><code>run_ATAC_steps.sbatch</code></a>, <a href="../scripts/wf_atac.R" download><code>wf_atac.R</code></a></li>
+<li><strong>How it runs:</strong> the launcher by hand on a login node, from <code>scripts/</code>; the ATAC R job is one SLURM job after A02 (16 CPU · 128G · 24h · ATAC env)</li>
+<li><strong>Settings:</strong> <a href="../Config.html#cfg-atac">ATAC block of config.sh</a>; <code>SKIP_REF=1</code> on the command line</li>
+<li><strong>Expected:</strong> three job ids (two with <code>SKIP_REF=1</code>); checkpoints <code>A03_…</code> to <code>A09_…</code> in <code>${ATAC_DATA}</code> when the chain finishes.</li>
+<li><strong>To rerun:</strong> the launcher runs again on every call; the R job skips steps whose checkpoint exists (<a href="../Troubleshooting.html#rerun-atac">ATAC recipes</a>)</li>
 <li><strong>Exact inputs, outputs and options:</strong> <a href="#details">below</a></li>
 </ul>
 </div>
 </div>
 <section id="what-it-does" class="level2">
 <h2 class="anchored" data-anchor-id="what-it-does">What it does</h2>
-<p>The scATAC equivalent of <a href="../guides/submit_all.html">submit_all.sh</a>. It submits <a href="../guides/A01_build_reference_atac.html">A01</a> (the ATAC reference), <a href="../guides/A02_cellranger_atac_count.html">A02</a> (one array task per sample) and <a href="../guides/run_ATAC_steps.html">run_ATAC_steps</a> (A03–A09), each waiting on the one before with <code>--dependency=afterok</code>. If a job fails, the jobs after it never start. It snapshots <code>config.sh</code> and <code>samples_atac.tsv</code> into <code>${WORK}/logs/</code> so you can tell later exactly what was run.</p>
+<p>The scATAC equivalent of <a href="../guides/submit_all.html">submit_all.sh</a>. It submits <a href="../guides/A01_build_reference_atac.html">A01</a> (the ATAC reference), <a href="../guides/A02_cellranger_atac_count.html">A02</a> (one array task per sample) and the <a href="#r-job">ATAC R job</a> (A03 to A09), each waiting on the one before with <code>--dependency=afterok</code>. If a job fails, the jobs after it never start. It snapshots <code>config.sh</code> and <code>samples_atac.tsv</code> into <code>${WORK}/logs/</code> so you can tell later exactly what was run.</p>
 <p>The <a href="../guides/J01_join_rna_atac.html">RNA + ATAC join</a> is <strong>not</strong> chained, because it needs the RNA track to have finished too. Submit it by hand.</p>
 </section>
 <section id="why-it-matters" class="level2">
@@ -4730,21 +4761,88 @@ display: none;
 <section id="before-you-run-it" class="level2">
 <h2 class="anchored" data-anchor-id="before-you-run-it">Before you run it</h2>
 <ol type="1">
-<li>Fill in the ATAC block of <code>config/config.sh</code> (paths, <code>ATAC_NON_NUCLEAR</code>).</li>
+<li>Fill in the ATAC block of <code>config/config.sh</code> (<code>ATAC_FASTQ_DIR</code>, <code>CELLRANGER_ATAC</code>, <code>ATAC_NON_NUCLEAR</code>).</li>
+<li>Install cellranger-atac 2.2 next to Cell Ranger in your PIRG software folder.</li>
+<li>Build the ATAC conda environment once: <code>conda env create --solver=libmamba -f envs/environment_atac.yml</code> (<a href="../learn/conda.html">Conda on Talapas</a>).</li>
 <li>Fill in <code>config/samples_atac.tsv</code> (same four columns as <code>samples.tsv</code>).</li>
-<li>Build the ATAC conda environment once: see <a href="../learn/conda.html">Conda on Talapas</a>.</li>
 <li>Check the FASTQs: <code>./00_stage_check.sh atac</code>.</li>
 <li>First run on a new species: set <code>TEST_MODE=1</code> in <code>config.sh</code> to check the wiring on 500 cells per sample, then delete the A03–A09 checkpoints and set it back to 0 for the real run. (<code>config.sh</code> sets <code>TEST_MODE</code>, so putting it on the command line has no effect.)</li>
 </ol>
 </section>
+<section id="how-to-use-it" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-use-it">How to use it</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scripts</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./00_stage_check.sh</span> atac                 <span class="co"># check the scATAC FASTQs</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./submit_atac.sh</span>                         <span class="co"># first time, with TEST_MODE=1 in config.sh</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-f</span> <span class="va">${ATAC_DATA}</span>/A0<span class="pp">[</span><span class="ss">3</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>_<span class="pp">*</span>.rds         <span class="co"># clear test checkpoints, then set TEST_MODE=0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="va">SKIP_REF</span><span class="op">=</span>1 <span class="ex">./submit_atac.sh</span>              <span class="co"># the real run</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="va">${SB_OPTS}</span> join_rna_atac.sbatch   <span class="co"># optional, after RNA step 06 and ATAC A06</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Two-pass QC, again.</strong> As with RNA, look at <code>${ATAC_OUT}/A03_qc/</code> after the first run, tighten the <code>ATAC_MIN_*</code>/<code>ATAC_MAX_*</code> thresholds, delete <code>A03</code>–<code>A09</code> checkpoints and rerun. Then fill <code>ATAC_CELLTYPE_MAP</code> (or use the J01 labels), delete <code>A06</code>–<code>A09</code> and rerun.</p>
+</section>
+<section id="r-job" class="level2">
+<h2 class="anchored" data-anchor-id="r-job">The ATAC R job: run_ATAC_steps.sbatch</h2>
+<p>Runs the ATAC R scripts in order in the ATAC conda environment (or <code>ATAC_CONTAINER</code>). Like <a href="../guides/submit_all.html#r-job">run_R_steps</a>, each step saves a checkpoint (<code>.rds</code>) and is skipped if that checkpoint exists. It reuses <code>wf_common.R</code> from the RNA track unchanged: it simply points <code>DATA</code>, <code>OUT</code>, <code>SAMPLES_TSV</code> and <code>COUNTS</code> at the ATAC locations first. ATAC-only helpers live in <code>wf_atac.R</code>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Checkpoint in <code>${ATAC_DATA}</code></th>
+<th>Runs when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../guides/A03_atac_qc_merge.html">A03</a></td>
+<td><code>A03_merged_qc.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="even">
+<td><a href="../guides/A04_atac_doublets.html">A04</a></td>
+<td><code>A04_dedoub.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="odd">
+<td><a href="../guides/A05_atac_integrate_cluster.html">A05</a></td>
+<td><code>A05_integrated.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="even">
+<td><a href="../guides/A06_atac_gene_activity.html">A06</a></td>
+<td><code>A06_annotated.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="odd">
+<td><a href="../guides/A07_atac_pseudobulk_da.html">A07</a></td>
+<td><code>A07_da.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="even">
+<td><a href="../guides/A08_atac_motifs.html">A08</a></td>
+<td><code>A08_motifs.rds</code></td>
+<td>always</td>
+</tr>
+<tr class="odd">
+<td><a href="../guides/A09_links_footprints.html">A09</a></td>
+<td><code>A09_links.rds</code></td>
+<td><code>ATAC_LINKS=1</code> (default)</td>
+</tr>
+</tbody>
+</table>
+<p>To redo clustering after changing <code>ATAC_CLUSTER_RES</code>, for example:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-f</span> <span class="va">${ATAC_DATA}</span>/A0<span class="pp">[</span><span class="ss">5</span><span class="pp">-</span><span class="ss">9</span><span class="pp">]</span>_<span class="pp">*</span>.rds</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="va">${SB_OPTS}</span> run_ATAC_steps.sbatch</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Provenance (<code>config_used.sh</code>, <code>samples_used.tsv</code>, <code>sessionInfo.txt</code>, the env lock or container checksum, <code>pipeline_version.txt</code>, <code>pipeline_git_commit.txt</code>) goes to <code>${ANALYSIS}/atac/provenance/</code>.</p>
+</section>
+<section id="wf-atac" class="level2">
+<h2 class="anchored" data-anchor-id="wf-atac">wf_atac.R: the ATAC helper</h2>
+<p>Sourced after <code>wf_common.R</code> by every ATAC step.</p>
+<ul>
+<li><strong>Provides:</strong> <code>atac_annotation()</code> (gene annotation for Signac built from <code>GENOME_GTF</code>; <code>gene_name</code> falls back to <code>gene_id</code>), <code>atac_genome()</code> (indexed FASTA for motifs and GC content), <code>atac_non_nuclear()</code> (mito contigs from <code>ATAC_NON_NUCLEAR</code>), <code>safe_plot()</code> (log and continue if a plot fails).</li>
+</ul>
+</section>
 <section id="settings-you-might-change" class="level2">
 <h2 class="anchored" data-anchor-id="settings-you-might-change">Settings you might change</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Setting</th>
@@ -4762,6 +4860,16 @@ display: none;
 <td><code>TEST_MODE=1</code> (in <code>config.sh</code>)</td>
 <td>0</td>
 <td>First run of a new species or a new lab member’s first run.</td>
+</tr>
+<tr class="odd">
+<td><a href="../Config.html#cfg-atac"><code>ATAC_PEAKS</code></a></td>
+<td><code>cellranger</code></td>
+<td><code>macs3</code> for any final analysis (peaks of rare cell types).</td>
+</tr>
+<tr class="even">
+<td><a href="../Config.html#cfg-where"><code>PART_ATAC</code></a></td>
+<td><code>SLURM_PARTITION</code></td>
+<td><code>memory</code> when <code>ATAC_PEAKS=macs3</code> on many clusters.</td>
 </tr>
 </tbody>
 </table>
@@ -4788,23 +4896,26 @@ display: none;
 <td><code>ATAC_SAMPLES_TSV: unbound variable</code></td>
 <td>The ATAC block was never appended to <code>config.sh</code>.</td>
 </tr>
+<tr class="odd">
+<td><code>ATAC_PEAKS=macs3 but neither macs3 nor macs2 is on PATH</code></td>
+<td>The ATAC env was built without MACS3; rebuild from <code>envs/environment_atac.yml</code>.</td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="details" class="level2">
 <h2 class="anchored" data-anchor-id="details">Exactly what it reads, writes and checks</h2>
-<p>The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.</p>
 <ul>
-<li><strong>Runs:</strong> on a login node from <code>scripts/</code>. Chains A01 → A02 (array, one task per row of <code>samples_atac.tsv</code>) → run_ATAC_steps with <code>--dependency=afterok</code>. <code>SKIP_REF=1</code> skips A01.</li>
-<li><strong>Writes:</strong> a snapshot of <code>config.sh</code> and <code>samples_atac.tsv</code> in <code>${LOGS}/submitted_atac_&lt;timestamp&gt;/</code>.</li>
+<li><strong><code>submit_atac.sh</code></strong>: on a login node from <code>scripts/</code>. Chains A01 → A02 (array, one task per row of <code>samples_atac.tsv</code>) → run_ATAC_steps with <code>--dependency=afterok</code>, through <code>wf_slurm.sh</code> (<code>PART_ATAC</code>). <code>SKIP_REF=1</code> skips A01. Writes a snapshot of <code>config.sh</code> and <code>samples_atac.tsv</code> in <code>${LOGS}/submitted_atac_&lt;timestamp&gt;/</code>.</li>
+<li><strong><code>run_ATAC_steps.sbatch</code></strong>: 16 CPU · 128G · 24h · <a href="../Config.html#cfg-atac"><code>ATAC_ENV</code></a> or <code>ATAC_CONTAINER</code>. Runs A03–A08, then A09 when <code>ATAC_LINKS=1</code>, skipping any step whose checkpoint exists. Sets <code>DATA</code>, <code>OUT</code>, <code>SAMPLES_TSV</code>, <code>COUNTS</code> to the ATAC locations so <code>wf_common.R</code> is reused unchanged. Writes provenance to <code>${ANALYSIS}/atac/provenance/</code>.</li>
 </ul>
 </section>
 <section id="go-deeper" class="level2">
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>
 <ul>
-<li><a href="../learn/talapas.html">Talapas and SLURM</a> for dependencies and arrays.</li>
+<li><a href="../learn/talapas.html">Talapas and SLURM</a> for dependencies and arrays; <a href="../Troubleshooting.html#rerun-atac">Troubleshooting</a>.</li>
 <li>Next: <a href="../guides/A01_build_reference_atac.html">A01 · Building the ATAC reference</a>.</li>
-<li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html">Tutorial 13</a> (step 7, a SLURM array for many ATAC samples).</li>
+<li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html">Tutorial 13</a> (step 7, a SLURM array for many ATAC samples), <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_10_Talapas_Pipeline.html">Chapter 10</a> (the checkpoint pattern) and <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_16_ATAC.html">Chapter 16, scATAC-seq analysis</a>.</li>
 </ul>
 
 
@@ -5228,7 +5339,7 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
 </div>   
     <div class="nav-footer-center">
        

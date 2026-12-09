@@ -1,5 +1,5 @@
 ---
-title: "scRNA-seq run report"
+title: "Cresko Lab analysis run report"
 date: today
 params:
   workdir: "."

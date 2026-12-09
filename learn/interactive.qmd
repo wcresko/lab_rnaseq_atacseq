@@ -1,0 +1,103 @@
+---
+title: "Working interactively"
+subtitle: "RStudio and Jupyter through Open OnDemand, or a terminal session, on a run's checkpoints without breaking the run"
+---
+
+The pipeline makes the figures and tables; the questions that come after
+them ("what is in cluster 7?", "show me this gene on the UMAP", "why did
+these two samples separate?") are answered by hand, in a session that
+loads a checkpoint and pokes at it. This page is how to do that on Talapas
+without touching the run itself.
+
+::: callout-important
+## Three rules
+
+- **Never save into `analysis/data/`.** Those files are the checkpoints the pipeline skips on; overwrite one and the next rerun silently builds on your experiment. Save to `${WORK}/analysis/interactive/` or your home.
+- **Load, do not recompute.** Reading `06_annotated.rds` takes seconds; re-running integration in a session takes an hour and gives a slightly different answer. If a setting needs to change, change it in `config.sh`, delete the checkpoint and resubmit ([rerun recipes](../Troubleshooting.qmd#rerun-recipes)); for alternatives side by side, [sweeps](../guides/tools.qmd#sweep).
+- **Record what you found.** A session result that changes a setting or a label goes in the [decision log](review.qmd#decisions); the pipeline's provenance does not know about sessions.
+:::
+
+## RStudio through Open OnDemand {#ondemand}
+
+[Open OnDemand](https://ondemand.talapas.uoregon.edu) is Talapas's web
+portal: a browser, a UO login and Duo, no SSH. Under *Interactive Apps*
+choose **RStudio Server**, then:
+
+| Field | What to enter |
+|---|---|
+| Account | your PIRG (`nereus`) |
+| Partition | `interactive` (up to 12 h) or `compute` for longer |
+| Cores / Memory | 4 cores and 32 GB opens any object from a lane; 64 GB for several objects or a 200k-cell run |
+| Hours | what you will use; the session is killed at the limit |
+| R / environment | the pipeline's R conda env (`R_ENV` in `config.sh`); the form lists conda envs it can find, or set the path to `~/.conda/envs/<R_ENV>/bin/R` where asked |
+
+When the session starts, in the R console:
+
+```r
+setwd("/projects/nereus/<duckid>/<run>/workflow/scripts")   # the run's scripts/ folder
+load_config <- function(cfg = "../config/config.sh") {       # read config.sh into the session
+  kv <- system(paste0("bash -c 'set -a; source ", cfg, " >/dev/null 2>&1; env'"), intern = TRUE)
+  kv <- kv[grepl("^[A-Z_0-9]+=", kv)]
+  vals <- sub("^[^=]+=", "", kv); names(vals) <- sub("=.*$", "", kv)
+  do.call(Sys.setenv, as.list(vals)); invisible(vals)
+}
+load_config(); source("wf_common.R")       # now DATA, OUT, ev(), save_plot() exist
+obj <- readRDS(file.path(DATA, "06_annotated.rds"))
+obj
+```
+
+From there the workshop's tutorials apply unchanged. The objects you will
+open most:
+
+| File | What it is | Open with |
+|---|---|---|
+| `${DATA}/06_annotated.rds` | The Seurat object after clustering and annotation; the one to explore | `readRDS()`, then `DimPlot`, `FeaturePlot`, `DotPlot`, `subset` |
+| `${DATA}/07_dds.rds` | A list: `dds_all` (DESeq2 dataset of every pseudobulk sample), `vst_all`, `per_celltype` (one DESeq2 result set per cell type), `coldata`, `design` | `res <- readRDS(...)$per_celltype[["<celltype>"]]` |
+| `${DATA}/08_milo.rds` | The Milo object with neighbourhoods and results | `miloR::plotNhoodGraphDA` |
+| `${DATA}/09_wgcna.rds` | Modules, eigengenes, kME tables | `names(readRDS(...))` |
+| `${DATA}/10_trajectory.rds` | Slingshot lineages and pseudotime | `slingshot::slingPseudotime` |
+| `${ATAC_DATA}/A06_annotated.rds` | The Signac object | `CoveragePlot`, `FeaturePlot` on `ACTIVITY` |
+| `${BULK_DATA}/B04_dds.rds` | A list with `results` per contrast, `vst`, `counts`, `coldata` | `readRDS(...)$results` |
+| `${OUT}/**/*.tsv` | Every table the steps wrote | `read.delim()` |
+
+Save figures with the pipeline's own helper so they match the report:
+`save_plot(p, file.path(OUT, "interactive", "cluster7_markers"))` writes
+PDF and PNG.
+
+## Jupyter for the Python objects {#jupyter}
+
+The same portal has a **Jupyter** app. Pick the Python env (`PY_ENV`), then
+open `${DATA}/10_for_velocity.h5ad` or
+`${OUT}/12_velocity/adata_velocity.h5ad` with `scanpy.read_h5ad()`; scVelo's
+plotting functions work on the second directly. The AnnData object carries
+the clusters, labels and UMAP from the R side.
+
+## A terminal session instead {#srun}
+
+For scripts, or when the portal is busy:
+
+```bash
+srun --account=nereus --partition=interactive --cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash
+module load miniconda3/20260319; conda activate scrnaseq-wf-r-20261207
+cd /projects/nereus/<duckid>/<run>/workflow/scripts
+source ../config/config.sh
+R     # or: Rscript 06_markers_annotate.R --help
+```
+
+This is also how you debug a failing step: load the last good checkpoint
+and run the failing script's lines one by one ([Troubleshooting](../Troubleshooting.qmd#debug-slurm)).
+VS Code with Remote-SSH works the same way and is what the workshop
+teaches ([Chapter 9]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html)).
+
+## Common questions
+
+- **The object is too big for my session.** Request more memory, or work on a subset: `small <- subset(obj, downsample = 5000)` keeps the structure for exploration.
+- **`wf_common.R` complains about `WORK`.** `load_config()` did not run, or `setwd()` is not the run's `scripts/` folder.
+- **Can I change the labels here and have the pipeline use them?** Write them to the annotation log (`cluster<TAB>celltype`, header row), point `CELLTYPE_MAP` at it, delete 06 onwards and resubmit. Never `saveRDS()` over the checkpoint.
+- **Sharing an object with someone without Talapas.** `tools/export_shinycell.R` makes a browser app from the annotated object ([Tools](../guides/tools.qmd#shinycell)); or copy the `.rds` and a laptop with the R env opens it.
+
+## Go deeper
+
+- [Getting started on Talapas](talapas.qmd) for accounts, partitions and the portal; [Conda environments](conda.qmd) for the envs the apps use.
+- [Reading the figures](reading_figures.qmd) for what to look at once the object is open.
+- Workshop: [Tutorial 02]({{< var workshop >}}/Exercise_Folder/Tutorial_02_DimReduction_Clustering.html) and [Tutorial 03]({{< var workshop >}}/Exercise_Folder/Tutorial_03_Markers_Annotation.html) are interactive sessions on a Seurat object.

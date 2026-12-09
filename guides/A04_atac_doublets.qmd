@@ -7,11 +7,12 @@ subtitle: "scripts/A04_atac_doublets.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/A04_atac_doublets.R" download>`A04_atac_doublets.R`</a>
-- **How it runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd)
+- **How it runs:** inside [run_ATAC_steps](submit_atac.qmd#r-job)
 - **Comes after:** [A03 · ATAC QC and merging](A03_atac_qc_merge.qmd)
 - **Feeds:** [A05 · LSI and clustering](A05_atac_integrate_cluster.qmd)
 - **Settings:** [`ATAC_DOUBLETS_REMOVE`](../Config.qmd#cfg-atac)
 - **Output:** `${ATAC_DATA}/A04_dedoub.rds`
+- **Expected:** A doublet rate near the RNA rate for the same loading; AMULET adds calls mainly at high depth.
 - **To rerun:** delete `${ATAC_DATA}/A04_*` and every later checkpoint, then resubmit `run_ATAC_steps.sbatch` ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -40,7 +41,7 @@ intermediate clusters and fake markers.
 reads in one cell, which a diploid nucleus can't have. It works better
 for deeply sequenced libraries and can be combined with the default.
 
-## New in 0.9: AMULET
+## AMULET
 
 `ATAC_DOUBLET_METHOD=amulet` runs AMULET [@thibodeau2021amulet] on each
 sample's fragment file: a diploid nucleus cannot carry more than two

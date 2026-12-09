@@ -12,6 +12,7 @@ subtitle: "scripts/BA01_build_bowtie2_index.sbatch"
 - **Input:** the prepared reference from `wf_ref.sh` (mito appended when [`MITO_FASTA`](../Config.qmd#cfg-reference) is set)
 - **Settings:** [`BOWTIE2_INDEX`](../Config.qmd#cfg-bulk-atac)
 - **Checkpoint:** `${BOWTIE2_INDEX}.1.bt2`
+- **Expected:** An hour; six `.bt2` files under `${BOWTIE2_INDEX}` and a `.chrom.sizes` next to them.
 - **Exact inputs, outputs and options:** [below](#details)
 :::
 

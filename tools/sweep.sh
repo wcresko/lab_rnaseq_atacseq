@@ -17,13 +17,14 @@
 #   SWEEP_DRY=1 ../tools/sweep.sh ...                                 show without submitting
 # <from_step> is the first step whose checkpoint must be recomputed (03..14).
 # Compare afterwards:  Rscript ../tools/compare_runs.R ${WORK} ${WORK}/sweeps/<tag>
+# preflight: builtin SWEEP_DRY
 set -euo pipefail
 cd "$(dirname "$0")/../scripts"; export SLURM_SUBMIT_DIR="$PWD"
 source ../config/config.sh; source ./wf_slurm.sh
 from="${1:?from_step (03..14)}"; shift; [ $# -ge 1 ] || { echo "give at least one VAR=value"; exit 1; }
 for spec in "$@"; do
   tag=$(echo "${spec}" | tr ',=' '__' | tr -cd 'A-Za-z0-9_.-')
-  sw="${WORK}/sweeps/${tag}"; mkdir -p "${sw}/analysis/data" "${sw}/analysis/output" "${sw}/logs" "${sw}/workflow"
+  sw="${WORK}/sweeps/${tag}"; mkdir -p "${sw}/analysis/data" "${sw}/analysis/output" "${sw}/logs" "${sw}/workflow/logs"   # workflow/logs: the sbatch --output path is ../logs from workflow/scripts
   [ -e "${sw}/counts" ] || ln -s "${COUNTS}" "${sw}/counts"
   # checkpoints before <from> are reused: copy (not link) so the sub-run is self-contained
   for ck in "${DATA}"/*; do b=$(basename "${ck}"); n="${b%%_*}"; [ "${n}" \< "${from}" ] && [ ! -e "${sw}/analysis/data/${b}" ] && cp -n "${ck}" "${sw}/analysis/data/" 2>/dev/null || true; done

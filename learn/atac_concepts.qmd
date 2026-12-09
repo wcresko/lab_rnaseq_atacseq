@@ -202,7 +202,7 @@ clusters once, calls peaks **per cluster** with MACS3, takes the union and
 recounts, which typically adds 20 to 50 percent more peaks and recovers the
 rare cell types' regulatory elements. Use Cell Ranger's peaks for a first
 look and the per-cluster set for the final analysis
-([alternatives](atac_alternatives.qmd#peaks)).
+([alternatives](other_toolchains.qmd#peaks)).
 
 ## Reading the clusters {#interpret}
 
@@ -266,7 +266,7 @@ and the need to call cell types before comparing conditions.
   review of chromatin accessibility and its measurement: [@klemm2019chromatin].
 - The toolkits: Signac [@stuart2021signac], used here; ArchR
   [@granja2021archr]; cisTopic [@cusanovich2018cistopic]; see
-  [scATAC alternatives](atac_alternatives.qmd).
+  [scATAC alternatives](other_toolchains.qmd#scatac).
 - Benchmarks of scATAC methods: [@derop2024benchmark]; [@luo2024benchmark].
 - Multiome and weighted nearest neighbours: [@hao2021integrated].
 - Workshop: [Chapter 13, raw scATAC-seq processing]({{< var workshop >}}/Resources_Folder/Chapter_13_scATAC_CellRanger.html),

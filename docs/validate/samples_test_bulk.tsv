@@ -1,0 +1,5 @@
+sample_id	fastq_sample	condition	replicate	sc_sample
+wt_1	WT1	wt	1	
+wt_2	WT2	wt	2	
+rap1_1	RAP1A	rap1_iaa_30m	1	
+rap1_2	RAP1B	rap1_iaa_30m	2	

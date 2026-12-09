@@ -7,11 +7,12 @@ subtitle: "scripts/14_enrichment.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/14_enrichment.R" download>`14_enrichment.R`</a>
-- **How it runs:** inside [run_R_steps](run_R_steps.qmd), only when `EGGNOG_ANNOTATIONS` is set
+- **How it runs:** inside [run_R_steps](submit_all.qmd#r-job), only when `EGGNOG_ANNOTATIONS` is set
 - **Comes after:** [07](07_pseudobulk_de.qmd), [09](09_wgcna.qmd) and [13](13_eggnog_mapper.qmd)
 - **Feeds:** the run report
 - **Settings:** [`EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function)
 - **Checkpoint:** `${DATA}/14_enrichment.rds`
+- **Expected:** GO (and KEGG) tables per DE list, module and cluster; specific terms at the top, not only "metabolic process".
 - **To rerun:** delete `${DATA}/14_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -80,7 +81,7 @@ In `${OUT}/14_enrichment/`:
 | Very generic terms only ("cellular process") | Lower the maximum gene-set size; split up/down lists. |
 | 14 did not run | `EGGNOG_ANNOTATIONS` unset, or points at an empty or missing file (the log says so). |
 
-## New in 0.9: GSEA, term names, more gene sets
+## GSEA, term names and more gene sets
 
 - **GSEA** (`GSEA=1`): `fgsea` [@korotkevich2021fgsea] runs on each
   contrast's full ranked list (DESeq2 Wald statistic), so pathways that
@@ -92,7 +93,7 @@ In `${OUT}/14_enrichment/`:
   `DE_<celltype>_<alt>_vs_<ref>`), WGCNA modules, and hdWGCNA modules when
   [09b](09_wgcna.qmd#hdwgcna) ran.
 
-## New in 0.10: KEGG, your own gene sets, cluster markers, bulk {#collections}
+## KEGG, your own gene sets, cluster markers and bulk mode {#collections}
 
 - **KEGG pathways** (`KEGG=1`). KEGG has few non-model species, so the step follows the 2024 paper's route: map our genes to a model species through `ORTHOLOG_TABLE` (`KEGG_VIA`, zebrafish `dre` by default; `hsa`, `dme`) and fetch that species' pathways with KEGGREST (network needed once; cached in the output folder). `KEGG_ORG` uses the species' own code when KEGG has it. Results carry a `KEGG_` prefix.
 - **Your own sets** (`GENE_SETS_GMT`): a `.gmt` file in this species' ids (MSigDB hallmarks renamed through orthologs, lab-curated sets); `GMT_` prefix.

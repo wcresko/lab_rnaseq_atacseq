@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Glossary – Cresko Lab scRNA-seq Pipeline</title>
+<title>Glossary – Cresko Lab bulk and single cell analysis</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -4351,7 +4351,7 @@ display: none;
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Cresko Lab scRNA-seq Pipeline</span>
+    <span class="navbar-title">Cresko Lab bulk and single cell analysis</span>
     </a>
   </div>
             <div id="quarto-search" class title="Search"></div>
@@ -4365,32 +4365,13 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Run</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
-        <li>
-    <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide: the procedure</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Steps</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">All steps on one page</span></a>
+ <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4415,7 +4396,7 @@ display: none;
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_R_steps.html">
+    <a class="dropdown-item" href="../guides/submit_all.html#r-job">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
@@ -4501,7 +4482,7 @@ display: none;
  <span class="dropdown-text">A02 · cellranger-atac count</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
+    <a class="dropdown-item" href="../guides/submit_atac.html#r-job">
  <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
@@ -4559,7 +4540,7 @@ display: none;
  <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk.html#r-job">
  <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4597,7 +4578,7 @@ display: none;
  <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html#r-job">
  <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
   </li>  
         <li>
@@ -4615,11 +4596,47 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
-        <li class="dropdown-header">Getting set up</li>
+        <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
  <span class="dropdown-text">Onboarding: your first two weeks</span></a>
@@ -4629,12 +4646,8 @@ display: none;
  <span class="dropdown-text">Getting started on Talapas</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/gc3f.html">
- <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../learn/conda.html">
- <span class="dropdown-text">Conda environments</span></a>
+ <span class="dropdown-text">Conda environments and containers</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/git.html">
@@ -4645,11 +4658,15 @@ display: none;
  <span class="dropdown-text">Practice on a small dataset</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/containers.html">
- <span class="dropdown-text">Containers (Apptainer)</span></a>
+    <a class="dropdown-item" href="../learn/interactive.html">
+ <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/lab_rules.html">
+ <span class="dropdown-text">Lab rules</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Planning</li>
+        <li class="dropdown-header">Plan</li>
         <li>
     <a class="dropdown-item" href="../learn/design.html">
  <span class="dropdown-text">Designing an experiment</span></a>
@@ -4659,16 +4676,64 @@ display: none;
  <span class="dropdown-text">Which analysis answers my question?</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/sample_sheet.html">
+ <span class="dropdown-text">The lab sample sheet</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/data_management.html">
- <span class="dropdown-text">Data management</span></a>
+ <span class="dropdown-text">Data management and the run registry</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Understand</li>
+        <li>
+    <a class="dropdown-item" href="../learn/concepts.html">
+ <span class="dropdown-text">Core concepts, biology and statistics</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/registry.html">
- <span class="dropdown-text">The run registry</span></a>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/nfcore.html">
- <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+    <a class="dropdown-item" href="../learn/bulk_concepts.html">
+ <span class="dropdown-text">Bulk RNA-seq and ATAC-seq: how they work</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading_figures.html">
+ <span class="dropdown-text">Reading the figures</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/worked_example.html">
+ <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Species: Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Species: threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Species: Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Publish</li>
+        <li>
+    <a class="dropdown-item" href="../learn/methods.html">
+ <span class="dropdown-text">Writing the methods and citing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis and the decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/geo.html">
+ <span class="dropdown-text">Depositing data in GEO</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Beyond the pipeline</li>
@@ -4684,81 +4749,9 @@ display: none;
     <a class="dropdown-item" href="../learn/conserved_elements.html">
  <span class="dropdown-text">Conserved regulatory elements</span></a>
   </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Understanding</li>
         <li>
-    <a class="dropdown-item" href="../learn/concepts.html">
- <span class="dropdown-text">Core concepts, biology and statistics</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/worked_example.html">
- <span class="dropdown-text">A worked example</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_concepts.html">
- <span class="dropdown-text">scATAC-seq: how it works</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/atac_alternatives.html">
- <span class="dropdown-text">scATAC alternatives</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Species</li>
-        <li>
-    <a class="dropdown-item" href="../learn/species/pipefish.html">
- <span class="dropdown-text">Gulf pipefish</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/stickleback.html">
- <span class="dropdown-text">Threespine stickleback</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/species/daphnia.html">
- <span class="dropdown-text">Daphnia lumholtzi</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Publishing</li>
-        <li>
-    <a class="dropdown-item" href="../learn/sample_sheet.html">
- <span class="dropdown-text">The lab sample sheet</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/methods.html">
- <span class="dropdown-text">Writing the methods</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/geo.html">
- <span class="dropdown-text">Depositing data in GEO</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/decisions.html">
- <span class="dropdown-text">The decision log</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/review.html">
- <span class="dropdown-text">Reviewing an analysis</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/help.html">
- <span class="dropdown-text">Getting help</span></a>
+    <a class="dropdown-item" href="../learn/other_toolchains.html">
+ <span class="dropdown-text">Other toolchains: nf-core, scATAC alternatives</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">The project</li>
@@ -4771,8 +4764,8 @@ display: none;
  <span class="dropdown-text">Contributing</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
+    <a class="dropdown-item" href="../learn/help.html">
+ <span class="dropdown-text">Getting help</span></a>
   </li>  
     </ul>
   </li>
@@ -4904,7 +4897,7 @@ The HPC-safe successor to Singularity that runs OCI/Docker <em>container images<
 </dd>
 <dt><strong>ArchR</strong></dt>
 <dd>
-An R toolkit for scATAC-seq analysis (Granja <em>et al.</em> 2021), the main alternative to Signac. Works from fragment files with tiled genome bins instead of peaks for the first clustering, is fast and memory-light on large data, and includes peak calling, motif analysis, trajectory and RNA integration. The pipeline uses Signac; see <a href="../learn/atac_alternatives.html#archr">scATAC alternatives</a>.
+An R toolkit for scATAC-seq analysis (Granja <em>et al.</em> 2021), the main alternative to Signac. Works from fragment files with tiled genome bins instead of peaks for the first clustering, is fast and memory-light on large data, and includes peak calling, motif analysis, trajectory and RNA integration. The pipeline uses Signac; see <a href="../learn/other_toolchains.html#archr">scATAC alternatives</a>.
 </dd>
 <dt><strong>Argument</strong></dt>
 <dd>
@@ -4999,6 +4992,10 @@ ATAC-seq on a whole tissue or cell population without cell barcodes. Same chemis
 <dd>
 In contrast to single-cell sequencing, bulk sequencing measures the average expression values across many cells. Resolution is lost, but bulk sequencing is usually cheaper, less laborious, and faster to analyze. <a href="https://en.wikipedia.org/wiki/RNA-Seq">Learn more →</a>
 </dd>
+<dt><strong>bowtie2</strong></dt>
+<dd>
+Short-read aligner used by the bulk ATAC track (BA02) and by the contamination screen: fast, gapped alignment of paired reads to a genome index. Its MAPQ score is what <code>BATAC_MIN_MAPQ</code> filters on. <a href="https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml">Learn more →</a>
+</dd>
 </dl>
 </section>
 <section id="c" class="level2">
@@ -5078,7 +5075,7 @@ The Catalog of Inferred Sequence Binding Preferences: a database of transcriptio
 </dd>
 <dt><strong>cisTopic / pycisTopic</strong></dt>
 <dd>
-A scATAC-seq method that models each nucleus as a mixture of “topics” (sets of co-accessible regions) with latent Dirichlet allocation, giving regulatory programmes directly; the basis of the SCENIC+ workflow. See <a href="../learn/atac_alternatives.html#cistopic">scATAC alternatives</a>.
+A scATAC-seq method that models each nucleus as a mixture of “topics” (sets of co-accessible regions) with latent Dirichlet allocation, giving regulatory programmes directly; the basis of the SCENIC+ workflow. See <a href="../learn/other_toolchains.html#cistopic">scATAC alternatives</a>.
 </dd>
 <dt><strong>Clock speed</strong></dt>
 <dd>
@@ -5191,7 +5188,7 @@ R’s primary tabular data structure — a rectangular table where each column i
 </dd>
 <dt><strong>Decision log</strong></dt>
 <dd>
-The per-run table (<code>config/decisions.md</code>) of settings chosen, the evidence and what was rejected; the memory a methods section and a reviewer need. <a href="../learn/decisions.html">The decision log</a>.
+The per-run table (<code>config/decisions.md</code>) of settings chosen, the evidence and what was rejected; the memory a methods section and a reviewer need. <a href="../learn/review.html#decisions">The decision log</a>.
 </dd>
 <dt><strong>Deconvolution (bulk)</strong></dt>
 <dd>
@@ -5269,6 +5266,14 @@ A gene with low expression that is observed in one cell but not in other cells o
 <dd>
 The UO-issued university account identifier (the part of a <code>@uoregon.edu</code> email before the <code>@</code>) used as the login name for SSH access to Talapas, VS Code Remote-SSH connection, and Duo two-factor authentication. <a href="https://uoracs.github.io/talapas2-knowledge-base/">Learn more →</a>
 </dd>
+<dt><strong>Decoy sequences</strong></dt>
+<dd>
+In a salmon index, the genome sequence added alongside the transcripts so that a read from an unannotated or intronic region matches the decoy instead of being forced onto the nearest transcript. B01 builds a decoy-aware (“gentrome”) index. <a href="https://salmon.readthedocs.io/en/latest/salmon.html#preparing-transcriptome-indices-mapping-based-mode">Learn more →</a>
+</dd>
+<dt><strong>Duplicate removal</strong></dt>
+<dd>
+Discarding read pairs with identical start and end positions, which in ATAC-seq and low-input RNA-seq are mostly PCR copies of one fragment. BA02 uses Picard MarkDuplicates; the duplication rate is a library-complexity metric.
+</dd>
 </dl>
 </section>
 <section id="e" class="level2">
@@ -5326,6 +5331,10 @@ The integer code a process returns when it finishes — <code>0</code> conventio
 <dt><strong>ExperimentHub cache</strong></dt>
 <dd>
 A local Bioconductor disk cache populated by <code>ExperimentHub</code> or <code>AnnotationHub</code> on first data access; on Talapas, compute nodes may lack outbound internet, so running <code>Rscript -e &#39;invisible(muscData::Kang18_8vs8())&#39;</code> on a <em>login node</em> (which has internet) before submitting jobs populates the cache so batch jobs can read the data without a network request. <a href="https://bioconductor.org/packages/ExperimentHub">Learn more →</a>
+</dd>
+<dt><strong>edgeR</strong></dt>
+<dd>
+Bioconductor package for count-based differential expression (negative binomial, quasi-likelihood F-tests). <code>DE_METHOD=edger</code> runs it through the same design and tables as DESeq2 in 07, B04 and BA04. <a href="https://bioconductor.org/packages/edgeR/">Learn more →</a>
 </dd>
 </dl>
 </section>
@@ -5391,6 +5400,18 @@ The share of a cell’s fragments that fall in called peaks. A signal-to-noise m
 <dt><strong>Function</strong></dt>
 <dd>
 A named, reusable block of code that takes <em>arguments</em>, performs a computation, and returns a result. In R, defined with <code>name &lt;- function(args) { body }</code>; the last evaluated expression is returned. Writing small wrapper functions around Seurat or Bioconductor calls is a common pattern throughout the workshop. <a href="https://r4ds.hadley.nz/functions.html">Learn more →</a>
+</dd>
+<dt><strong>fastp</strong></dt>
+<dd>
+Read pre-processor for FASTQ files: adapter and poly-G trimming, quality filtering, and a JSON/HTML report per sample. Runs first in B02 and BA02. <a href="https://github.com/OpenGene/fastp">Learn more →</a>
+</dd>
+<dt><strong>featureCounts</strong></dt>
+<dd>
+Counts reads or fragments overlapping features (genes in a GTF, peaks in a SAF table). BA03 uses it to make the peaks × samples matrix. <a href="https://subread.sourceforge.net/featureCounts.html">Learn more →</a>
+</dd>
+<dt><strong>Fragment-size distribution</strong></dt>
+<dd>
+Histogram of insert lengths in a paired-end ATAC-seq library. A good library shows a large sub-100 bp peak (nucleosome-free) and smaller peaks near 200 and 400 bp (mono- and di-nucleosome). Written by A03 per cell and by BA02 per sample.
 </dd>
 </dl>
 </section>
@@ -5688,6 +5709,14 @@ An <em>HDF5</em>-based single-cell container format (<code>.loom</code>) develop
 <dd>
 A modularity-optimizing graph-clustering algorithm; Seurat’s default in <code>FindClusters()</code> (<code>algorithm = 1</code>). Fast, but can occasionally produce poorly connected clusters — which <em>Leiden</em> fixes. <a href="https://en.wikipedia.org/wiki/Louvain_method">Learn more →</a>
 </dd>
+<dt><strong>Library type (strandedness)</strong></dt>
+<dd>
+Which read of a pair matches the transcript strand. dUTP kits (most current ones) give salmon type <code>ISR</code>; unstranded is <code>IU</code>. <code>BULK_LIBTYPE=A</code> detects it; the result is in <code>lib_format_counts.json</code>.
+</dd>
+<dt><strong>limma-voom</strong></dt>
+<dd>
+Linear-model differential expression on log-counts with precision weights. <code>DE_METHOD=limma</code> in 07, B04 and BA04; fast and robust with many samples. <a href="https://bioconductor.org/packages/limma/">Learn more →</a>
+</dd>
 </dl>
 </section>
 <section id="m" class="level2">
@@ -5777,6 +5806,10 @@ A Python package for multimodal annotated data matrices that builds on AnnData. 
 <dd>
 A Python package for multi-modal single-cell analysis in Python by scverse. <a href="https://muon.readthedocs.io/">Learn more →</a>
 </dd>
+<dt><strong>MultiQC</strong></dt>
+<dd>
+Gathers the reports of fastp, salmon, STAR, bowtie2, Picard and featureCounts for every sample into one HTML page. The first thing to open after a bulk run (<code>B02_qc/multiqc_report.html</code>). <a href="https://multiqc.info/">Learn more →</a>
+</dd>
 </dl>
 </section>
 <section id="n" class="level2">
@@ -5813,6 +5846,10 @@ Signac’s per-cell ratio of mono-nucleosome-length fragments (147–294 bp) to 
 <dt><strong>Nucleosome-free region (NFR)</strong></dt>
 <dd>
 A stretch of DNA not wrapped around a nucleosome, and so reachable by Tn5 and by transcription factors. ATAC fragments shorter than about 147 bp come from such regions; the fraction of fragments that are nucleosome-free is a library-quality metric.
+</dd>
+<dt><strong>narrowPeak</strong></dt>
+<dd>
+BED-like peak format written by MACS and Genrich: chromosome, start, end, name, score, strand, signal, p, q, summit offset. BA03 writes one per sample and one for Genrich.
 </dd>
 </dl>
 </section>
@@ -5955,6 +5992,10 @@ A GitHub feature that formally proposes <em>merging</em> one <em>branch</em> int
 <dt><strong>Push</strong></dt>
 <dd>
 The Git operation (<code>git push</code>) that uploads local commits to a <em>remote</em> repository, making them available to collaborators and backing up the work to the cloud. <a href="https://en.wikipedia.org/wiki/Git">Learn more →</a>
+</dd>
+<dt><strong>Picard</strong></dt>
+<dd>
+Java toolkit for BAM files; the bulk ATAC track uses <code>MarkDuplicates</code> (BA02). Needs Java memory proportional to library size. <a href="https://broadinstitute.github.io/picard/">Learn more →</a>
 </dd>
 </dl>
 </section>
@@ -6191,7 +6232,7 @@ A Python-based workflow manager that represents a pipeline as an explicit file-l
 </dd>
 <dt><strong>SnapATAC2</strong></dt>
 <dd>
-A Python scATAC-seq toolkit (Zhang <em>et al.</em> 2024) built for very large data sets; uses genome bins and a spectral embedding instead of peaks and LSI. See <a href="../learn/atac_alternatives.html#snapatac2">scATAC alternatives</a>.
+A Python scATAC-seq toolkit (Zhang <em>et al.</em> 2024) built for very large data sets; uses genome bins and a spectral embedding instead of peaks and LSI. See <a href="../learn/other_toolchains.html#snapatac2">scATAC alternatives</a>.
 </dd>
 <dt><strong>Soft-thresholding power (β)</strong></dt>
 <dd>
@@ -6270,6 +6311,22 @@ The automatic coloring of different parts of source code (keywords, strings, com
 <dd>
 Conserved gene order between genomes. Synteny-aware orthology (GENESPACE) uses it to tell true orthologs from paralogues that look alike in sequence alone.
 </dd>
+<dt><strong>SAF</strong></dt>
+<dd>
+Simplified annotation format for featureCounts: <code>GeneID</code>, <code>Chr</code>, <code>Start</code>, <code>End</code>, <code>Strand</code>. BA03 writes the consensus peaks as <code>peaks.saf</code> to count fragments per peak.
+</dd>
+<dt><strong>salmon</strong></dt>
+<dd>
+Transcript quantifier that matches reads to transcript sequences (“selective alignment”) without writing a BAM, with bias correction and decoys. The default <code>BULK_QUANT</code>; B03 writes <code>quant.sf</code> per sample. <a href="https://salmon.readthedocs.io/">Learn more →</a>
+</dd>
+<dt><strong>Selective alignment (pseudoalignment)</strong></dt>
+<dd>
+Deciding which transcript a read comes from by matching k-mers and scoring candidate placements, instead of aligning base by base to the genome. Ten times faster than STAR for gene-level counts; no coverage tracks.
+</dd>
+<dt><strong>STAR</strong></dt>
+<dd>
+Splice-aware genome aligner. Cell Ranger uses it inside; <code>COUNTER=starsolo</code> (02b) and <code>BULK_QUANT=star</code> (B03) use it directly, with <code>ReadsPerGene.out.tab</code> as the count table. <a href="https://github.com/alexdobin/STAR">Learn more →</a>
+</dd>
 </dl>
 </section>
 <section id="t" class="level2">
@@ -6343,6 +6400,14 @@ How many more fragments fall at transcription start sites than in flanking regio
 <dt><strong>TSV</strong></dt>
 <dd>
 Tab-Separated Values — a plain-text file format like <em>CSV</em> but using tab characters as delimiters. Common for gene count tables and annotation files in bioinformatics because gene names themselves may contain commas. Read with <code>read_tsv()</code> in the <em>tidyverse</em>. <a href="https://en.wikipedia.org/wiki/Tab-separated_values">Learn more →</a>
+</dd>
+<dt><strong>TPM</strong></dt>
+<dd>
+Transcripts per million: abundance normalised for transcript length and library size, comparable across genes within a sample. For statistics the pipeline uses raw counts (DESeq2 needs the sampling noise); TPM (<code>tpm_by_sample.tsv</code>) is for looking at one gene across samples.
+</dd>
+<dt><strong>tximport</strong></dt>
+<dd>
+Reads salmon’s per-transcript estimates and sums them to genes with the <code>tx2gene.tsv</code> table, carrying length offsets into DESeq2. Used by B04. <a href="https://bioconductor.org/packages/tximport/">Learn more →</a>
 </dd>
 </dl>
 </section>
@@ -6878,7 +6943,7 @@ The block of configuration metadata at the top of a <em>Quarto</em> <code>.qmd</
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
 </div>   
     <div class="nav-footer-center">
        

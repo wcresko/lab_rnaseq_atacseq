@@ -7,10 +7,11 @@ subtitle: "scripts/B07_bulk_deconvolution.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/B07_bulk_deconvolution.R" download>`B07_bulk_deconvolution.R`</a>
-- **How it runs:** inside [run_bulk_steps](run_bulk_steps.qmd) when [`BULK_DECONV=1`](../Config.qmd#cfg-bulk)
+- **How it runs:** inside [run_bulk_steps](submit_bulk.qmd#r-job) when [`BULK_DECONV=1`](../Config.qmd#cfg-bulk)
 - **Input:** bulk counts from B04, the annotated single-cell object ([`BULK_DECONV_REF`](../Config.qmd#cfg-bulk)), optional extra bulk matrix ([`BULK_DECONV_EXTRA`](../Config.qmd#cfg-bulk))
 - **Settings:** [`BULK_DECONV_METHOD`](../Config.qmd#cfg-bulk) `music` (default) or `bayesprism`
 - **Checkpoint:** `${BULK_DATA}/B07_deconv.rds`
+- **Expected:** Cell-type proportions per bulk sample that agree with the single-cell composition for matched samples, and a test between conditions.
 - **To rerun:** `rm -f ${BULK_DATA}/B07_*` and resubmit
 - **Exact inputs, outputs and options:** [below](#details)
 :::

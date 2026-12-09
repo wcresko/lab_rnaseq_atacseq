@@ -1,0 +1,108 @@
+---
+title: "Reading the figures"
+subtitle: "Every plot the pipeline makes: what it shows, what a good one looks like, and the red flags"
+---
+
+The run report and the `output/` folders hold the same figures for every
+run. This page is the key to them, in the order the pipeline makes them.
+For each figure: what is on the axes, what you hope to see, and what should
+make you stop and look at the settings. The numbers that go with the
+pictures are explained in [A worked example](worked_example.qmd); the
+settings behind them are in each [step page](../Steps.qmd).
+
+## Quality control (03, 04) {#qc}
+
+| Figure | What it shows | Good | Red flags |
+|---|---|---|---|
+| **Knee plot** (`03_qc/knee_<sample>.pdf`) | Barcodes ranked by total UMI count, log-log. Cells sit on the upper plateau; empty droplets on the lower one; the "knee" is the drop between. | A clear cliff, and Cell Ranger's cell calls (coloured) ending at it. | No cliff (ambient-heavy or failed sample); a second plateau well below the first (debris or a second cell population much smaller than the first; look at `CELL_CALLING=emptydrops`). |
+| **QC violins** (`qc_violin.pdf`): genes per cell, UMIs per cell, percent mito, percent ribo, one violin per sample | The distributions the thresholds are cut on. | Samples look alike; mito has one mode with a tail; the thresholds (dashed) sit in the troughs. | A sample with half the genes of the others (failed or different tissue); a bimodal mito distribution with the cap in the middle (damaged cells kept or healthy ones lost); mito at 0 everywhere (the pattern matched nothing). |
+| **Genes vs UMIs scatter**, coloured by mito | The three metrics together. | A tight diagonal; high-mito cells at the low-count end. | A second diagonal (two cell populations with different RNA content, not an error); a cloud of high-UMI, low-gene cells (red blood cells or a dominant transcript). |
+| **Stress score per sample / cluster** (`stress_score_*.pdf`) | Expression of immediate-early and heat-shock genes. | Similar across samples; no cluster defined by it. | One sample or one cluster far above the others: dissociation artefact. |
+| **Doublet score violins** (`04_doublets/`) | scDblFinder (or Scrublet) scores per sample with the call threshold. | A long low tail and a small high mode; the called rate near 0.8 % per 1,000 cells loaded. | Rates near 0 or above 20 %; a whole cluster called doublet (often a real transitional or large cell type; check its markers before deleting). |
+
+## Dimensionality reduction, integration and clustering (05) {#cluster}
+
+| Figure | What it shows | Good | Red flags |
+|---|---|---|---|
+| **Elbow plot** (`elbow.pdf`) | Variance explained by each principal component. | A bend after which the curve flattens; `N_PCS` at or past it. | No bend (every PC matters: heterogeneous tissue, raise `N_PCS`); a dominant PC1 driven by cell cycle or stress genes. |
+| **UMAP before / after integration** (`umap_before_after_integration.pdf`) | Cells coloured by sample, before and after Harmony. | Before: islands per sample. After: samples interleaved inside each cluster, clusters still distinct. | After integration the conditions are also interleaved where biology says they should differ (over-correction; lower `HARMONY_THETA`, check `INTEGRATION_GROUP`); samples still separate (under-correction, or a sample that really is different). |
+| **Cell-cycle phase on UMAP** | S, G2M and G1 scores per cell. | Phases spread across clusters, or one proliferating cluster if the tissue has one. | A cluster that is nothing but a phase: consider `CC_REGRESS=1`, unless proliferation is the biology. |
+| **Clustree** (`resolution_sweep_clustree.pdf`) and **silhouette per resolution** | How clusters split as resolution rises; how well separated they are. | Stable branches up to the resolution you choose; silhouette highest around it. | Clusters that keep splitting and remerging (over-clustering); silhouette dropping steadily (choose a lower resolution). |
+| **UMAP by cluster, sample, condition** | The map used for everything downstream. | Clusters are compact and separated; each contains cells from every sample. | A cluster from one sample only (batch, or a real sample-specific type); a continuous smear with cluster borders drawn through it (trajectory, not discrete types). |
+
+UMAP axes have no units and distances between clusters mean little; use
+the plot to see membership and neighbourhood, never to measure.
+
+## Markers and annotation (06) {#markers}
+
+| Figure | What it shows | Good | Red flags |
+|---|---|---|---|
+| **Marker heatmap** (`markers_heatmap.pdf`) | Scaled expression of the top markers per cluster, cells as columns. | A diagonal of blocks: each cluster has its own genes. | A cluster with no block (a half of another cluster, or low-quality cells); two clusters sharing every block (merge them). |
+| **Marker dot plot** (`markers_dotplot.pdf`) | Dot size = fraction of cells expressing; colour = mean expression. The papers' 60 %/10 % rule reads directly off this plot. | Large, dark dots on the diagonal; small, pale elsewhere. | Markers expressed in every cluster at some level (ambient RNA; consider `SOUPX=1`). |
+| **Marker-set scores on UMAP** (`marker_set_scores.pdf`) | Module score for each `MARKER_SETS_TSV` set. | One set lights up one cluster. | Every set lights up the same cluster (high-RNA cells score high on everything; use `MARKER_SCORING=ucell`). |
+
+## Differential expression and abundance (07, 08, B04, BA04) {#de}
+
+| Figure | What it shows | Good | Red flags |
+|---|---|---|---|
+| **Pseudobulk PCA** (`07_de/pca_pseudobulk.pdf`, `B04_de/pca_samples.pdf`) | Samples on the first two PCs of the (per cell type) pseudobulk or bulk counts. | Replicates cluster; conditions separate on PC1 or PC2. | Samples group by batch, dissociation day or sex rather than condition (add the covariate to `DE_DESIGN`); one sample far from everything (outlier; check its QC). |
+| **MA plot** (`ma_<celltype>_<contrast>.pdf`) | log2 fold change against mean expression, significant genes coloured. | A trumpet: wide at low counts, narrow at high; significant genes at all expression levels. | Fold changes all positive or all negative (normalisation or composition problem); nothing significant with hundreds of cells per sample (check replicates and `PB_MIN_CELLS`). |
+| **Volcano plot** | Fold change against -log10 p. | A V with named genes at the tips. | A perfectly symmetrical dense V from a cell type with few cells (noise). |
+| **Shrunken vs raw fold changes** | What `LFC_SHRINK` did. | Low-count genes pulled towards zero; well-measured genes unchanged. | |
+| **propeller bar plot** (`08_da/propeller_proportions.pdf`) | Cell-type proportions per sample, by condition. | Replicates agree; a difference you can see is one the test will find. | Proportions that differ by sample more than by condition. |
+| **miloR neighbourhood graph and beeswarm** (`08_da/`) | Each dot is a neighbourhood of cells; colour is the log fold change in abundance, size the number of cells; the beeswarm lines them up by cell type. | Significant neighbourhoods concentrated in one or two cell types. | Every neighbourhood significant in the same direction (unequal cell numbers between conditions; this is composition, not biology). |
+
+## Networks (09) {#networks}
+
+| Figure | What it shows | Good | Red flags |
+|---|---|---|---|
+| **Soft-threshold plot** (`soft_threshold.pdf`) | Scale-free fit (R²) and mean connectivity against the power. | R² crosses 0.8 and flattens; the chosen power is the first one past it. | R² never reaches 0.8 (too few samples, or a strong batch driving all genes together). |
+| **Module dendrogram with colours** | Genes clustered by co-expression; the coloured bar is the module assignment. | A few dozen modules of reasonable size; grey (unassigned) is a minority. | Almost everything grey (power too high, or no structure); one giant module (power too low). |
+| **Module–trait heatmap** (`module_trait.pdf`) | Correlation of each module eigengene with condition (samples mode) or with each cluster (cells mode), with p-values. | A few modules with strong, significant correlations; most near zero. | With four samples, treat every correlation as a sketch; in cells mode, a module correlated with every cluster is a quality or depth module. |
+
+## Trajectories and velocity (10, 12) {#trajectory}
+
+| Figure | What it shows | Good | Red flags |
+|---|---|---|---|
+| **Slingshot curves on UMAP** (`10_trajectory/`) | Principal curves through the clusters from `TRAJ_START_CLUSTER`. | Curves follow the smear of cells, branching where the biology branches. | A curve across empty space between two unrelated clusters (slingshot connects every cluster; a trajectory needs a continuous process). |
+| **Pseudotime on UMAP** | Each cell's position along a lineage. | A gradient from the root. | Pseudotime that increases towards a terminal type you know to be the progenitor: the root is wrong (`CYTOTRACE=1` helps choose it). |
+| **CytoTRACE score** | Predicted potency per cell (more genes expressed = less differentiated). | High at the root, low at the ends; `cytotrace_vs_pseudotime.tsv` negative. | |
+| **Velocity stream plot** (`12_velocity/velocity_stream.pdf`) | Arrows summarising where cells' expression is heading. | Arrows that agree with pseudotime and with known biology; coherent streams. | Arrows pointing everywhere (resting tissue, too few spliced/unspliced counts); arrows that contradict the known direction (check `VELOCITY_MODE=dynamical` and the annotation quality). |
+| **Spliced / unspliced proportions** | Fraction of unspliced counts per sample and cell type. | 10 to 30 % unspliced for whole cells, higher for nuclei. | Under 5 % (sparse GTF or exon-only counting; velocity will be weak). |
+
+## Enrichment (14, B05) {#enrichment}
+
+| Figure | What it shows | Good | Red flags |
+|---|---|---|---|
+| **Enrichment dot plot** (`14_enrichment/ora_<list>.pdf`) | Top GO terms by adjusted p; dot size = genes in the term, colour = p. | Terms that tell a story and overlap in gene content. | Only huge, generic terms ("metabolic process"): the universe is wrong (genes expressed, not the genome) or the list is too long. |
+| **GSEA running score** | The enrichment score along the ranked list. | A clear peak near one end, leading-edge genes you recognise. | A flat line with a small spike in the middle. |
+
+## scATAC-seq (A03 to A09) {#atac}
+
+| Figure | What it shows | Good | Red flags |
+|---|---|---|---|
+| **Fragment-size histogram** | Count of fragments by length. | A large peak below 100 bp, then peaks near 200 and 400 (nucleosome ladder). | No ladder (over-transposed or degraded); a dominant peak at 150 to 200 only (under-transposed). |
+| **TSS enrichment plot** | Aggregate signal around transcription start sites. | A sharp peak at 0 with enrichment above 5 (above 10 is good). | Flat (no open-chromatin signal; often a mis-set `ATAC_NON_NUCLEAR` or a poor library). |
+| **ATAC QC violins** (`A03_qc/`): fragments in peaks, TSS enrichment, nucleosome signal, FRiP | The four ATAC metrics per sample with the thresholds. | One mode each; FRiP above 0.15. | Two modes in fragments per cell (cells and debris); nucleosome signal above 4 (fragmented chromatin). |
+| **LSI depth correlation** | Correlation of each LSI component with sequencing depth. | Component 1 near 1 (it is dropped); the rest near 0. | Component 2 also at 0.8 or above: drop it too. |
+| **Gene-activity marker dot plot** (A06) | As the RNA dot plot, on summed fragments over gene bodies. | Known markers light up the expected clusters, more weakly than in RNA. | |
+| **chromVAR deviation heatmap** (A08) | Motif accessibility per cluster. | Lineage factors on the diagonal. | Every motif high in one cluster (a depth or quality cluster). |
+| **Footprint plot** (A09) | Tn5 insertion frequency around a motif's occurrences, per cluster. | A dip at the motif (protein bound) flanked by peaks, in the clusters where the factor is active. | No dip anywhere (motif not bound, or too few cells). |
+| **Coverage track** (`coverage_<gene>.pdf`) | Pseudobulk accessibility per cluster along a locus, with peaks and gene models. | Peaks at the promoter in every cluster; cluster-specific peaks in introns and upstream (enhancer candidates). | |
+
+## Bulk (B02 to B07, BA02 to BA06) {#bulk}
+
+| Figure | What it shows | Good | Red flags |
+|---|---|---|---|
+| **MultiQC report** (`B02_qc/`, `BA02_qc/`) | Per-sample read counts, duplication, GC content, adapter content, mapping rates. | Samples alike; mapping above 70 %; duplication below 30 % for RNA. | One sample with half the reads or twice the duplication; GC content with two modes (contamination; run the screen). |
+| **Sample PCA** (`B04_de/pca_samples.pdf`, `BA04_da/pca_samples.pdf`) | As the pseudobulk PCA, on bulk counts or peak counts. | Replicates together, conditions apart. | Grouping by batch. |
+| **Bulk vs summed single cells** (`B06_compare/`) | Scatter of bulk counts against summed 10x counts per gene, and a joint PCA. | Correlation above 0.8; the genes off the diagonal are the dissociation-sensitive ones. | Correlation below 0.5 (wrong `sc_sample` pairing, or different annotations). |
+| **Deconvolution stacked bars** (`B07_deconv/`) | Estimated cell-type proportions per bulk sample. | Proportions that agree with the single-cell composition for matched samples. | A cell type absent from the reference absorbing everything into its neighbour. |
+| **Bulk ATAC QC table** (`BA02_qc/qc_all_samples.tsv`) and **fragment sizes** | TSS enrichment, mito fraction, duplication per sample. | TSS above 5, mito under 20 % after removal, duplication under 40 %. | Mito near 0 before removal (contig name mismatch). |
+| **Peak annotation** (`BA04_da/`) | Where the differential peaks are: promoter, proximal, distal. | Mostly distal for a condition difference (enhancers); promoters for a global state change. | |
+
+## Go deeper
+
+- The method behind each plot: [Core concepts](concepts.qmd), [scATAC-seq: how it works](atac_concepts.qmd), [Bulk RNA-seq and ATAC-seq](bulk_concepts.qmd).
+- The checks a reviewer makes with these figures open: [Reviewing an analysis](review.qmd).
+- Workshop figures with the same conventions: [Chapter 2]({{< var workshop >}}/Resources_Folder/Chapter_02_DimReduction.html), [Chapter 6]({{< var workshop >}}/Resources_Folder/Chapter_06_DESeq2_DE.html), [Chapter 16]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html).

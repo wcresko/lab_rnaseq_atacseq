@@ -12,6 +12,7 @@ subtitle: "scripts/join_rna_atac.sbatch + J01_join_rna_atac.R"
 - **Comes after:** RNA [06](06_markers_annotate.qmd) and ATAC [A06](A06_atac_gene_activity.qmd)
 - **Settings:** [`JOIN_RNA_OBJECT`, `ATAC_N_LSI`](../Config.qmd#cfg-atac)
 - **Output:** `${ATAC_DATA}/J01_joined.rds`, `${ATAC_OUT}/J01_join/`
+- **Expected:** Every ATAC cell with an RNA label and a prediction score; scores above 0.5 for most cells of distinct types.
 - **To rerun:** delete `${ATAC_DATA}/J01_*` and resubmit the sbatch file
 - **Exact inputs, outputs and options:** [below](#details)
 :::

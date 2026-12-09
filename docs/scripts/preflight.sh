@@ -18,6 +18,7 @@
 #    in Troubleshooting.qmd can remove (pattern covers the step number)
 # 5. every #SBATCH --account line matches (submit scripts override it anyway)
 # 6. every tool / script linked from the site exists
+# 7. the Config Reference tables are current (tools/config_doc.py --check)
 # Exit 1 on any failure. This is the check CONTRIBUTING.md item 5 asks for.
 # =============================================================================
 set -uo pipefail
@@ -47,7 +48,11 @@ else echo "  (python3 not on PATH: py_compile skipped)"; fi
 echo "== 3. config variables used by scripts are defined in config/config.sh"
 defined=$(grep -oE '^export [A-Z_0-9]+' config/config.sh config/presets/*.sh 2>/dev/null | awk '{print $2}' | sort -u)
 # variables sbatch/SLURM/the harness provide, not config.sh
-builtin='SLURM_SUBMIT_DIR|SLURM_ARRAY_TASK_ID|SLURM_ARRAY_TASK_MAX|SLURM_CPUS_PER_TASK|SLURM_JOB_ID|SLURM_JOB_NAME|REF_FASTA_USE|REF_GTF_USE|STAGE_SKIP_RECORD|SWEEP_DRY|USER|HOME|PATH|PWD|SKIP_REF|RETICULATE_PYTHON|OMP_NUM_THREADS|TMPDIR|SB_OPTS|SKIP_SLURM_ARGS|BASH_SOURCE'
+builtin='SLURM_SUBMIT_DIR|SLURM_ARRAY_TASK_ID|SLURM_ARRAY_TASK_MAX|SLURM_CPUS_PER_TASK|SLURM_JOB_ID|SLURM_JOB_NAME|USER|HOME|PATH|PWD|RETICULATE_PYTHON|OMP_NUM_THREADS|TMPDIR|SB_OPTS|BASH_SOURCE'
+# command-line switches a script accepts (not config): each script declares its own with a line
+#   # preflight: builtin VAR1 VAR2
+switches=$(grep -ohE '^# preflight: builtin .*' scripts/* tools/* validate/* 2>/dev/null | sed 's/^# preflight: builtin //' | tr ' ' '\n' | grep -E '^[A-Z_0-9]+$' | sort -u | paste -sd'|' -)
+[ -n "${switches}" ] && builtin="${builtin}|${switches}"
 used=$( { grep -ohE 'ev[n]?\("[A-Z_0-9]+"' scripts/*.R tools/*.R | grep -oE '[A-Z_0-9]+' ;
           grep -ohE 'Sys\.getenv\("[A-Z_0-9]+"' scripts/*.R tools/*.R report.qmd | grep -oE '"[A-Z_0-9]+"' | tr -d '"' ;
           grep -ohE "ev\(\"[A-Z_0-9]+\"|environ(\.get)?\[?\(?\"[A-Z_0-9]+\"" scripts/*.py | grep -oE '"[A-Z_0-9]+"' | tr -d '"' ;
@@ -79,4 +84,9 @@ for f in $(grep -ohE 'href="(\.\./)?(scripts|tools|validate|containers|config|en
 done
 
 echo
+echo "== 7. Config Reference tables generated from config.sh are current"
+if command -v python3 >/dev/null 2>&1; then
+  if python3 tools/config_doc.py --check; then ok "_config_tables.md matches config.sh and config_doc_notes.tsv"; else bad "run: python3 tools/config_doc.py (and add notes rows for new variables)"; fi
+else echo "  (python3 not on PATH: skipped)"; fi
+
 [ $fail -eq 0 ] && echo "PREFLIGHT OK" || { echo "PREFLIGHT FAILED (see FAIL lines)"; exit 1; }

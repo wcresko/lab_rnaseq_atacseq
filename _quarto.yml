@@ -1,4 +1,4 @@
-# Cresko Lab scRNA-seq pipeline site.
+# Cresko Lab bulk and single cell analysis: the pipeline site.
 # Render the whole site (docs/ is what GitHub Pages serves):
 #   quarto render
 # report.qmd is deliberately NOT rendered — it is the runtime run-report
@@ -37,8 +37,8 @@ project:
     - "CONTRIBUTING.md"
 
 website:
-  title: "Cresko Lab scRNA-seq Pipeline"
-  description: "Raw 10x FASTQs to downstream analysis on Talapas2 — Daphnia, stickleback, and pipefish"
+  title: "Cresko Lab bulk and single cell analysis"
+  description: "Single-cell RNA-seq, single-cell ATAC-seq, bulk RNA-seq and bulk ATAC-seq on Talapas2, for non-model species: Daphnia, stickleback and pipefish"
   search:
     location: navbar
     type: overlay
@@ -49,18 +49,10 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - text: Run
-        menu:
-          - href: RUN_GUIDE.qmd
-            text: "Run Guide: the procedure"
-          - href: Config.qmd
-            text: "Config Reference: every setting"
-          - href: Troubleshooting.qmd
-            text: "Troubleshooting & reruns"
       - text: Steps
         menu:
           - href: Steps.qmd
-            text: "All steps on one page"
+            text: "Steps: setup, how to run, every step, outputs"
           - text: "---"
           - text: "scRNA-seq"
           - href: guides/submit_all.qmd
@@ -73,7 +65,7 @@ website:
             text: "02 · Cell Ranger count"
           - href: guides/02b_starsolo.qmd
             text: "01b/02b · STARsolo alternative"
-          - href: guides/run_R_steps.qmd
+          - href: guides/submit_all.qmd#r-job
             text: "03–14 · run_R_steps.sbatch, the R job"
           - href: guides/03_qc_merge.qmd
             text: "03 · QC and merging"
@@ -117,7 +109,7 @@ website:
             text: "A01 · ATAC reference"
           - href: guides/A02_cellranger_atac_count.qmd
             text: "A02 · cellranger-atac count"
-          - href: guides/run_ATAC_steps.qmd
+          - href: guides/submit_atac.qmd#r-job
             text: "A03–A09 · run_ATAC_steps.sbatch, the ATAC R job"
           - href: guides/A03_atac_qc_merge.qmd
             text: "A03 · ATAC QC and merging"
@@ -147,7 +139,7 @@ website:
             text: "B02 · fastp trimming and QC"
           - href: guides/B03_bulk_quant.qmd
             text: "B03 · Quantify (salmon / STAR)"
-          - href: guides/run_bulk_steps.qmd
+          - href: guides/submit_bulk.qmd#r-job
             text: "B04–B07 · run_bulk_steps.sbatch"
           - href: guides/B04_bulk_de.qmd
             text: "B04 · Bulk differential expression"
@@ -167,7 +159,7 @@ website:
             text: "BA02 · Align, filter, QC"
           - href: guides/BA03_bulk_atac_peaks.qmd
             text: "BA03 · Peaks (MACS3 / Genrich) and counts"
-          - href: guides/run_bulk_atac_steps.qmd
+          - href: guides/submit_bulk_atac.qmd#r-job
             text: "BA04–BA06 · run_bulk_atac_steps.sbatch"
           - href: guides/BA04_bulk_atac_da.qmd
             text: "BA04 · Differential accessibility"
@@ -175,35 +167,78 @@ website:
             text: "BA05 · Motifs in changed peaks"
           - href: guides/BA06_bulk_vs_scatac.qmd
             text: "BA06 · Bulk vs single-cell ATAC"
+      - text: Reference
+        menu:
+          - href: Config.qmd
+            text: "Config Reference: every setting"
+          - href: Troubleshooting.qmd
+            text: "Troubleshooting: errors, reruns, gotchas"
+          - text: "---"
+          - href: learn/file_formats.qmd
+            text: "File formats"
+          - href: learn/glossary.qmd
+            text: "Glossary"
+          - href: learn/reading.qmd
+            text: "Reading list"
+          - href: learn/cheatsheets.qmd
+            text: "Cheat sheets"
+          - href: learn/changelog.qmd
+            text: "Changelog and versions"
       - text: Learn
         menu:
-          - text: "Getting set up"
+          - text: "Start here"
           - href: learn/onboarding.qmd
             text: "Onboarding: your first two weeks"
           - href: learn/talapas.qmd
             text: "Getting started on Talapas"
-          - href: learn/gc3f.qmd
-            text: "GC3F and the lab's data rule"
           - href: learn/conda.qmd
-            text: "Conda environments"
+            text: "Conda environments and containers"
           - href: learn/git.qmd
             text: "Git for the lab pipeline"
           - href: learn/practice.qmd
             text: "Practice on a small dataset"
-          - href: learn/containers.qmd
-            text: "Containers (Apptainer)"
+          - href: learn/interactive.qmd
+            text: "Working interactively (RStudio, Jupyter)"
+          - href: learn/lab_rules.qmd
+            text: "Lab rules"
           - text: "---"
-          - text: "Planning"
+          - text: "Plan"
           - href: learn/design.qmd
             text: "Designing an experiment"
           - href: learn/which_analysis.qmd
             text: "Which analysis answers my question?"
+          - href: learn/gc3f.qmd
+            text: "GC3F and the lab's data rule"
+          - href: learn/sample_sheet.qmd
+            text: "The lab sample sheet"
           - href: learn/data_management.qmd
-            text: "Data management"
-          - href: learn/registry.qmd
-            text: "The run registry"
-          - href: learn/nfcore.qmd
-            text: "nf-core pipelines: when to use them"
+            text: "Data management and the run registry"
+          - text: "---"
+          - text: "Understand"
+          - href: learn/concepts.qmd
+            text: "Core concepts, biology and statistics"
+          - href: learn/atac_concepts.qmd
+            text: "scATAC-seq: how it works"
+          - href: learn/bulk_concepts.qmd
+            text: "Bulk RNA-seq and ATAC-seq: how they work"
+          - href: learn/reading_figures.qmd
+            text: "Reading the figures"
+          - href: learn/worked_example.qmd
+            text: "A worked example"
+          - href: learn/species/pipefish.qmd
+            text: "Species: Gulf pipefish"
+          - href: learn/species/stickleback.qmd
+            text: "Species: threespine stickleback"
+          - href: learn/species/daphnia.qmd
+            text: "Species: Daphnia lumholtzi"
+          - text: "---"
+          - text: "Publish"
+          - href: learn/methods.qmd
+            text: "Writing the methods and citing"
+          - href: learn/review.qmd
+            text: "Reviewing an analysis and the decision log"
+          - href: learn/geo.qmd
+            text: "Depositing data in GEO"
           - text: "---"
           - text: "Beyond the pipeline"
           - href: learn/beyond.qmd
@@ -212,56 +247,16 @@ website:
             text: "Extending an annotation (Iso-Seq)"
           - href: learn/conserved_elements.qmd
             text: "Conserved regulatory elements"
-          - text: "---"
-          - text: "Understanding"
-          - href: learn/concepts.qmd
-            text: "Core concepts, biology and statistics"
-          - href: learn/worked_example.qmd
-            text: "A worked example"
-          - href: learn/atac_concepts.qmd
-            text: "scATAC-seq: how it works"
-          - href: learn/atac_alternatives.qmd
-            text: "scATAC alternatives"
-          - text: "---"
-          - text: "Species"
-          - href: learn/species/pipefish.qmd
-            text: "Gulf pipefish"
-          - href: learn/species/stickleback.qmd
-            text: "Threespine stickleback"
-          - href: learn/species/daphnia.qmd
-            text: "Daphnia lumholtzi"
-          - text: "---"
-          - href: learn/file_formats.qmd
-            text: "File formats"
-          - href: learn/glossary.qmd
-            text: "Glossary"
-          - href: learn/reading.qmd
-            text: "Reading list"
-          - text: "---"
-          - text: "Publishing"
-          - href: learn/sample_sheet.qmd
-            text: "The lab sample sheet"
-          - href: learn/methods.qmd
-            text: "Writing the methods"
-          - href: learn/geo.qmd
-            text: "Depositing data in GEO"
-          - href: learn/decisions.qmd
-            text: "The decision log"
-          - href: learn/review.qmd
-            text: "Reviewing an analysis"
-          - text: "---"
-          - href: learn/cheatsheets.qmd
-            text: "Cheat sheets"
-          - href: learn/help.qmd
-            text: "Getting help"
+          - href: learn/other_toolchains.qmd
+            text: "Other toolchains: nf-core, scATAC alternatives"
           - text: "---"
           - text: "The project"
           - href: learn/validated_runs.qmd
             text: "Validated runs"
           - href: learn/contributing.qmd
             text: "Contributing"
-          - href: learn/changelog.qmd
-            text: "Changelog and versions"
+          - href: learn/help.qmd
+            text: "Getting help"
     right:
       - icon: github
         href: https://github.com/wcresko/scrnaseq_pipeline

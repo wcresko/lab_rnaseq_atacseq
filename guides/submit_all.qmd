@@ -1,42 +1,55 @@
 ---
-title: "submit_all.sh · Launching the whole run"
-subtitle: "scripts/submit_all.sh"
+title: "▶ Launching an scRNA-seq run · submit_all.sh and run_R_steps.sbatch"
+subtitle: "scripts/submit_all.sh · scripts/run_R_steps.sbatch · scripts/wf_common.R"
+aliases:
+  - /guides/run_R_steps.html
 ---
 
 ::: callout-note
 ## At a glance
 
-- **Script:** <a href="../scripts/submit_all.sh" download>`submit_all.sh`</a>
-- **How it runs:** by hand on a login node, from `scripts/`; it submits the jobs and exits
+- **Scripts:** <a href="../scripts/submit_all.sh" download>`submit_all.sh`</a> (the launcher), <a href="../scripts/run_R_steps.sbatch" download>`run_R_steps.sbatch`</a> (the R job it submits), <a href="../scripts/wf_common.R" download>`wf_common.R`</a> (the helper every R step sources)
+- **How it runs:** `submit_all.sh` by hand on a login node, from `scripts/`; it submits the jobs and exits. The R job is one SLURM job, 16 CPU, 128 GB, up to 24 h, in the R environment.
 - **Settings:** the whole [`config.sh`](../Config.qmd); `SKIP_REF=1` on the command line
-- **To rerun:** runs again on every submission (no checkpoint)
+- **Expected:** six or seven job ids printed (five with `SKIP_REF=1`), then `squeue` showing them waiting on each other; a day later, `analysis/run_report.html`.
+- **To rerun:** the launcher runs again on every call; the R job skips every step whose checkpoint exists ([rerun recipes](../Troubleshooting.qmd#rerun-recipes))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
 
-It submits every SLURM job in the pipeline at once and tells SLURM the order
-using dependencies, so each job waits for the ones it needs:
+`submit_all.sh` submits every SLURM job in the scRNA-seq track at once and
+tells SLURM the order using dependencies, so each job waits for the ones it
+needs:
 
 ```
-01 mkref ─► 02 count (array) ─┬─► run_R_steps (03–10, 14) ─┐
-                              └─► 11 velocyto (array) ─────┴─► 12 scVelo ─► report
+01 mkref ─► 02 count (array) ─┬─► run_R_steps (03–10, 14, optional 09b/09c/10b/17) ─┐
+                              └─► 11 velocyto (array) ───────────────────────────────┴─► 12 scVelo ─► [15 LIANA] ─► report
 ```
 
-Every `sbatch` call gets `--account=${PIRG}` and, when `SLURM_MAIL` is
-set, `--mail-type=FAIL --mail-user=…` (the `SB_OPTS` variable from
-`config.sh`), so a job that fails e-mails you instead of being discovered
-days later.
+Every `sbatch` call gets `--account=${PIRG}` and, when `SLURM_MAIL` is set,
+`--mail-type=FAIL --mail-user=…` (the `SB_OPTS` variable from `config.sh`),
+and the partition from `SLURM_PARTITION` or a `PART_*` override, so a job
+that fails e-mails you instead of being discovered days later. Before
+submitting, it copies `config.sh`, `samples.tsv`, the pipeline `VERSION` and
+the git commit into `${WORK}/logs/submitted_<date_time>/`, so you always know
+exactly which settings a run used. The array sizes for 02 and 11 come from
+the number of rows in `samples.tsv`; with fewer than two samples it warns
+that DE and differential abundance will be skipped. With `COUNTER=starsolo`
+it submits [01b/02b](02b_starsolo.qmd) instead of 01/02, with
+`CONTAM_SCREEN=1` it adds the [contamination screen](tools.qmd#contamination),
+and with `LIANA=1` it chains [15](15_cell_communication.qmd) before the report.
 
-Before submitting, it copies `config.sh` and `samples.tsv` into
-`${WORK}/logs/submitted_<date_time>/`, so you always know exactly which
-settings a run used, and it makes sure the `logs/` folder for job output
-exists. The array sizes for 02 and 11 are set from the number of rows in
-`samples.tsv`.
+Step 13 (eggNOG) is never submitted here; run it by hand once per species
+([13](13_eggnog_mapper.qmd)).
 
 ## Why it matters
 
-Submitting eight jobs by hand in the right order, with the right dependencies, is error-prone and the errors are silent (a job that starts before its input exists just fails). This script makes a run one command, makes it reproducible (the settings snapshot) and makes a failure reportable (which job, which log).
+Submitting eight jobs by hand in the right order, with the right
+dependencies, is error-prone and the errors are silent (a job that starts
+before its input exists just fails). This script makes a run one command,
+makes it reproducible (the settings snapshot) and makes a failure
+reportable (which job, which log).
 
 ## How to use it
 
@@ -48,14 +61,92 @@ SKIP_REF=1 ./submit_all.sh     # reference already built (reruns, new samples)
 squeue -u $USER                # watch the chain
 ```
 
-Step 13 (eggNOG) is never submitted here; run it by hand once per species
-([guide](13_eggnog_mapper.qmd)).
+**Stage by stage** (equivalent, for manual control; `SB_OPTS` adds
+`--account=${PIRG}` and the failure e-mail):
+
+```bash
+source ../config/config.sh
+sbatch ${SB_OPTS} 01_build_reference.sbatch                       # reference (once per species)
+sbatch ${SB_OPTS} --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 02_cellranger_count.sbatch
+sbatch ${SB_OPTS} run_R_steps.sbatch                               # steps 03-10 (+ options, 14), checkpointed
+sbatch ${SB_OPTS} --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 11_velocyto.sbatch
+sbatch ${SB_OPTS} 12_velocity.sbatch                               # after both lines above
+sbatch ${SB_OPTS} render_report.sbatch                             # the HTML run report
+```
+
+**First time with real data?** Set `TEST_MODE=1` in `config.sh` and run the
+chain once with `SKIP_REF=1` after 02 has finished: every R and Python step
+runs on about 500 cells per sample in minutes, proving the wiring before you
+spend a day of compute. Then `TEST_MODE=0`, `rm ${DATA}/*`, rerun.
+
+## The R job: run_R_steps.sbatch {#r-job}
+
+Steps 03 to 10 (and 14 when `EGGNOG_ANNOTATIONS` is set; 09b, 09c, 10b and
+17 when their flags are on) run one after another inside this single job.
+Each step reads the previous step's saved object from `${DATA}` and writes
+its own. This is the workshop's "chain of object hand-offs" design.
+
+Each step has a **checkpoint**: the file it writes to `${DATA}`. If that
+file already exists, the step is skipped (`==== SKIP … ====` in the log).
+That makes reruns cheap, but it also means **the job never notices that
+settings changed**. Delete checkpoints yourself when you change something
+([rerun recipes](../Troubleshooting.qmd#rerun-recipes)). This is the thing
+new users trip over most, and it is where most of a run's analysis time and
+most of its reruns happen.
+
+| Script | Checkpoint in `${DATA}` | Runs when |
+|---|---|---|
+| [03](03_qc_merge.qmd) | `03_merged_qc.rds` | always |
+| [04](04_doublets.qmd) | `04_merged_dedoub.rds` | always |
+| [05](05_integrate_cluster.qmd) | `05_integrated.rds` | always |
+| [06](06_markers_annotate.qmd) | `06_annotated.rds` | always |
+| [07](07_pseudobulk_de.qmd) | `07_dds.rds` | always (DE itself needs two levels with replicates) |
+| [08](08_diff_abundance.qmd) | `08_milo.rds` | always |
+| [09](09_wgcna.qmd) | `09_wgcna.rds` | always |
+| [09b](09_wgcna.qmd#hdwgcna) | `09b_hdwgcna.rds` | `HDWGCNA=1` |
+| [09c](09_wgcna.qmd#connectivity) | `09c_connectivity.rds` | `WGCNA_CONNECTIVITY=1` and `WGCNA_MODE=cells` |
+| [10](10_trajectory_export.qmd) | `10_for_velocity.h5ad` | always |
+| [10b](10_trajectory_export.qmd#tradeseq) | `10b_tradeseq.rds` | `TRADESEQ=1` |
+| [14](14_enrichment.qmd) | `14_enrichment.rds` | `EGGNOG_ANNOTATIONS` set and present |
+| [17](17_cross_species_de.qmd) | `17_cross_species_de.rds` | `CROSS_SPECIES_DE=1` and the joint object exists |
+
+With `R_CONTAINER` set to an Apptainer image, every `Rscript` runs inside it
+instead of the conda env ([Containers](../learn/conda.qmd#containers)). The
+job sets `RETICULATE_PYTHON` from `PY_ENV_PATH` so step 10 can write the
+`.h5ad` file.
+
+At the end it writes `${ANALYSIS}/provenance/`: the config and sample sheet
+used, `sessionInfo.txt` and `package_versions.tsv` (every R package
+version), a full conda environment export and an exact lockfile (or the
+container checksum), `pipeline_version.txt`, `pipeline_git_commit.txt`,
+plus a line in `run_history.log`. This is what you cite in a methods section
+([Writing the methods](../learn/methods.qmd)).
+
+### The two-pass loop
+
+On a new species you cannot pick QC thresholds or cell-type names before
+seeing the data. The expected pattern is:
+
+1. First pass with loose defaults. Look at `${OUT}/03_qc/` and `${OUT}/06_markers/`.
+2. Set QC thresholds (and later `CELLTYPE_MAP`) in `config.sh`.
+3. Delete the affected checkpoints and resubmit only this job: `sbatch ${SB_OPTS} run_R_steps.sbatch`.
+
+The full description is on [Steps](../Steps.qmd#two-pass).
+
+## wf_common.R: the shared helper {#wf-common}
+
+Every R step starts by sourcing this file, so it is where paths, config
+reading and plotting helpers live. You rarely edit it.
+
+- **Provides:** the path variables `WORK`, `COUNTS`, `DATA`, `OUT` (from [Derived paths](../Config.qmd#cfg-derived)); `ev()`/`evn()` to read config values; `read_samples()` (checks the four required `samples.tsv` columns and strips Excel line endings); `outdir()`; `save_plot()`, which writes every figure as both PDF (for papers) and PNG (for the run report); `safe_plot()` (log and continue when a plot fails); `write_tsv()`; `has_pkg()`; `PIPELINE_VERSION` (from `VERSION`); `read_orthologs()`; `species_col()`; the design helpers `design_spec()` (formula, factor, reference level and contrasts from [`DE_*`](../Config.qmd#cfg-design)) and `check_design()` (warns below three replicates per level, refuses below two); and `run_de()`, the one DE engine (`DE_METHOD`: DESeq2, edgeR or limma-voom) shared by 07, B04 and BA04.
+- `Rscript <step>.R --help` prints any step's header: purpose, inputs, outputs, settings.
 
 ## What to check
 
-- It prints one job ID per stage. Note them; `seff <jobid>` after each
-  finishes tells you whether it completed and how much memory it really used.
+- The launcher prints one job id per stage. Note them; `seff <jobid>` after each finishes tells you whether it completed and how much memory it really used.
 - `squeue` shows later jobs as `(Dependency)` while they wait. That is normal.
+- The R log lists each step as `RUNNING`/`FINISHED` or `SKIP`. A step you expected to rerun but which says `SKIP` means a checkpoint was left behind.
+- `${ANALYSIS}/provenance/` exists and `run_history.log` has a new line.
 
 ## When something fails
 
@@ -71,27 +162,21 @@ scVelo and the report always rerun (they are quick). See
 
 | You see | Cause and fix |
 |---|---|
-| `sbatch: error: Batch job submission failed: Invalid account` | The `#SBATCH --account=nereus` lines are fixed in each script; another PIRG must edit them. |
-| Jobs fail instantly with no log | The `logs/` folder is missing; this script now creates it. If you submit by hand, `mkdir -p ${WF}/logs` first. |
+| `sbatch: error: Batch job submission failed: Invalid account` | `PIRG` in `config.sh` is not a PIRG you belong to, or you submitted by hand without `${SB_OPTS}` (the header's fallback account is `nereus`). |
+| Jobs fail instantly with no log | The `logs/` folder is missing; the launcher creates it. If you submit by hand, `mkdir -p ${WF}/logs` first. |
 | You changed settings but results didn't change | Checkpoints were reused. Delete the right ones first: [rerun recipes](../Troubleshooting.qmd#rerun-recipes). |
-
-## New in 0.9
-
-The submission snapshot records the pipeline `VERSION` and git commit; a
-sample sheet with fewer than two samples prints a warning (DE and DA will
-be skipped); with `LIANA=1` the [15 LIANA](15_cell_communication.qmd) job is
-chained after the R steps and the report waits for it.
+| `Error: object 'WORK' not found` or `stopifnot(nzchar(WORK))` fails | `config.sh` wasn't sourced: submit from `scripts/`. |
+| `there is no package called …` | The R env is incomplete; rebuild it or install the missing package ([Conda on Talapas](../learn/conda.qmd)). `sceasy` and `presto` are installed separately from GitHub. |
+| `OUT_OF_MEMORY` on the R job | Memory scales with cell number. Raise `--mem` or set `PART_R=memory` above about 100k cells ([resources](../Steps.qmd#resources)). |
 
 ## Exactly what it reads, writes and checks {#details}
 
-The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
-
-- **Script:** `scripts/submit_all.sh`, run by hand on a login node from `scripts/`. Not a SLURM job itself.
-- **Does:** snapshots `config.sh` and `samples.tsv` into `${WORK}/logs/submitted_<timestamp>/`, creates `../logs/`, then submits [01](01_build_reference.qmd) → [02](02_cellranger_count.qmd) → ([run_R_steps](run_R_steps.qmd) and [11](11_velocyto.qmd) in parallel) → [12](12_velocity.qmd) → [report](render_report.qmd) with `--dependency=afterok`. Array sizes for 02 and 11 come from the number of rows in `samples.tsv`.
-- **Options:** `SKIP_REF=1 ./submit_all.sh` leaves out 01. Step 13 is never submitted. Every `sbatch` gets `${SB_OPTS}` (`--account=${PIRG}`, plus `--mail-type=FAIL --mail-user=${SLURM_MAIL}` when set).
+- **`submit_all.sh`**: run by hand on a login node from `scripts/`; not a SLURM job itself. Snapshots `config.sh`, `samples.tsv`, `VERSION` and the git commit into `${WORK}/logs/submitted_<timestamp>/`, creates `../logs/`, then submits [01](01_build_reference.qmd) → [02](02_cellranger_count.qmd) → ([run_R_steps](#r-job) and [11](11_velocyto.qmd) in parallel) → [12](12_velocity.qmd) → [report](render_report.qmd) with `--dependency=afterok`, through `wf_slurm.sh` for the partition. `SKIP_REF=1` leaves out 01. Step 13 is never submitted.
+- **`run_R_steps.sbatch`**: 16 CPU · 128G · 24h · R env or `R_CONTAINER`. Runs the steps in the table above in that order, skipping any step whose checkpoint exists. Writes `${ANALYSIS}/provenance/` at the end.
+- **`wf_common.R`**: sourced by every R step; see [above](#wf-common).
 
 ## Go deeper
 
-- Workshop: [Chapter 9, SLURM basics]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html) and [Chapter 10, the Talapas pipeline]({{< var workshop >}}/Resources_Folder/Chapter_10_Talapas_Pipeline.html) (§10.5b on one allocation vs per-step jobs).
-- This site: [Getting started on Talapas](../learn/talapas.qmd).
-- Glossary: [Job dependency](../learn/glossary.qmd#j), [SLURM](../learn/glossary.qmd#s), [Array job](../learn/glossary.qmd#a).
+- Workshop: [Chapter 9, SLURM basics]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html), [Chapter 10, the Talapas pipeline]({{< var workshop >}}/Resources_Folder/Chapter_10_Talapas_Pipeline.html) (§10.3 the chain of hand-offs, §10.4 why `.rds` checkpoints, §10.5b one allocation vs per-step jobs) and [Tutorial 10]({{< var workshop >}}/Exercise_Folder/Tutorial_10_Talapas_Pipeline.html).
+- This site: [Getting started on Talapas](../learn/talapas.qmd), [Troubleshooting](../Troubleshooting.qmd).
+- Glossary: [Job dependency](../learn/glossary.qmd#j), [SLURM](../learn/glossary.qmd#s), [Array job](../learn/glossary.qmd#a), [Checkpoint](../learn/glossary.qmd#c), [Provenance](../learn/glossary.qmd#p).

@@ -8,6 +8,31 @@ were put in the working tree. Everything below needs Bill, the Mac or
 Talapas. In the order to do them. Tick items off here and in the
 CHANGELOG as they land.
 
+## 0.11 additions (written 2026-12-09 after deep audit #4)
+
+The items below came out of the fourth audit and the bulk tracks. They sit
+in front of the older list because the older items 1 to 6 (render, preflight,
+commit, tag, push, workshop URL) are now routine per release. Tick them off
+here and in the CHANGELOG.
+
+### On Talapas, one session
+
+- **Build the bulk environment**: `conda env create --solver=libmamba -f envs/environment_bulk.yml`, then `bash envs/make_lockfiles.sh`. If `genrich`, `macs3` or `picard` fail to resolve, note the fix in the header comment of the env file.
+- **GitHub-only R packages** the options need: `immunogenomics/lisi` (LISI mixing metric), `xuranw/MuSiC` (B07), `Danko-Lab/BayesPrism` (B07 alternative), `digitalcytometry/cytotrace2` (CytoTRACE), GENESPACE (`jtlovell/GENESPACE`, needs MCScanX and OrthoFinder on PATH). The commands are in the header of `envs/environment_r.yml`.
+- **Test-run the four tracks** on the validation sets: `bash validate/fetch_test_data.sh <dest> all` (10x PBMC 1k for RNA, 10x 500-nucleus ATAC, nf-core yeast sets for both bulk tracks), then `validate/validate_run.sh rna|atac|bulk|bulk_atac`. Nothing past Cell Ranger has run on Talapas yet; expect small fixes in A03–A09 and B/BA steps. Record each accepted run in `learn/validated_runs.qmd` and tighten `validate/expected/ranges.tsv`.
+- **Fill the resources table** on the Steps page (`#resources`: typical wall time and disk per job) and the worked example (`tools/worked_example_fill.sh <WORK>`) from those runs.
+
+### Decisions for Bill
+
+- **`ATAC_BULK_PEAKS` default**: `macs3` (consensus, same caller as A05) or `genrich` (what Healey 2026 used). Currently `macs3`; `both` runs both.
+- **`DE_METHOD` default**: `deseq2` (current) or `edger`. The tables are identical in shape either way.
+- **The extended stickleback annotation (Iso-Seq GTF)**: record its location in `config/presets/stickleback.sh` (`STICKLEBACK_ISOSEQ_GTF`, placeholder now) and in `learn/species/stickleback.qmd`.
+- **A rendered-site check**: open the live site once after each push; the Run Guide and the separate job pages now redirect to Steps and the launch pages (aliases), so old bookmarks should land.
+
+### Per release, now routine
+
+- `python3 tools/config_doc.py` whenever `config.sh` changes (preflight fails otherwise); `bash scripts/preflight.sh`; `quarto render`; commit; tag; push with tags; keep `VERSION`, `_variables.yml` and the `version` field of `cresko2026pipeline` in `references.bib` in step.
+
 ## On the Mac, today
 
 1. **Render the site.** From the repo root: `quarto render`. Expect no

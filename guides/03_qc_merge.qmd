@@ -7,11 +7,12 @@ subtitle: "scripts/03_qc_merge.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/03_qc_merge.R" download>`03_qc_merge.R`</a>
-- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **How it runs:** inside [run_R_steps](submit_all.qmd#r-job)
 - **Comes after:** [02 · Cell Ranger count](02_cellranger_count.qmd)
 - **Feeds:** [04 · Doublets](04_doublets.qmd)
 - **Settings:** [QC](../Config.qmd#cfg-qc), [`SOUPX`](../Config.qmd#cfg-ambient), [`TEST_MODE`](../Config.qmd#cfg-testing)
 - **Checkpoint:** `${DATA}/03_merged_qc.rds`
+- **Expected:** `qc_summary.tsv` keeping most of Cell Ranger's cells (a loss of 5 to 20 % is normal), one merged object, knee and violin plots per sample, and, on a new species, the realisation that the thresholds need a second pass.
 - **To rerun:** delete `${DATA}/03_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -45,8 +46,9 @@ species it is also where you learn what normal looks like.
 
 For non-model species `percent.mt` only works if you tell the script which
 genes are mitochondrial (`MITO_PATTERN` or `MITO_GENES_FILE`). With neither,
-it is 0 for every cell and `QC_MAX_MT` does nothing. The Run Guide has a
-one-line recipe to pull mito gene IDs from the GTF.
+it is 0 for every cell and `QC_MAX_MT` does nothing. `tools/find_mito_genes.sh`
+pulls the mito gene IDs from the GTF and prints the config lines
+([Steps: species notes](../Steps.qmd#species-design-notes)).
 
 ## What to check
 
@@ -93,7 +95,7 @@ and subtracts it. If SoupX fails for one sample, the log says
 | `0 mito genes … found` | IDs in the file don't match gene names in the matrix (gene ID vs gene name). |
 | Downstream steps didn't change after you edited QC | Delete the 03 checkpoint and everything after it ([recipe](../Troubleshooting.qmd#rerun-recipes)). |
 
-## New in 0.9: knee plots, adaptive thresholds, more QC metrics
+## Knee plots, adaptive thresholds and the extra QC metrics
 
 - **Knee plots** (`barcode_rank_knee_by_sample.pdf`, `knee_summary.tsv`)
   from the raw matrix show where Cell Ranger drew the cell/empty line. A
@@ -117,7 +119,7 @@ and subtracts it. If SoupX fails for one sample, the log says
   [@fleming2023cellbender] (GPU, runs on the raw matrix before 03) and
   DecontX [@yang2020decontx] (in `celda`, no clusters needed).
 
-## New in 0.10: a UMI cap, a stress score and a sex check
+## The UMI cap, the stress score and the sex check
 
 - **`QC_MAX_COUNTS`** (default off; the lab's papers used 100 000) drops cells with more UMIs than the cap: multiplets that scDblFinder misses and giant cells. The threshold is recorded in `qc_thresholds.tsv`.
 - **Dissociation stress.** With `STRESS_GENES_TSV` set (made by [tools/make_stress_genes.R](tools.qmd#stress) from the van den Brink 2017 immediate-early and heat-shock set through orthologs), every cell gets a `stress_score`; `stress_score_by_sample.tsv` and the violin plot show which samples were handled roughly, and step 06 flags clusters that are "stress" rather than a cell type.

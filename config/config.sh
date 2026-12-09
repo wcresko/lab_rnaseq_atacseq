@@ -251,6 +251,7 @@ export WGCNA_PERMUTATIONS=1000             #   module-cluster permutation test (
                                            #   connectivity drop-out (09c)
 export WGCNA_CONNECTIVITY=0                # 09c: hub drop-out per module (cells mode; slow)
 export WGCNA_DROPOUT_N=20                  #   hub genes per module tested in 09c
+export WGCNA_DROPOUT_MAX_GENES=500         #   09c recomputes adjacency per module; larger modules are cut to the top genes by kME
 export HDWGCNA=0                           # 09b hdWGCNA metacell modules (GitHub pkg)
 export HDWGCNA_MIN_CELLS=500               #     cell types with fewer cells are skipped
 export HDWGCNA_GROUPS=""                   #     comma-separated cell types to restrict to ("" = all)
@@ -298,6 +299,8 @@ export TEST_CELLS=500                      #     after QC, to wire-check the cha
 export R_CONTAINER=""                      # e.g. /projects/${PIRG}/shared/containers/scrnaseq-r.sif
 export ATAC_CONTAINER=""                   # e.g. .../scrnaseq-atac.sif
 export PY_CONTAINER=""                     # e.g. .../scrnaseq-py.sif
+export BULK_CONTAINER=""                   # e.g. .../scrnaseq-bulk.sif: B01-B03, BA01-BA03 and
+                                           # MultiQC run inside it instead of BULK_ENV (wf_env.sh)
 
 # ---- derived paths (no need to edit) ----------------------------------------
 export COUNTS=${WORK}/counts               # cellranger output, one dir/sample

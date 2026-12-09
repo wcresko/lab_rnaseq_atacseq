@@ -12,6 +12,7 @@ subtitle: "scripts/B03_bulk_quant.sbatch"
 - **Input:** trimmed reads from B02; the index from [B01](B01_build_bulk_index.qmd)
 - **Settings:** [`BULK_QUANT`](../Config.qmd#cfg-bulk), [`BULK_LIBTYPE`](../Config.qmd#cfg-bulk)
 - **Checkpoint:** `salmon/quant.sf` or `star/ReadsPerGene.out.tab` per sample
+- **Expected:** A `quant.sf` per sample with a mapping rate of 70 to 90 % (`lib_format_counts.json` agreeing with the kit's strandedness).
 - **To rerun:** delete that folder for the sample and resubmit
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -59,4 +60,4 @@ in; the inferred type is recorded.
 ## Go deeper
 
 - Salmon [@patro2017salmon]; STAR [@dobin2013star].
-- Next: [run_bulk_steps](run_bulk_steps.qmd) runs B04 to B07.
+- Next: [run_bulk_steps](submit_bulk.qmd#r-job) runs B04 to B07.

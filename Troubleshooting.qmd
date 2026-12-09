@@ -3,91 +3,137 @@ title: "Troubleshooting & Reruns"
 subtitle: "What to delete when you change something, how to resume a failed chain, and the gotchas worth knowing"
 ---
 
-The [Run Guide](RUN_GUIDE.qmd#troubleshooting-quick-hits) has the short
-symptom-and-fix table. This page goes deeper: exact rerun commands, how
-resubmission behaves, and behaviour in the scripts that is easy to trip over.
+Start with the [symptoms table](#symptoms) if you have an error message.
+Then: the one table of every checkpoint and [what to delete](#rerun-recipes)
+when you change a setting, how [resubmission](#resuming-a-failed-chain)
+behaves, how to [read a failed SLURM job](#debug-slurm), the
+[gotchas](#gotchas-in-the-scripts) in the scripts, and the [FAQ](#faq).
+
+## Find your error {#symptoms}
+
+The message you saw, where it comes from, and what to do. Messages in
+`code` are verbatim from the scripts or the tools; search this page for a
+few words of yours. The step pages have longer "Common problems" tables.
+
+| You see | Where | Cause | Fix |
+|---|---|---|---|
+| `conda: command not found` in a job | any sbatch | The script sources `config.sh` and loads `${CONDA_MODULE}`; the module name is wrong or `config.sh` did not reach Talapas unedited. | Check `CONDA_MODULE` against `module avail miniconda3`. |
+| `sbatch: error: Batch job submission failed: Invalid account` or `Invalid account or account/partition combination` | submit scripts, `srun` | `PIRG` is not yours, or a hand submission without `${SB_OPTS}` used the header's fallback account. | Fix `PIRG`; submit with `sbatch ${SB_OPTS} …`; add `--account=${PIRG}` to `srun`. |
+| `!! delivery_record.txt is missing` or `fill retrieved_by_lab_manager and barcode_map` | 00 | The lab's data rule: every delivery has a record with the lab manager's copy and the barcode map. | Copy `config/delivery_record_template.txt` into the FASTQ folder and fill it ([GC3F](learn/gc3f.qmd)); `STAGE_SKIP_RECORD=1` for your own test data only. |
+| `no FASTQ found for prefix` / `!! no R1 files for prefix` / `need paired R1/R2 for` | 00, 02, B02, BA02 | `fastq_sample` in the sample sheet does not match the file-name prefix before `_S`. | Fix the sheet or `FASTQ_DIR`; `ls ${FASTQ_DIR} \| head`. |
+| cellranger: "no reads for sample" | 02 | Same prefix mismatch, seen from Cell Ranger. | As above. |
+| mkref dies parsing the GTF | 01 / A01 | Attributes Cell Ranger cannot read, or chromosome names that differ from the FASTA. | `grep -c '	gene	' genes.gtf`; compare `grep '>' genome.fa` with GTF column 1; 01's `mkgtf` filter. |
+| `STARSOLO_WHITELIST` not found | 00 | `COUNTER=starsolo` needs the 10x barcode whitelist file. | Point `STARSOLO_WHITELIST` at the file inside the Cell Ranger install ([02b](guides/02b_starsolo.qmd)). |
+| `Error: object 'WORK' not found` / `stopifnot(nzchar(WORK))` | any R step | `config.sh` was not sourced: the job was not submitted from `scripts/`, or you ran `Rscript` by hand without `source ../config/config.sh`. | Submit from `scripts/`; in a session, `source ../config/config.sh` first. |
+| `there is no package called 'X'` | R steps | The env is incomplete or the wrong one was activated. | Rebuild from `envs/`; GitHub-only packages (`sceasy`, `presto`, `hdWGCNA`, `lisi`, `CytoTRACE2`, `MuSiC`) are installed separately ([Conda](learn/conda.qmd)). |
+| `QC_MODE must be fixed, mad or both` and similar `… must be …` messages | 03, 04, 05, 07, 09 | A config value outside the allowed set (`DOUBLET_METHOD`, `INTEGRATION_METHOD`, `DE_METHOD`, `WGCNA_MODE`). | Use one of the values the message lists ([Config](Config.qmd)). |
+| `raw_feature_bc_matrix missing` | 03 | `SOUPX=1` or `CELL_CALLING=emptydrops` needs Cell Ranger's raw matrix, which `--create-bam`-less or STARsolo runs may not write. | Keep the raw matrix, or set `SOUPX=0` / `CELL_CALLING=cellranger`. |
+| `autoEstCont failed and SOUPX_CONTAMINATION is unset` / `SoupX FAILED for <sample>` | 03 | SoupX could not estimate the ambient fraction (too few clusters or markers). | Set `SOUPX_CONTAMINATION=0.1` (or so) or `SOUPX=0`. A `FAILED for` line continues uncorrected. |
+| 03 keeps ~0 cells, or thousands fewer than Cell Ranger called | 03 | QC thresholds set for another species, or the mito pattern matches nothing and `QC_MAX_MT` is doing nothing. | Loosen, inspect `03_qc/` plots, use `QC_MODE=mad`; check the log line reporting how many mito genes were found. |
+| `INTEGRATION_GROUP=… equals DE_FACTOR` | 05 | Integrating over the factor you test would erase the effect. | Integrate over `sample` or `batch` ([design](learn/design.qmd#integration)). |
+| `DE_DESIGN uses columns missing from samples.tsv` / `DE_FACTOR '…' …` / `DE_REFERENCE '…' …` / `bad DE_CONTRASTS entry` / `need >= 2 levels of …` | 07, 08, A07, B04, BA04 | The design names a column or level the sample sheet does not have, or a level has one sample. | Fix `DE_*` or the sheet ([Config: design](Config.qmd#cfg-design)). |
+| `DE skipped: not enough replicates per level` | 07, B04, BA04 | `check_design()` refuses below two replicates per level. | Nothing to fix in the code; the design cannot be tested. |
+| `KEGG=1 needs KEGG_ORG or an ORTHOLOG_TABLE` / `set ORTHOLOG_TABLE first` / `ORTHOLOG_TABLE has no column` | 14, 15, A08, tools | An option that works through orthologs has no table, or the table lacks the needed species column. | Build it ([Tools: orthologs](guides/tools.qmd#orthologs)). |
+| `CYTOTRACE=1 but CytoTRACE2 is not installed` / `ShinyCell not installed` / `BULK_DECONV_METHOD=… needs …` | 10, tools, B07 | An optional GitHub package is missing. | Install with the command in the message or in `envs/environment_r.yml`. |
+| sceasy / `.h5ad` export fails in 10 | 10 | `RETICULATE_PYTHON` must point at the Python env (the R job sets it from `PY_ENV_PATH`). | Fix `PY_ENV_PATH` if the env was built with `--prefix` or renamed. |
+| `scv.utils.merge` keeps 0 cells | 12 | Loom barcode names do not match the `.h5ad` cell names. | Check a few `adata.obs_names` against the loom; the conventions are at the top of `12_velocity.py`. |
+| Very few annotated genes in 14 | 14 | Protein IDs in the proteome do not match gene IDs in the GTF. | Add `${WORK}/ref/eggnog/protein2gene.tsv` (header row; protein, gene). |
+| `ATAC_PEAKS=macs3 but neither macs3 nor macs2 is on PATH` | A05 | The ATAC env lacks MACS3. | Rebuild `envs/environment_atac.yml`. |
+| `ATAC_MOTIF_SOURCE=cisbp but …` | A08, BA05 | The converted CIS-BP motif file does not exist. | `tools/cisbp_to_pfm.R` ([Tools](guides/tools.qmd#cisbp)). |
+| `no ACTIVITY assay - run A06 first` / `JOIN_RNA_OBJECT not found` / `fewer than 200 shared genes` | J01 | J01 needs an A06 object and the annotated RNA object with the same gene names. | Run A06; point `JOIN_RNA_OBJECT` at `06_annotated.rds`; both tracks must use the same GTF. |
+| `fewer than 500 shared genes - rename through orthologs first` | cross-species tools | Two species with different gene ids. | `tools/rename_matrix.R`, or SAMap ([16](guides/16_samap.qmd)). |
+| `consensus (>= N samples): 0 peaks` | BA03 | `BATAC_CONSENSUS_MIN` exceeds the samples with peaks. | Lower it, or check per-sample peak counts in the same log. |
+| `multiqc failed (non-fatal)` | bulk R jobs | MultiQC is missing from the bulk env; the statistics still run. | Rebuild `envs/environment_bulk.yml`. |
+| `Cannot allocate vector of size … Gb` | any R, interactive | Out of memory. | `seff`; raise `--mem` or `PART_R=memory`; in a session, load one object and downsample ([FAQ](#faq)). |
+| `OUT_OF_MEMORY`, `TIMEOUT`, `DependencyNeverSatisfied`, `NODE_FAIL` | SLURM | The job's state, not the program's error. | [Debugging a failed SLURM job](#debug-slurm). |
+| `quarto: command not found` | report | The R env was built without Quarto, or did not activate. | Check `R_ENV`; `quarto` ships in `environment_r.yml`. |
+| `!! SPECIES_PRESET=… not found` | sourcing config.sh | No such file in `config/presets/`. | `ls config/presets/`. |
+| Old results keep coming back after a fix | any R job | A checkpoint was reused. | [Rerun recipes](#rerun-recipes). |
+
+[]{#checkpoints}
 
 ## Rerun recipes {#rerun-recipes}
 
-`run_R_steps.sbatch` skips any step whose checkpoint exists and never checks
-whether upstream files are newer. **Always delete the step you want to redo
-and every checkpoint after it**, or later steps will silently reuse results
-built from the old settings. Run these on Talapas after `source
-config/config.sh` (so `${DATA}` is set), then resubmit with `sbatch
-run_R_steps.sbatch` from `scripts/`.
+The four R jobs (`run_R_steps.sbatch`, `run_ATAC_steps.sbatch`,
+`run_bulk_steps.sbatch`, `run_bulk_atac_steps.sbatch`) skip any step whose
+checkpoint exists and never check whether upstream files are newer.
+**Always delete the step you want to redo and every checkpoint after it**,
+or later steps will silently reuse results built from the old settings. Run
+the commands on Talapas after `source config/config.sh` (so `${DATA}` and
+friends are set), then resubmit the R job from `scripts/`
+(`sbatch ${SB_OPTS} run_R_steps.sbatch`), or the whole launcher with
+`SKIP_REF=1` when the recipe says so. The patterns catch the optional
+checkpoints `09b_*`, `09c_*`, `10b_*` and `17_*` too.
 
-The patterns below also catch the optional checkpoints `09b_*` and `10b_*`.
+Why the long deletions: 07, 08, 09b, 10 and 17 all read 06's output; 09
+reads 07; 14 reads 07, 09's `gene_modules.tsv` and 09b's modules; 12 reads
+10 and 11. The table follows that chain.
 
-| You changed | Redo from | Command |
-|---|---|---|
-| `QC_*`, `MITO_*`, `RIBO_PATTERN`, `CELL_CALLING`, `EMPTYDROPS_*`, `SOUPX*`, `TEST_MODE`, `TEST_CELLS`, or `samples.tsv` | 03 | `rm -f ${DATA}/0[3-9]*_* ${DATA}/1[04]*_*` |
-| `DOUBLETS_REMOVE` | 04 | `rm -f ${DATA}/0[4-9]*_* ${DATA}/1[04]*_*` |
-| `N_PCS`, `NORM_METHOD`, `N_VARIABLE`, `HARMONY_THETA`, `RES_SWEEP`, `CLUSTER_RES`, `CC_GENES_TSV`, `CC_REGRESS` | 05 | `rm -f ${DATA}/0[5-9]*_* ${DATA}/1[04]*_*` |
-| `CELLTYPE_MAP` (annotation log), `MARKER_SETS_TSV` | 06 | `rm -f ${DATA}/0[6-9]*_* ${DATA}/1[04]*_*` |
-| `DE_*`, `PB_MIN_CELLS`, `LFC_SHRINK`, `PROPELLER` | 07 | `rm -f ${DATA}/0[7-9]*_* ${DATA}/14_*` |
-| `WGCNA_*` (mode, genes, power, split, merge, permutations) | 09 | `rm -f ${DATA}/09*_* ${DATA}/14_*` |
-| `HDWGCNA*` | 09b | `rm -f ${DATA}/09b_* ${DATA}/14_*` |
-| `WGCNA_CONNECTIVITY`, `WGCNA_DROPOUT_N` | 09c | `rm -f ${DATA}/09c_*` |
-| `CROSS_SPECIES_*`, a new joint object | 17 | `rm -f ${DATA}/17_*` |
-| `CYTOTRACE*` | 10 | `rm -f ${DATA}/10*_*`, then rerun 12 |
-| `DOUBLET_METHOD` | 04 | `rm -f ${DATA}/0[4-9]*_* ${DATA}/1[047]*_*` |
-| `INTEGRATION_METHOD`, `INTEGRATION_GROUP`, `PC_SWEEP` | 05 | `rm -f ${DATA}/0[5-9]*_* ${DATA}/1[047]*_*` |
-| `MARKER_SCORING`, `MARKER_SPECIFIC_*`, `CONSERVED_MARKERS_BY` | 06 | `rm -f ${DATA}/0[6-9]*_* ${DATA}/1[047]*_*` |
-| `QC_MAX_COUNTS`, `STRESS_GENES_TSV`, `SEX_GENES_TSV` | 03 | `rm -f ${DATA}/0[3-9]*_* ${DATA}/1[047]*_*` |
-| `DE_METHOD` | 07 | `rm -f ${DATA}/0[7-9]*_* ${DATA}/14_*` |
-| `KEGG*`, `GENE_SETS_GMT`, `ENRICH_MARKERS` | 14 | `rm -f ${DATA}/14_*` |
-| `TRAJ_START_CLUSTER` | 10 | `rm -f ${DATA}/10*_*`, then rerun 12 |
-| `TRADESEQ*` | 10b | `rm -f ${DATA}/10b_*` |
-| `VELOCITY_MODE` | 12 | nothing to delete; rerun `12_velocity.sbatch` |
-| `EGGNOG_ANNOTATIONS`, `protein2gene.tsv`, `GSEA` | 14 | `rm -f ${DATA}/14_*` |
-| `ORTHOLOG_TABLE`, `LIANA_RESOURCE` | 15 | nothing to delete; rerun `15_cell_communication.sbatch` |
-| `REPEATS_GTF` | 11 | `rm -rf ${COUNTS}/*/velocyto`, then rerun 11 and 12 |
-| `CR_CHEMISTRY`, `CR_INCLUDE_INTRONS`, `EXPECT_CELLS` | 02 | `rm -rf ${COUNTS}/<sample>` for each sample and `rm -f ${DATA}/*` |
-| Reference (`GENOME_*`, new genome build, GeneExt GTF) | 01 | `rm -rf ${CR_REF} ${COUNTS}/*` and `rm -f ${DATA}/*`, then a full `./submit_all.sh` |
+### scRNA-seq track {#rerun-rna}
 
-Why the extra deletions: 07, 08, 09b and 10 all read 06's output; 09 reads
-07; 14 reads 07, 09's `gene_modules.tsv` and 09b's modules. The table
-follows that chain.
+| Step | Checkpoint (skips when present) | Settings that send you back here | Delete, then resubmit |
+|---|---|---|---|
+| [01](guides/01_build_reference.qmd) / [01b](guides/02b_starsolo.qmd) | `${CR_REF}` or `${STAR_INDEX}` (skipped only with `SKIP_REF=1`) | `GENOME_*`, `MITO_FASTA`, `MITO_GTF`, a new genome build or GeneExt GTF, `COUNTER` | `rm -rf ${CR_REF} ${COUNTS}/*; rm -f ${DATA}/*`, then a full `./submit_all.sh` |
+| [02](guides/02_cellranger_count.qmd) / [02b](guides/02b_starsolo.qmd) | `${COUNTS}/<sample>/outs/metrics_summary.csv` | `CR_CHEMISTRY`, `CR_INCLUDE_INTRONS`, `EXPECT_CELLS`, `STARSOLO_*` | `rm -rf ${COUNTS}/<sample>` for each sample and `rm -f ${DATA}/*`, then `SKIP_REF=1 ./submit_all.sh` |
+| [03](guides/03_qc_merge.qmd) | `${DATA}/03_merged_qc.rds` | `QC_*`, `QC_MAX_COUNTS`, `MITO_*`, `RIBO_PATTERN`, `CELL_CALLING`, `EMPTYDROPS_*`, `SOUPX*`, `STRESS_GENES_TSV`, `SEX_GENES_TSV`, `TEST_MODE`, `TEST_CELLS`, `samples.tsv` | `rm -f ${DATA}/0[3-9]*_* ${DATA}/1[047]*_*` |
+| [04](guides/04_doublets.qmd) | `${DATA}/04_merged_dedoub.rds` | `DOUBLETS_REMOVE`, `DOUBLET_METHOD` | `rm -f ${DATA}/0[4-9]*_* ${DATA}/1[047]*_*` |
+| [05](guides/05_integrate_cluster.qmd) | `${DATA}/05_integrated.rds` | `N_PCS`, `NORM_METHOD`, `N_VARIABLE`, `HARMONY_THETA`, `INTEGRATION_*`, `PC_SWEEP`, `RES_SWEEP`, `CLUSTER_RES`, `CC_GENES_TSV`, `CC_REGRESS` | `rm -f ${DATA}/0[5-9]*_* ${DATA}/1[047]*_*` |
+| [06](guides/06_markers_annotate.qmd) | `${DATA}/06_annotated.rds` | `CELLTYPE_MAP` (the annotation log), `MARKER_SETS_TSV`, `MARKER_SCORING`, `MARKER_SPECIFIC_*`, `CONSERVED_MARKERS_BY` | `rm -f ${DATA}/0[6-9]*_* ${DATA}/1[047]*_*` |
+| [07](guides/07_pseudobulk_de.qmd) | `${DATA}/07_dds.rds` | `DE_*`, `DE_METHOD`, `PB_MIN_CELLS`, `LFC_SHRINK` | `rm -f ${DATA}/0[7-9]*_* ${DATA}/14_*` |
+| [08](guides/08_diff_abundance.qmd) | `${DATA}/08_milo.rds` | `PROPELLER` (and `DE_*`, via 07) | `rm -f ${DATA}/08_*` |
+| [09](guides/09_wgcna.qmd) | `${DATA}/09_wgcna.rds` | `WGCNA_MODE`, `WGCNA_N_GENES`, `WGCNA_POWER`, `WGCNA_MIN_MODULE`, `WGCNA_DEEP_SPLIT`, `WGCNA_MERGE_CUT`, `WGCNA_MAX_CELLS`, `WGCNA_BY`, `WGCNA_PERMUTATIONS` | `rm -f ${DATA}/09*_* ${DATA}/14_*` |
+| [09b](guides/09_wgcna.qmd#hdwgcna) | `${DATA}/09b_hdwgcna.rds` | `HDWGCNA*` | `rm -f ${DATA}/09b_* ${DATA}/14_*` |
+| [09c](guides/09_wgcna.qmd#connectivity) | `${DATA}/09c_connectivity.rds` | `WGCNA_CONNECTIVITY`, `WGCNA_DROPOUT_N`, `WGCNA_DROPOUT_MAX_GENES` | `rm -f ${DATA}/09c_*` |
+| [10](guides/10_trajectory_export.qmd) | `${DATA}/10_for_velocity.h5ad` | `TRAJ_START_CLUSTER`, `CYTOTRACE*` | `rm -f ${DATA}/10*_*`, then rerun 12 |
+| [10b](guides/10_trajectory_export.qmd#tradeseq) | `${DATA}/10b_tradeseq.rds` | `TRADESEQ*` | `rm -f ${DATA}/10b_*` |
+| [11](guides/11_velocyto.qmd) | `${COUNTS}/<sample>/velocyto/*.loom` | `REPEATS_GTF` | `rm -rf ${COUNTS}/*/velocyto`, then rerun 11 and 12 |
+| [12](guides/12_velocity.qmd) | none (runs every time) | `VELOCITY_MODE` | rerun `12_velocity.sbatch` |
+| [14](guides/14_enrichment.qmd) | `${DATA}/14_enrichment.rds` | `EGGNOG_ANNOTATIONS`, `protein2gene.tsv`, `GSEA`, `KEGG*`, `GENE_SETS_GMT`, `ENRICH_MARKERS` | `rm -f ${DATA}/14_*` |
+| [15](guides/15_cell_communication.qmd) | none | `ORTHOLOG_TABLE`, `LIANA_RESOURCE` | rerun `15_cell_communication.sbatch` |
+| [17](guides/17_cross_species_de.qmd) | `${DATA}/17_cross_species_de.rds` | `CROSS_SPECIES_*`, a new joint object | `rm -f ${DATA}/17_*` |
 
-### ATAC track {#rerun-atac}
+### scATAC-seq track {#rerun-atac}
 
-Same rule, with checkpoints in `${ATAC_DATA}` and `sbatch run_ATAC_steps.sbatch`.
+Same rule, with checkpoints in `${ATAC_DATA}` and `sbatch ${SB_OPTS} run_ATAC_steps.sbatch`.
 
-| You changed | Redo from | Command |
-|---|---|---|
-| `ATAC_MIN_*`, `ATAC_MAX_*`, `samples_atac.tsv`, `TEST_MODE` | A03 | `rm -f ${ATAC_DATA}/A0[3-9]_*` |
-| `ATAC_DOUBLET_METHOD`, `ATAC_DOUBLETS_REMOVE` | A04 | `rm -f ${ATAC_DATA}/A0[4-9]_*` |
-| `ATAC_N_LSI`, `ATAC_CLUSTER_RES`, `ATAC_PEAKS`, `ATAC_GENOME_SIZE` | A05 | `rm -f ${ATAC_DATA}/A0[5-9]_*` |
-| `ATAC_CELLTYPE_MAP` | A06 | `rm -f ${ATAC_DATA}/A0[6-9]_*` |
-| `DE_*` (shared with the RNA track) | A07 | `rm -f ${ATAC_DATA}/A07_*` |
-| `ATAC_MOTIF_SOURCE`, `ATAC_JASPAR_TAXGROUP`, `ATAC_CISBP_DIR` | A08 | `rm -f ${ATAC_DATA}/A0[89]_*` |
-| `ATAC_FOOTPRINT_N`, or J02 finished (links against RNA) | A09 | `rm -f ${ATAC_DATA}/A09_*` |
-| `JOIN_RNA_OBJECT` or a new RNA annotation | J01 | `rm -f ${ATAC_DATA}/J01_*`, then `sbatch ${SB_OPTS} join_rna_atac.sbatch` |
-| Multiome inputs or `samples_multiome.tsv` | J02 | `rm -f ${ATAC_DATA}/J02_*`, then `sbatch ${SB_OPTS} join_multiome.sbatch` |
+| Step | Checkpoint | Settings that send you back here | Delete, then resubmit |
+|---|---|---|---|
+| [A01](guides/A01_build_reference_atac.qmd) | `${CR_ATAC_REF}` (skipped only with `SKIP_REF=1`) | `GENOME_*`, `ATAC_NON_NUCLEAR` (reference) | `rm -rf ${CR_ATAC_REF} ${COUNTS_ATAC}/*; rm -f ${ATAC_DATA}/*`, then `./submit_atac.sh` |
+| [A02](guides/A02_cellranger_atac_count.qmd) | `${COUNTS_ATAC}/<sample>/outs/summary.csv` | per-sample counting | `rm -rf ${COUNTS_ATAC}/<sample>; rm -f ${ATAC_DATA}/*`, then `SKIP_REF=1 ./submit_atac.sh` |
+| [A03](guides/A03_atac_qc_merge.qmd) | `${ATAC_DATA}/A03_merged_qc.rds` | `ATAC_MIN_*`, `ATAC_MAX_*`, `samples_atac.tsv`, `TEST_MODE` | `rm -f ${ATAC_DATA}/A0[3-9]_*` |
+| [A04](guides/A04_atac_doublets.qmd) | `${ATAC_DATA}/A04_dedoub.rds` | `ATAC_DOUBLET_METHOD`, `ATAC_DOUBLETS_REMOVE` | `rm -f ${ATAC_DATA}/A0[4-9]_*` |
+| [A05](guides/A05_atac_integrate_cluster.qmd) | `${ATAC_DATA}/A05_integrated.rds` | `ATAC_N_LSI`, `ATAC_CLUSTER_RES`, `ATAC_PEAKS`, `ATAC_GENOME_SIZE` | `rm -f ${ATAC_DATA}/A0[5-9]_*` |
+| [A06](guides/A06_atac_gene_activity.qmd) | `${ATAC_DATA}/A06_annotated.rds` | `ATAC_CELLTYPE_MAP` | `rm -f ${ATAC_DATA}/A0[6-9]_*` |
+| [A07](guides/A07_atac_pseudobulk_da.qmd) | `${ATAC_DATA}/A07_da.rds` | `DE_*` (shared with the RNA track) | `rm -f ${ATAC_DATA}/A0[7-9]_*` |
+| [A08](guides/A08_atac_motifs.qmd) | `${ATAC_DATA}/A08_motifs.rds` | `ATAC_MOTIF_SOURCE`, `ATAC_JASPAR_TAXGROUP`, `ATAC_CISBP_DIR` | `rm -f ${ATAC_DATA}/A0[89]_*` |
+| [A09](guides/A09_links_footprints.qmd) | `${ATAC_DATA}/A09_links.rds` | `ATAC_LINKS`, `ATAC_FOOTPRINT_N`, or J02 finished (links against RNA) | `rm -f ${ATAC_DATA}/A09_*` |
+| [J01](guides/J01_join_rna_atac.qmd) | `${ATAC_DATA}/J01_joined.rds` | `JOIN_RNA_OBJECT` or a new RNA annotation | `rm -f ${ATAC_DATA}/J01_*`, then `sbatch ${SB_OPTS} join_rna_atac.sbatch` |
+| [J02](guides/J02_multiome_wnn.qmd) | `${ATAC_DATA}/J02_multiome.rds` | Multiome inputs or `samples_multiome.tsv` | `rm -f ${ATAC_DATA}/J02_*`, then `sbatch ${SB_OPTS} join_multiome.sbatch` |
 
-::: {.callout-tip #rerun-bulk}
-### Bulk tracks
+### Bulk tracks {#rerun-bulk}
 
-The bulk R jobs (`run_bulk_steps.sbatch`, `run_bulk_atac_steps.sbatch`)
-checkpoint in `${BULK_DATA}` and `${BATAC_DATA}`. Resubmit the R job after
-deleting; resubmit the whole chain (`./submit_bulk.sh`, `SKIP_REF=1`) after
-deleting per-sample folders.
+The bulk R jobs checkpoint in `${BULK_DATA}` and `${BATAC_DATA}`. Resubmit
+the R job after deleting a checkpoint; resubmit the whole launcher
+(`SKIP_REF=1 ./submit_bulk.sh` or `./submit_bulk_atac.sh`) after deleting
+per-sample folders.
 
-| You changed | Redo from | Command |
-|---|---|---|
-| `samples_bulk.tsv`, `BULK_LIBTYPE`, `BULK_QUANT` | B03 | `rm -rf ${COUNTS_BULK}/*/salmon ${COUNTS_BULK}/*/star` and `rm -f ${BULK_DATA}/B0[4-7]_*`, then `SKIP_REF=1 ./submit_bulk.sh` |
-| `DE_*`, `DE_METHOD`, `BULK_MIN_COUNTS`, `LFC_SHRINK` | B04 | `rm -f ${BULK_DATA}/B0[4-7]_*` |
-| `EGGNOG_ANNOTATIONS`, `GSEA`, `KEGG*`, `GENE_SETS_GMT` | B05 | `rm -f ${BULK_DATA}/B05_*` |
-| `sc_sample` column, a new RNA step 06 object | B06 | `rm -f ${BULK_DATA}/B06_*` |
-| `BULK_DECONV*` | B07 | `rm -f ${BULK_DATA}/B07_*` |
-| Index (`SALMON_INDEX`, `BULK_STAR_INDEX`, reference) | B01 | `rm -rf ${SALMON_INDEX} ${COUNTS_BULK}/*` and `rm -f ${BULK_DATA}/*`, then `./submit_bulk.sh` |
-| `samples_bulk_atac.tsv`, `BATAC_MIN_MAPQ`, `BATAC_MAX_FRAG`, `BATAC_BLACKLIST`, `ATAC_NON_NUCLEAR` | BA02 | `rm -rf ${COUNTS_BATAC}/*` and `rm -f ${BATAC_DATA}/BA0[4-6]_*`, then `SKIP_REF=1 ./submit_bulk_atac.sh` |
-| `ATAC_BULK_PEAKS`, `BATAC_CONSENSUS_MIN`, `BATAC_MACS_Q`, `ATAC_GENOME_SIZE` | BA03 | `rm -rf ${COUNTS_BATAC}/peaks` and `rm -f ${BATAC_DATA}/BA0[4-6]_*`, then `SKIP_REF=1 ./submit_bulk_atac.sh` |
-| `DE_*`, `DE_METHOD` | BA04 | `rm -f ${BATAC_DATA}/BA0[4-6]_*` |
-| `ATAC_MOTIF_SOURCE`, `ATAC_JASPAR_TAXGROUP`, `ATAC_CISBP_DIR` | BA05 | `rm -f ${BATAC_DATA}/BA05_*` |
-| A new scATAC A05/A06 object | BA06 | `rm -f ${BATAC_DATA}/BA06_*` |
-| `COUNTER` (Cell Ranger ↔ STARsolo) | 01b | `rm -rf ${COUNTS}/*` and `rm -f ${DATA}/*`, then `./submit_all.sh` |
+| Step | Checkpoint | Settings that send you back here | Delete, then resubmit |
+|---|---|---|---|
+| [B01](guides/B01_build_bulk_index.qmd) | `${SALMON_INDEX}/versionInfo.json` or `${BULK_STAR_INDEX}/SA` | `BULK_QUANT`, reference | `rm -rf ${SALMON_INDEX} ${COUNTS_BULK}/*; rm -f ${BULK_DATA}/*`, then `./submit_bulk.sh` |
+| [B02](guides/B02_bulk_trim_qc.qmd) | `${COUNTS_BULK}/<sample>/fastp.json` | `samples_bulk.tsv`, `BULK_PAIRED` | `rm -rf ${COUNTS_BULK}/<sample>; rm -f ${BULK_DATA}/B0[4-7]_*`, then `SKIP_REF=1 ./submit_bulk.sh` |
+| [B03](guides/B03_bulk_quant.qmd) | `${COUNTS_BULK}/<sample>/salmon/quant.sf` or `star/ReadsPerGene.out.tab` | `BULK_LIBTYPE`, `BULK_QUANT` | `rm -rf ${COUNTS_BULK}/*/salmon ${COUNTS_BULK}/*/star; rm -f ${BULK_DATA}/B0[4-7]_*`, then `SKIP_REF=1 ./submit_bulk.sh` |
+| [B04](guides/B04_bulk_de.qmd) | `${BULK_DATA}/B04_dds.rds` | `DE_*`, `DE_METHOD`, `BULK_MIN_COUNTS`, `LFC_SHRINK` | `rm -f ${BULK_DATA}/B0[4-7]_*` |
+| [B05](guides/B05_bulk_enrichment.qmd) | `${BULK_DATA}/B05_enrichment.rds` | `EGGNOG_ANNOTATIONS`, `GSEA`, `KEGG*`, `GENE_SETS_GMT` | `rm -f ${BULK_DATA}/B05_*` |
+| [B06](guides/B06_bulk_vs_pseudobulk.qmd) | `${BULK_DATA}/B06_compare.rds` | the `sc_sample` column, a new RNA 06 object | `rm -f ${BULK_DATA}/B06_*` |
+| [B07](guides/B07_bulk_deconvolution.qmd) | `${BULK_DATA}/B07_deconv.rds` | `BULK_DECONV*` | `rm -f ${BULK_DATA}/B07_*` |
+| [BA01](guides/BA01_build_bowtie2_index.qmd) | `${BOWTIE2_INDEX}.1.bt2` | reference | `rm -rf $(dirname ${BOWTIE2_INDEX}) ${COUNTS_BATAC}/*; rm -f ${BATAC_DATA}/*`, then `./submit_bulk_atac.sh` |
+| [BA02](guides/BA02_bulk_atac_align.qmd) | `${COUNTS_BATAC}/<sample>/filtered.bam.bai` | `samples_bulk_atac.tsv`, `BATAC_MIN_MAPQ`, `BATAC_MAX_FRAG`, `BATAC_BLACKLIST`, `ATAC_NON_NUCLEAR` | `rm -rf ${COUNTS_BATAC}/*; rm -f ${BATAC_DATA}/BA0[4-6]_*`, then `SKIP_REF=1 ./submit_bulk_atac.sh` |
+| [BA03](guides/BA03_bulk_atac_peaks.qmd) | `${COUNTS_BATAC}/peaks/counts_peaks.tsv` | `ATAC_BULK_PEAKS`, `BATAC_CONSENSUS_MIN`, `BATAC_MACS_Q`, `ATAC_GENOME_SIZE` | `rm -rf ${COUNTS_BATAC}/peaks; rm -f ${BATAC_DATA}/BA0[4-6]_*`, then `SKIP_REF=1 ./submit_bulk_atac.sh` |
+| [BA04](guides/BA04_bulk_atac_da.qmd) | `${BATAC_DATA}/BA04_da.rds` | `DE_*`, `DE_METHOD` | `rm -f ${BATAC_DATA}/BA0[4-6]_*` |
+| [BA05](guides/BA05_bulk_atac_motifs.qmd) | `${BATAC_DATA}/BA05_motifs.rds` | `ATAC_MOTIF_SOURCE`, `ATAC_JASPAR_TAXGROUP`, `ATAC_CISBP_DIR` | `rm -f ${BATAC_DATA}/BA05_*` |
+| [BA06](guides/BA06_bulk_vs_scatac.qmd) | `${BATAC_DATA}/BA06_compare.rds` | a new scATAC A05/A06 object | `rm -f ${BATAC_DATA}/BA06_*` |
 
+::: callout-tip
 ## Old output files are not cleared
 
 - Rerunning a step overwrites figures and tables in `${OUT}/<step>/` but does not delete the ones it no longer writes.
@@ -143,7 +189,7 @@ waits on the array.
 
 | State | What happened | Fix |
 |---|---|---|
-| `OUT_OF_MEMORY` | Used more than `--mem`. | Raise `--mem` in the `.sbatch` header (or move the R job to `memory`; see the [Run Guide resources table](RUN_GUIDE.qmd#resources-what-each-job-requests-and-when-to-change-it)). |
+| `OUT_OF_MEMORY` | Used more than `--mem`. | Raise `--mem` in the `.sbatch` header (or move the R job to `memory`; see the [resources table](Steps.qmd#resources)). |
 | `TIMEOUT` | Hit `--time`. | Raise `--time`, or `computelong` for very deep Cell Ranger samples. Checkpoints mean the R job resumes where it stopped. |
 | `FAILED` (non-zero `ExitCode`) | The program itself errored. | Read the `.err` log (step 3). |
 | `CANCELLED` | You, or a failed dependency, cancelled it. | Fix the upstream job, then resubmit from there. |
@@ -191,7 +237,7 @@ you ask.
   `${SB_OPTS}` uses the header's account.
 - **The 02 and 11 headers say `--array=1-4`.** `submit_all.sh` overrides it
   with the real sample count; a hand submission must pass `--array` itself
-  (the Run Guide shows the command).
+  ([submit_all](guides/submit_all.qmd) shows the command).
 - **`TEST_MODE` subsamples inside 03.** Every checkpoint from a test run is
   built on ~500 cells per sample. Delete all of them when you switch back.
 - **SoupX failures do not stop the run.** Look for `SoupX FAILED for` in the
@@ -215,6 +261,20 @@ you ask.
   `${WORK}/ref/eggnog/protein2gene.tsv` (header row; protein, gene).
 - **Nothing on Talapas is backed up.** Copy `${WORK}/analysis/` somewhere
   safe after a milestone run.
+
+### Bulk tracks {#gotchas-bulk}
+
+- **Strandedness is detected, not trusted.** `BULK_LIBTYPE=A` lets salmon guess the library type and writes it to `lib_format_counts.json`; if a dUTP kit is reported as unstranded, or mapping is far below the usual 70 to 90 %, set `ISR` explicitly and rerun from B03. The STAR path picks its `ReadsPerGene` column from the same setting.
+- **`BULK_PAIRED` must match the files.** With `BULK_PAIRED=1` and no `_R2_` files, B02 stops; with `0` and paired files, only R1 is used.
+- **An empty `tx2gene.tsv`** (B01 log says 0 transcripts) means the GTF's exon lines carry no `transcript_id`; B04 then cannot sum transcripts to genes. Fix the GTF (gffread can rebuild transcript lines) and rebuild the index.
+- **STAR on a fragmented assembly** needs `genomeChrBinNbits` lowered; B01 computes it from the contig count. If STAR still runs out of memory, use salmon.
+- **B06 is skipped silently** unless `sc_sample` is filled for at least one bulk sample and `${DATA}/06_annotated.rds` exists.
+- **The mito contig name is everything for bulk ATAC.** BA02 removes mitochondrial reads by the names in `ATAC_NON_NUCLEAR`; a mismatch with the FASTA header leaves them in and inflates duplication and peak noise. `grep '>' genome.fa | head`.
+- **Picard needs Java memory.** `MarkDuplicates` fails with `OutOfMemoryError` on deep libraries; raise `--mem` on BA02 (the script passes most of it to Java).
+- **MACS3 effective genome size.** Left empty, it is 0.8 × the FASTA length, which is fine for our genomes; set `ATAC_GENOME_SIZE` only for an assembly with a lot of unplaced sequence.
+- **Genrich needs name-sorted BAMs**; BA03 sorts a copy itself, which doubles the temporary disk for that job.
+- **No blacklist exists for our species.** `BATAC_BLACKLIST` is empty by default; high-signal artefact regions (repeats, mito-like nuclear insertions) can be excluded after a first look at the peaks.
+- **featureCounts counts fragments, not reads** (`-p --countReadPairs`), so peak counts are about half the read counts you might expect.
 
 ## Frequently asked questions {#faq}
 

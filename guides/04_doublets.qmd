@@ -7,11 +7,12 @@ subtitle: "scripts/04_doublets.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/04_doublets.R" download>`04_doublets.R`</a>
-- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **How it runs:** inside [run_R_steps](submit_all.qmd#r-job)
 - **Comes after:** [03 · QC and merging](03_qc_merge.qmd)
 - **Feeds:** [05 · Integration and clustering](05_integrate_cluster.qmd)
 - **Settings:** [`DOUBLETS_REMOVE`](../Config.qmd#cfg-ambient)
 - **Checkpoint:** `${DATA}/04_merged_dedoub.rds`
+- **Expected:** A doublet rate near 0.8 % per 1,000 cells loaded (4 to 8 % for a full 10x channel), similar across samples.
 - **To rerun:** delete `${DATA}/04_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -57,7 +58,7 @@ create fake bridges that trajectory methods happily follow.
 | Very high doublet rate in one sample | Overloaded lane, or many small fragments; compare with its `web_summary.html`. |
 | A clearly real, rare cell type disappears | Rare types made of genuinely mixed signatures can be over-called. Rerun with `DOUBLETS_REMOVE=0` and check where `dbl_class` falls. |
 
-## New in 0.10: Scrublet as an option
+## Scrublet as an option
 
 `DOUBLET_METHOD=scrublet` runs Scrublet (the tool used in the lab's 2024 and 2026 papers) per sample through reticulate from the Python environment, with the expected rate from `EXPECT_CELLS` (0.8 % per 1 000 cells loaded). `both` runs both callers and calls a doublet when either does; `scrublet_score` and `scrublet_class` are kept next to the scDblFinder columns so the two can be compared on the UMAP. The default stays scDblFinder (faster, no Python round-trip, benchmarks slightly better on heterogeneous tissue [@xi2021benchmarking]).
 

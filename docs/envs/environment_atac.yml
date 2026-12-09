@@ -32,6 +32,8 @@ dependencies:
   - bioconductor-singlecellexperiment
   - bioconductor-scdblfinder      # A04 (scDblFinder ATAC mode + AMULET)
   - bioconductor-deseq2           # A07 pseudobulk differential accessibility
+  - bioconductor-edger            # BA04 with DE_METHOD=edger (shared DE engine)
+  - bioconductor-limma            # BA04 with DE_METHOD=limma
   - bioconductor-apeglm
   - bioconductor-chromvar         # A08 motif activity
   - bioconductor-motifmatchr

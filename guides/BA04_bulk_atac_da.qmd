@@ -7,12 +7,13 @@ subtitle: "scripts/BA04_bulk_atac_da.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/BA04_bulk_atac_da.R" download>`BA04_bulk_atac_da.R`</a>
-- **How it runs:** inside [run_bulk_atac_steps](run_bulk_atac_steps.qmd)
+- **How it runs:** inside [run_bulk_atac_steps](submit_bulk_atac.qmd#r-job)
 - **Comes after:** [BA03](BA03_bulk_atac_peaks.qmd)
 - **Feeds:** [BA05](BA05_bulk_atac_motifs.qmd), [BA06](BA06_bulk_vs_scatac.qmd)
 - **Input:** `counts_peaks.tsv`, `samples_bulk_atac.tsv`, `GENOME_GTF`
 - **Settings:** [`DE_DESIGN`, `DE_FACTOR`, `DE_CONTRASTS`, `DE_METHOD`](../Config.qmd#cfg-design)
 - **Checkpoint:** `${BATAC_DATA}/BA04_da.rds`
+- **Expected:** A PCA on accessibility with replicates together, and per contrast a table of peaks that opened or closed with nearest genes and promoter / proximal / distal classes.
 - **To rerun:** `rm -f ${BATAC_DATA}/BA0[4-6]_*` and resubmit
 :::
 

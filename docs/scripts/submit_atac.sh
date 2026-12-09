@@ -15,6 +15,7 @@
 # (join_multiome.sbatch) are submitted by hand. Snapshots config +
 # samples_atac.tsv + pipeline VERSION into ${WORK}/logs/.
 # =============================================================================
+# preflight: builtin SKIP_REF SKIP_SLURM_ARGS
 set -euo pipefail
 cd "$(dirname "$0")"
 export SLURM_SUBMIT_DIR="$PWD"

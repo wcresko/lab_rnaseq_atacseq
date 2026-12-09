@@ -7,11 +7,12 @@ subtitle: "scripts/14_enrichment.R --bulk"
 ## At a glance
 
 - **Script:** <a href="../scripts/14_enrichment.R" download>`14_enrichment.R`</a>, called with `--bulk`
-- **How it runs:** inside [run_bulk_steps](run_bulk_steps.qmd) when [`EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function) is set
+- **How it runs:** inside [run_bulk_steps](submit_bulk.qmd#r-job) when [`EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function) is set
 - **Comes after:** [B04](B04_bulk_de.qmd)
 - **Input:** `${BULK_DATA}/B04_dds.rds`, the eggNOG annotations, optional KEGG and `.gmt` sets
 - **Settings:** [`GSEA`, `KEGG`, `KEGG_ORG`, `KEGG_VIA`, `GENE_SETS_GMT`](../Config.qmd#cfg-function)
 - **Checkpoint:** `${BULK_DATA}/B05_enrichment.rds`
+- **Expected:** The same GO and KEGG tables as step 14, on the bulk contrasts.
 - **To rerun:** `rm -f ${BULK_DATA}/B05_*` and resubmit
 - **Exact inputs, outputs and options:** [below](#details)
 :::

@@ -1,6 +1,8 @@
 ---
 title: "Reviewing an analysis before it leaves the lab"
-subtitle: "What a lab-mate or PI checks, in order, in a run that is about to become a figure"
+subtitle: "What a lab-mate or PI checks, in order, in a run that is about to become a figure, and the decision log that records why each setting is what it is"
+aliases:
+  - /learn/decisions.html
 ---
 
 A run is reviewed twice: once by the person who ran it, against the "What to
@@ -8,7 +10,7 @@ check" boxes on each [step page](../Steps.qmd), and once by someone else
 before a result goes into a talk, a grant or a manuscript. The second review
 is this page. It takes an hour with the [run report](../guides/render_report.qmd)
 open, and it catches the mistakes that are invisible to the person who made
-them. Record the outcome in the run's [decision log](decisions.qmd).
+them. Record the outcome in the run's [decision log](#decisions).
 
 ## Before the numbers: the design
 
@@ -42,3 +44,44 @@ The reviewer leaves a dated row in the decision log for each point that
 changed something, and the methods draft (`tools/methods_text.R`) is
 regenerated after the changes. A result is ready to leave the lab when every
 box above is a yes or a documented no.
+
+## The decision log {#decisions}
+Every run makes choices that the config records but does not explain:
+resolution 0.8 rather than 0.5, mito cap 10 % rather than 5 %, Harmony on
+`sample` rather than `batch`, this root cluster for the trajectory. Six
+months later the person who chose them is writing the methods or answering
+a reviewer, and the reasons are gone. The decision log is one table per run
+that keeps them.
+
+### Where it lives
+
+`config/decisions.md` in the run's workflow copy, created by
+[new_project.sh](../guides/tools.qmd#new-project) from
+`config/decisions_template.md`. It is committed with the run's config and
+copied into the Dryad bundle by `tools/package_results.sh`.
+
+### What goes in
+
+One row per choice that changed a result, newest first:
+
+| Date | Who | Setting / step | Chosen | Why (evidence) | Rejected |
+|---|---|---|---|---|---|
+| 2026-01-15 | HH | `CLUSTER_RES` | 0.8 | sweep 0.3–1.2: 0.8 first separates neural crest from mesenchyme (`sweeps/CLUSTER_RES_0.8/05_integrate/umap.pdf`) | 0.5 merged them; 1.2 split by sample |
+| 2026-01-12 | HH | `QC_MAX_MITO` | 10 | mito distribution bimodal, trough at 9 % (`03_qc/qc_violin.pdf`) | 5 (lost half of cardiomyocytes) |
+| 2026-01-10 | HH | `INTEGRATION_GROUP` | `sample` | the two conditions were run on one chip; batch = sample | `condition` (would erase the effect) |
+
+The *evidence* column points at a file in the run, so the choice can be
+re-examined. The *rejected* column is what a reviewer asks about.
+
+### What does not go in
+
+Bug fixes and reruns that gave the same answer (those are in
+`provenance/run_history.log`), and anything the config already says. Keep
+it short: a run with more than thirty rows has had its settings changed too
+often, which is itself worth noting.
+
+### Related
+
+- [Parameter sweeps](../guides/tools.qmd#sweep) produce the evidence for most rows.
+- The [review above](#before-the-numbers-the-design) reads this table first.
+- [Writing the methods](methods.qmd): `tools/methods_text.R` turns the config into text; the log turns the text into justification.

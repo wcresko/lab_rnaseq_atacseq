@@ -30,9 +30,7 @@
 # -----------------------------------------------------------------------------
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
-module purge; module load "${CONDA_MODULE}"
-eval "$(conda shell.bash hook)" 2>/dev/null || true
-conda activate "${BULK_ENV}"
+source "${SLURM_SUBMIT_DIR}/wf_env.sh"; use_env "${BULK_ENV}" "${BULK_CONTAINER:-}" BA02_bulk_atac_align.sbatch
 T="${SLURM_CPUS_PER_TASK}"
 line=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "${BATAC_SAMPLES_TSV}" | tr -d '\r')
 sample_id=$(echo "${line}" | cut -f1); fq=$(echo "${line}" | cut -f2)

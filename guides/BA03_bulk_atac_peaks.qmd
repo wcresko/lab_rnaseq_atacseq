@@ -11,6 +11,7 @@ subtitle: "scripts/BA03_bulk_atac_peaks.sbatch"
 - **Feeds:** [BA04 · Differential accessibility](BA04_bulk_atac_da.qmd)
 - **Settings:** [`ATAC_BULK_PEAKS`, `BATAC_CONSENSUS_MIN`, `BATAC_MACS_Q`](../Config.qmd#cfg-bulk-atac), [`ATAC_GENOME_SIZE`](../Config.qmd#cfg-atac)
 - **Checkpoint:** `${COUNTS_BATAC}/peaks/counts_peaks.tsv`
+- **Expected:** Tens of thousands of peaks per sample for a vertebrate, a consensus set somewhat smaller, and `counts_peaks.tsv` with one column per sample.
 - **To rerun:** `rm -rf ${COUNTS_BATAC}/peaks` and resubmit
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -63,4 +64,4 @@ reproduced and a new one can use the lab's current default.
 ## Go deeper
 
 - MACS [@zhang2008macs]; Genrich (<https://github.com/jsh58/Genrich>); featureCounts [@liao2014featurecounts].
-- Next: [run_bulk_atac_steps](run_bulk_atac_steps.qmd).
+- Next: [run_bulk_atac_steps](submit_bulk_atac.qmd#r-job).

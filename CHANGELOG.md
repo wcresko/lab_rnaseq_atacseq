@@ -9,6 +9,71 @@ Versioning: MAJOR.MINOR.PATCH. MINOR for new steps or changed defaults
 (results change), PATCH for documentation and bug fixes that do not change
 results. v1.0.0 is reserved for the first validated run (see Validated runs).
 
+## [0.11.0] - 2026-12-09
+
+Deep audit #4: code fixes, bulk validation and container, and a simpler site.
+
+### Fixed (results could change; MINOR)
+- `tools/cross_species_integrate.R`: stray top-level `else` made the script
+  unparseable.
+- BA06 and `run_bulk_atac_steps.sbatch` read `${ATAC_DATA}/A06_annotated.rds`
+  (the scATAC object that exists) instead of a nonexistent `A05_clustered.rds`.
+- `tools/power_pseudobulk.R`: pilot dispersions estimated on a DESeq'd object.
+- `tools/sweep.sh` creates `<sweep>/workflow/logs` so SLURM can write logs.
+- `envs/environment_atac.yml` adds edgeR and limma (needed by `run_de()`);
+  `envs/environment_r.yml` adds r-tidyr.
+- `00_stage_check.sh` verifies `STARSOLO_WHITELIST` when `COUNTER=starsolo`.
+- `tools/methods_text.R` reads the folders and columns the steps write
+  (05_cluster, 07_de, `doublet_summary.tsv`, `n_sig_padj05`) and lists
+  packages used with `::`.
+- `tools/package_results.sh` no longer nests `provenance/provenance` and
+  includes `decisions.md`.
+- 09c connectivity drop-out capped at `WGCNA_DROPOUT_MAX_GENES` (500).
+- `run_R_steps.sbatch` writes `package_versions.tsv` into provenance.
+
+### Added
+- **Bulk validation**: `validate/fetch_test_data.sh bulk | bulk_atac | all`
+  downloads the nf-core *S. cerevisiae* test sets; `validate/validate_run.sh
+  bulk | bulk_atac` with `validate/config_test_bulk.sh`,
+  `samples_test_bulk*.tsv` and ranges.
+- **Bulk container** `containers/bulk.def` and `BULK_CONTAINER`;
+  `scripts/wf_env.sh::use_env` lets every bulk and STARsolo job run inside a
+  container or a conda environment with one line.
+- `tools/config_doc.py`: the Config Reference tables are generated from
+  `config/config.sh` plus `config/config_doc_notes.tsv` and
+  `config_doc_sections.tsv` into `_config_tables.md`; preflight step 7 fails
+  when they are stale or a variable is undocumented. 31 previously missing
+  variables documented.
+- `tools/worked_example_fill.sh`: prints the numbers and copies the figures
+  the worked example needs from a finished run.
+- Preflight: `# preflight: builtin VAR` declarations in scripts, tools and
+  validate replace the hand-kept list.
+- Learn pages: bulk concepts, reading the figures, working interactively
+  (OnDemand RStudio, Jupyter, srun), lab rules, learning paths by role
+  (onboarding), "before you design the experiment" (which analysis), expected
+  numbers for the practice run; an "Expected:" line on every step page.
+- Reference: Config "Settings that matter"; Troubleshooting "Find your error"
+  table of messages; bulk gotchas; glossary (+18 bulk terms), file formats,
+  cheat sheets for the bulk tools.
+- Steps: the four-track diagram, one-time setup, species and design notes,
+  resources per job (wall time to be filled from the validated runs).
+
+### Changed (site and docs; no results change)
+- Site title "Cresko Lab bulk and single cell analysis" (also the
+  `cresko2026pipeline` entry and the report title). Menus: Home · Steps ·
+  Reference · Learn.
+- `Steps.qmd` absorbed the Run Guide; `RUN_GUIDE.qmd` removed (URL redirects).
+- One page per track for launching: `guides/submit_all.qmd`,
+  `submit_atac.qmd`, `submit_bulk.qmd`, `submit_bulk_atac.qmd` absorbed the
+  `run_*_steps` job pages (URLs redirect).
+- Learn: containers folded into `conda.qmd`, the registry into
+  `data_management.qmd`, the decision log into `review.qmd`, nf-core and the
+  scATAC alternatives into `other_toolchains.qmd` (all URLs redirect).
+- Troubleshooting: one checkpoint-and-rerun table per track replaces the
+  recipes repeated across pages. Tools page grouped before / after / housekeeping.
+- "New in 0.9 / 0.10" headings retired on the step pages. README and
+  TODO_v1.0.md rewritten for the four tracks.
+
 ## [0.10.0] - 2026-12-09
 
 ### Added
@@ -74,8 +139,6 @@ results. v1.0.0 is reserved for the first validated run (see Validated runs).
 ### Changed
 - Step 07 uses `run_de()`; its outputs are unchanged for `DE_METHOD=deseq2`.
 - QC adds `QC_MAX_COUNTS`; presets carry the papers' QC thresholds.
-
-## [Unreleased]
 
 ### Changed (site and docs only; PATCH)
 - Site restructured around one **Steps** page: every step in order with a

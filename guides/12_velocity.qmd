@@ -11,6 +11,7 @@ subtitle: "scripts/12_velocity.sbatch · scripts/12_velocity.py"
 - **Resources:** 8 CPU · 64G · 6h
 - **Comes after:** [10 · Trajectories](10_trajectory_export.qmd) and [11 · velocyto](11_velocyto.qmd)
 - **Feeds:** the run report
+- **Expected:** A stream plot whose arrows agree with pseudotime where the tissue has a real process, and `velocity_summary_by_celltype.tsv`.
 - **To rerun:** runs again on every submission (no checkpoint)
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -69,7 +70,7 @@ evidence for (markers, known biology), not as the sole evidence.
 | `after merge … 0 cells` | Cell name mismatch. Compare a few `adata.obs_names` with loom names; the convention is documented at the top of the script. |
 | Arrows chaotic or pointing everywhere | Weak intron signal (sparse GTF), or no real process in the data. |
 
-## New in 0.9: dynamical mode and summaries
+## Dynamical mode and the summaries
 
 `VELOCITY_MODE=dynamical` fits the full transcriptional kinetics per gene
 (`recover_dynamics`) and adds **latent time**, a per-cell estimate of

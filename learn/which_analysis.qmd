@@ -23,6 +23,21 @@ flowchart TD
   J -->|regulation| M[ATAC track: A07 accessibility,<br/>A08 motifs, A09 links + footprints]
 ```
 
+## Before you design the experiment {#before}
+
+The questions biologists ask before the samples exist, with the short
+answers the lab works from. The long answers are in
+[Designing an experiment](design.qmd) and [Bulk RNA-seq and ATAC-seq](bulk_concepts.qmd).
+
+- **Single-cell or bulk?** Bulk when the question is a difference between conditions, populations or time points in a tissue whose composition you already know, and when many samples matter more than resolution. Single-cell when the question is *which cells*: new cell types, a response in one population, trajectories, regulation per cell type. Many projects do both: a few 10x samples for the atlas, bulk for the replication ([B06](../guides/B06_bulk_vs_pseudobulk.qmd), [B07](../guides/B07_bulk_deconvolution.qmd)).
+- **Cells or nuclei?** Nuclei for frozen tissue, for tissues that do not dissociate into intact cells (brain, muscle, adult fish tissues with tough matrix), and when dissociation stress would dominate; cells when cytoplasmic RNA matters (more genes per cell, better for velocity and communication). Nuclei need `CR_INCLUDE_INTRONS=true` (the default) and `SAMPLE_TYPE=nuclei`.
+- **How many cells per sample?** Enough to see the rarest type you care about at least 50 times: at 1 % abundance that is 5,000 cells; at 0.1 %, 50,000. A 10x channel yields 5,000 to 10,000 good cells; `tools/power_pseudobulk.R` estimates from the lab's own pilots ([Tools: power](../guides/tools.qmd#power)).
+- **How many samples?** Three biological replicates per condition is the floor for DE and abundance; cells within a sample are not replicates. Four samples on one lane is a pilot; eight is an experiment. Spread conditions across chips and days, never one condition per day ([batch](design.qmd#batch)).
+- **How deep?** 20,000 to 50,000 reads per cell for 10x RNA (saturation above 50 % in the Cell Ranger summary); 25,000 fragments per nucleus for scATAC; 20 to 30 million read pairs per bulk RNA library; 50 million pairs per bulk ATAC library.
+- **Multiome or separate RNA and ATAC libraries?** Multiome (J02) when the pairing within one nucleus is the point (which peaks drive which gene, in which cell); separate libraries (J01) when cells are precious, when the tissues or stages differ, or when ATAC needs more nuclei than RNA. Separate libraries are cheaper per cell and the label transfer works well for distinct cell types.
+- **Which reference?** The best assembly with a GTF, not the newest; the lab's presets name them per species. Budget a first run to extend the annotation (GeneExt, Iso-Seq) if median genes per cell comes in low ([species notes](../Steps.qmd#species-design-notes)).
+- **What should I decide before the delivery arrives?** The sample sheet, the design formula (`DE_DESIGN`), which sample is the reference level, the mito gene definition for the species, and who holds the lab manager's copy of the data ([Lab rules](lab_rules.qmd)).
+
 ## Questions about cell types
 
 | Question | Step | Read |

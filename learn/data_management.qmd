@@ -1,6 +1,8 @@
 ---
 title: "Data management"
-subtitle: "Where raw data, references, runs and results live, what to keep, and how long"
+subtitle: "Where raw data, references, runs and results live, what to keep, how long, and the run registry"
+aliases:
+  - /learn/registry.html
 ---
 
 A single-cell project produces a few hundred gigabytes. This page is the
@@ -53,7 +55,7 @@ is the public copy**; nothing on Talapas is backed up.
 
 Transfers between these places: Globus for anything large
 ([Talapas storage](talapas.qmd#storage)). Each finished run is one row in
-the [run registry](registry.qmd), which is how the next person finds it.
+the [run registry](data_management.qmd#registry), which is how the next person finds it.
 
 ## What to keep, and where {#keep}
 
@@ -84,7 +86,7 @@ for raw data and matrices, the lab's archive for outputs.
 
 ## Naming {#naming}
 
-- Runs: `<species>_<tissue>_<year>_<initials>` (e.g. `pipefish_embryo_2026_cmh`); `tools/new_project.sh` checks it and the [registry](registry.qmd) uses it as the key.
+- Runs: `<species>_<tissue>_<year>_<initials>` (e.g. `pipefish_embryo_2026_cmh`); `tools/new_project.sh` checks it and the [registry](data_management.qmd#registry) uses it as the key.
 - Samples: the `sample_id` convention in [The lab sample sheet](sample_sheet.qmd).
 - Never rename a sample after step 02; the id is baked into every cell name.
 
@@ -103,3 +105,50 @@ The run report HTML is self-contained: send it. For interactive browsing,
 export a [ShinyCell app](../guides/tools.qmd#shinycell). For a collaborator
 who wants the object, send `06_annotated.rds` with a note on the Seurat
 version (in `sessionInfo.txt`).
+
+## The run registry {#registry}
+Every run of this pipeline gets one row in the lab's run registry. The
+registry is a tab-separated file, `registry/runs.tsv`, in the lab's shared
+area on Talapas (`${LAB_SHARED}/registry/`), with a copy in each project
+(`runs/registry.tsv` in the workflow checkout). It answers the questions
+that come up when a student leaves or a reviewer asks: which species and
+tissue, which delivery, where the raw data and the results are, which
+pipeline version, and whether the run is a test, in progress, published or
+archived.
+
+### The columns
+
+| Column | Example | Notes |
+|---|---|---|
+| `run_id` | `pipefish_embryo_2026_cmh` | The naming rule: `<species>_<tissue>_<year>_<initials>`. `tools/new_project.sh` makes the folder with this name. |
+| `species`, `tissue` | `pipefish`, `embryo` | |
+| `track` | `rna`, `atac`, `multiome`, `bulk`, `bulk_atac` | |
+| `owner` | Duck ID | Who ran it. |
+| `gc3f_job` | GC3F run id | From the delivery e-mail. |
+| `delivery_date` | 2026-03-14 | |
+| `raw_path` | `/projects/nereus/<user>/raw/<run>` | Talapas copy; Mark's copy is in `delivery_record.txt`. |
+| `work_path` | `/projects/nereus/<user>/<run_id>` | `WORK` of the run. |
+| `n_samples` | 6 | |
+| `pipeline_version` | 0.10.0 | From `VERSION`. |
+| `status` | `test`, `running`, `qc_pass`, `analysed`, `published`, `archived` | Update it; the registry is only useful when current. |
+| `geo_accession` | GSE… | When deposited. |
+| `notes` | free text | |
+
+### Adding and updating rows
+
+```bash
+bash tools/registry_add.sh                      # interactive: asks for each field, appends a row
+bash tools/registry_add.sh --status analysed    # update the status of this run (WORK from config.sh)
+```
+
+`tools/new_project.sh` appends a row with `status=test` when it creates a
+project. The script writes to both copies (shared and project) and never
+deletes a row.
+
+### Why a file and not a database
+
+A TSV lives next to the data, is readable in a terminal, diffs in git, and
+needs no server. If the lab outgrows it, the columns above map onto a
+spreadsheet or a Notion database one-to-one.
+
+See also [GC3F and the lab's data rule](gc3f.qmd) and [Tools: registry](../guides/tools.qmd#registry).

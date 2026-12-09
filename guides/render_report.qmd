@@ -9,6 +9,7 @@ subtitle: "scripts/render_report.sbatch · report.qmd"
 - **Scripts:** <a href="../scripts/render_report.sbatch" download>`render_report.sbatch`</a> renders the template <a href="../report.qmd" download>`report.qmd`</a>
 - **How it runs:** SLURM job, 2 CPU, 16 GB, up to 1 h, R env (Quarto is inside it), last in the chain
 - **Resources:** 2 CPU · 16G · 1h
+- **Expected:** `run_report.html` in `${ANALYSIS}`, minutes after the chain; every section filled, or marked as skipped with the reason.
 - **To rerun:** runs again on every submission (no checkpoint)
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -35,7 +36,7 @@ A run produces hundreds of files across a dozen folders. The report is the one p
 - Re-render after changing anything: `sbatch render_report.sbatch` from
   `scripts/`. It always reruns.
 - Keep a copy with your lab notebook entry for the run, alongside the
-  `provenance/` folder written by [run_R_steps](run_R_steps.qmd).
+  `provenance/` folder written by [run_R_steps](submit_all.qmd#r-job).
 
 ## Common problems
 
@@ -44,7 +45,7 @@ A run produces hundreds of files across a dozen folders. The report is the one p
 | `quarto: command not found` | The R env was built without Quarto, or didn't activate. Check `R_ENV`. |
 | Sections empty | The step behind it was skipped (e.g. no DE with fewer than two replicates) or failed; check the R log. |
 
-## New in 0.9
+## What the report contains
 
 The report opens with the pipeline version and the settings used (read
 from the provenance folder) and adds sections for knee plots and QC
@@ -57,7 +58,7 @@ and LIANA. Every section is skipped silently when its step did not run.
 The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
 
 - **Scripts:** `render_report.sbatch` renders the template `report.qmd` with Quarto from the R env · 2 CPU · 16G · 1h.
-- **Writes:** `${ANALYSIS}/run_report.html`: pipeline version and the settings used (from the provenance folder), Cell Ranger metrics, knee and QC tables, integration metrics and the resolution sweep, annotation, DE, propeller and miloR, WGCNA/hdWGCNA, trajectory, tradeSeq, velocity, enrichment and LIANA summaries. Provenance is written separately, by [run_R_steps.sbatch](run_R_steps.qmd).
+- **Writes:** `${ANALYSIS}/run_report.html`: pipeline version and the settings used (from the provenance folder), Cell Ranger metrics, knee and QC tables, integration metrics and the resolution sweep, annotation, DE, propeller and miloR, WGCNA/hdWGCNA, trajectory, tradeSeq, velocity, enrichment and LIANA summaries. Provenance is written separately, by [run_R_steps.sbatch](submit_all.qmd#r-job).
 
 ## Go deeper
 

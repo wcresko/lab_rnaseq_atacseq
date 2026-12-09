@@ -31,9 +31,7 @@
 # -----------------------------------------------------------------------------
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
-module purge; module load "${CONDA_MODULE}"
-eval "$(conda shell.bash hook)" 2>/dev/null || true
-conda activate "${BULK_ENV}"
+source "${SLURM_SUBMIT_DIR}/wf_env.sh"; use_env "${BULK_ENV}" "${BULK_CONTAINER:-}" BA03_bulk_atac_peaks.sbatch
 T="${SLURM_CPUS_PER_TASK}"; mode=$(echo "${ATAC_BULK_PEAKS:-macs3}" | tr 'A-Z' 'a-z')
 pk="${COUNTS_BATAC}/peaks"; mkdir -p "${pk}/macs3"; cd "${pk}"
 if [ -s counts_peaks.tsv ]; then echo "==== SKIP BA03 (counts_peaks.tsv exists) ===="; exit 0; fi

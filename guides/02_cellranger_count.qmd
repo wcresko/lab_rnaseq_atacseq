@@ -12,6 +12,7 @@ subtitle: "scripts/02_cellranger_count.sbatch"
 - **Comes after:** [01 · Build the reference](01_build_reference.qmd)
 - **Feeds:** [03 · QC and merging](03_qc_merge.qmd) and [11 · velocyto](11_velocyto.qmd)
 - **Settings:** [`FASTQ_DIR`, `SAMPLES_TSV`, `EXPECT_CELLS`](../Config.qmd#cfg-rawdata), [`CR_REF`](../Config.qmd#cfg-reference)
+- **Expected:** Hours per sample; `web_summary.html` with estimated cells within 30 % of `EXPECT_CELLS`, over 20,000 reads per cell, saturation above 50 %, and a confidently-mapped-to-transcriptome fraction that depends on the annotation (under 50 % points at the GTF).
 - **To rerun:** delete `${COUNTS}/<sample_id>/` for that sample and resubmit the array
 - **Exact inputs, outputs and options:** [below](#details)
 :::
@@ -90,7 +91,7 @@ To redo a sample (for example after rebuilding the reference), delete
 | `OUT_OF_MEMORY` | `seff <jobid>`; raise `--mem` and `--localmem` together. |
 | Array task says `No row N in samples.tsv` | `--array` is larger than the number of samples. `submit_all.sh` sets it for you. |
 
-## New in 0.9: explicit chemistry and intron flags
+## Chemistry and intron flags
 
 The script now passes `--chemistry=${CR_CHEMISTRY}` (default `auto`) and
 `--include-introns=${CR_INCLUDE_INTRONS}` (default `true`) and writes the
@@ -117,5 +118,5 @@ The precise inputs, outputs, config variables and behaviour of the script, for w
 - Workshop: [Chapter 12, Cell Ranger]({{< var workshop >}}/Resources_Folder/Chapter_12_CellRanger.html) (§12.4 what `count` does, §12.6 cell calling, §12.7 reading `web_summary.html`) and [Tutorial 12]({{< var workshop >}}/Exercise_Folder/Tutorial_12_CellRanger_RawData.html).
 - Paper: [Lun *et al.* 2019, *Genome Biology*](https://doi.org/10.1186/s13059-019-1662-y) (EmptyDrops cell calling); [Zheng *et al.* 2017, *Nat Commun*](https://doi.org/10.1038/ncomms14049) (the 10x platform).
 - Glossary: [Cell barcode](../learn/glossary.qmd#c), [UMI](../learn/glossary.qmd#u), [Empty droplet](../learn/glossary.qmd#e), [Array job](../learn/glossary.qmd#a).
-- Next: [run_R_steps.sbatch](run_R_steps.qmd) (steps 03–10) and, in parallel, [11 · velocyto](11_velocyto.qmd).
+- Next: [run_R_steps.sbatch](submit_all.qmd#r-job) (steps 03–10) and, in parallel, [11 · velocyto](11_velocyto.qmd).
 - Key papers: [@zheng2017chromium; @lun2019emptydrops].

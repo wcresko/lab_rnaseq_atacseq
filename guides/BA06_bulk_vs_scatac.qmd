@@ -7,9 +7,10 @@ subtitle: "scripts/BA06_bulk_vs_scatac.R"
 ## At a glance
 
 - **Script:** <a href="../scripts/BA06_bulk_vs_scatac.R" download>`BA06_bulk_vs_scatac.R`</a>
-- **How it runs:** inside [run_bulk_atac_steps](run_bulk_atac_steps.qmd) when [`BATAC_COMPARE_SC=1`](../Config.qmd#cfg-bulk-atac) and `${DATA}/A05_clustered.rds` exists
+- **How it runs:** inside [run_bulk_atac_steps](submit_bulk_atac.qmd#r-job) when [`BATAC_COMPARE_SC=1`](../Config.qmd#cfg-bulk-atac) and `${DATA}/A05_clustered.rds` exists
 - **Input:** `BA04_da.rds`, the scATAC object (A06 when annotated, else A05)
 - **Checkpoint:** `${BATAC_DATA}/BA06_compare.rds`
+- **Expected:** Most bulk peaks overlapping an scATAC peak (half or more), and for each differential bulk peak the cell types in which it is open.
 - **To rerun:** `rm -f ${BATAC_DATA}/BA06_*` and resubmit
 :::
 

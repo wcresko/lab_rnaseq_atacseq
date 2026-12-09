@@ -1,14 +1,16 @@
 #!/bin/bash
 # validate/validate_run.sh - check a finished test run against expected/.
-# Usage (after submit_all.sh on the test data finished): bash validate/validate_run.sh [rna|atac]
+# Usage (after the test chain finished): bash validate/validate_run.sh [rna|atac|bulk|bulk_atac]
 # Checks: every checkpoint and key output exists; cell counts and cluster
 # counts fall inside the ranges in expected/ranges.tsv (filled in on the first
 # accepted run - see expected/README.md). Exit 1 on any failure.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export SLURM_SUBMIT_DIR="$PWD/scripts"
-source config/config.sh; source validate/config_test.sh
 track=${1:-rna}; fail=0
+export VALIDATE_TRACK="${track}"
+source config/config.sh; source validate/config_test.sh
+case "${track}" in bulk|bulk_atac) source validate/config_test_bulk.sh ;; esac
 ok()  { echo "  ok    $1"; }
 bad() { echo "  FAIL  $1"; fail=1; }
 need() { [ -e "$1" ] && ok "$1" || bad "missing $1"; }
@@ -31,6 +33,24 @@ if [ "$track" = rna ]; then
   fi
   if [ -s "$OUT/05_cluster/cluster_by_sample_counts.tsv" ]; then
     ncl=$(($(wc -l < "$OUT/05_cluster/cluster_by_sample_counts.tsv") - 1)); range_check n_clusters "$ncl"
+  fi
+elif [ "$track" = bulk ]; then
+  for s in $(awk -F'\t' 'NR>1 && NF{print $1}' "$BULK_SAMPLES_TSV"); do need "$COUNTS_BULK/$s/fastp.json"; need "$COUNTS_BULK/$s/salmon/quant.sf"; done
+  for f in B04_dds.rds B05_enrichment.rds; do need "$BULK_DATA/$f"; done
+  for f in B02_qc/multiqc_report.html B04_de/counts_by_sample.tsv B04_de/de_summary.tsv B04_de/pca_samples.pdf config_used_bulk.sh samples_bulk_used.tsv; do need "$BULK_OUT/$f"; done
+  if [ -s "$BULK_OUT/B04_de/counts_by_sample.tsv" ]; then
+    ng=$(($(wc -l < "$BULK_OUT/B04_de/counts_by_sample.tsv") - 1)); range_check bulk_n_genes "$ng"
+  fi
+  if [ -s "$BULK_OUT/B04_de/de_summary.tsv" ]; then
+    nc=$(($(wc -l < "$BULK_OUT/B04_de/de_summary.tsv") - 1)); range_check bulk_n_contrasts "$nc"
+  fi
+elif [ "$track" = bulk_atac ]; then
+  for s in $(awk -F'\t' 'NR>1 && NF{print $1}' "$BATAC_SAMPLES_TSV"); do need "$COUNTS_BATAC/$s/filtered.bam"; done
+  for f in peaks/consensus_peaks.bed peaks/counts_peaks.tsv; do need "$COUNTS_BATAC/$f"; done
+  for f in BA04_da.rds BA05_motifs.rds; do need "$BATAC_DATA/$f"; done
+  for f in BA02_qc/qc_all_samples.tsv BA02_qc/multiqc_report.html BA04_da/peaks_annotated.tsv BA04_da/de_summary.tsv config_used_bulk_atac.sh; do need "$BATAC_OUT/$f"; done
+  if [ -s "$COUNTS_BATAC/peaks/consensus_peaks.bed" ]; then
+    np=$(wc -l < "$COUNTS_BATAC/peaks/consensus_peaks.bed"); range_check bulk_atac_n_peaks "$np"
   fi
 else
   for f in A03_merged_qc.rds A04_dedoub.rds A05_integrated.rds A06_annotated.rds A08_motifs.rds; do need "$ATAC_DATA/$f"; done

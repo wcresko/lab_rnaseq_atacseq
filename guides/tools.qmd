@@ -8,26 +8,44 @@ them once per species, or when a question comes up. All take their settings
 from `config/config.sh` where it makes sense. Run the R ones **from
 `scripts/`** inside the R env so `wf_common.R` is found.
 
+### Before a run: once per species {#tools-before}
+
 | Tool | When | Output |
 |---|---|---|
-| [`make_ortholog_table.R`](#orthologs) | once per species, after step 13 | `ORTHOLOG_TABLE` |
-| [`make_cc_genes.R`](#cell-cycle) | once per species | `CC_GENES_TSV` |
-| [`find_mito_genes.sh`](#mito) | once per species, before step 03 | `MITO_PATTERN` / `MITO_GENES_FILE` |
-| [`subcluster.R`](#subcluster) | when a cluster looks heterogeneous | `${OUT}/sub_<label>/` |
-| [`export_shinycell.R`](#shinycell) | after annotation, to share | `${ANALYSIS}/shinycell/` |
-| [`extend_gene_ends.sbatch`](#geneext) | once per species, after a first step 02 | an extended GTF |
-| [`cisbp_to_pfm.R`](#cisbp) | once per species, for `ATAC_MOTIF_SOURCE=cisbp` | `cisbp_<SPECIES>.rds` |
+| [`find_mito_genes.sh`](#mito) | before step 03 | `MITO_PATTERN` / `MITO_GENES_FILE` lines for `config.sh` |
+| [`make_ortholog_table.R`](#orthologs) | after step 13 (or from GENESPACE) | `ORTHOLOG_TABLE` |
+| [`make_cc_genes.R`](#cell-cycle) | after the ortholog table | `CC_GENES_TSV` |
+| [`make_stress_genes.R`](#stress) | after the ortholog table | `STRESS_GENES_TSV` |
+| [`make_atlas_markers.R`](#atlas-markers) | fish species, before annotation | `MARKER_SETS_TSV` |
+| [`extend_gene_ends.sbatch`](#geneext) | after a first step 02 | an extended GTF |
+| [`cisbp_to_pfm.R`](#cisbp) | for `ATAC_MOTIF_SOURCE=cisbp` | `cisbp_<SPECIES>.rds` |
 | [`samap_blast.sh`](#samap) | before step 16 | BLAST maps |
-| [`cross_species_integrate.R`](#cross-species) | two runs of the same or close species | a joint object |
-| [`new_project.sh`](#new-project) | starting an analysis | a project folder |
+| [`power_pseudobulk.R`](#power) | before sequencing | replicates, cells per sample, saturation |
+| [`contamination_screen.sbatch`](#contamination) | with the chain (`CONTAM_SCREEN=1`) | reads per source per sample |
+| [`config/presets/*.sh`](#presets) | switching species | overrides in `config.sh` |
+
+### After a run: once per question {#tools-after}
+
+| Tool | When | Output |
+|---|---|---|
+| [`subcluster.R`](#subcluster) | a cluster looks heterogeneous | `${OUT}/sub_<label>/` |
+| [`sweep.sh`](#sweep) | "would another resolution change this?" | sub-runs to compare |
+| [`compare_runs.R`](#compare-runs) | "why does my rerun look different?" | config diff + headline numbers |
 | [`rename_matrix.R`](#rename) | "merge my species with zebrafish" | object with zebrafish gene symbols |
 | [`cross_species_integrate.R`](#cross-species) | "which cell types are shared?" | joint object, overlap tables |
 | [`compare_nhoods.R`](#nhoods) | "are the cell states the same?" | neighbourhood correlations |
-| [`sweep.sh`](#sweep) | "would another resolution change this?" | sub-runs to compare |
+| [`export_shinycell.R`](#shinycell) | to share an annotated object | `${ANALYSIS}/shinycell/` |
 | [`methods_text.R`](#methods-text) | "write the methods" | methods draft with the run's numbers |
 | [`package_results.sh`](#package) | "what do I upload to Dryad?" | one bundle with README and md5 |
-| [`compare_runs.R`](#compare-runs) | "why does my rerun look different?" | config diff + headline numbers |
-| [`config/presets/*.sh`](#presets) | switching species | overrides in config.sh |
+
+### Housekeeping: the project and the lab {#tools-housekeeping}
+
+| Tool | When | Output |
+|---|---|---|
+| [`new_project.sh`](#new-project) | starting an analysis | a project folder with git history and a decision log |
+| [`make_shared_area.sh`](#shared-area) | once per lab | `${LAB_SHARED}/` layout |
+| [`registry_add.sh`](#registry) | every run, and when its status changes | a row in the run registry |
+| [`storage_report.sh`](#storage) | when space runs short | what takes the space and what can go |
 | [`scripts/preflight.sh`](#preflight) | before a run or a pull request | static checks |
 | `Rscript <step>.R --help` | any time | the step's header: purpose, inputs, outputs, settings |
 
@@ -256,7 +274,7 @@ bash tools/make_shared_area.sh
 <a href="../tools/registry_add.sh" download>`registry_add.sh`</a> appends a
 run to `runs/registry.tsv` and to `${LAB_SHARED}/registry/runs.tsv`, or
 updates its status. `new_project.sh` registers a new run with
-`status=test`. Columns and the naming rule: [The run registry](../learn/registry.qmd).
+`status=test`. Columns and the naming rule: [The run registry](../learn/data_management.qmd#registry).
 
 ```bash
 bash tools/registry_add.sh                     # interactive, fields prefilled from config.sh
@@ -337,7 +355,7 @@ cd scripts
 Rscript ../tools/compare_runs.R ${WORK} ${WORK}/sweeps/CLUSTER_RES_0.8                 # when they finish
 ```
 
-Record the choice in `config.sh` and in the [decision log](../learn/decisions.qmd),
+Record the choice in `config.sh` and in the [decision log](../learn/review.qmd#decisions),
 then delete the sub-runs.
 
 ## Comparing two runs {#compare-runs}
@@ -372,7 +390,7 @@ Rscript tools/methods_text.R ${WORK}                      # -> ${OUT}/methods_dr
 ```
 
 Regenerate it after any rerun; the paper's methods are the edited draft plus
-the [decision log](../learn/decisions.qmd).
+the [decision log](../learn/review.qmd#decisions).
 
 ## Packaging results for Dryad {#package}
 

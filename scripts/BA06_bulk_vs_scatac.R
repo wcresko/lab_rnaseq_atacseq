@@ -8,7 +8,7 @@
 #   changed between conditions in bulk, which cell types have it open (so the
 #   bulk change can be attributed to a cell type, or to a composition change).
 #
-# In:  ${BATAC_DATA}/BA04_da.rds, ${DATA}/A05_clustered.rds (or A06_annotated.rds)
+# In:  ${BATAC_DATA}/BA04_da.rds, ${ATAC_DATA}/A06_annotated.rds (or A05_integrated.rds)
 # Out: ${BATAC_DATA}/BA06_compare.rds, ${BATAC_OUT}/BA06_compare/ (overlap_summary.tsv,
 #      da_peaks_by_celltype.tsv, heatmap_da_peaks_by_celltype.pdf)
 
@@ -18,7 +18,9 @@ BATAC_DATA <- ev("BATAC_DATA", file.path(WORK, "analysis", "bulk_atac", "data"))
 BATAC_OUT  <- ev("BATAC_OUT",  file.path(WORK, "analysis", "bulk_atac", "output"))
 od <- file.path(BATAC_OUT, "BA06_compare"); dir.create(od, recursive = TRUE, showWarnings = FALSE)
 da <- readRDS(file.path(BATAC_DATA, "BA04_da.rds"))
-sc_file <- if (file.exists(file.path(DATA, "A06_annotated.rds"))) file.path(DATA, "A06_annotated.rds") else file.path(DATA, "A05_clustered.rds")
+ATAC_DATA <- ev("ATAC_DATA", file.path(WORK, "analysis", "atac", "data"))
+sc_file <- if (file.exists(file.path(ATAC_DATA, "A06_annotated.rds"))) file.path(ATAC_DATA, "A06_annotated.rds") else file.path(ATAC_DATA, "A05_integrated.rds")
+stopifnot("no scATAC object (run the A track first: A05_integrated.rds or A06_annotated.rds)" = file.exists(sc_file))
 obj <- readRDS(sc_file); DefaultAssay(obj) <- if ("macs3" %in% Assays(obj)) "macs3" else "peaks"
 grp <- if ("celltype" %in% colnames(obj@meta.data)) "celltype" else "seurat_clusters"
 sc_gr <- granges(obj)
