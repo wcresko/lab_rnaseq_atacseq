@@ -16,33 +16,7 @@ reference and one experimental design shared by four tracks, checkpointed
 steps, dependency-chained submission, provenance capture and a per-run
 report.
 
-```{mermaid}
-flowchart LR
-  subgraph IN[Raw data]
-    R1[10x scRNA-seq]
-    R2[10x scATAC-seq]
-    R3[bulk RNA-seq]
-    R4[bulk ATAC-seq]
-  end
-  subgraph SHARED[One config, one reference, one design, one enrichment step]
-    C[config.sh]
-  end
-  R1 --> T1[scRNA-seq track<br/>00 to 17]
-  R2 --> T2[scATAC-seq track<br/>A01 to A09]
-  R3 --> T3[bulk RNA-seq track<br/>B01 to B07]
-  R4 --> T4[bulk ATAC-seq track<br/>BA01 to BA06]
-  C -.-> T1
-  C -.-> T2
-  C -.-> T3
-  C -.-> T4
-  T1 <-->|J01, J02| T2
-  T1 <-->|B06, B07| T3
-  T2 <-->|BA06| T4
-  T1 --> OUT[run report, tables,<br/>figures, provenance]
-  T2 --> OUT
-  T3 --> OUT
-  T4 --> OUT
-```
+![](images/hero_cells.svg){fig-alt="Clusters of cells coloured by type above a chromatin accessibility track" .hero-img}
 
 ::: {.grid}
 

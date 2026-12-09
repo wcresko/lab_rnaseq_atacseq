@@ -167,25 +167,11 @@ website:
             text: "BA05 · Motifs in changed peaks"
           - href: guides/BA06_bulk_vs_scatac.qmd
             text: "BA06 · Bulk vs single-cell ATAC"
-      - text: Reference
-        menu:
-          - href: Config.qmd
-            text: "Config Reference: every setting"
-          - href: Troubleshooting.qmd
-            text: "Troubleshooting: errors, reruns, gotchas"
-          - text: "---"
-          - href: learn/file_formats.qmd
-            text: "File formats"
-          - href: learn/glossary.qmd
-            text: "Glossary"
-          - href: learn/reading.qmd
-            text: "Reading list"
-          - href: learn/cheatsheets.qmd
-            text: "Cheat sheets"
-          - href: learn/changelog.qmd
-            text: "Changelog and versions"
       - text: Learn
         menu:
+          - href: learn/index.qmd
+            text: "Learn: the map and reading order"
+          - text: "---"
           - text: "Start here"
           - href: learn/onboarding.qmd
             text: "Onboarding: your first two weeks"
@@ -257,6 +243,26 @@ website:
             text: "Contributing"
           - href: learn/help.qmd
             text: "Getting help"
+      - text: Reference
+        menu:
+          - href: Reference.qmd
+            text: "Reference: the map"
+          - text: "---"
+          - href: Config.qmd
+            text: "Config Reference: every setting"
+          - href: Troubleshooting.qmd
+            text: "Troubleshooting: errors, reruns, gotchas"
+          - text: "---"
+          - href: learn/file_formats.qmd
+            text: "File formats"
+          - href: learn/glossary.qmd
+            text: "Glossary"
+          - href: learn/reading.qmd
+            text: "Reading list"
+          - href: learn/cheatsheets.qmd
+            text: "Cheat sheets"
+          - href: learn/changelog.qmd
+            text: "Changelog and versions"
     right:
       - icon: github
         href: https://github.com/wcresko/scrnaseq_pipeline

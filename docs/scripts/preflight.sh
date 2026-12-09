@@ -19,6 +19,7 @@
 # 5. every #SBATCH --account line matches (submit scripts override it anyway)
 # 6. every tool / script linked from the site exists
 # 7. the Config Reference tables are current (tools/config_doc.py --check)
+# 8. the Steps/Learn/Reference crosswalk is current (tools/crosswalk.py --check)
 # Exit 1 on any failure. This is the check CONTRIBUTING.md item 5 asks for.
 # =============================================================================
 set -uo pipefail
@@ -88,5 +89,10 @@ echo "== 7. Config Reference tables generated from config.sh are current"
 if command -v python3 >/dev/null 2>&1; then
   if python3 tools/config_doc.py --check; then ok "_config_tables.md matches config.sh and config_doc_notes.tsv"; else bad "run: python3 tools/config_doc.py (and add notes rows for new variables)"; fi
 else echo "  (python3 not on PATH: skipped)"; fi
+
+echo "== 8. Steps / Learn / Reference crosswalk is current"
+if command -v python3 >/dev/null 2>&1; then
+  if python3 tools/crosswalk.py --check >/tmp/crosswalk_check.txt 2>&1; then ok "every step page has a row in config/crosswalk.tsv and its Connections box is current"; else cat /tmp/crosswalk_check.txt | sed 's/^/  /'; bad "run: python3 tools/crosswalk.py (and add a row for any new step page)"; fi
+fi
 
 [ $fail -eq 0 ] && echo "PREFLIGHT OK" || { echo "PREFLIGHT FAILED (see FAIL lines)"; exit 1; }

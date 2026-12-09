@@ -3,6 +3,9 @@
 
 ## Who and where {#cfg-where}
 
+**Steps:** [▶ submit_all.sh](guides/submit_all.qmd)  
+**Learn:** [Running jobs with SLURM](learn/talapas.qmd#slurm)
+
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `PIRG` | `nereus` | paths below | Your Talapas PIRG. | — |
@@ -28,6 +31,9 @@
 
 For a new species change `SPECIES` and the `GENOME_*` lines (or write a [preset](guides/tools.qmd#presets)) and rerun 01; every index the pipeline builds (Cell Ranger, STAR, salmon, bowtie2, cellranger-atac) comes from the same FASTA and GTF through `wf_ref.sh`.
 
+**Steps:** [01 · Reference](guides/01_build_reference.qmd)  
+**Learn:** [Reference inputs (FASTA, GTF)](learn/file_formats.qmd#reference)
+
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `SPECIES` | `daphnia_lumholtzi` | [01](guides/01_build_reference.qmd), [13](guides/13_eggnog_mapper.qmd) | Used in reference and eggNOG output names. | 01 |
@@ -44,6 +50,9 @@ For a new species change `SPECIES` and the `GENOME_*` lines (or write a [preset]
 
 ## Raw data {#cfg-rawdata}
 
+**Steps:** [00 · Stage check](guides/00_stage_check.qmd)  
+**Learn:** [From "your FASTQs are ready" to step 00](learn/gc3f.qmd#delivery)
+
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `FASTQ_DIR` | `${WORK}/fastq` | [00](guides/00_stage_check.qmd), [02](guides/02_cellranger_count.qmd) | The GC3F delivery folder. | 02 |
@@ -57,6 +66,9 @@ For a new species change `SPECIES` and the `GENOME_*` lines (or write a [preset]
 
 The `#SBATCH --account=nereus` line in every script header is only a fallback: the submit scripts pass `--account=${PIRG}` (and the mail options when `SLURM_MAIL` is set) on the command line through the derived variable `SB_OPTS`, which overrides the header. To submit a script by hand with the same options: `source ../config/config.sh && sbatch ${SB_OPTS} join_rna_atac.sbatch`.
 
+**Steps:** [02 · Cell Ranger count](guides/02_cellranger_count.qmd) · [01b/02b · STARsolo](guides/02b_starsolo.qmd)  
+**Learn:** [Count matrices: what Cell Ranger writes](learn/file_formats.qmd#counts) · [Count matrices: what STARsolo writes](learn/file_formats.qmd#counts)
+
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `CONDA_MODULE` | `miniconda3/20260319` | all sbatch with conda | Talapas module name. | — |
@@ -69,6 +81,9 @@ The `#SBATCH --account=nereus` line in every script header is only a fallback: t
 ## QC {#cfg-qc}
 
 Loose defaults on purpose: inspect `03_qc/` after the first pass, then tighten ([the two-pass loop](Steps.qmd#two-pass)).
+
+**Steps:** [03 · QC and merging](guides/03_qc_merge.qmd)  
+**Learn:** [The data are mostly zeros](learn/concepts.qmd#sparse)
 
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
@@ -92,6 +107,9 @@ Loose defaults on purpose: inspect `03_qc/` after the first pass, then tighten (
 
 ## Ambient RNA and doublets {#cfg-ambient}
 
+**Steps:** [04 · Doublets](guides/04_doublets.qmd)  
+**Learn:** [Cells per sample and depth (doublet rate)](learn/design.qmd#cells-depth)
+
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `SOUPX` | `0` | [03](guides/03_qc_merge.qmd) | `1` turns on SoupX correction. Needs `raw_feature_bc_matrix` and Cell Ranger's graphclust clusters. | 03 |
@@ -101,6 +119,9 @@ Loose defaults on purpose: inspect `03_qc/` after the first pass, then tighten (
 | `DOUBLET_METHOD` | `scdblfinder` | [04](guides/04_doublets.qmd) | `scrublet` (through reticulate, as in the papers) or `both` (doublet when either calls it; scores from both kept). | 04 |
 
 ## Analysis {#cfg-analysis}
+
+**Steps:** [05 · Integration and clustering](guides/05_integrate_cluster.qmd) · [06 · Markers and annotation](guides/06_markers_annotate.qmd) · [09 · WGCNA](guides/09_wgcna.qmd) · [10 · Trajectories](guides/10_trajectory_export.qmd)  
+**Learn:** [Samples differ for technical reasons](learn/concepts.qmd#batch) · [Cell type is something you infer](learn/concepts.qmd#celltype) · [Questions about processes](learn/which_analysis.qmd#processes)
 
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
@@ -133,6 +154,9 @@ Loose defaults on purpose: inspect `03_qc/` after the first pass, then tighten (
 
 Used by [07](guides/07_pseudobulk_de.qmd), [08](guides/08_diff_abundance.qmd), [A07](guides/A07_atac_pseudobulk_da.qmd), [B04](guides/B04_bulk_de.qmd) and [BA04](guides/BA04_bulk_atac_da.qmd) through `design_spec()` and `run_de()` in `wf_common.R`. With the defaults the behaviour is the original: `~ condition`, every level against the alphabetically first. `check_design()` prints a loud warning when any level has fewer than three replicates and skips the test below two.
 
+**Steps:** [07 · Pseudobulk DE](guides/07_pseudobulk_de.qmd) · [08 · Differential abundance](guides/08_diff_abundance.qmd) · [A07 · Differential accessibility](guides/A07_atac_pseudobulk_da.qmd) · [B04 · Bulk DE](guides/B04_bulk_de.qmd) · [BA04 · Differential accessibility](guides/BA04_bulk_atac_da.qmd)  
+**Learn:** [Cells are not replicates](learn/concepts.qmd#replicates) · [Questions about conditions](learn/which_analysis.qmd#conditions) · [The statistics are the same as pseudobulk](learn/bulk_concepts.qmd#model)
+
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `DE_FACTOR` | `condition` | 07, 08, A07 | The sample-sheet column whose levels are contrasted. | 07 |
@@ -151,6 +175,9 @@ Used by [07](guides/07_pseudobulk_de.qmd), [08](guides/08_diff_abundance.qmd), [
 ## Optional downstream steps {#cfg-optional}
 
 Each option needs its own packages (see `envs/`) and its checkpoint; the [rerun recipes](Troubleshooting.qmd#rerun-recipes) say what to delete.
+
+**Steps:** [15 · LIANA](guides/15_cell_communication.qmd) · [16 · SAMap](guides/16_samap.qmd) · [17 · Cross-species DE](guides/17_cross_species_de.qmd) · [⚙ Tools you run by hand](guides/tools.qmd)  
+**Learn:** [Questions about processes](learn/which_analysis.qmd#processes) · [Beyond the pipeline: cross-species cell types](learn/beyond.qmd#handoff) · [Beyond the pipeline](learn/beyond.qmd#handoff)
 
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
@@ -191,6 +218,9 @@ Each option needs its own packages (see `envs/`) and its checkpoint; the [rerun 
 
 ## Functional annotation {#cfg-function}
 
+**Steps:** [13 · eggNOG-mapper](guides/13_eggnog_mapper.qmd) · [14 · Enrichment](guides/14_enrichment.qmd) · [B05 · Bulk enrichment](guides/B05_bulk_enrichment.qmd)  
+**Learn:** [Tables and annotation (eggNOG output)](learn/file_formats.qmd#annotation) · [What p-values do and don't tell you](learn/concepts.qmd#pvalues)
+
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `PROTEIN_FASTA` | `""` | [13](guides/13_eggnog_mapper.qmd) | Species proteome. 13 exits if unset. | 13 |
@@ -198,6 +228,9 @@ Each option needs its own packages (see `envs/`) and its checkpoint; the [rerun 
 | `EGGNOG_ANNOTATIONS` | `""` | [run_R_steps](guides/submit_all.qmd#r-job), [14](guides/14_enrichment.qmd) | Path to `<SPECIES>.emapper.annotations`. When set and non-empty, 14 runs. | 14 |
 
 ## Velocity {#cfg-velocity}
+
+**Steps:** [11 · velocyto](guides/11_velocyto.qmd) · [12 · scVelo](guides/12_velocity.qmd)  
+**Learn:** [Count matrices: spliced and unspliced (loom)](learn/file_formats.qmd#counts) · [Questions about processes](learn/which_analysis.qmd#processes)
 
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
@@ -238,6 +271,9 @@ Set from the values above when `config.sh` is sourced, which also creates the fo
 
 These live in their own block at the end of `config.sh` and are ignored by the RNA scripts. The ATAC track also uses `WORK`, `SPECIES`, `GENOME_FASTA`, `GENOME_GTF`, `CONDA_MODULE`, `TEST_MODE` and `TEST_CELLS` from above.
 
+**Steps:** [▶ submit_atac.sh](guides/submit_atac.qmd) · [A01 · ATAC reference](guides/A01_build_reference_atac.qmd) · [A02 · cellranger-atac count](guides/A02_cellranger_atac_count.qmd) · [A03 · ATAC QC and merging](guides/A03_atac_qc_merge.qmd) · [A04 · ATAC doublets](guides/A04_atac_doublets.qmd) · [A05 · LSI and clustering](guides/A05_atac_integrate_cluster.qmd) · [A06 · Gene activity and labels](guides/A06_atac_gene_activity.qmd) · [A08 · Motifs and chromVAR](guides/A08_atac_motifs.qmd) · [A09 · Links and footprints](guides/A09_links_footprints.qmd) · [J01 · Joining RNA and ATAC](guides/J01_join_rna_atac.qmd) · [J02 · Multiome (WNN)](guides/J02_multiome_wnn.qmd)  
+**Learn:** [scATAC-seq: the short version](learn/atac_concepts.qmd#short) · [The reference is different](learn/atac_concepts.qmd#reference) · [From FASTQs to fragments](learn/atac_concepts.qmd#cellranger) · [Quality control: the six metrics](learn/atac_concepts.qmd#qc) · [Doublets in ATAC](learn/atac_concepts.qmd#doublets) · [TF-IDF and LSI](learn/atac_concepts.qmd#lsi) · [Reading the clusters](learn/atac_concepts.qmd#interpret) · [Peaks: Cell Ranger's versus re-called](learn/atac_concepts.qmd#peaks) · [RNA and ATAC side by side](learn/atac_concepts.qmd#side-by-side) · [Multiome and other joint methods](learn/other_toolchains.qmd#joint)
+
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `ATAC_FASTQ_DIR` | `${WORK}/fastq_atac` | [A02](guides/A02_cellranger_atac_count.qmd), 00 (`atac`) | scATAC FASTQs (I1, R1, R2, R3). | A02 |
@@ -274,6 +310,9 @@ These live in their own block at the end of `config.sh` and are ignored by the R
 
 Own block in `config.sh`. Shares `SPECIES`, `REF_DIR`, `MITO_FASTA`, the `DE_*` design, `EGGNOG_ANNOTATIONS`, `KEGG*`, `GENE_SETS_GMT` and `CONDA_MODULE` with the single-cell track.
 
+**Steps:** [▶ submit_bulk.sh](guides/submit_bulk.qmd) · [B01 · salmon / STAR index](guides/B01_build_bulk_index.qmd) · [B02 · fastp and QC](guides/B02_bulk_trim_qc.qmd) · [B03 · Quantify](guides/B03_bulk_quant.qmd) · [B06 · Bulk vs summed single-cell](guides/B06_bulk_vs_pseudobulk.qmd) · [B07 · Deconvolution](guides/B07_bulk_deconvolution.qmd)  
+**Learn:** [Bulk: what you need](learn/bulk_concepts.qmd#plan) · [From reads to counts](learn/bulk_concepts.qmd#quant) · [What a bulk RNA-seq library measures](learn/bulk_concepts.qmd#rna) · [Where bulk meets single-cell](learn/bulk_concepts.qmd#links)
+
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `BULK_FASTQ_DIR` | `${WORK}/fastq_bulk` | [B02](guides/B02_bulk_trim_qc.qmd), 00 (`bulk`) | GC3F delivery of the bulk libraries. | B02 |
@@ -298,6 +337,9 @@ Own block in `config.sh`. Shares `SPECIES`, `REF_DIR`, `MITO_FASTA`, the `DE_*` 
 
 Shares `GENOME_FASTA`, `ATAC_NON_NUCLEAR`, `ATAC_GENOME_SIZE`, the motif settings (`ATAC_MOTIF_SOURCE`, `ATAC_JASPAR_TAXGROUP`, `ATAC_CISBP_DIR`), the `DE_*` design and `ATAC_ENV` with the scATAC track, `BULK_ENV` with the bulk RNA track.
 
+**Steps:** [▶ submit_bulk_atac.sh](guides/submit_bulk_atac.qmd) · [BA01 · bowtie2 index](guides/BA01_build_bowtie2_index.qmd) · [BA02 · Align, filter, QC](guides/BA02_bulk_atac_align.qmd) · [BA03 · Peaks and counts](guides/BA03_bulk_atac_peaks.qmd) · [BA05 · Motifs in changed peaks](guides/BA05_bulk_atac_motifs.qmd) · [BA06 · Bulk vs single-cell ATAC](guides/BA06_bulk_vs_scatac.qmd)  
+**Learn:** [What a bulk ATAC-seq library measures](learn/bulk_concepts.qmd#atac) · [Bulk ATAC-seq, for comparison](learn/atac_concepts.qmd#bulk) · [Peaks: callers and consensus](learn/atac_concepts.qmd#peaks) · [Reading the clusters: motifs](learn/atac_concepts.qmd#interpret) · [Where bulk meets single-cell](learn/bulk_concepts.qmd#links)
+
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `BATAC_FASTQ_DIR` | `${WORK}/fastq_bulk_atac` | [BA02](guides/BA02_bulk_atac_align.qmd), 00 (`bulk_atac`) | Paired-end FASTQs. | BA02 |
@@ -316,6 +358,9 @@ Shares `GENOME_FASTA`, `ATAC_NON_NUCLEAR`, `ATAC_GENOME_SIZE`, the motif setting
 | `BATAC_OUT` | `${ANALYSIS}/bulk_atac/output` | derived | Per-sample BAMs and `peaks/`; checkpoints; tables and figures. | — |
 
 ## Publishing {#cfg-publishing}
+
+**Steps:** [■ The run report](guides/render_report.qmd)  
+**Learn:** [Reviewing an analysis: the run itself](learn/review.qmd#run)
 
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|

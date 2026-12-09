@@ -4039,6 +4039,11 @@ background-color: rgba(10, 162, 184, 0.12) !important;
 div.callout.key-parameter > .callout-header .callout-icon-container {
 display: none; 
 }
+
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }
 </style>
 </head>
 
@@ -4457,46 +4462,15 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Reference</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="../learn/index.html">
+ <span class="dropdown-text">Learn: the map and reading order</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
@@ -4630,6 +4604,47 @@ display: none;
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Reference.html">
+ <span class="dropdown-text">Reference: the map</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -4723,8 +4738,8 @@ display: none;
 <ol type="1">
 <li>Copy <code>scripts/templates/step_template.R</code> to <code>scripts/NN_name.R</code>. Use <code>wf_common.R</code> helpers only: <code>ev()</code>, <code>evn()</code>, <code>outdir()</code>, <code>write_tsv()</code>, <code>save_plot()</code>, <code>safe_plot()</code>, <code>msg()</code>, and <code>design_spec()</code> / <code>check_design()</code> for anything that compares conditions.</li>
 <li>Register it in <code>run_R_steps.sbatch</code> (checkpoint map and the steps list; optional steps go behind a config flag).</li>
-<li>New config variables: <code>config/config.sh</code> with a comment, and a row in <a href="../Config.html">Config reference</a>.</li>
-<li>Docs: a step page from <code>guides/_template.qmd</code> (its <em>Exactly what it reads, writes and checks</em> section replaces the old Step Reference), a row in the step table and the checkpoint table of <code>Steps.qmd</code>, and an entry in the Steps menu of <code>_quarto.yml</code>.</li>
+<li>New config variables: <code>config/config.sh</code> with a comment, a row in <code>config/config_doc_notes.tsv</code>, then <code>python3 tools/config_doc.py</code> (preflight fails while a variable has no row).</li>
+<li>Docs: a step page from <code>guides/_template.qmd</code> (its <em>Exactly what it reads, writes and checks</em> section replaces the old Step Reference), a row in the step table and the checkpoint table of <code>Steps.qmd</code>, an entry in the Steps menu of <code>_quarto.yml</code>, and one row in <code>config/crosswalk.tsv</code> naming its Learn section, Config section and Troubleshooting section; then <code>python3 tools/crosswalk.py</code> writes the page’s “Connections” box (preflight fails while a step page has no row).</li>
 <li>Report: a section in <code>report.qmd</code> if the step has a summary table.</li>
 <li>Bump <code>VERSION</code>, add the changelog entry.</li>
 </ol>

@@ -10,6 +10,12 @@ checkpoint (and everything after it) you must delete after changing a value
 on an existing run; the commands are in
 [Troubleshooting → Rerun recipes](Troubleshooting.qmd#rerun-recipes).
 
+::: {.callout-tip .crosswalk}
+## Connections
+
+Each section below names the steps that read its settings and the Learn page behind them. The full map of steps, Learn pages and Reference sections is on [Reference](Reference.qmd#crosswalk); the rerun recipes are in [Troubleshooting](Troubleshooting.qmd#rerun-recipes).
+:::
+
 ::: callout-warning
 ## Which PIRG a job is charged to
 

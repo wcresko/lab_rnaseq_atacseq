@@ -4058,6 +4058,11 @@ background-color: rgba(10, 162, 184, 0.12) !important;
 div.callout.key-parameter > .callout-header .callout-icon-container {
 display: none; 
 }
+
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }
 </style>
 </head>
 
@@ -4476,46 +4481,15 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Reference</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="../learn/index.html">
+ <span class="dropdown-text">Learn: the map and reading order</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
@@ -4649,6 +4623,47 @@ display: none;
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Reference.html">
+ <span class="dropdown-text">Reference: the map</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -4668,7 +4683,13 @@ display: none;
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#connections" id="toc-connections" class="nav-link active" data-scroll-target="#connections">Connections</a></li>
+  </ul>
+</nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4698,6 +4719,7 @@ display: none;
 </header>
 
 
+<p><span id="handoff"></span></p>
 <p>The pipeline takes a project from FASTQs to annotated objects, tables and a report. The papers <span class="citation" data-cites="healey2024pipefish healey2026cnc">(<a href="#ref-healey2024pipefish" role="doc-biblioref">Healey et al. 2025</a>; <a href="#ref-healey2026cnc" role="doc-biblioref">Healey et al. 2026</a>)</span> went further, and most of that work is judgement, not code. This page marks where each hand-off is so a student knows what remains after the last job finishes.</p>
 <table class="caption-top table">
 <thead>
@@ -4766,9 +4788,19 @@ display: none;
 <li><strong>Spatial transcriptomics</strong> is coming to the lab on a separate site; this pipeline’s objects are its starting point (<code>06_annotated.rds</code>), so keep cell type names stable.</li>
 </ul>
 <p>See also <a href="../learn/which_analysis.html">Which analysis?</a> for choosing among the optional steps, and <a href="../learn/methods.html#reproduce">Reproducing a published analysis</a> for the settings of each paper.</p>
+<!-- crosswalk:start (generated by tools/crosswalk.py; do not edit) -->
+<section id="connections" class="level2">
+<h2 class="anchored" data-anchor-id="connections">Connections</h2>
+<ul>
+<li><strong>Steps that use this page:</strong> <a href="../guides/16_samap.html">16 · SAMap</a> · <a href="../guides/17_cross_species_de.html">17 · Cross-species DE</a> · <a href="../guides/tools.html">⚙ Tools you run by hand</a></li>
+<li><strong>Config sections:</strong> <a href="../Config.html#cfg-optional">Optional downstream steps</a></li>
+<li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#symptoms">Find your error</a></li>
+<li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
+</ul>
 
 
 
+</section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-healey2024pipefish" class="csl-entry" role="listitem">

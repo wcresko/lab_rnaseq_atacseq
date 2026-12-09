@@ -4058,6 +4058,11 @@ background-color: rgba(10, 162, 184, 0.12) !important;
 div.callout.key-parameter > .callout-header .callout-icon-container {
 display: none; 
 }
+
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }
 </style>
 </head>
 
@@ -4476,46 +4481,15 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Reference</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="../learn/index.html">
+ <span class="dropdown-text">Learn: the map and reading order</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
@@ -4649,6 +4623,47 @@ display: none;
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Reference.html">
+ <span class="dropdown-text">Reference: the map</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -4673,7 +4688,7 @@ display: none;
    
   <ul>
   <li><a href="#what-atac-seq-measures" id="toc-what-atac-seq-measures" class="nav-link active" data-scroll-target="#what-atac-seq-measures">What ATAC-seq measures</a></li>
-  <li><a href="#rna-and-atac-side-by-side" id="toc-rna-and-atac-side-by-side" class="nav-link" data-scroll-target="#rna-and-atac-side-by-side">RNA and ATAC side by side</a></li>
+  <li><a href="#side-by-side" id="toc-side-by-side" class="nav-link" data-scroll-target="#side-by-side">RNA and ATAC side by side</a></li>
   <li><a href="#cellranger" id="toc-cellranger" class="nav-link" data-scroll-target="#cellranger">From FASTQs to fragments: what cellranger-atac does</a>
   <ul class="collapse">
   <li><a href="#reference" id="toc-reference" class="nav-link" data-scroll-target="#reference">The reference is different</a></li>
@@ -4688,6 +4703,7 @@ display: none;
   <li><a href="#pitfalls" id="toc-pitfalls" class="nav-link" data-scroll-target="#pitfalls">Things that bite</a></li>
   <li><a href="#bulk" id="toc-bulk" class="nav-link" data-scroll-target="#bulk">Bulk ATAC-seq, for comparison</a></li>
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Further reading</a></li>
+  <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
 </nav>
 </nav>
@@ -4720,6 +4736,7 @@ display: none;
 
 
 <p>This page is the background for the <a href="../Steps.html#atac">scATAC-seq track</a>. It condenses the chromatin chapters, lectures and tutorials of the <a href="https://wcresko.github.io/scRNAseq_tutorial">lab workshop</a> (Chapters 13 and 16) and adds the things that matter for our non-model species. Read it once before your first ATAC run; the step pages then assume it.</p>
+<p><span id="short"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -4756,8 +4773,8 @@ display: none;
 </figure>
 </div>
 </section>
-<section id="rna-and-atac-side-by-side" class="level2">
-<h2 class="anchored" data-anchor-id="rna-and-atac-side-by-side">RNA and ATAC side by side</h2>
+<section id="side-by-side" class="level2">
+<h2 class="anchored" data-anchor-id="side-by-side">RNA and ATAC side by side</h2>
 <p>The RNA and ATAC tracks have the same shape, which is why the pipeline mirrors them. The differences are in what is counted and how it is cleaned.</p>
 <table class="caption-top table">
 <colgroup>
@@ -5045,6 +5062,16 @@ display: none;
 <li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_13_scATAC_CellRanger.html">Chapter 13, raw scATAC-seq processing</a>, <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_16_ATAC.html">Chapter 16, scATAC-seq analysis</a>, <a href="https://wcresko.github.io/scRNAseq_tutorial/Lecture_Folder/Lecture_13_scATAC_CellRanger.html">Lecture 13</a>, <a href="https://wcresko.github.io/scRNAseq_tutorial/Lecture_Folder/Lecture_16_ATACseq.html">Lecture 16</a>, <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html">Tutorial 13</a> and <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_16_scATACseq_Signac.html">Tutorial 16</a>.</li>
 <li>Signac vignettes: <a href="https://stuartlab.org/signac/articles/pbmc_vignette">PBMC scATAC-seq</a>, <a href="https://stuartlab.org/signac/articles/merging">merging</a>, <a href="https://stuartlab.org/signac/articles/motif_vignette">motifs</a>, <a href="https://stuartlab.org/signac/articles/pbmc_multiomic">Multiome</a>.</li>
 <li>Glossary: <a href="../learn/glossary.html#f">Fragment</a>, <a href="../learn/glossary.html#p">Peak</a>, <a href="../learn/glossary.html#t">TSS enrichment</a>, <a href="../learn/glossary.html#t">TF-IDF</a>, <a href="../learn/glossary.html#l">LSI</a>, <a href="../learn/glossary.html#g">Gene activity</a>, <a href="../learn/glossary.html#c">chromVAR</a>.</li>
+</ul>
+<!-- crosswalk:start (generated by tools/crosswalk.py; do not edit) -->
+</section>
+<section id="connections" class="level2">
+<h2 class="anchored" data-anchor-id="connections">Connections</h2>
+<ul>
+<li><strong>Steps that use this page:</strong> <a href="../guides/submit_atac.html">▶ submit_atac.sh</a> · <a href="../guides/A01_build_reference_atac.html">A01 · ATAC reference</a> · <a href="../guides/A02_cellranger_atac_count.html">A02 · cellranger-atac count</a> · <a href="../guides/A03_atac_qc_merge.html">A03 · ATAC QC and merging</a> · <a href="../guides/A04_atac_doublets.html">A04 · ATAC doublets</a> · <a href="../guides/A05_atac_integrate_cluster.html">A05 · LSI and clustering</a> · <a href="../guides/A06_atac_gene_activity.html">A06 · Gene activity and labels</a> · <a href="../guides/A08_atac_motifs.html">A08 · Motifs and chromVAR</a> · <a href="../guides/A09_links_footprints.html">A09 · Links and footprints</a> · <a href="../guides/J01_join_rna_atac.html">J01 · Joining RNA and ATAC</a> · <a href="../guides/BA02_bulk_atac_align.html">BA02 · Align, filter, QC</a> · <a href="../guides/BA03_bulk_atac_peaks.html">BA03 · Peaks and counts</a> · <a href="../guides/BA05_bulk_atac_motifs.html">BA05 · Motifs in changed peaks</a></li>
+<li><strong>Config sections:</strong> <a href="../Config.html#cfg-atac">scATAC-seq track</a> · <a href="../Config.html#cfg-bulk-atac">Bulk ATAC-seq track</a></li>
+<li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#debug-slurm">Debugging a SLURM job</a> · <a href="../Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a> · <a href="../Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></li>
+<li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
 </ul>
 
 

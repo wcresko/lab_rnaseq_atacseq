@@ -4074,6 +4074,11 @@ background-color: rgba(10, 162, 184, 0.12) !important;
 div.callout.key-parameter > .callout-header .callout-icon-container {
 display: none; 
 }
+
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }
 </style>
 </head>
 
@@ -4492,46 +4497,15 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Reference</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
-        <li>
-    <a class="dropdown-item" href="./Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="./learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="./learn/index.html">
+ <span class="dropdown-text">Learn: the map and reading order</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="./learn/onboarding.html">
@@ -4665,6 +4639,47 @@ display: none;
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="./Reference.html">
+ <span class="dropdown-text">Reference: the map</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -4735,6 +4750,19 @@ display: none;
 
 
 <p>Start with the <a href="#symptoms">symptoms table</a> if you have an error message. Then: the one table of every checkpoint and <a href="#rerun-recipes">what to delete</a> when you change a setting, how <a href="#resuming-a-failed-chain">resubmission</a> behaves, how to <a href="#debug-slurm">read a failed SLURM job</a>, the <a href="#gotchas-in-the-scripts">gotchas</a> in the scripts, and the <a href="#faq">FAQ</a>.</p>
+<div class="crosswalk callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Connections
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Every step page links here from its “Connections” box; the full map of steps, Learn pages and Reference sections is on <a href="./Reference.html#crosswalk">Reference</a>. Settings are in the <a href="./Config.html">Config Reference</a>; the steps themselves on <a href="./Steps.html">Steps</a>.</p>
+</div>
+</div>
 <section id="symptoms" class="level2">
 <h2 class="anchored" data-anchor-id="symptoms">Find your error</h2>
 <p>The message you saw, where it comes from, and what to do. Messages in <code>code</code> are verbatim from the scripts or the tools; search this page for a few words of yours. The step pages have longer “Common problems” tables.</p>
@@ -4950,6 +4978,7 @@ display: none;
 <p>Why the long deletions: 07, 08, 09b, 10 and 17 all read 06’s output; 09 reads 07; 14 reads 07, 09’s <code>gene_modules.tsv</code> and 09b’s modules; 12 reads 10 and 11. The table follows that chain.</p>
 <section id="rerun-rna" class="level3">
 <h3 class="anchored" data-anchor-id="rerun-rna">scRNA-seq track</h3>
+<p>Steps <a href="./Steps.html#rna">00 to 17</a> · settings in <a href="./Config.html#cfg-analysis">Config</a> · background in <a href="./learn/concepts.html">Core concepts</a> and <a href="./learn/reading_figures.html">Reading the figures</a>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -5073,6 +5102,7 @@ display: none;
 </section>
 <section id="rerun-atac" class="level3">
 <h3 class="anchored" data-anchor-id="rerun-atac">scATAC-seq track</h3>
+<p>Steps <a href="./Steps.html#atac">A01 to J02</a> · settings in <a href="./Config.html#cfg-atac">Config: scATAC-seq</a> · background in <a href="./learn/atac_concepts.html">scATAC-seq: how it works</a>.</p>
 <p>Same rule, with checkpoints in <code>${ATAC_DATA}</code> and <code>sbatch ${SB_OPTS} run_ATAC_steps.sbatch</code>.</p>
 <table class="caption-top table">
 <thead>
@@ -5155,6 +5185,7 @@ display: none;
 </section>
 <section id="rerun-bulk" class="level3">
 <h3 class="anchored" data-anchor-id="rerun-bulk">Bulk tracks</h3>
+<p>Steps <a href="./Steps.html#bulk">B01 to B07</a> and <a href="./Steps.html#bulk-atac">BA01 to BA06</a> · settings in <a href="./Config.html#cfg-bulk">Config: bulk RNA-seq</a> and <a href="./Config.html#cfg-bulk-atac">bulk ATAC-seq</a> · background in <a href="./learn/bulk_concepts.html">Bulk RNA-seq and ATAC-seq</a>.</p>
 <p>The bulk R jobs checkpoint in <code>${BULK_DATA}</code> and <code>${BATAC_DATA}</code>. Resubmit the R job after deleting a checkpoint; resubmit the whole launcher (<code>SKIP_REF=1 ./submit_bulk.sh</code> or <code>./submit_bulk_atac.sh</code>) after deleting per-sample folders.</p>
 <table class="caption-top table">
 <thead>

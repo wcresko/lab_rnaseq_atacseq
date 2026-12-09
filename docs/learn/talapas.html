@@ -4039,6 +4039,11 @@ background-color: rgba(10, 162, 184, 0.12) !important;
 div.callout.key-parameter > .callout-header .callout-icon-container {
 display: none; 
 }
+
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }
 </style>
 </head>
 
@@ -4457,46 +4462,15 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Reference</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="../learn/index.html">
+ <span class="dropdown-text">Learn: the map and reading order</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
@@ -4630,6 +4604,47 @@ display: none;
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Reference.html">
+ <span class="dropdown-text">Reference: the map</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -4657,13 +4672,14 @@ display: none;
   <li><a href="#log-in" id="toc-log-in" class="nav-link" data-scroll-target="#log-in">2. Log in</a></li>
   <li><a href="#storage" id="toc-storage" class="nav-link" data-scroll-target="#storage">3. Where things go</a></li>
   <li><a href="#software-modules-and-conda" id="toc-software-modules-and-conda" class="nav-link" data-scroll-target="#software-modules-and-conda">4. Software: modules and conda</a></li>
-  <li><a href="#running-jobs-with-slurm" id="toc-running-jobs-with-slurm" class="nav-link" data-scroll-target="#running-jobs-with-slurm">5. Running jobs with SLURM</a>
+  <li><a href="#slurm" id="toc-slurm" class="nav-link" data-scroll-target="#slurm">5. Running jobs with SLURM</a>
   <ul class="collapse">
   <li><a href="#partitions" id="toc-partitions" class="nav-link" data-scroll-target="#partitions">Partitions</a></li>
   </ul></li>
   <li><a href="#why-is-my-job-waiting" id="toc-why-is-my-job-waiting" class="nav-link" data-scroll-target="#why-is-my-job-waiting">6. Why is my job waiting?</a></li>
   <li><a href="#be-a-good-cluster-citizen" id="toc-be-a-good-cluster-citizen" class="nav-link" data-scroll-target="#be-a-good-cluster-citizen">7. Be a good cluster citizen</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
+  <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
 </nav>
 </nav>
@@ -4795,8 +4811,8 @@ display: none;
 <h2 class="anchored" data-anchor-id="software-modules-and-conda">4. Software: modules and conda</h2>
 <p>Talapas offers centrally installed software through <strong>modules</strong> (<code>module spider &lt;name&gt;</code>, <code>module load &lt;name&gt;/&lt;version&gt;</code>). Modules do not follow you into a batch job; each script loads what it needs. This pipeline loads only the conda module and then activates its own conda environments: see <a href="../learn/conda.html">Conda environments on Talapas</a>.</p>
 </section>
-<section id="running-jobs-with-slurm" class="level2">
-<h2 class="anchored" data-anchor-id="running-jobs-with-slurm">5. Running jobs with SLURM</h2>
+<section id="slurm" class="level2">
+<h2 class="anchored" data-anchor-id="slurm">5. Running jobs with SLURM</h2>
 <p><strong>Login nodes are for editing and submitting, not computing.</strong> Anything heavier than a quick check goes to a compute node through SLURM.</p>
 <table class="caption-top table">
 <colgroup>
@@ -4949,6 +4965,16 @@ display: none;
 <li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_09_SLURM_Basics.html">Chapter 9</a> (§9.7–9.10 how a scheduler shares the cluster, §9.14 right-sizing, §9.15 stuck jobs).</li>
 <li>RACS: <a href="https://racs.uoregon.edu/talapas">Talapas documentation</a>.</li>
 <li>Glossary: <a href="../learn/glossary.html#s">SLURM</a>, <a href="../learn/glossary.html#p">Partition</a>, <a href="../learn/glossary.html#p">PIRG</a>, <a href="../learn/glossary.html#l">Login node</a>, <a href="../learn/glossary.html#c">Compute node</a>.</li>
+</ul>
+<!-- crosswalk:start (generated by tools/crosswalk.py; do not edit) -->
+</section>
+<section id="connections" class="level2">
+<h2 class="anchored" data-anchor-id="connections">Connections</h2>
+<ul>
+<li><strong>Steps that use this page:</strong> <a href="../guides/submit_all.html">▶ submit_all.sh</a></li>
+<li><strong>Config sections:</strong> <a href="../Config.html#cfg-where">Who and where</a></li>
+<li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#debug-slurm">Debugging a SLURM job</a></li>
+<li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
 </ul>
 
 

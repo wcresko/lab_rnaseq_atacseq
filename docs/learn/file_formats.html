@@ -4074,6 +4074,11 @@ background-color: rgba(10, 162, 184, 0.12) !important;
 div.callout.key-parameter > .callout-header .callout-icon-container {
 display: none; 
 }
+
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }
 </style>
 </head>
 
@@ -4492,46 +4497,15 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Reference</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="../learn/index.html">
+ <span class="dropdown-text">Learn: the map and reading order</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
@@ -4665,6 +4639,47 @@ display: none;
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Reference.html">
+ <span class="dropdown-text">Reference: the map</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -4689,14 +4704,15 @@ display: none;
    
   <ul>
   <li><a href="#at-a-glance" id="toc-at-a-glance" class="nav-link active" data-scroll-target="#at-a-glance">At a glance</a></li>
-  <li><a href="#reference-inputs" id="toc-reference-inputs" class="nav-link" data-scroll-target="#reference-inputs">Reference inputs</a></li>
+  <li><a href="#reference" id="toc-reference" class="nav-link" data-scroll-target="#reference">Reference inputs</a></li>
   <li><a href="#reads" id="toc-reads" class="nav-link" data-scroll-target="#reads">Reads</a></li>
-  <li><a href="#count-matrices" id="toc-count-matrices" class="nav-link" data-scroll-target="#count-matrices">Count matrices</a></li>
+  <li><a href="#counts" id="toc-counts" class="nav-link" data-scroll-target="#counts">Count matrices</a></li>
   <li><a href="#scatac-seq-files" id="toc-scatac-seq-files" class="nav-link" data-scroll-target="#scatac-seq-files">scATAC-seq files</a></li>
   <li><a href="#analysis-objects" id="toc-analysis-objects" class="nav-link" data-scroll-target="#analysis-objects">Analysis objects</a></li>
-  <li><a href="#tables-and-annotation" id="toc-tables-and-annotation" class="nav-link" data-scroll-target="#tables-and-annotation">Tables and annotation</a></li>
+  <li><a href="#annotation" id="toc-annotation" class="nav-link" data-scroll-target="#annotation">Tables and annotation</a></li>
   <li><a href="#bulk" id="toc-bulk" class="nav-link" data-scroll-target="#bulk">Bulk files</a></li>
   <li><a href="#coordinate-conventions" id="toc-coordinate-conventions" class="nav-link" data-scroll-target="#coordinate-conventions">Coordinate conventions</a></li>
+  <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
 </nav>
 </nav>
@@ -4858,8 +4874,8 @@ display: none;
 </tbody>
 </table>
 </section>
-<section id="reference-inputs" class="level2">
-<h2 class="anchored" data-anchor-id="reference-inputs">Reference inputs</h2>
+<section id="reference" class="level2">
+<h2 class="anchored" data-anchor-id="reference">Reference inputs</h2>
 <p><strong>FASTA</strong> is the simplest format: a header line starting with <code>&gt;</code>, then sequence lines. A genome FASTA has one record per chromosome or scaffold; a proteome FASTA one per protein. Count the records and check the names:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">&#39;^&gt;&#39;</span> <span class="va">${GENOME_FASTA}</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="st">&#39;^&gt;&#39;</span> <span class="va">${GENOME_FASTA}</span> <span class="kw">|</span> <span class="fu">head</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4882,8 +4898,8 @@ display: none;
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load samtools</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> view <span class="va">${COUNTS}</span>/<span class="op">&lt;</span>sample<span class="op">&gt;</span>/outs/possorted_genome_bam.bam <span class="kw">|</span> <span class="fu">head</span> <span class="at">-3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="count-matrices" class="level2">
-<h2 class="anchored" data-anchor-id="count-matrices">Count matrices</h2>
+<section id="counts" class="level2">
+<h2 class="anchored" data-anchor-id="counts">Count matrices</h2>
 <p>Cell Ranger writes the same matrix two ways, each as <strong>filtered</strong> (cells only) and <strong>raw</strong> (every barcode, including empty droplets):</p>
 <ul>
 <li><strong>MTX folder</strong> (<code>filtered_feature_bc_matrix/</code>): three gzipped files. <code>barcodes.tsv.gz</code> lists cell barcodes, <code>features.tsv.gz</code> lists gene IDs and names, and <code>matrix.mtx.gz</code> is a sparse “row column value” list. Step 03 reads the filtered folder; SoupX also reads the raw one to estimate ambient RNA.</li>
@@ -4946,8 +4962,8 @@ display: none;
 <p><strong><code>.h5ad</code></strong> is AnnData, the Python standard: a counts matrix plus per-cell (<code>obs</code>) and per-gene (<code>var</code>) tables and embeddings. Step 10 exports <code>10_for_velocity.h5ad</code> so scVelo can use the R clusters and UMAP. Read it in Python with <code>scanpy.read_h5ad()</code>; in R, <code>zellkonverter::readH5AD()</code>.</p>
 <p><strong><code>.loom</code></strong> is another HDF5 format. velocyto writes one per sample with separate <code>spliced</code>, <code>unspliced</code> and <code>ambiguous</code> layers; step 12 merges them into the AnnData object.</p>
 </section>
-<section id="tables-and-annotation" class="level2">
-<h2 class="anchored" data-anchor-id="tables-and-annotation">Tables and annotation</h2>
+<section id="annotation" class="level2">
+<h2 class="anchored" data-anchor-id="annotation">Tables and annotation</h2>
 <p>Sample sheets and result tables are <strong>TSV</strong> (tab-separated) or <strong>CSV</strong>. Edit sample sheets in a text editor or save from a spreadsheet as tab-delimited text; a spreadsheet can silently turn gene names like <code>MARCH1</code> into dates.</p>
 <p>eggNOG-mapper’s <strong><code>.emapper.annotations</code></strong> is a TSV with comment lines starting <code>##</code>. The columns step 14 uses are the query protein, the preferred name and the GO terms.</p>
 </section>
@@ -4962,6 +4978,16 @@ display: none;
 <section id="coordinate-conventions" class="level2">
 <h2 class="anchored" data-anchor-id="coordinate-conventions">Coordinate conventions</h2>
 <p>GTF, GFF3, SAM and VCF count from <strong>1</strong> and include both ends. BED and BAM (internally) count from <strong>0</strong> with the end excluded. A feature on bases 1–100 is <code>1 100</code> in a GTF and <code>0 100</code> in a BED. Mixing them shifts everything by one base.</p>
+<!-- crosswalk:start (generated by tools/crosswalk.py; do not edit) -->
+</section>
+<section id="connections" class="level2">
+<h2 class="anchored" data-anchor-id="connections">Connections</h2>
+<ul>
+<li><strong>Steps that use this page:</strong> <a href="../guides/01_build_reference.html">01 · Reference</a> · <a href="../guides/02_cellranger_count.html">02 · Cell Ranger count</a> · <a href="../guides/02b_starsolo.html">01b/02b · STARsolo</a> · <a href="../guides/11_velocyto.html">11 · velocyto</a> · <a href="../guides/13_eggnog_mapper.html">13 · eggNOG-mapper</a></li>
+<li><strong>Config sections:</strong> <a href="../Config.html#cfg-reference">Species and reference</a> · <a href="../Config.html#cfg-software">Software</a> · <a href="../Config.html#cfg-velocity">Velocity</a> · <a href="../Config.html#cfg-function">Functional annotation</a></li>
+<li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a> · <a href="../Troubleshooting.html#symptoms">Find your error</a></li>
+<li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
+</ul>
 
 
 </section>

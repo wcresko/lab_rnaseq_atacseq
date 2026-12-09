@@ -4058,6 +4058,11 @@ background-color: rgba(10, 162, 184, 0.12) !important;
 div.callout.key-parameter > .callout-header .callout-icon-container {
 display: none; 
 }
+
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }
 </style>
 </head>
 
@@ -4476,46 +4481,15 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Reference</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="../learn/index.html">
+ <span class="dropdown-text">Learn: the map and reading order</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
@@ -4649,6 +4623,47 @@ display: none;
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Reference.html">
+ <span class="dropdown-text">Reference: the map</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -4672,15 +4687,16 @@ display: none;
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-data-are-mostly-zeros" id="toc-the-data-are-mostly-zeros" class="nav-link active" data-scroll-target="#the-data-are-mostly-zeros">1. The data are mostly zeros</a></li>
-  <li><a href="#cells-are-not-replicates" id="toc-cells-are-not-replicates" class="nav-link" data-scroll-target="#cells-are-not-replicates">2. Cells are not replicates</a></li>
-  <li><a href="#cell-type-is-something-you-infer" id="toc-cell-type-is-something-you-infer" class="nav-link" data-scroll-target="#cell-type-is-something-you-infer">3. Cell type is something you infer</a></li>
-  <li><a href="#samples-differ-for-technical-reasons" id="toc-samples-differ-for-technical-reasons" class="nav-link" data-scroll-target="#samples-differ-for-technical-reasons">4. Samples differ for technical reasons</a></li>
-  <li><a href="#normalization-makes-cells-comparable" id="toc-normalization-makes-cells-comparable" class="nav-link" data-scroll-target="#normalization-makes-cells-comparable">5. Normalization makes cells comparable</a></li>
-  <li><a href="#what-p-values-do-and-dont-tell-you" id="toc-what-p-values-do-and-dont-tell-you" class="nav-link" data-scroll-target="#what-p-values-do-and-dont-tell-you">6. What p-values do and don’t tell you</a></li>
+  <li><a href="#sparse" id="toc-sparse" class="nav-link active" data-scroll-target="#sparse">1. The data are mostly zeros</a></li>
+  <li><a href="#replicates" id="toc-replicates" class="nav-link" data-scroll-target="#replicates">2. Cells are not replicates</a></li>
+  <li><a href="#celltype" id="toc-celltype" class="nav-link" data-scroll-target="#celltype">3. Cell type is something you infer</a></li>
+  <li><a href="#batch" id="toc-batch" class="nav-link" data-scroll-target="#batch">4. Samples differ for technical reasons</a></li>
+  <li><a href="#normalization" id="toc-normalization" class="nav-link" data-scroll-target="#normalization">5. Normalization makes cells comparable</a></li>
+  <li><a href="#pvalues" id="toc-pvalues" class="nav-link" data-scroll-target="#pvalues">6. What p-values do and don’t tell you</a></li>
   <li><a href="#biology" id="toc-biology" class="nav-link" data-scroll-target="#biology">The biology underneath</a></li>
   <li><a href="#statistics" id="toc-statistics" class="nav-link" data-scroll-target="#statistics">The statistics underneath</a></li>
   <li><a href="#where-to-go-next" id="toc-where-to-go-next" class="nav-link" data-scroll-target="#where-to-go-next">Where to go next</a></li>
+  <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
 </nav>
 </nav>
@@ -4713,8 +4729,8 @@ display: none;
 
 
 <p>You can run the pipeline without understanding every method, but these six ideas decide whether you interpret its results correctly. Each links to the workshop for the full explanation.</p>
-<section id="the-data-are-mostly-zeros" class="level2">
-<h2 class="anchored" data-anchor-id="the-data-are-mostly-zeros">1. The data are mostly zeros</h2>
+<section id="sparse" class="level2">
+<h2 class="anchored" data-anchor-id="sparse">1. The data are mostly zeros</h2>
 <p>A droplet scRNA-seq count matrix is about <strong>90–95% zeros</strong>. Some zeros mean the gene is off; many just mean the chemistry captured only a small fraction of the cell’s molecules. So a single cell’s expression of a single gene is a very noisy measurement. Methods work around this by borrowing strength: across similar cells (clusters, neighbourhoods, velocity smoothing) or by adding cells together (pseudobulk).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -4724,8 +4740,8 @@ display: none;
 </div>
 <p><em>Workshop:</em> <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_00_Overview.html">Chapter 0 §0.4.1</a>; <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Appendix_B_Statistical_Foundations.html">Appendix B</a> on Poisson and negative-binomial counts.</p>
 </section>
-<section id="cells-are-not-replicates" class="level2">
-<h2 class="anchored" data-anchor-id="cells-are-not-replicates">2. Cells are not replicates</h2>
+<section id="replicates" class="level2">
+<h2 class="anchored" data-anchor-id="replicates">2. Cells are not replicates</h2>
 <p>This is the workshop’s “cardinal sin”. Cells from one animal share its genotype, environment, dissection and library prep; they are not independent observations. Treating 5,000 cells as 5,000 replicates gives p-values near zero for almost any gene. <strong>The unit of replication is the biological sample</strong>, which is why the pipeline uses pseudobulk for DE (<a href="../guides/07_pseudobulk_de.html">step 07</a>) and sample-level counts in neighbourhoods for abundance (<a href="../guides/08_diff_abundance.html">step 08</a>).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -4736,13 +4752,13 @@ display: none;
 <p>The practical consequence for experimental design: <strong>statistical power comes from the number of samples per condition, not the number of cells</strong>. Two samples per condition can only detect large, consistent effects. Plan replicates the way you would for bulk RNA-seq.</p>
 <p><em>Workshop:</em> <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_00_Overview.html">Chapter 0 §0.4.2</a>, <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_06_DESeq2_DE.html">Chapter 6 §6.11</a>.</p>
 </section>
-<section id="cell-type-is-something-you-infer" class="level2">
-<h2 class="anchored" data-anchor-id="cell-type-is-something-you-infer">3. Cell type is something you infer</h2>
+<section id="celltype" class="level2">
+<h2 class="anchored" data-anchor-id="celltype">3. Cell type is something you infer</h2>
 <p>In bulk RNA-seq you know what each sample is. In single-cell data, cell types are <strong>discovered</strong> from the data (clustering, then markers), so every label is a hypothesis. It can be wrong because two types were merged, because a cluster is an artifact (doublets, ambient RNA, dying cells), or because it is a new state. For our species this matters even more: there are no reference atlases for <em>Daphnia</em>, and the fish need orthology mapping. Write down the evidence for every label.</p>
 <p><em>Workshop:</em> <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_00_Overview.html">Chapter 0 §0.4.3</a>, <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_03_Markers_Annotation.html">Chapter 3</a>.</p>
 </section>
-<section id="samples-differ-for-technical-reasons" class="level2">
-<h2 class="anchored" data-anchor-id="samples-differ-for-technical-reasons">4. Samples differ for technical reasons</h2>
+<section id="batch" class="level2">
+<h2 class="anchored" data-anchor-id="batch">4. Samples differ for technical reasons</h2>
 <p>Each sample is captured, prepared and sequenced separately, so the same cell type looks slightly different in each. <strong>Integration</strong> (Harmony, in <a href="../guides/05_integrate_cluster.html">step 05</a>) removes that technical shift so cell types line up. Too little and clusters split by sample; too much and real condition differences disappear. Always check both.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -4753,13 +4769,13 @@ display: none;
 <p>The design lesson: avoid <strong>confounding</strong>. If all control samples were processed on Monday and all treated samples on Tuesday, no method can separate day from treatment. Balance conditions across processing batches.</p>
 <p><em>Workshop:</em> <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_00_Overview.html">Chapter 0 §0.4.4</a>, <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_05_Integration.html">Chapter 5</a>.</p>
 </section>
-<section id="normalization-makes-cells-comparable" class="level2">
-<h2 class="anchored" data-anchor-id="normalization-makes-cells-comparable">5. Normalization makes cells comparable</h2>
+<section id="normalization" class="level2">
+<h2 class="anchored" data-anchor-id="normalization">5. Normalization makes cells comparable</h2>
 <p>Cells are sequenced to different depths, so raw counts can’t be compared directly. The pipeline uses Seurat’s log-normalization (counts per 10,000, then log) for clustering and markers, and DESeq2’s size factors on raw pseudobulk counts for DE. Benchmarks find simple log-normalization a strong default; consistency matters more than the choice. Never feed normalized values to DESeq2: it needs raw counts.</p>
 <p><em>Workshop:</em> <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_01_Preprocessing.html">Chapter 1 §1.8</a>, <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Appendix_B_Statistical_Foundations.html">Appendix B</a>.</p>
 </section>
-<section id="what-p-values-do-and-dont-tell-you" class="level2">
-<h2 class="anchored" data-anchor-id="what-p-values-do-and-dont-tell-you">6. What p-values do and don’t tell you</h2>
+<section id="pvalues" class="level2">
+<h2 class="anchored" data-anchor-id="pvalues">6. What p-values do and don’t tell you</h2>
 <ul>
 <li>A p-value is the probability of a result at least this extreme <strong>if nothing were going on</strong>. It is not the probability that the finding is true, and it says nothing about how big the effect is (that is the log fold change).</li>
 <li>Testing 10,000 genes at p &lt; 0.05 gives ~500 false positives by chance, so every table in the pipeline reports <strong>adjusted p-values</strong> (<code>padj</code>, <code>p.adjust</code>, <code>SpatialFDR</code>) that control the false discovery rate. At <code>padj &lt; 0.05</code>, expect about 5% of your hits to be false.</li>
@@ -4855,6 +4871,16 @@ display: none;
 <li><a href="../learn/practice.html">Practice on a small dataset</a> to try each idea hands-on.</li>
 <li>The <a href="../learn/reading.html">Reading list</a> for the papers behind each method.</li>
 <li>For a broad overview of the field: <a href="https://doi.org/10.15252/msb.20188746">Luecken &amp; Theis 2019, <em>Mol Syst Biol</em></a> and <a href="https://doi.org/10.1038/s41576-023-00586-w">Heumos <em>et al.</em> 2023, <em>Nat Rev Genet</em></a>, plus the free online book <a href="https://www.sc-best-practices.org/">Single-cell best practices</a>.</li>
+</ul>
+<!-- crosswalk:start (generated by tools/crosswalk.py; do not edit) -->
+</section>
+<section id="connections" class="level2">
+<h2 class="anchored" data-anchor-id="connections">Connections</h2>
+<ul>
+<li><strong>Steps that use this page:</strong> <a href="../guides/03_qc_merge.html">03 · QC and merging</a> · <a href="../guides/05_integrate_cluster.html">05 · Integration and clustering</a> · <a href="../guides/06_markers_annotate.html">06 · Markers and annotation</a> · <a href="../guides/07_pseudobulk_de.html">07 · Pseudobulk DE</a> · <a href="../guides/14_enrichment.html">14 · Enrichment</a> · <a href="../guides/A07_atac_pseudobulk_da.html">A07 · Differential accessibility</a> · <a href="../guides/B05_bulk_enrichment.html">B05 · Bulk enrichment</a></li>
+<li><strong>Config sections:</strong> <a href="../Config.html#cfg-qc">QC</a> · <a href="../Config.html#cfg-analysis">Analysis</a> · <a href="../Config.html#cfg-design">Design and statistics</a> · <a href="../Config.html#cfg-function">Functional annotation</a></li>
+<li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a> · <a href="../Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a> · <a href="../Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></li>
+<li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
 </ul>
 
 

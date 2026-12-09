@@ -7176,6 +7176,11 @@ background-color: rgba(10, 162, 184, 0.12) !important;
 div.callout.key-parameter > .callout-header .callout-icon-container {
 display: none; 
 }
+
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }
 </style>
 </head>
 
@@ -7594,46 +7599,15 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Reference</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
-        <li>
-    <a class="dropdown-item" href="./Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="./learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="./learn/index.html">
+ <span class="dropdown-text">Learn: the map and reading order</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="./learn/onboarding.html">
@@ -7767,6 +7741,47 @@ display: none;
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="./Reference.html">
+ <span class="dropdown-text">Reference: the map</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -7830,6 +7845,7 @@ display: none;
   <li><a href="#outputs" id="toc-outputs" class="nav-link" data-scroll-target="#outputs">What comes out</a></li>
   <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources: what each job asks for</a></li>
   <li><a href="#tools" id="toc-tools" class="nav-link" data-scroll-target="#tools">Tools you run by hand</a></li>
+  <li><a href="#crosswalk" id="toc-crosswalk" class="nav-link" data-scroll-target="#crosswalk">How Steps, Learn and Reference line up</a></li>
   <li><a href="#checkpoints" id="toc-checkpoints" class="nav-link" data-scroll-target="#checkpoints">Checkpoints: what a rerun skips</a></li>
   </ul>
 </nav>
@@ -8951,6 +8967,316 @@ display: none;
 <section id="tools" class="level2">
 <h2 class="anchored" data-anchor-id="tools">Tools you run by hand</h2>
 <p>Small scripts for jobs that come up once per species (ortholog tables, cell-cycle, stress and mito gene lists, motifs, GTF repair), once per question (sub-clustering, sweeps, comparing runs, cross-species joins) or once per project (new project folder, registry, methods draft, Dryad bundle). They are listed and explained on one page: <strong><a href="./guides/tools.html">Tools</a></strong>. <code>scripts/preflight.sh</code> checks the workflow itself before a pull request, and <code>Rscript &lt;step&gt;.R --help</code> prints any step’s header.</p>
+</section>
+<section id="crosswalk" class="level2">
+<h2 class="anchored" data-anchor-id="crosswalk">How Steps, Learn and Reference line up</h2>
+<p>Every step page carries a “Connections” box naming the <a href="./learn/index.html">Learn</a> section that explains it and the <a href="./Reference.html">Reference</a> sections that configure and fix it; this table is all of them at once. The same table is on the Learn and Reference hub pages.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Steps</th>
+<th>Learn</th>
+<th>Reference: Config</th>
+<th>Reference: Troubleshooting</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="./guides/submit_all.html">▶ submit_all.sh</a></td>
+<td><a href="./learn/talapas.html#slurm">Running jobs with SLURM</a></td>
+<td><a href="./Config.html#cfg-where">Who and where</a></td>
+<td><a href="./Troubleshooting.html#debug-slurm">Debugging a SLURM job</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/00_stage_check.html">00 · Stage check</a></td>
+<td><a href="./learn/gc3f.html#delivery">From “your FASTQs are ready” to step 00</a></td>
+<td><a href="./Config.html#cfg-rawdata">Raw data</a></td>
+<td><a href="./Troubleshooting.html#symptoms">Find your error</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/01_build_reference.html">01 · Reference</a></td>
+<td><a href="./learn/file_formats.html#reference">Reference inputs (FASTA, GTF)</a></td>
+<td><a href="./Config.html#cfg-reference">Species and reference</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/02_cellranger_count.html">02 · Cell Ranger count</a></td>
+<td><a href="./learn/file_formats.html#counts">Count matrices: what Cell Ranger writes</a></td>
+<td><a href="./Config.html#cfg-software">Software</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/02b_starsolo.html">01b/02b · STARsolo</a></td>
+<td><a href="./learn/file_formats.html#counts">Count matrices: what STARsolo writes</a></td>
+<td><a href="./Config.html#cfg-software">Software</a></td>
+<td><a href="./Troubleshooting.html#symptoms">Find your error</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/03_qc_merge.html">03 · QC and merging</a></td>
+<td><a href="./learn/concepts.html#sparse">The data are mostly zeros</a> · <a href="./learn/reading_figures.html#qc">QC plots</a></td>
+<td><a href="./Config.html#cfg-qc">QC</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/04_doublets.html">04 · Doublets</a></td>
+<td><a href="./learn/design.html#cells-depth">Cells per sample and depth (doublet rate)</a> · <a href="./learn/reading_figures.html#qc">QC plots</a></td>
+<td><a href="./Config.html#cfg-ambient">Ambient RNA and doublets</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/05_integrate_cluster.html">05 · Integration and clustering</a></td>
+<td><a href="./learn/concepts.html#batch">Samples differ for technical reasons</a> · <a href="./learn/reading_figures.html#cluster">Clustering plots</a></td>
+<td><a href="./Config.html#cfg-analysis">Analysis</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/06_markers_annotate.html">06 · Markers and annotation</a></td>
+<td><a href="./learn/concepts.html#celltype">Cell type is something you infer</a> · <a href="./learn/reading_figures.html#markers">Marker plots</a></td>
+<td><a href="./Config.html#cfg-analysis">Analysis</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/07_pseudobulk_de.html">07 · Pseudobulk DE</a></td>
+<td><a href="./learn/concepts.html#replicates">Cells are not replicates</a> · <a href="./learn/reading_figures.html#de">DE and DA plots</a></td>
+<td><a href="./Config.html#cfg-design">Design and statistics</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/08_diff_abundance.html">08 · Differential abundance</a></td>
+<td><a href="./learn/which_analysis.html#conditions">Questions about conditions</a> · <a href="./learn/reading_figures.html#de">DE and DA plots</a></td>
+<td><a href="./Config.html#cfg-design">Design and statistics</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/09_wgcna.html">09 · WGCNA</a></td>
+<td><a href="./learn/which_analysis.html#processes">Questions about processes</a> · <a href="./learn/reading_figures.html#networks">Network plots</a></td>
+<td><a href="./Config.html#cfg-analysis">Analysis</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/10_trajectory_export.html">10 · Trajectories</a></td>
+<td><a href="./learn/which_analysis.html#processes">Questions about processes</a> · <a href="./learn/reading_figures.html#trajectory">Trajectory and velocity plots</a></td>
+<td><a href="./Config.html#cfg-analysis">Analysis</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/11_velocyto.html">11 · velocyto</a></td>
+<td><a href="./learn/file_formats.html#counts">Count matrices: spliced and unspliced (loom)</a></td>
+<td><a href="./Config.html#cfg-velocity">Velocity</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/12_velocity.html">12 · scVelo</a></td>
+<td><a href="./learn/which_analysis.html#processes">Questions about processes</a> · <a href="./learn/reading_figures.html#trajectory">Trajectory and velocity plots</a></td>
+<td><a href="./Config.html#cfg-velocity">Velocity</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/13_eggnog_mapper.html">13 · eggNOG-mapper</a></td>
+<td><a href="./learn/file_formats.html#annotation">Tables and annotation (eggNOG output)</a></td>
+<td><a href="./Config.html#cfg-function">Functional annotation</a></td>
+<td><a href="./Troubleshooting.html#symptoms">Find your error</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/14_enrichment.html">14 · Enrichment</a></td>
+<td><a href="./learn/concepts.html#pvalues">What p-values do and don’t tell you</a> · <a href="./learn/reading_figures.html#enrichment">Enrichment plots</a></td>
+<td><a href="./Config.html#cfg-function">Functional annotation</a></td>
+<td><a href="./Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/15_cell_communication.html">15 · LIANA</a></td>
+<td><a href="./learn/which_analysis.html#processes">Questions about processes</a></td>
+<td><a href="./Config.html#cfg-optional">Optional downstream steps</a></td>
+<td><a href="./Troubleshooting.html#symptoms">Find your error</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/16_samap.html">16 · SAMap</a></td>
+<td><a href="./learn/beyond.html#handoff">Beyond the pipeline: cross-species cell types</a></td>
+<td><a href="./Config.html#cfg-optional">Optional downstream steps</a></td>
+<td><a href="./Troubleshooting.html#symptoms">Find your error</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/17_cross_species_de.html">17 · Cross-species DE</a></td>
+<td><a href="./learn/beyond.html#handoff">Beyond the pipeline: cross-species cell types</a></td>
+<td><a href="./Config.html#cfg-optional">Optional downstream steps</a></td>
+<td><a href="./Troubleshooting.html#symptoms">Find your error</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/render_report.html">■ The run report</a></td>
+<td><a href="./learn/review.html#run">Reviewing an analysis: the run itself</a></td>
+<td><a href="./Config.html#cfg-publishing">Publishing</a></td>
+<td><a href="./Troubleshooting.html#faq">FAQ</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/tools.html">⚙ Tools you run by hand</a></td>
+<td><a href="./learn/beyond.html#handoff">Beyond the pipeline</a></td>
+<td><a href="./Config.html#cfg-optional">Optional downstream steps</a></td>
+<td><a href="./Troubleshooting.html#symptoms">Find your error</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/submit_atac.html">▶ submit_atac.sh</a></td>
+<td><a href="./learn/atac_concepts.html#short">scATAC-seq: the short version</a></td>
+<td><a href="./Config.html#cfg-atac">scATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#debug-slurm">Debugging a SLURM job</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/A01_build_reference_atac.html">A01 · ATAC reference</a></td>
+<td><a href="./learn/atac_concepts.html#reference">The reference is different</a></td>
+<td><a href="./Config.html#cfg-atac">scATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/A02_cellranger_atac_count.html">A02 · cellranger-atac count</a></td>
+<td><a href="./learn/atac_concepts.html#cellranger">From FASTQs to fragments</a></td>
+<td><a href="./Config.html#cfg-atac">scATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/A03_atac_qc_merge.html">A03 · ATAC QC and merging</a></td>
+<td><a href="./learn/atac_concepts.html#qc">Quality control: the six metrics</a> · <a href="./learn/reading_figures.html#atac">scATAC plots</a></td>
+<td><a href="./Config.html#cfg-atac">scATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/A04_atac_doublets.html">A04 · ATAC doublets</a></td>
+<td><a href="./learn/atac_concepts.html#doublets">Doublets in ATAC</a></td>
+<td><a href="./Config.html#cfg-atac">scATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/A05_atac_integrate_cluster.html">A05 · LSI and clustering</a></td>
+<td><a href="./learn/atac_concepts.html#lsi">TF-IDF and LSI</a> · <a href="./learn/reading_figures.html#atac">scATAC plots</a></td>
+<td><a href="./Config.html#cfg-atac">scATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/A06_atac_gene_activity.html">A06 · Gene activity and labels</a></td>
+<td><a href="./learn/atac_concepts.html#interpret">Reading the clusters</a> · <a href="./learn/reading_figures.html#atac">scATAC plots</a></td>
+<td><a href="./Config.html#cfg-atac">scATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/A07_atac_pseudobulk_da.html">A07 · Differential accessibility</a></td>
+<td><a href="./learn/concepts.html#replicates">Cells are not replicates</a> · <a href="./learn/reading_figures.html#de">DE and DA plots</a></td>
+<td><a href="./Config.html#cfg-design">Design and statistics</a></td>
+<td><a href="./Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/A08_atac_motifs.html">A08 · Motifs and chromVAR</a></td>
+<td><a href="./learn/atac_concepts.html#interpret">Reading the clusters</a> · <a href="./learn/reading_figures.html#atac">scATAC plots</a></td>
+<td><a href="./Config.html#cfg-atac">scATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/A09_links_footprints.html">A09 · Links and footprints</a></td>
+<td><a href="./learn/atac_concepts.html#peaks">Peaks: Cell Ranger’s versus re-called</a> · <a href="./learn/reading_figures.html#atac">scATAC plots</a></td>
+<td><a href="./Config.html#cfg-atac">scATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/J01_join_rna_atac.html">J01 · Joining RNA and ATAC</a></td>
+<td><a href="./learn/atac_concepts.html#side-by-side">RNA and ATAC side by side</a> · <a href="./learn/reading_figures.html#atac">scATAC plots</a></td>
+<td><a href="./Config.html#cfg-atac">scATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/J02_multiome_wnn.html">J02 · Multiome (WNN)</a></td>
+<td><a href="./learn/other_toolchains.html#joint">Multiome and other joint methods</a> · <a href="./learn/reading_figures.html#atac">scATAC plots</a></td>
+<td><a href="./Config.html#cfg-atac">scATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/submit_bulk.html">▶ submit_bulk.sh</a></td>
+<td><a href="./learn/bulk_concepts.html#plan">Bulk: what you need</a></td>
+<td><a href="./Config.html#cfg-bulk">Bulk RNA-seq track</a></td>
+<td><a href="./Troubleshooting.html#debug-slurm">Debugging a SLURM job</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/B01_build_bulk_index.html">B01 · salmon / STAR index</a></td>
+<td><a href="./learn/bulk_concepts.html#quant">From reads to counts</a></td>
+<td><a href="./Config.html#cfg-bulk">Bulk RNA-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/B02_bulk_trim_qc.html">B02 · fastp and QC</a></td>
+<td><a href="./learn/bulk_concepts.html#rna">What a bulk RNA-seq library measures</a> · <a href="./learn/reading_figures.html#bulk">Bulk plots</a></td>
+<td><a href="./Config.html#cfg-bulk">Bulk RNA-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/B03_bulk_quant.html">B03 · Quantify</a></td>
+<td><a href="./learn/bulk_concepts.html#quant">From reads to counts</a> · <a href="./learn/reading_figures.html#bulk">Bulk plots</a></td>
+<td><a href="./Config.html#cfg-bulk">Bulk RNA-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/B04_bulk_de.html">B04 · Bulk DE</a></td>
+<td><a href="./learn/bulk_concepts.html#model">The statistics are the same as pseudobulk</a> · <a href="./learn/reading_figures.html#de">DE and DA plots</a></td>
+<td><a href="./Config.html#cfg-design">Design and statistics</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/B05_bulk_enrichment.html">B05 · Bulk enrichment</a></td>
+<td><a href="./learn/concepts.html#pvalues">What p-values do and don’t tell you</a> · <a href="./learn/reading_figures.html#enrichment">Enrichment plots</a></td>
+<td><a href="./Config.html#cfg-function">Functional annotation</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/B06_bulk_vs_pseudobulk.html">B06 · Bulk vs summed single-cell</a></td>
+<td><a href="./learn/bulk_concepts.html#links">Where bulk meets single-cell</a> · <a href="./learn/reading_figures.html#bulk">Bulk plots</a></td>
+<td><a href="./Config.html#cfg-bulk">Bulk RNA-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/B07_bulk_deconvolution.html">B07 · Deconvolution</a></td>
+<td><a href="./learn/bulk_concepts.html#links">Where bulk meets single-cell</a> · <a href="./learn/reading_figures.html#bulk">Bulk plots</a></td>
+<td><a href="./Config.html#cfg-bulk">Bulk RNA-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/submit_bulk_atac.html">▶ submit_bulk_atac.sh</a></td>
+<td><a href="./learn/bulk_concepts.html#atac">What a bulk ATAC-seq library measures</a></td>
+<td><a href="./Config.html#cfg-bulk-atac">Bulk ATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#debug-slurm">Debugging a SLURM job</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/BA01_build_bowtie2_index.html">BA01 · bowtie2 index</a></td>
+<td><a href="./learn/bulk_concepts.html#atac">What a bulk ATAC-seq library measures</a></td>
+<td><a href="./Config.html#cfg-bulk-atac">Bulk ATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/BA02_bulk_atac_align.html">BA02 · Align, filter, QC</a></td>
+<td><a href="./learn/atac_concepts.html#bulk">Bulk ATAC-seq, for comparison</a> · <a href="./learn/reading_figures.html#bulk">Bulk plots</a></td>
+<td><a href="./Config.html#cfg-bulk-atac">Bulk ATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/BA03_bulk_atac_peaks.html">BA03 · Peaks and counts</a></td>
+<td><a href="./learn/atac_concepts.html#peaks">Peaks: callers and consensus</a> · <a href="./learn/reading_figures.html#bulk">Bulk plots</a></td>
+<td><a href="./Config.html#cfg-bulk-atac">Bulk ATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/BA04_bulk_atac_da.html">BA04 · Differential accessibility</a></td>
+<td><a href="./learn/bulk_concepts.html#model">The statistics are the same as pseudobulk</a> · <a href="./learn/reading_figures.html#de">DE and DA plots</a></td>
+<td><a href="./Config.html#cfg-design">Design and statistics</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="even">
+<td><a href="./guides/BA05_bulk_atac_motifs.html">BA05 · Motifs in changed peaks</a></td>
+<td><a href="./learn/atac_concepts.html#interpret">Reading the clusters: motifs</a></td>
+<td><a href="./Config.html#cfg-bulk-atac">Bulk ATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+<tr class="odd">
+<td><a href="./guides/BA06_bulk_vs_scatac.html">BA06 · Bulk vs single-cell ATAC</a></td>
+<td><a href="./learn/bulk_concepts.html#links">Where bulk meets single-cell</a> · <a href="./learn/reading_figures.html#bulk">Bulk plots</a></td>
+<td><a href="./Config.html#cfg-bulk-atac">Bulk ATAC-seq track</a></td>
+<td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="checkpoints" class="level2">
 <h2 class="anchored" data-anchor-id="checkpoints">Checkpoints: what a rerun skips</h2>

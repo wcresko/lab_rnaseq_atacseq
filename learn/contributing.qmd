@@ -47,12 +47,16 @@ written into every run's provenance folder, so a methods section can say
    `check_design()` for anything that compares conditions.
 2. Register it in `run_R_steps.sbatch` (checkpoint map and the steps list;
    optional steps go behind a config flag).
-3. New config variables: `config/config.sh` with a comment, and a row in
-   [Config reference](../Config.qmd).
+3. New config variables: `config/config.sh` with a comment, a row in
+   `config/config_doc_notes.tsv`, then `python3 tools/config_doc.py`
+   (preflight fails while a variable has no row).
 4. Docs: a step page from `guides/_template.qmd` (its *Exactly what it
    reads, writes and checks* section replaces the old Step Reference), a row
-   in the step table and the checkpoint table of `Steps.qmd`, and an entry
-   in the Steps menu of `_quarto.yml`.
+   in the step table and the checkpoint table of `Steps.qmd`, an entry
+   in the Steps menu of `_quarto.yml`, and one row in `config/crosswalk.tsv`
+   naming its Learn section, Config section and Troubleshooting section;
+   then `python3 tools/crosswalk.py` writes the page's "Connections" box
+   (preflight fails while a step page has no row).
 5. Report: a section in `report.qmd` if the step has a summary table.
 6. Bump `VERSION`, add the changelog entry.
 

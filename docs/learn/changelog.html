@@ -4039,6 +4039,11 @@ background-color: rgba(10, 162, 184, 0.12) !important;
 div.callout.key-parameter > .callout-header .callout-icon-container {
 display: none; 
 }
+
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }
 </style>
 </head>
 
@@ -4457,46 +4462,15 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Reference</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="../learn/index.html">
+ <span class="dropdown-text">Learn: the map and reading order</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
@@ -4630,6 +4604,47 @@ display: none;
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Reference.html">
+ <span class="dropdown-text">Reference: the map</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -4740,12 +4755,14 @@ display: none;
 <li>Learn pages: bulk concepts, reading the figures, working interactively (OnDemand RStudio, Jupyter, srun), lab rules, learning paths by role (onboarding), “before you design the experiment” (which analysis), expected numbers for the practice run; an “Expected:” line on every step page.</li>
 <li>Reference: Config “Settings that matter”; Troubleshooting “Find your error” table of messages; bulk gotchas; glossary (+18 bulk terms), file formats, cheat sheets for the bulk tools.</li>
 <li>Steps: the four-track diagram, one-time setup, species and design notes, resources per job (wall time to be filled from the validated runs).</li>
+<li><strong>Steps ↔︎ Learn ↔︎ Reference crosswalk</strong>: <code>config/crosswalk.tsv</code> has one row per step page (its Learn section, figures page, Config section and Troubleshooting section); <code>tools/crosswalk.py</code> writes the table into the three hub pages (<code>Steps.qmd#crosswalk</code>, <code>learn/index.qmd</code>, <code>Reference.qmd</code>), a “Connections” box on every step page and a “Connections” section on every Learn page a step maps to; Config sections list the steps that read them. Preflight step 8 fails when a step page has no row.</li>
+<li>Landing page: an original cell-cluster banner (<code>images/hero_cells.svg</code>) instead of the flowchart.</li>
 </ul>
 </section>
 <section id="changed-site-and-docs-no-results-change" class="level3">
 <h3 class="anchored" data-anchor-id="changed-site-and-docs-no-results-change">Changed (site and docs; no results change)</h3>
 <ul>
-<li>Site title “Cresko Lab bulk and single cell analysis” (also the <code>cresko2026pipeline</code> entry and the report title). Menus: Home · Steps · Reference · Learn.</li>
+<li>Site title “Cresko Lab bulk and single cell analysis” (also the <code>cresko2026pipeline</code> entry and the report title). Menus: Home · Steps · Learn · Reference, each with a hub page.</li>
 <li><code>Steps.qmd</code> absorbed the Run Guide; <code>RUN_GUIDE.qmd</code> removed (URL redirects).</li>
 <li>One page per track for launching: <code>guides/submit_all.qmd</code>, <code>submit_atac.qmd</code>, <code>submit_bulk.qmd</code>, <code>submit_bulk_atac.qmd</code> absorbed the <code>run_*_steps</code> job pages (URLs redirect).</li>
 <li>Learn: containers folded into <code>conda.qmd</code>, the registry into <code>data_management.qmd</code>, the decision log into <code>review.qmd</code>, nf-core and the scATAC alternatives into <code>other_toolchains.qmd</code> (all URLs redirect).</li>

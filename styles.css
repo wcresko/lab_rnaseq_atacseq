@@ -43,3 +43,10 @@ div.callout.key-parameter > .callout-header {
 div.callout.key-parameter > .callout-header .callout-icon-container {
   display: none;   /* the ⚙️ emoji in the title is the visual cue */
 }
+
+/* landing-page banner */
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+/* Connections boxes written by tools/crosswalk.py */
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }

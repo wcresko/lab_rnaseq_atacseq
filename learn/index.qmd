@@ -1,0 +1,31 @@
+---
+title: "Learn"
+subtitle: "The background behind the pipeline, in the order a new member needs it, and how every page lines up with a step and its reference"
+---
+
+The **Learn** menu is the why. **Steps** is the how: one page per script, all
+the same shape. **Reference** is the lookup: every setting, every error,
+every file format. The three are kept in step: each step page names the
+Learn section that explains it and the Reference sections that configure
+and fix it, and each Learn page lists the steps that use it (the
+"Connections" box at the top of a step page and the bottom of a Learn page).
+
+## Reading order {#order}
+
+| Group | Pages | Read it when |
+|---|---|---|
+| **Start here** | [Onboarding](onboarding.qmd) · [Talapas](talapas.qmd) · [Conda and containers](conda.qmd) · [Git](git.qmd) · [Practice](practice.qmd) · [Working interactively](interactive.qmd) · [Lab rules](lab_rules.qmd) | your first two weeks |
+| **Plan** | [Designing an experiment](design.qmd) · [Which analysis](which_analysis.qmd) · [GC3F](gc3f.qmd) · [The sample sheet](sample_sheet.qmd) · [Data management](data_management.qmd) | before the animals are collected |
+| **Understand** | [Core concepts](concepts.qmd) · [scATAC-seq](atac_concepts.qmd) · [Bulk](bulk_concepts.qmd) · [Reading the figures](reading_figures.qmd) · [Worked example](worked_example.qmd) · species: [pipefish](species/pipefish.qmd), [stickleback](species/stickleback.qmd), [Daphnia](species/daphnia.qmd) | while the jobs run |
+| **Publish** | [Writing the methods](methods.qmd) · [Reviewing an analysis](review.qmd) · [GEO](geo.qmd) | when the figures exist |
+| **Beyond** | [What remains by hand](beyond.qmd) · [Iso-Seq annotation](annotation_isoseq.qmd) · [Conserved elements](conserved_elements.qmd) · [Other toolchains](other_toolchains.qmd) | when the pipeline stops and the paper starts |
+| **The project** | [Validated runs](validated_runs.qmd) · [Contributing](contributing.qmd) · [Getting help](help.qmd) | when you change the pipeline |
+
+## Every step, its Learn page and its Reference sections {#crosswalk}
+
+One row per step page. The same table is on [Steps](../Steps.qmd#crosswalk)
+and [Reference](../Reference.qmd#crosswalk). It is generated from
+`config/crosswalk.tsv` by `tools/crosswalk.py`, which also writes the
+"Connections" boxes.
+
+{{< include _crosswalk.md >}}

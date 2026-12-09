@@ -4039,6 +4039,11 @@ background-color: rgba(10, 162, 184, 0.12) !important;
 div.callout.key-parameter > .callout-header .callout-icon-container {
 display: none; 
 }
+
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }
 </style>
 </head>
 
@@ -4457,46 +4462,15 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Reference</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="../learn/index.html">
+ <span class="dropdown-text">Learn: the map and reading order</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
@@ -4630,6 +4604,47 @@ display: none;
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Reference.html">
+ <span class="dropdown-text">Reference: the map</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -4654,8 +4669,8 @@ display: none;
    
   <ul>
   <li><a href="#before-the-numbers-the-design" id="toc-before-the-numbers-the-design" class="nav-link active" data-scroll-target="#before-the-numbers-the-design">Before the numbers: the design</a></li>
-  <li><a href="#the-run-itself" id="toc-the-run-itself" class="nav-link" data-scroll-target="#the-run-itself">The run itself</a></li>
-  <li><a href="#the-result" id="toc-the-result" class="nav-link" data-scroll-target="#the-result">The result</a></li>
+  <li><a href="#run" id="toc-run" class="nav-link" data-scroll-target="#run">The run itself</a></li>
+  <li><a href="#result" id="toc-result" class="nav-link" data-scroll-target="#result">The result</a></li>
   <li><a href="#writing-it-down" id="toc-writing-it-down" class="nav-link" data-scroll-target="#writing-it-down">Writing it down</a></li>
   <li><a href="#decisions" id="toc-decisions" class="nav-link" data-scroll-target="#decisions">The decision log</a>
   <ul class="collapse">
@@ -4664,6 +4679,7 @@ display: none;
   <li><a href="#what-does-not-go-in" id="toc-what-does-not-go-in" class="nav-link" data-scroll-target="#what-does-not-go-in">What does not go in</a></li>
   <li><a href="#related" id="toc-related" class="nav-link" data-scroll-target="#related">Related</a></li>
   </ul></li>
+  <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
 </nav>
 </nav>
@@ -4704,8 +4720,8 @@ display: none;
 <li><strong>The sample sheet matches the delivery record</strong> from the core (barcode-to-sample map) and the lab manager has the duplicate copy (<a href="../learn/gc3f.html">GC3F</a>).</li>
 </ul>
 </section>
-<section id="the-run-itself" class="level2">
-<h2 class="anchored" data-anchor-id="the-run-itself">The run itself</h2>
+<section id="run" class="level2">
+<h2 class="anchored" data-anchor-id="run">The run itself</h2>
 <ul>
 <li><strong>Provenance exists</strong>: <code>analysis/provenance/</code> has the config, sample sheet, lockfile and version. The commit is one the repository has. No step was run by hand outside the pipeline, or if it was, the command is in the decision log.</li>
 <li><strong>Cells per sample after QC</strong> are within a factor of two of each other, or the difference is explained. A sample with a tenth of the cells is a failed sample, not a replicate.</li>
@@ -4717,8 +4733,8 @@ display: none;
 <li><strong>Stress score</strong> (<code>stress_score_by_cluster.tsv</code>) does not single out one cluster or one condition; if it does, that cluster is an artefact of dissociation until shown otherwise.</li>
 </ul>
 </section>
-<section id="the-result" class="level2">
-<h2 class="anchored" data-anchor-id="the-result">The result</h2>
+<section id="result" class="level2">
+<h2 class="anchored" data-anchor-id="result">The result</h2>
 <ul>
 <li><strong>The headline number survives a sweep.</strong> The cluster, module or DE gene that the story rests on is still there at a neighbouring resolution, PC count or threshold (<a href="../guides/tools.html#sweep">sweeps</a>).</li>
 <li><strong>DE is pseudobulk with replicates</strong>, and the number of DE genes is plausible for the effect: thousands for a developmental stage, tens for a subtle treatment.</li>
@@ -4801,9 +4817,19 @@ display: none;
 <li>The <a href="#before-the-numbers-the-design">review above</a> reads this table first.</li>
 <li><a href="../learn/methods.html">Writing the methods</a>: <code>tools/methods_text.R</code> turns the config into text; the log turns the text into justification.</li>
 </ul>
-
-
+<!-- crosswalk:start (generated by tools/crosswalk.py; do not edit) -->
 </section>
+</section>
+<section id="connections" class="level2">
+<h2 class="anchored" data-anchor-id="connections">Connections</h2>
+<ul>
+<li><strong>Steps that use this page:</strong> <a href="../guides/render_report.html">■ The run report</a></li>
+<li><strong>Config sections:</strong> <a href="../Config.html#cfg-publishing">Publishing</a></li>
+<li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#faq">FAQ</a></li>
+<li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
+</ul>
+
+
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->

@@ -7141,6 +7141,11 @@ background-color: rgba(10, 162, 184, 0.12) !important;
 div.callout.key-parameter > .callout-header .callout-icon-container {
 display: none; 
 }
+
+.hero-img { width: 100%; border-radius: 18px; margin: 0.5rem 0 1.5rem 0; box-shadow: 0 6px 24px rgba(27,110,99,0.12); }
+
+.callout.crosswalk { font-size: 0.92rem; }
+.callout.crosswalk .callout-body p { margin: 0; }
 </style>
 </head>
 
@@ -7559,46 +7564,15 @@ display: none;
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Reference</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
-        <li>
-    <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference: every setting</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li>
-    <a class="dropdown-item" href="../learn/file_formats.html">
- <span class="dropdown-text">File formats</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/glossary.html">
- <span class="dropdown-text">Glossary</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/reading.html">
- <span class="dropdown-text">Reading list</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/cheatsheets.html">
- <span class="dropdown-text">Cheat sheets</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../learn/changelog.html">
- <span class="dropdown-text">Changelog and versions</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Learn</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="../learn/index.html">
+ <span class="dropdown-text">Learn: the map and reading order</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Start here</li>
         <li>
     <a class="dropdown-item" href="../learn/onboarding.html">
@@ -7732,6 +7706,47 @@ display: none;
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../Reference.html">
+ <span class="dropdown-text">Reference: the map</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Config.html">
+ <span class="dropdown-text">Config Reference: every setting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Troubleshooting.html">
+ <span class="dropdown-text">Troubleshooting: errors, reruns, gotchas</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../learn/file_formats.html">
+ <span class="dropdown-text">File formats</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/glossary.html">
+ <span class="dropdown-text">Glossary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/reading.html">
+ <span class="dropdown-text">Reading list</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/cheatsheets.html">
+ <span class="dropdown-text">Cheat sheets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/changelog.html">
+ <span class="dropdown-text">Changelog and versions</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -7756,10 +7771,11 @@ display: none;
    
   <ul>
   <li><a href="#before" id="toc-before" class="nav-link active" data-scroll-target="#before">Before you design the experiment</a></li>
-  <li><a href="#questions-about-cell-types" id="toc-questions-about-cell-types" class="nav-link" data-scroll-target="#questions-about-cell-types">Questions about cell types</a></li>
-  <li><a href="#questions-about-processes" id="toc-questions-about-processes" class="nav-link" data-scroll-target="#questions-about-processes">Questions about processes</a></li>
-  <li><a href="#questions-about-conditions" id="toc-questions-about-conditions" class="nav-link" data-scroll-target="#questions-about-conditions">Questions about conditions</a></li>
-  <li><a href="#questions-the-pipeline-does-not-answer" id="toc-questions-the-pipeline-does-not-answer" class="nav-link" data-scroll-target="#questions-the-pipeline-does-not-answer">Questions the pipeline does not answer</a></li>
+  <li><a href="#celltypes" id="toc-celltypes" class="nav-link" data-scroll-target="#celltypes">Questions about cell types</a></li>
+  <li><a href="#processes" id="toc-processes" class="nav-link" data-scroll-target="#processes">Questions about processes</a></li>
+  <li><a href="#conditions" id="toc-conditions" class="nav-link" data-scroll-target="#conditions">Questions about conditions</a></li>
+  <li><a href="#not-answered" id="toc-not-answered" class="nav-link" data-scroll-target="#not-answered">Questions the pipeline does not answer</a></li>
+  <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
 </nav>
 </nav>
@@ -7831,8 +7847,8 @@ display: none;
 <li><strong>What should I decide before the delivery arrives?</strong> The sample sheet, the design formula (<code>DE_DESIGN</code>), which sample is the reference level, the mito gene definition for the species, and who holds the lab manager’s copy of the data (<a href="../learn/lab_rules.html">Lab rules</a>).</li>
 </ul>
 </section>
-<section id="questions-about-cell-types" class="level2">
-<h2 class="anchored" data-anchor-id="questions-about-cell-types">Questions about cell types</h2>
+<section id="celltypes" class="level2">
+<h2 class="anchored" data-anchor-id="celltypes">Questions about cell types</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -7880,8 +7896,8 @@ display: none;
 </tbody>
 </table>
 </section>
-<section id="questions-about-processes" class="level2">
-<h2 class="anchored" data-anchor-id="questions-about-processes">Questions about processes</h2>
+<section id="processes" class="level2">
+<h2 class="anchored" data-anchor-id="processes">Questions about processes</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -7909,8 +7925,8 @@ display: none;
 </tbody>
 </table>
 </section>
-<section id="questions-about-conditions" class="level2">
-<h2 class="anchored" data-anchor-id="questions-about-conditions">Questions about conditions</h2>
+<section id="conditions" class="level2">
+<h2 class="anchored" data-anchor-id="conditions">Questions about conditions</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -7988,14 +8004,24 @@ display: none;
 </tbody>
 </table>
 </section>
-<section id="questions-the-pipeline-does-not-answer" class="level2">
-<h2 class="anchored" data-anchor-id="questions-the-pipeline-does-not-answer">Questions the pipeline does not answer</h2>
+<section id="not-answered" class="level2">
+<h2 class="anchored" data-anchor-id="not-answered">Questions the pipeline does not answer</h2>
 <ul>
 <li><strong>Spatial location</strong>: a separate workflow (planned).</li>
 <li><strong>Clonal lineage, CRISPR screens, CITE-seq protein</strong>: not covered; ask before designing such an experiment.</li>
 <li><strong>Causality</strong>: velocity and trajectories order cells; they do not prove one state becomes another. See the caveats in each guide.</li>
 </ul>
 <p>If none of these fits, write the question as “does X differ between groups of samples / cells” and look at <a href="../learn/design.html">Designing an experiment</a>.</p>
+<!-- crosswalk:start (generated by tools/crosswalk.py; do not edit) -->
+</section>
+<section id="connections" class="level2">
+<h2 class="anchored" data-anchor-id="connections">Connections</h2>
+<ul>
+<li><strong>Steps that use this page:</strong> <a href="../guides/08_diff_abundance.html">08 · Differential abundance</a> · <a href="../guides/09_wgcna.html">09 · WGCNA</a> · <a href="../guides/10_trajectory_export.html">10 · Trajectories</a> · <a href="../guides/12_velocity.html">12 · scVelo</a> · <a href="../guides/15_cell_communication.html">15 · LIANA</a></li>
+<li><strong>Config sections:</strong> <a href="../Config.html#cfg-design">Design and statistics</a> · <a href="../Config.html#cfg-analysis">Analysis</a> · <a href="../Config.html#cfg-velocity">Velocity</a> · <a href="../Config.html#cfg-optional">Optional downstream steps</a></li>
+<li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a> · <a href="../Troubleshooting.html#symptoms">Find your error</a></li>
+<li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
+</ul>
 
 
 </section>

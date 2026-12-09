@@ -2,7 +2,6 @@
 title: "Steps"
 subtitle: "How to set up, run and read every track of the pipeline, in the order it runs"
 aliases:
-  - /Reference.html
   - /guides/index.html
   - /RUN_GUIDE.html
 ---
@@ -524,6 +523,15 @@ once per project (new project folder, registry, methods draft, Dryad
 bundle). They are listed and explained on one page: **[Tools](guides/tools.qmd)**.
 `scripts/preflight.sh` checks the workflow itself before a pull request,
 and `Rscript <step>.R --help` prints any step's header.
+
+## How Steps, Learn and Reference line up {#crosswalk}
+
+Every step page carries a "Connections" box naming the [Learn](learn/index.qmd)
+section that explains it and the [Reference](Reference.qmd) sections that
+configure and fix it; this table is all of them at once. The same table is
+on the Learn and Reference hub pages.
+
+{{< include _crosswalk.md >}}
 
 ## Checkpoints: what a rerun skips {#checkpoints}
 

@@ -104,7 +104,7 @@ first, where the answer is known:
 - Skip Harmony and see the control and stimulated cells separate.
 - Run a per-cell Wilcoxon test for one cell type, then pseudobulk, and
   compare how many genes each calls significant
-  ([why](concepts.qmd#cells-are-not-replicates)).
+  ([why](concepts.qmd#replicates)).
 
 When this all makes sense, run the pipeline in `TEST_MODE` on your own data
 ([How to run](../Steps.qmd#run)).

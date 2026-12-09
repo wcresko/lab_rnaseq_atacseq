@@ -2,6 +2,7 @@
 title: "NN · Short title"
 subtitle: "scripts/NN_short_name.R"
 ---
+<!-- After copying: add a row for this page to config/crosswalk.tsv and run python3 tools/crosswalk.py; it inserts the Connections box below the At-a-glance callout. -->
 
 ::: callout-note
 ## At a glance

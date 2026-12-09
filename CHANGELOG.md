@@ -57,11 +57,20 @@ Deep audit #4: code fixes, bulk validation and container, and a simpler site.
   cheat sheets for the bulk tools.
 - Steps: the four-track diagram, one-time setup, species and design notes,
   resources per job (wall time to be filled from the validated runs).
+- **Steps ↔ Learn ↔ Reference crosswalk**: `config/crosswalk.tsv` has one row
+  per step page (its Learn section, figures page, Config section and
+  Troubleshooting section); `tools/crosswalk.py` writes the table into the
+  three hub pages (`Steps.qmd#crosswalk`, `learn/index.qmd`, `Reference.qmd`),
+  a "Connections" box on every step page and a "Connections" section on
+  every Learn page a step maps to; Config sections list the steps that read
+  them. Preflight step 8 fails when a step page has no row.
+- Landing page: an original cell-cluster banner (`images/hero_cells.svg`)
+  instead of the flowchart.
 
 ### Changed (site and docs; no results change)
 - Site title "Cresko Lab bulk and single cell analysis" (also the
   `cresko2026pipeline` entry and the report title). Menus: Home · Steps ·
-  Reference · Learn.
+  Learn · Reference, each with a hub page.
 - `Steps.qmd` absorbed the Run Guide; `RUN_GUIDE.qmd` removed (URL redirects).
 - One page per track for launching: `guides/submit_all.qmd`,
   `submit_atac.qmd`, `submit_bulk.qmd`, `submit_bulk_atac.qmd` absorbed the

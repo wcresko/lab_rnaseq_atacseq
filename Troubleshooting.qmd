@@ -9,6 +9,12 @@ when you change a setting, how [resubmission](#resuming-a-failed-chain)
 behaves, how to [read a failed SLURM job](#debug-slurm), the
 [gotchas](#gotchas-in-the-scripts) in the scripts, and the [FAQ](#faq).
 
+::: {.callout-tip .crosswalk}
+## Connections
+
+Every step page links here from its "Connections" box; the full map of steps, Learn pages and Reference sections is on [Reference](Reference.qmd#crosswalk). Settings are in the [Config Reference](Config.qmd); the steps themselves on [Steps](Steps.qmd).
+:::
+
 ## Find your error {#symptoms}
 
 The message you saw, where it comes from, and what to do. Messages in
@@ -71,6 +77,8 @@ reads 07; 14 reads 07, 09's `gene_modules.tsv` and 09b's modules; 12 reads
 
 ### scRNA-seq track {#rerun-rna}
 
+Steps [00 to 17](Steps.qmd#rna) · settings in [Config](Config.qmd#cfg-analysis) · background in [Core concepts](learn/concepts.qmd) and [Reading the figures](learn/reading_figures.qmd).
+
 | Step | Checkpoint (skips when present) | Settings that send you back here | Delete, then resubmit |
 |---|---|---|---|
 | [01](guides/01_build_reference.qmd) / [01b](guides/02b_starsolo.qmd) | `${CR_REF}` or `${STAR_INDEX}` (skipped only with `SKIP_REF=1`) | `GENOME_*`, `MITO_FASTA`, `MITO_GTF`, a new genome build or GeneExt GTF, `COUNTER` | `rm -rf ${CR_REF} ${COUNTS}/*; rm -f ${DATA}/*`, then a full `./submit_all.sh` |
@@ -94,6 +102,8 @@ reads 07; 14 reads 07, 09's `gene_modules.tsv` and 09b's modules; 12 reads
 
 ### scATAC-seq track {#rerun-atac}
 
+Steps [A01 to J02](Steps.qmd#atac) · settings in [Config: scATAC-seq](Config.qmd#cfg-atac) · background in [scATAC-seq: how it works](learn/atac_concepts.qmd).
+
 Same rule, with checkpoints in `${ATAC_DATA}` and `sbatch ${SB_OPTS} run_ATAC_steps.sbatch`.
 
 | Step | Checkpoint | Settings that send you back here | Delete, then resubmit |
@@ -111,6 +121,8 @@ Same rule, with checkpoints in `${ATAC_DATA}` and `sbatch ${SB_OPTS} run_ATAC_st
 | [J02](guides/J02_multiome_wnn.qmd) | `${ATAC_DATA}/J02_multiome.rds` | Multiome inputs or `samples_multiome.tsv` | `rm -f ${ATAC_DATA}/J02_*`, then `sbatch ${SB_OPTS} join_multiome.sbatch` |
 
 ### Bulk tracks {#rerun-bulk}
+
+Steps [B01 to B07](Steps.qmd#bulk) and [BA01 to BA06](Steps.qmd#bulk-atac) · settings in [Config: bulk RNA-seq](Config.qmd#cfg-bulk) and [bulk ATAC-seq](Config.qmd#cfg-bulk-atac) · background in [Bulk RNA-seq and ATAC-seq](learn/bulk_concepts.qmd).
 
 The bulk R jobs checkpoint in `${BULK_DATA}` and `${BATAC_DATA}`. Resubmit
 the R job after deleting a checkpoint; resubmit the whole launcher

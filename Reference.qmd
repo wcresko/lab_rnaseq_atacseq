@@ -1,0 +1,26 @@
+---
+title: "Reference"
+subtitle: "Look things up: every setting, every error and rerun, every file format and term, and how each maps to a step and its background"
+---
+
+The **Reference** menu is for looking things up while you work. **Steps**
+is the how and **Learn** is the why; the three are kept in step by the
+table at the bottom of this page and the "Connections" boxes on every step
+and Learn page.
+
+| Page | Use it for |
+|---|---|
+| [Config Reference](Config.qmd) | every variable in `config/config.sh`: default, which steps read it, what a change means, where to rerun from. Starts with the [dozen settings that matter](Config.qmd#matter). |
+| [Troubleshooting](Troubleshooting.qmd) | an [error-message table](Troubleshooting.qmd#symptoms), the [checkpoint and rerun tables](Troubleshooting.qmd#rerun-recipes) per track, [SLURM debugging](Troubleshooting.qmd#debug-slurm), gotchas and the FAQ. |
+| [File formats](learn/file_formats.qmd) | what every input and output file is and which tool reads it. |
+| [Glossary](learn/glossary.qmd) | the terms, from ambient RNA to WNN. |
+| [Reading list](learn/reading.qmd) | the papers behind each step. |
+| [Cheat sheets](learn/cheatsheets.qmd) | one-page references for SLURM, R, Seurat, Signac, the bulk tools. |
+| [Changelog](learn/changelog.qmd) | what changed in each pipeline version. |
+
+## Every step, its Reference sections and its Learn page {#crosswalk}
+
+One row per step page. The same table is on [Steps](Steps.qmd#crosswalk)
+and [Learn](learn/index.qmd#crosswalk).
+
+{{< include _crosswalk.md >}}
