@@ -5,11 +5,16 @@ subtitle: "scripts/A02_cellranger_atac_count.sbatch"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/A02_cellranger_atac_count.sbatch" download>`A02_cellranger_atac_count.sbatch`</a> ·
-**Runs:** SLURM array, one task per row of `samples_atac.tsv` ·
-**Reference:** [Step A02](../Reference.qmd#a02) ·
-**Settings:** [`ATAC_FASTQ_DIR`, `ATAC_SAMPLES_TSV`, `CR_ATAC_REF`](../Config.qmd#cfg-atac) ·
-**Output:** `${COUNTS_ATAC}/<sample_id>/outs/`
+
+- **Script:** <a href="../scripts/A02_cellranger_atac_count.sbatch" download>`A02_cellranger_atac_count.sbatch`</a>
+- **How it runs:** SLURM array, one task per row of `samples_atac.tsv`
+- **Resources:** 16 CPU · 96G · 24h
+- **Comes after:** [A01 · ATAC reference](A01_build_reference_atac.qmd)
+- **Feeds:** [A03 · ATAC QC and merging](A03_atac_qc_merge.qmd)
+- **Settings:** [`ATAC_FASTQ_DIR`, `ATAC_SAMPLES_TSV`, `CR_ATAC_REF`](../Config.qmd#cfg-atac)
+- **Output:** `${COUNTS_ATAC}/<sample_id>/outs/`
+- **To rerun:** runs again on every submission (no checkpoint)
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -25,7 +30,28 @@ calls peaks and writes the files the R steps use:
 A sample whose `outs/summary.csv` already exists is skipped, so you can
 resubmit the array after one task fails without redoing the others.
 
-## What to check (in `web_summary.html`)
+Expect the job to take two to three times longer than `cellranger count`
+on the same number of cells: it aligns to the whole genome, de-duplicates
+at single-fragment resolution, calls peaks de novo and then counts.
+
+### What lands in `outs/`
+
+| File | What it is | Read by |
+|---|---|---|
+| `web_summary.html`, `summary.csv` | Run-level QC. Open the HTML first. | You; the run report |
+| `singlecell.csv` | One row per barcode: total reads, fragments in peaks, in the blacklist, at TSSs, mitochondrial, duplicates, and whether Cell Ranger called it a cell. | A03 |
+| `filtered_peak_bc_matrix.h5` (and `/` folder) | Peaks × barcodes counts for called cells. | A03 |
+| `raw_peak_bc_matrix.h5` | The same for every barcode. | Rarely |
+| `fragments.tsv.gz` + `.tbi` | Every Tn5 fragment with its barcode. **The key file**; keep both parts together. | A03, A05, A09 |
+| `peaks.bed` | Peak coordinates. | A03 |
+| `possorted_bam.bam` + `.bai` | Aligned reads. | Only outside the pipeline |
+| `cloupe.cloupe` | For 10x's Loupe Browser. | Optional viewing |
+
+## Why it matters
+
+This is the only step that sees the raw reads, and the fragment file it writes is the raw data for every later analysis: TSS enrichment, nucleosome signal, peak re-calling, footprints and chromVAR all go back to it. A wrong reference or a lost `.tbi` index here makes the whole track fail or, worse, run on nonsense. It is also the longest ATAC job (two to three times the RNA equivalent), so check the web summary of each sample before submitting the R job.
+
+## What to check (in `web_summary.html`) {#what-to-check}
 
 - **TSS enrichment score**: 10x suggests above ~5 for good data; a new
   species with a draft annotation may sit lower without being bad.
@@ -38,10 +64,27 @@ resubmit the array after one task fails without redoing the others.
 | You see | Cause and fix |
 |---|---|
 | Very few cells, low TSS score | Over-digested nuclei or poor nuclei prep. Talk to the core before re-sequencing. |
-| Out of memory | Raise `--mem` and `--localmem` together in the script header. |
+| Fraction of fragments in peaks below 0.4 and TSS score below 4 | Poor capture or the wrong reference. Check `CR_ATAC_REF` points at the ATAC reference built by A01, not the RNA one. |
+| Fraction in blacklist above 0.05 | Repetitive-region artefacts; fine to proceed, A03 filters per nucleus (species without a blacklist skip this). |
+| Fraction nucleosome-free below 0.3 | Tn5 over-tagmentation; the fragment-length ladder in A03 will confirm. |
+| Out of memory | De novo peak calling needs about 80 GB for 10,000 nuclei. Raise `--mem` and `--localmem` together in the script header. |
+| Error mentioning chemistry or barcodes | Mixed scATAC v1 and v1.1 (Next GEM) FASTQs in one folder; keep chemistries apart. |
+
+For 10x **Multiome** libraries (RNA and ATAC from the same nucleus), this
+step is replaced by `cellranger-arc count`, run by hand with the same SLURM
+pattern and the `arc` reference; see [J02](J02_multiome_wnn.qmd).
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `A02_cellranger_atac_count.sbatch` · array · 16 CPU · 96G · 24h. Skips a sample whose `outs/summary.csv` exists.
+- **Reads:** `${ATAC_FASTQ_DIR}`, `samples_atac.tsv` column `fastq_sample`.
+- **Writes:** `${COUNTS_ATAC}/<sample_id>/outs/` (`fragments.tsv.gz`, `peaks.bed`, `filtered_peak_bc_matrix.h5`, `web_summary.html`, `summary.csv`).
 
 ## Go deeper
 
 - [10x: interpreting the ATAC web summary](https://www.10xgenomics.com/support/software/cell-ranger-atac/latest)
-- Workshop: [Chapter 13, scATAC-seq, and Chapter 16, chromatin and motifs]({{< var workshop >}}) (open the Resources section of the workshop site).
+- Workshop: [Chapter 13, raw scATAC-seq processing]({{< var workshop >}}/Resources_Folder/Chapter_13_scATAC_CellRanger.html), [Lecture 13]({{< var workshop >}}/Lecture_Folder/Lecture_13_scATAC_CellRanger.html) and [Tutorial 13]({{< var workshop >}}/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html) (steps 4 to 7: one sample, the output folder, the hand-off to Signac, a SLURM array).
+- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd#files) (what every output file holds and which step reads it).
 - Next: [run_ATAC_steps](run_ATAC_steps.qmd) and [A03 · QC and merging](A03_atac_qc_merge.qmd).

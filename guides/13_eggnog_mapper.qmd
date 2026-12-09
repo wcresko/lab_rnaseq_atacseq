@@ -5,10 +5,15 @@ subtitle: "scripts/13_eggnog_mapper.sbatch"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/13_eggnog_mapper.sbatch" download>`13_eggnog_mapper.sbatch`</a> ·
-**Runs:** SLURM job, submitted by hand, once per species, 24 CPU, 96 GB, up to 24 h, eggNOG env ·
-**Reference:** [Step 13](../Reference.qmd#s13) ·
-**Settings:** [`PROTEIN_FASTA`, `EGGNOG_DATA`, `EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function)
+
+- **Script:** <a href="../scripts/13_eggnog_mapper.sbatch" download>`13_eggnog_mapper.sbatch`</a>
+- **How it runs:** SLURM job, submitted by hand, once per species, 24 CPU, 96 GB, up to 24 h, eggNOG env
+- **Resources:** 24 CPU · 96G · 24h · eggNOG env
+- **Comes after:** the species proteome (once per species)
+- **Feeds:** [14 · Enrichment](14_enrichment.qmd)
+- **Settings:** [`PROTEIN_FASTA`, `EGGNOG_DATA`, `EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function)
+- **To rerun:** runs again on every submission (no checkpoint)
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -21,6 +26,10 @@ orthologous groups and transfers their functional labels (GO terms, KEGG,
 gene descriptions) to our proteins. The result,
 `${WORK}/ref/eggnog/<SPECIES>.emapper.annotations`, is the gene-to-function
 table that [step 14](14_enrichment.qmd) uses.
+
+## Why it matters
+
+Without this step, a list of differentially expressed genes for *Daphnia* is a list of IDs with no meaning, and step 14 cannot run. The annotations also give the gene descriptions you will use when naming clusters in step 06. It runs once per genome annotation, not once per project, so check whether a lab member has already produced the file for your species before submitting.
 
 ## Before you run it
 
@@ -57,6 +66,14 @@ deleting, because 14 has no checkpoint yet.
 | `PROTEIN_FASTA not set/found` | Set the path in `config.sh`. |
 | Database errors | `EGGNOG_DATA` doesn't point at the downloaded databases. |
 | Step 14 later finds very few genes | Protein IDs don't match gene IDs; see [step 14](14_enrichment.qmd). |
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `13_eggnog_mapper.sbatch` · 24 CPU · 96G · 24h · eggNOG env. Submit by hand, once per species.
+- **Config:** [`PROTEIN_FASTA`](../Config.qmd#cfg-function), [`EGGNOG_DATA`](../Config.qmd#cfg-function), [`SPECIES`](../Config.qmd#cfg-reference).
+- **Writes:** `${WORK}/ref/eggnog/${SPECIES}.emapper.annotations`. Point `EGGNOG_ANNOTATIONS` at it to enable 14.
 
 ## Go deeper
 

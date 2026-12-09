@@ -5,11 +5,15 @@ subtitle: "scripts/A03_atac_qc_merge.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/A03_atac_qc_merge.R" download>`A03_atac_qc_merge.R`</a> ·
-**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) ·
-**Reference:** [Step A03](../Reference.qmd#a03) ·
-**Settings:** [`ATAC_MIN_FRAGS`, `ATAC_MAX_FRAGS`, `ATAC_MIN_TSS`, `ATAC_MAX_NUC`, `ATAC_MIN_FRIP`](../Config.qmd#cfg-atac) ·
-**Output:** `${ATAC_DATA}/A03_merged_qc.rds`
+
+- **Script:** <a href="../scripts/A03_atac_qc_merge.R" download>`A03_atac_qc_merge.R`</a>
+- **How it runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd)
+- **Comes after:** [A02 · cellranger-atac count](A02_cellranger_atac_count.qmd)
+- **Feeds:** [A04 · ATAC doublets](A04_atac_doublets.qmd)
+- **Settings:** [`ATAC_MIN_FRAGS`, `ATAC_MAX_FRAGS`, `ATAC_MIN_TSS`, `ATAC_MAX_NUC`, `ATAC_MIN_FRIP`](../Config.qmd#cfg-atac)
+- **Output:** `${ATAC_DATA}/A03_merged_qc.rds`
+- **To rerun:** delete `${ATAC_DATA}/A03_*` and every later checkpoint, then resubmit `run_ATAC_steps.sbatch` ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -31,6 +35,24 @@ ATAC data are sparse (a cell has two copies of each site, so a peak is
 mostly 0, 1 or 2). Low-quality cells don't just add noise; they cluster
 together on depth alone. TSS enrichment is the single best signal-to-noise
 measure: good nuclei put many cuts at promoters.
+
+## The metrics, in one table
+
+| Metric | Column | What it catches |
+|---|---|---|
+| Fragments per nucleus | `nCount_peaks` | Too little signal (low) or doublets and clumps (very high) |
+| TSS enrichment | `TSS.enrichment` | Signal-to-noise: active promoters are open in every cell, so good nuclei pile fragments at TSSs |
+| Nucleosome signal | `nucleosome_signal` | Over-digested or damaged nuclei (too many mono-nucleosome-sized fragments) |
+| Fraction in peaks (FRiP) | `pct_reads_in_peaks` | Background reads from debris, ambient DNA or the wrong reference |
+| Blacklist ratio | `blacklist_ratio` | Artefactual regions (repeats, centromeres); only for species with an ENCODE-style list |
+| Fragment-length ladder | per sample, plot only | A failed nuclei prep (no ladder) |
+
+The last three come straight from `singlecell.csv`; TSS enrichment and
+nucleosome signal are computed from the fragment file. Signac's human
+thresholds (fragments 3,000 to 30,000, FRiP above 15 %, blacklist below
+0.05, nucleosome signal below 4, TSS above 3) are where the defaults below
+start; our species shift them. The reasoning behind each metric is on
+[scATAC-seq: how it works](../learn/atac_concepts.qmd#qc).
 
 ## What to check
 
@@ -62,9 +84,18 @@ then tighten.
 | TSS enrichment near 1 for every cell | TSS positions wrong: GTF lacks transcripts, or contig names differ between GTF and fragments. |
 | `Error ... seqnames` when counting | Contig names differ between `peaks.bed` and the GTF. Use the same renamed files throughout. |
 
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Reads:** each sample's `peaks.bed`, `fragments.tsv.gz`, `filtered_peak_bc_matrix.h5`.
+- **Does:** union peak set (20 bp–10 kb, non-nuclear removed); counts per sample; nucleosome signal, TSS enrichment, FRiP; filters with [`ATAC_MIN_FRAGS`, `ATAC_MAX_FRAGS`, `ATAC_MIN_TSS`, `ATAC_MAX_NUC`, `ATAC_MIN_FRIP`](../Config.qmd#cfg-atac); cells renamed `<sample_id>_<barcode>`; `TEST_MODE` subsamples here.
+- **Writes:** `A03_merged_qc.rds`; `${ATAC_OUT}/A03_qc/` (QC violins, fragments vs TSS, TSS profile, fragment-length histogram, `qc_summary.tsv`).
+
 ## Go deeper
 
 - [Signac: merging objects](https://stuartlab.org/signac/articles/merging) (the union-peak approach used here); [Signac vignette: PBMC](https://stuartlab.org/signac/articles/pbmc_vignette) and [Stuart *et al.* 2021, *Nature Methods*](https://doi.org/10.1038/s41592-021-01282-5) (Signac).
-- Workshop: [Chapter 13, scATAC-seq, and Chapter 16, chromatin and motifs]({{< var workshop >}}) (open the Resources section of the workshop site).
+- Workshop: [Chapter 16, scATAC-seq analysis]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html), [Lecture 16]({{< var workshop >}}/Lecture_Folder/Lecture_16_ATACseq.html) and [Tutorial 16]({{< var workshop >}}/Exercise_Folder/Tutorial_16_scATACseq_Signac.html) (steps 1 to 6: the fragment file, building the object, annotation, the QC metrics, filtering).
+- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd#qc) (the six QC metrics, what each catches, and what good and bad distributions look like).
 - Glossary: [TSS enrichment](../learn/glossary.qmd#t), [FRiP](../learn/glossary.qmd#f), [Nucleosome signal](../learn/glossary.qmd#n), [Fragment file](../learn/glossary.qmd#f).
 - Next: [A04 · Doublets](A04_atac_doublets.qmd).

@@ -5,11 +5,15 @@ subtitle: "scripts/03_qc_merge.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/03_qc_merge.R" download>`03_qc_merge.R`</a> ·
-**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
-**Reference:** [Step 03](../Reference.qmd#s03) ·
-**Settings:** [QC](../Config.qmd#cfg-qc), [`SOUPX`](../Config.qmd#cfg-ambient), [`TEST_MODE`](../Config.qmd#cfg-testing) ·
-**Checkpoint:** `${DATA}/03_merged_qc.rds`
+
+- **Script:** <a href="../scripts/03_qc_merge.R" download>`03_qc_merge.R`</a>
+- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **Comes after:** [02 · Cell Ranger count](02_cellranger_count.qmd)
+- **Feeds:** [04 · Doublets](04_doublets.qmd)
+- **Settings:** [QC](../Config.qmd#cfg-qc), [`SOUPX`](../Config.qmd#cfg-ambient), [`TEST_MODE`](../Config.qmd#cfg-testing)
+- **Checkpoint:** `${DATA}/03_merged_qc.rds`
+- **To rerun:** delete `${DATA}/03_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -112,6 +116,16 @@ and subtracts it. If SoupX fails for one sample, the log says
   uses it. Alternatives for nuclei with heavy ambient RNA: CellBender
   [@fleming2023cellbender] (GPU, runs on the raw matrix before 03) and
   DecontX [@yang2020decontx] (in `celda`, no clusters needed).
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `03_qc_merge.R` (inside `run_R_steps.sbatch`).
+- **Config:** [`QC_MIN_FEATURES`, `QC_MAX_FEATURES`, `QC_MAX_MT`, `MITO_PATTERN`, `MITO_GENES_FILE`, `RIBO_PATTERN`, `QC_MODE`, `QC_MADS`, `CELL_CALLING`, `EMPTYDROPS_*`](../Config.qmd#cfg-qc), [`SOUPX`, `SOUPX_CONTAMINATION`, `SOUPX_FORCE_MANUAL`](../Config.qmd#cfg-ambient), [`TEST_MODE`](../Config.qmd#cfg-testing), [`TEST_CELLS`](../Config.qmd#cfg-testing).
+- **Does:** per sample: barcode-rank (knee) plot from the raw matrix; optionally re-calls cells with `emptyDrops`; optionally SoupX (automatic estimate, falling back to `SOUPX_CONTAMINATION`); builds a Seurat object (`min.cells=3`, `min.features=100`), renames cells to `<sample_id>_<barcode>`, computes `percent.mt`, `percent.ribo` and `log10GenesPerUMI`; filters with fixed and/or MAD thresholds; optionally subsamples (`TEST_MODE`); merges.
+- **Outputs to check:** `${OUT}/03_qc/qc_summary.tsv` (cells called, passing fixed, passing MAD, kept, medians), `qc_thresholds.tsv`, `knee_summary.tsv`, `barcode_rank_knee_by_sample.pdf`, `qc_violin_by_sample.pdf`, `qc_scatter_by_sample.pdf`, `qc_complexity_by_sample.pdf`.
+- **Watch for:** if SoupX fails on a sample the log says `SoupX FAILED` and that sample continues uncorrected unless `SOUPX_CONTAMINATION` is set. With neither mito variable set, or when no gene matches, `percent.mt` is 0 for every cell and the log warns.
 
 ## Go deeper
 

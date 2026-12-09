@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --account=creskolab
+#SBATCH --account=nereus
 # (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=cr_count
@@ -16,6 +16,12 @@
 # Set --array=1-N to match the number of data rows in config/samples.tsv.
 # Each task reads its row (sample_id = output name, fastq_sample = the sample
 # prefix GC3F used in the FASTQ filenames) and runs cellranger count.
+#
+# In plain words:
+#   This is the step that turns sequencing reads into a table of counts: for
+#   each sample, how many RNA molecules of each gene were seen in each cell. It
+#   also decides which barcodes are real cells and writes the web summary you
+#   should open first.
 #
 # Submit FROM scripts/:  sbatch --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 02_cellranger_count.sbatch
 # -----------------------------------------------------------------------------

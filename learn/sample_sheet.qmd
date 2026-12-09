@@ -43,7 +43,7 @@ collected, dissociated and sequenced.
 | `notes` | Any time | Anything odd: a clog, a low-viability sample, a re-sequenced library. |
 
 Commit the sheet to your run's clone (or keep it next to the raw data in
-`/projects/creskolab/`). It is small and it is the experiment's record.
+`/projects/nereus/`). It is small and it is the experiment's record.
 
 ## Making `samples.tsv` from it
 

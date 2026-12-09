@@ -27,32 +27,32 @@ analysis steps are checkpointed so re-runs skip finished work.
 |---|---|---|---|
 | `envs/*.yml` | 11 | The conda environments (R, Python, eggNOG) | [conda](learn/conda.qmd) |
 | `config/config.sh` | — | Every run setting; see the [Config Reference](Config.qmd) | [config](Config.qmd) |
-| [`00_stage_check.sh`](Reference.qmd#s00) | — | Verify GC3F FASTQ checksums + samples.tsv prefixes | [guide](guides/00_stage_check.qmd) |
-| [`01_build_reference.sbatch`](Reference.qmd#s01) | 12 | `cellranger mkref` from FASTA + GTF (non-model species) | [guide](guides/01_build_reference.qmd) |
-| [`02_cellranger_count.sbatch`](Reference.qmd#s02) | 12 | FASTQs → counts matrix, one array task per sample | [guide](guides/02_cellranger_count.qmd) |
-| [`run_R_steps.sbatch`](Reference.qmd#run-r-steps) | 09–10 | Runs 03–10 (+09b, 10b, 14 when enabled) in one job, with checkpoints and provenance | [guide](guides/run_R_steps.qmd) |
-| [`wf_common.R`](Reference.qmd#wf-common) | — | Shared paths and helpers sourced by every R step | [guide](guides/run_R_steps.qmd) |
-| [`03_qc_merge.R`](Reference.qmd#s03) | 01 | QC per sample, optional SoupX ambient-RNA correction, merge | [guide](guides/03_qc_merge.qmd) |
-| [`04_doublets.R`](Reference.qmd#s04) | — (lab addition) | scDblFinder doublet calling | [guide](guides/04_doublets.qmd) |
-| [`05_integrate_cluster.R`](Reference.qmd#s05) | 05 + 02 | Harmony integration, PCA/UMAP, clustering | [guide](guides/05_integrate_cluster.qmd) |
-| [`06_markers_annotate.R`](Reference.qmd#s06) | 03/04 | Markers, marker-set scores, cell-type labels | [guide](guides/06_markers_annotate.qmd) |
-| [`07_pseudobulk_de.R`](Reference.qmd#s07) | 06 | Pseudobulk DESeq2 per cell type | [guide](guides/07_pseudobulk_de.qmd) |
-| [`08_diff_abundance.R`](Reference.qmd#s08) | 08 | miloR differential abundance | [guide](guides/08_diff_abundance.qmd) |
-| [`09_wgcna.R`](Reference.qmd#s09) | 14 | Co-expression networks on pseudobulk | [guide](guides/09_wgcna.qmd) |
-| [`09b_hdwgcna.R`](Reference.qmd#s09b) | 14 | Optional (`HDWGCNA=1`): metacell co-expression per cell type | [guide](guides/09b_hdwgcna.qmd) |
-| [`10_trajectory_export.R`](Reference.qmd#s10) | 15 | Slingshot trajectories + `.h5ad` export | [guide](guides/10_trajectory_export.qmd) |
-| [`10b_tradeseq.R`](Reference.qmd#s10b) | 15 | Optional (`TRADESEQ=1`): genes along pseudotime | [guide](guides/10b_tradeseq.qmd) |
-| [`11_velocyto.sbatch`](Reference.qmd#s11) | 15 | Spliced/unspliced looms from Cell Ranger BAMs | [guide](guides/11_velocyto.qmd) |
-| [`12_velocity.sbatch`](Reference.qmd#s12) | 15 | SLURM wrapper that runs `12_velocity.py` | [guide](guides/12_velocity.qmd) |
-| [`12_velocity.py`](Reference.qmd#s12) | 15 | scVelo RNA velocity | [guide](guides/12_velocity.qmd) |
-| [`13_eggnog_mapper.sbatch`](Reference.qmd#s13) | — | eggNOG-mapper GO annotation of the proteome (once per species) | [guide](guides/13_eggnog_mapper.qmd) |
-| [`14_enrichment.R`](Reference.qmd#s14) | 07 (non-model remake) | `enricher()` GO enrichment + fgsea on DE lists and (hd)WGCNA modules | [guide](guides/14_enrichment.qmd) |
-| [`15_cell_communication.py`](Reference.qmd#s15) | — | Optional (`LIANA=1`): ligand–receptor communication via human orthologs | [guide](guides/15_cell_communication.qmd) |
-| [`16_samap.py`](Reference.qmd#s16) | — | Optional, by hand: SAMap cross-species cell-type mapping | [guide](guides/16_samap.qmd) |
+| [`00_stage_check.sh`](guides/00_stage_check.qmd) | — | Verify GC3F FASTQ checksums + samples.tsv prefixes | [guide](guides/00_stage_check.qmd) |
+| [`01_build_reference.sbatch`](guides/01_build_reference.qmd) | 12 | `cellranger mkref` from FASTA + GTF (non-model species) | [guide](guides/01_build_reference.qmd) |
+| [`02_cellranger_count.sbatch`](guides/02_cellranger_count.qmd) | 12 | FASTQs → counts matrix, one array task per sample | [guide](guides/02_cellranger_count.qmd) |
+| [`run_R_steps.sbatch`](guides/run_R_steps.qmd) | 09–10 | Runs 03–10 (+09b, 10b, 14 when enabled) in one job, with checkpoints and provenance | [guide](guides/run_R_steps.qmd) |
+| [`wf_common.R`](guides/run_R_steps.qmd#wf-common) | — | Shared paths and helpers sourced by every R step | [guide](guides/run_R_steps.qmd) |
+| [`03_qc_merge.R`](guides/03_qc_merge.qmd) | 01 | QC per sample, optional SoupX ambient-RNA correction, merge | [guide](guides/03_qc_merge.qmd) |
+| [`04_doublets.R`](guides/04_doublets.qmd) | — (lab addition) | scDblFinder doublet calling | [guide](guides/04_doublets.qmd) |
+| [`05_integrate_cluster.R`](guides/05_integrate_cluster.qmd) | 05 + 02 | Harmony integration, PCA/UMAP, clustering | [guide](guides/05_integrate_cluster.qmd) |
+| [`06_markers_annotate.R`](guides/06_markers_annotate.qmd) | 03/04 | Markers, marker-set scores, cell-type labels | [guide](guides/06_markers_annotate.qmd) |
+| [`07_pseudobulk_de.R`](guides/07_pseudobulk_de.qmd) | 06 | Pseudobulk DESeq2 per cell type | [guide](guides/07_pseudobulk_de.qmd) |
+| [`08_diff_abundance.R`](guides/08_diff_abundance.qmd) | 08 | miloR differential abundance | [guide](guides/08_diff_abundance.qmd) |
+| [`09_wgcna.R`](guides/09_wgcna.qmd) | 14 | Co-expression networks on pseudobulk | [guide](guides/09_wgcna.qmd) |
+| [`09b_hdwgcna.R`](guides/09_wgcna.qmd#hdwgcna) | 14 | Optional (`HDWGCNA=1`): metacell co-expression per cell type | [guide](guides/09_wgcna.qmd#hdwgcna) |
+| [`10_trajectory_export.R`](guides/10_trajectory_export.qmd) | 15 | Slingshot trajectories + `.h5ad` export | [guide](guides/10_trajectory_export.qmd) |
+| [`10b_tradeseq.R`](guides/10_trajectory_export.qmd#tradeseq) | 15 | Optional (`TRADESEQ=1`): genes along pseudotime | [guide](guides/10_trajectory_export.qmd#tradeseq) |
+| [`11_velocyto.sbatch`](guides/11_velocyto.qmd) | 15 | Spliced/unspliced looms from Cell Ranger BAMs | [guide](guides/11_velocyto.qmd) |
+| [`12_velocity.sbatch`](guides/12_velocity.qmd) | 15 | SLURM wrapper that runs `12_velocity.py` | [guide](guides/12_velocity.qmd) |
+| [`12_velocity.py`](guides/12_velocity.qmd) | 15 | scVelo RNA velocity | [guide](guides/12_velocity.qmd) |
+| [`13_eggnog_mapper.sbatch`](guides/13_eggnog_mapper.qmd) | — | eggNOG-mapper GO annotation of the proteome (once per species) | [guide](guides/13_eggnog_mapper.qmd) |
+| [`14_enrichment.R`](guides/14_enrichment.qmd) | 07 (non-model remake) | `enricher()` GO enrichment + fgsea on DE lists and (hd)WGCNA modules | [guide](guides/14_enrichment.qmd) |
+| [`15_cell_communication.py`](guides/15_cell_communication.qmd) | — | Optional (`LIANA=1`): ligand–receptor communication via human orthologs | [guide](guides/15_cell_communication.qmd) |
+| [`16_samap.py`](guides/16_samap.qmd) | — | Optional, by hand: SAMap cross-species cell-type mapping | [guide](guides/16_samap.qmd) |
 | `tools/*` | — | Helpers run by hand: orthologs, cell-cycle genes, mito genes, sub-clustering, ShinyCell, GeneExt, new project | [guide](guides/tools.qmd) |
-| [`submit_all.sh`](Reference.qmd#submit-all) | — | One-command run: the whole chain, dependency-ordered | [guide](guides/submit_all.qmd) |
-| [`render_report.sbatch`](Reference.qmd#report) | — | Renders the run report on Talapas | [guide](guides/render_report.qmd) |
-| [`report.qmd`](Reference.qmd#report) | — | The run report template: one self-contained HTML per run | [guide](guides/render_report.qmd) |
+| [`submit_all.sh`](guides/submit_all.qmd) | — | One-command run: the whole chain, dependency-ordered | [guide](guides/submit_all.qmd) |
+| [`render_report.sbatch`](guides/render_report.qmd) | — | Renders the run report on Talapas | [guide](guides/render_report.qmd) |
+| [`report.qmd`](guides/render_report.qmd) | — | The run report template: one self-contained HTML per run | [guide](guides/render_report.qmd) |
 
 Deliberately **absent** relative to the workshop: Azimuth reference
 annotation (human-only). CellChat is replaced by LIANA through human
@@ -253,7 +253,7 @@ each (`MARKER_SETS_TSV` → per-cluster module scores in 06):
 exploratory sketches. The modules themselves are still useful for marker
 discovery; treat the condition correlations seriously only when the design
 reaches ~8+ samples. For modules within a cell type use
-[09b hdWGCNA](guides/09b_hdwgcna.qmd) (`HDWGCNA=1`).
+[09b hdWGCNA](guides/09_wgcna.qmd#hdwgcna) (`HDWGCNA=1`).
 
 **Design.** `DE_DESIGN`, `DE_FACTOR`, `DE_REFERENCE` and `DE_CONTRASTS`
 ([Config](Config.qmd#cfg-design)) handle batches, covariates and more than

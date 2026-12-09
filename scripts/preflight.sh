@@ -1,6 +1,12 @@
 #!/bin/bash
 # =============================================================================
 # preflight.sh - static checks on the workflow itself, before a run or a PR.
+#
+# In plain words:
+#   Checks the workflow files themselves (syntax, config variables, rerun
+#   recipes, download links) without any data or cluster, so a broken script or
+#   a renamed variable is caught before a submission or a pull request.
+#
 # Run from anywhere:   bash scripts/preflight.sh
 # No Talapas, no data and no conda env needed; R and Python are used when
 # present on PATH and skipped otherwise.

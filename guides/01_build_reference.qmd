@@ -5,10 +5,15 @@ subtitle: "scripts/01_build_reference.sbatch"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/01_build_reference.sbatch" download>`01_build_reference.sbatch`</a> ·
-**Runs:** SLURM job, 16 CPU, 96 GB, up to 8 h, once per species or genome build ·
-**Reference:** [Step 01](../Reference.qmd#s01) ·
-**Settings:** [`SPECIES`, `GENOME_FASTA`, `GENOME_GTF`, `CR_REF`](../Config.qmd#cfg-reference), [`CELLRANGER`](../Config.qmd#cfg-software)
+
+- **Script:** <a href="../scripts/01_build_reference.sbatch" download>`01_build_reference.sbatch`</a>
+- **How it runs:** SLURM job, 16 CPU, 96 GB, up to 8 h, once per species or genome build
+- **Resources:** 16 CPU · 96G · 8h
+- **Comes after:** [00 · Stage check](00_stage_check.qmd)
+- **Feeds:** [02 · Cell Ranger count](02_cellranger_count.qmd)
+- **Settings:** [`SPECIES`, `GENOME_FASTA`, `GENOME_GTF`, `CR_REF`](../Config.qmd#cfg-reference), [`CELLRANGER`](../Config.qmd#cfg-software)
+- **To rerun:** runs again only when submitted without `SKIP_REF=1`
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -73,6 +78,16 @@ that do not exist in the FASTA, which will break `mkref`.
 | mkref fails parsing the GTF | Chromosome names differ from the FASTA, or the file is GFF3 rather than GTF. Convert GFF3 with `gffread -T`. |
 | mkref fails with an empty GTF | Shouldn't happen now (the biotype filter is skipped when biotypes are absent). If it does, check the GTF has `gene` lines. |
 | Low "Reads mapped confidently to transcriptome" later in step 02 | Reference problem: wrong assembly, missing genes, or short 3′ ends. Consider extending 3′ UTRs in the GTF. |
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `01_build_reference.sbatch` · 16 CPU · 96G · 8h.
+- **Config:** [`GENOME_FASTA`](../Config.qmd#cfg-reference), [`GENOME_GTF`](../Config.qmd#cfg-reference), [`CR_REF`](../Config.qmd#cfg-reference), [`CELLRANGER`](../Config.qmd#cfg-software).
+- **Reads:** FASTA + GTF. If the GTF has `gene_biotype` attributes it is filtered to `protein_coding` + `lncRNA` first (written next to the GTF as `*.filtered.gtf`); otherwise used as is.
+- **Writes:** `${CR_REF}/` (the Cell Ranger reference).
+- **When to rerun:** once per species or genome build. Skip it on later runs with `SKIP_REF=1 ./submit_all.sh`.
 
 ## Go deeper
 

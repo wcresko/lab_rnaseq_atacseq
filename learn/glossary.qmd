@@ -40,6 +40,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Apptainer**
 : The HPC-safe successor to Singularity that runs OCI/Docker *container images* on shared clusters without requiring root; on Talapas it is loaded with `module load apptainer` and used to `apptainer pull` an image from Docker Hub and then `apptainer exec <image.sif> Rscript ...` inside a batch job, giving stronger environment isolation than *renv* alone. [Learn more →](https://apptainer.org/)
 
+**ArchR**
+: An R toolkit for scATAC-seq analysis (Granja *et al.* 2021), the main alternative to Signac. Works from fragment files with tiled genome bins instead of peaks for the first clustering, is fast and memory-light on large data, and includes peak calling, motif analysis, trajectory and RNA integration. The pipeline uses Signac; see [scATAC alternatives](atac_alternatives.qmd#archr).
+
 **Argument**
 : A value passed to a *function* or a shell *command* that tells it what to act on or how to behave. In R, arguments can be positional (order-matters) or named (e.g., `log(x, base = 10)`); named arguments are preferred in scRNA-seq code because function signatures are long. In the shell, arguments follow the command name after any *flags*, e.g., `grep "ACGT" sequences.txt`. [Learn more →](https://en.wikipedia.org/wiki/Parameter_(computer_programming))
 
@@ -93,11 +96,17 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Bioconductor**
 : An open-source repository and ecosystem of R packages for the analysis and comprehension of high-throughput genomic data, hosted at [bioconductor.org](https://www.bioconductor.org/). Packages are installed with `BiocManager::install()` rather than `install.packages()`. Key workshop packages from Bioconductor include *DESeq2*, *clusterProfiler*, *celldex*, and *SingleR*.
 
+**Blacklist (ENCODE blacklist)**
+: A curated list of genomic regions that give artefactually high signal in any experiment (repeats, centromeres, mappability artefacts). Fragments falling there are technical noise; the per-nucleus *blacklist ratio* is one of the ATAC QC metrics. Lists exist for human, mouse, fly, worm and zebrafish; for other species the metric is skipped.
+
 **Bonferroni correction**
 : The most conservative multiple-testing correction, dividing the significance threshold α by the total number of tests performed so that the family-wise error rate (probability of *any* false positive) is controlled; typically too stringent for the tens of thousands of genes tested in DE analysis, where *Benjamini–Hochberg* FDR control is preferred. [Learn more →](https://en.wikipedia.org/wiki/Bonferroni_correction)
 
 **Branch**
 : In Git, an independent line of development diverging from a common commit history; branches let collaborators add features or test ideas without affecting the `main` branch, and are later *merged* back when ready. [Learn more →](https://en.wikipedia.org/wiki/Branching_(version_control))
+
+**Bulk ATAC-seq**
+: ATAC-seq on a whole tissue or cell population without cell barcodes. Same chemistry as the single-cell assay; the analysis is the classic peak pipeline (align, deduplicate, shift for the Tn5 offset, call peaks with MACS, consensus peaks, count, test with DESeq2 or edgeR) and uses the same QC vocabulary (TSS enrichment, FRiP, fragment-length ladder).
 
 **Bulk RNA sequencing**
 : In contrast to single-cell sequencing, bulk sequencing measures the average expression values across many cells. Resolution is lost, but bulk sequencing is usually cheaper, less laborious, and faster to analyze. [Learn more →](https://en.wikipedia.org/wiki/RNA-Seq)
@@ -118,6 +127,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Cell Ranger**
 : 10x Genomics' pipeline that turns raw sequencing reads (FASTQ) into a cell-by-gene count matrix, performing alignment, barcode/UMI correction, and cell calling. [Learn more →](https://www.10xgenomics.com/support/software/cell-ranger/latest)
+
+**Cell Ranger ARC (cellranger-arc)**
+: The 10x pipeline for Multiome libraries (RNA and ATAC from the same nucleus). Produces a gene count matrix and a fragments file pre-paired by barcode. Its `refdata-cellranger-arc-…` references also serve `cellranger-atac`. The pipeline's [J02](../guides/J02_multiome_wnn.qmd) consumes its output.
 
 **Cell Ranger ATAC (cellranger-atac)**
 : 10x Genomics' pipeline for scATAC-seq: `mkref` builds an ATAC reference (contig names may not contain underscores), and `count` aligns reads, calls cells and peaks, and writes the *fragment file*. Pipeline steps A01 and A02. [Learn more →](https://www.10xgenomics.com/support/software/cell-ranger-atac/latest)
@@ -155,6 +167,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **CIS-BP**
 : The Catalog of Inferred Sequence Binding Preferences: a database of transcription-factor motifs that, unlike *JASPAR*, includes motifs **inferred** for species without direct binding data from the TF's DNA-binding domain similarity. The pipeline converts a CIS-BP bulk download with `tools/cisbp_to_pfm.R` for [A08](../guides/A08_atac_motifs.qmd) (`ATAC_MOTIF_SOURCE=cisbp`), the better choice for a crustacean or fish than JASPAR's vertebrate set. [Learn more →](http://cisbp.ccbr.utoronto.ca/)
 
+**cisTopic / pycisTopic**
+: A scATAC-seq method that models each nucleus as a mixture of "topics" (sets of co-accessible regions) with latent Dirichlet allocation, giving regulatory programmes directly; the basis of the SCENIC+ workflow. See [scATAC alternatives](atac_alternatives.qmd#cistopic).
+
 **Clock speed**
 : The rate at which a CPU executes its basic fetch-decode-execute cycle, measured in gigahertz (GHz). A higher clock speed means each individual operation completes faster, but for parallel single-cell workloads the number of *cores* is usually the more important spec. [Learn more →](https://en.wikipedia.org/wiki/Clock_rate)
 
@@ -169,6 +184,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Clustree**
 : A plot that shows how clusters split and merge as the clustering *resolution* increases: one row per resolution, arrows showing where each cluster's cells go at the next resolution. Stable, tree-like structure suggests real groups; clusters that keep swapping cells are over-split. Step 05 draws it for every value in `RES_SWEEP`. [Learn more →](https://lazappi.github.io/clustree/)
+
+**Co-accessibility**
+: Two peaks whose accessibility rises and falls together across nuclei, taken as evidence that they belong to the same regulatory unit (an enhancer and its promoter, for example). The pipeline's [A09](../guides/A09_links_footprints.qmd) uses the related idea of *peak-gene links*, correlating a peak with a gene's activity or expression.
 
 **Codon**
 : A sequence of three nucleotides corresponding to a specific amino acid or a start/stop signal in protein synthesis. Codons are the basic units of the genetic code. [Learn more →](https://en.wikipedia.org/wiki/Genetic_code)
@@ -296,6 +314,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **emptyDrops**
 : A cell-calling method (DropletUtils) that tests each droplet's expression profile against the *ambient RNA* profile estimated from near-empty droplets, so low-RNA cells that a UMI-count knee would discard are kept when their profile differs from the soup. `CELL_CALLING=emptydrops` in step 03 replaces Cell Ranger's own cell calls. Compare *knee plot*.
+
+**Enhancer**
+: A regulatory DNA element, often tens of kilobases from the gene it controls, that increases transcription when bound by transcription factors. In ATAC-seq, enhancers appear as peaks outside promoters; peak-gene links and footprints are how the pipeline proposes which gene an enhancer regulates and which factor binds it.
 
 **Enrichment analysis**
 : Methods that ask whether a gene set (e.g., a GO term or pathway) is over-represented among genes of interest. Over-representation tests use a fixed gene list; GSEA uses a ranked list. [Learn more →](https://www.gsea-msigdb.org/gsea/index.jsp)
@@ -433,13 +454,16 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 : Hierarchical Data Format version 5 — a binary file format that organizes data into a filesystem-like hierarchy of groups and datasets, supports sparse storage, and allows random-access reads without loading the entire file; used for 10x's `.h5` count matrix, *H5AD*, and the *Loom* format. [Learn more →](https://www.hdfgroup.org/solutions/hdf5/)
 
 **hdWGCNA**
-: The single-cell adaptation of *WGCNA*: cells are first pooled into *metacells* (small groups of similar cells within a cell type and sample) so the gene–gene correlations are not dominated by dropout, then co-expression modules and hub genes are found per cell type. Optional step [09b](../guides/09b_hdwgcna.qmd) (`HDWGCNA=1`), run after the sample-level WGCNA of step 09.
+: The single-cell adaptation of *WGCNA*: cells are first pooled into *metacells* (small groups of similar cells within a cell type and sample) so the gene–gene correlations are not dominated by dropout, then co-expression modules and hub genes are found per cell type. Optional step [09b](../guides/09_wgcna.qmd#hdwgcna) (`HDWGCNA=1`), run after the sample-level WGCNA of step 09.
 
 **Highly variable genes (HVG)**
 : The subset of genes with the most cell-to-cell variation beyond technical noise. Selecting HVGs (e.g., the top 2,000) focuses dimensionality reduction on the biologically informative features. [Learn more →](https://www.sc-best-practices.org/preprocessing_visualization/feature_selection.html)
 
 **Home directory**
 : The personal directory assigned to each user on a Unix system, typically `/home/username` on Linux or `/Users/username` on macOS. Abbreviated `~` in shell paths. Your shell starts here by default; configuration files such as `.bashrc` live here. [Learn more →](https://en.wikipedia.org/wiki/Home_directory)
+
+**HOMER**
+: A command-line suite for motif discovery and enrichment (`findMotifsGenome.pl`, `annotatePeaks.pl`). The classic alternative to Signac's `FindMotifs` and chromVAR; takes a BED file of peaks and a genome and returns known and de novo motifs with p-values. See [A08](../guides/A08_atac_motifs.qmd#alternative-homer).
 
 **HPC (high-performance computing)**
 : The use of clusters of powerful, networked computers — with many CPU cores, large RAM, and sometimes GPUs — to run analyses that exceed a single laptop's capacity in memory or time; the University of Oregon's HPC cluster is *Talapas*, managed by Research Advanced Computing Services (RACS). [Learn more →](https://en.wikipedia.org/wiki/High-performance_computing)
@@ -515,6 +539,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Library**
 : Also known as sequencing library. A pool of DNA fragments with attached sequencing adapters. [Learn more →](https://en.wikipedia.org/wiki/Library_preparation_(sequencing))
 
+**liftOver**
+: Converting genomic coordinates from one assembly to another (hg19 to hg38, mm10 to mm39) with a UCSC chain file, in R via `rtracklayer::liftOver`. Needed when a peak set or annotation is on a different build than your data; never remap by gene name. Some intervals map to several places or none, so check the result lengths.
+
 **Likelihood-ratio test (LRT)**
 : A statistical test that compares the fit of a full model to a reduced model by computing twice the difference in their log-likelihoods; in DESeq2 it tests whether any level of a multi-level factor contributes significantly to expression, making it suitable for testing a condition with more than two groups where the *Wald test* tests only a single coefficient. [Learn more →](https://en.wikipedia.org/wiki/Likelihood-ratio_test)
 
@@ -555,6 +582,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 : A modularity-optimizing graph-clustering algorithm; Seurat's default in `FindClusters()` (`algorithm = 1`). Fast, but can occasionally produce poorly connected clusters — which *Leiden* fixes. [Learn more →](https://en.wikipedia.org/wiki/Louvain_method)
 
 ## M {#m}
+
+**MACS (MACS2, MACS3)**
+: Model-based Analysis of ChIP-Seq, the standard peak caller for ChIP-seq and ATAC-seq. Finds regions where fragments pile up above a local background. Cell Ranger ATAC uses a MACS-style caller on all nuclei pooled; the pipeline's `ATAC_PEAKS=macs3` option re-calls peaks per cluster with MACS3 through Signac's `CallPeaks`.
 
 **MAD (median absolute deviation)**
 : A robust spread measure: the median of each value's distance from the median. `QC_MODE=mad` sets per-sample QC thresholds at the median ± `QC_MADS` MADs of each metric (scuttle `isOutlier`), which adapts to samples with different depth instead of one fixed cut-off for all.
@@ -639,7 +669,13 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Nucleosome signal**
 : Signac's per-cell ratio of mono-nucleosome-length fragments (147–294 bp) to nucleosome-free fragments (<147 bp). High values mean poor nuclei or over-digestion. Filtered with `ATAC_MAX_NUC` in step A03.
 
+**Nucleosome-free region (NFR)**
+: A stretch of DNA not wrapped around a nucleosome, and so reachable by Tn5 and by transcription factors. ATAC fragments shorter than about 147 bp come from such regions; the fraction of fragments that are nucleosome-free is a library-quality metric.
+
 ## O {#o}
+
+**Open chromatin**
+: Chromatin that is not packed into nucleosomes and is therefore accessible to the transcription machinery; about two percent of the genome in a given cell. It holds the active promoters, enhancers and insulators. ATAC-seq measures it directly by letting Tn5 cut wherever it can reach.
 
 **Open OnDemand**
 : A web portal (`ondemand.talapas.uoregon.edu`) provided by RACS that gives browser-based access to the Talapas HPC cluster, including a file browser and interactive application sessions (RStudio, JupyterLab, full desktop via VNC) without requiring an SSH client or X server. [Learn more →](https://openondemand.org/)
@@ -654,6 +690,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 : A functional enrichment method that tests whether genes of interest (e.g., a significant DE gene list) contain more members of a predefined gene set than expected by chance, using a *hypergeometric test* against a user-specified gene universe; implemented in `clusterProfiler::enrichGO()` and related functions. [Learn more →](https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis)
 
 ## P {#p}
+
+**Peak calling**
+: Finding the genomic intervals where sequenced fragments pile up above background; those intervals are the *peaks* that become the features of a scATAC-seq matrix. Done by Cell Ranger ATAC on pooled nuclei, and optionally again per cluster with MACS3 in [A05](../guides/A05_atac_integrate_cluster.qmd).
 
 **propeller**
 : A test for differences in cell-type **proportions** between conditions (speckle package): per-sample proportions are arcsin- or logit-transformed and compared with a moderated t-test, so replicates, not cells, are the unit. Step 08 runs it beside *miloR* when `PROPELLER=1`; the two answer different questions (whole cell types vs local neighbourhoods). [Learn more →](https://bioconductor.org/packages/speckle/)
@@ -892,11 +931,17 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Slingshot**
 : A trajectory-inference method that fits smooth lineage curves through clusters in a reduced-dimension space and assigns each cell a pseudotime along its lineage. [Learn more →](https://bioconductor.org/packages/slingshot)
 
+**SLM (smart local moving) algorithm**
+: A graph-clustering algorithm related to Louvain that also moves nodes between clusters and re-optimises within them; `algorithm = 3` in Seurat's `FindClusters` and the default in Signac's vignettes. Leiden (`algorithm = 4`) is the newer alternative used for RNA; both are fine for ATAC.
+
 **SLURM**
 : The Simple Linux Utility for Resource Management — the *scheduler* and resource manager used on Talapas and most academic HPC clusters; it accepts job submissions (`sbatch`, `srun`), places jobs on appropriate *compute nodes*, enforces resource limits (`--mem`, `--time`), and provides accounting (`sacct`, `seff`). [Learn more →](https://slurm.schedmd.com/)
 
 **Snakemake**
 : A Python-based workflow manager that represents a pipeline as an explicit file-level dependency graph (rules with `input:` and `output:` files), automatically re-running only rules whose inputs have changed and parallelizing independent rules; a natural upgrade from shell wrappers for pipelines that must process many samples or restart robustly after partial failures. [Learn more →](https://snakemake.readthedocs.io/)
+
+**SnapATAC2**
+: A Python scATAC-seq toolkit (Zhang *et al.* 2024) built for very large data sets; uses genome bins and a spectral embedding instead of peaks and LSI. See [scATAC alternatives](atac_alternatives.qmd#snapatac2).
 
 **Soft-thresholding power (β)**
 : In WGCNA, the exponent applied to gene–gene correlations to build a weighted network; chosen as the smallest β giving an approximately scale-free topology (R² ≳ 0.8). [Learn more →](https://bioconductor.org/packages/WGCNA)
@@ -951,8 +996,11 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 ## T {#t}
 
+**Tagmentation**
+: The reaction in which a transposase (Tn5) cuts DNA and inserts sequencing adapters in one step. In ATAC-seq the hyperactive Tn5 only reaches open chromatin, so the fragments it makes map the accessible genome.
+
 **tradeSeq**
-: Fits a negative-binomial GAM of each gene's expression against *pseudotime* along the *Slingshot* lineages and tests for genes that change along, or differ between, lineages (association, start-vs-end, pattern tests). Optional step [10b](../guides/10b_tradeseq.qmd) (`TRADESEQ=1`) on the top `TRADESEQ_GENES` variable genes (Van den Berge *et al.* 2020).
+: Fits a negative-binomial GAM of each gene's expression against *pseudotime* along the *Slingshot* lineages and tests for genes that change along, or differ between, lineages (association, start-vs-end, pattern tests). Optional step [10b](../guides/10_trajectory_export.qmd#tradeseq) (`TRADESEQ=1`) on the top `TRADESEQ_GENES` variable genes (Van den Berge *et al.* 2020).
 
 **t-SNE**
 : t-distributed stochastic neighbor embedding — a non-linear method for visualizing high-dimensional data in 2D that emphasizes local structure. Largely superseded by UMAP for scRNA-seq. [Learn more →](https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding)
@@ -989,6 +1037,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Trajectory inference**
 : Also known as pseudotemporal ordering. The computational recovery of dynamic processes by ordering cells by similarity or other measures. [Learn more →](https://en.wikipedia.org/wiki/Pseudotime)
+
+**Transcription factor (TF)**
+: A protein that binds specific short DNA sequences (motifs) in promoters and enhancers and turns transcription up or down. In scATAC-seq, motif enrichment and chromVAR scores suggest which factors are active in a cell type, and footprints show where they were bound.
 
 **TSS enrichment**
 : How many more fragments fall at transcription start sites than in flanking regions, per cell. The single best scATAC quality score, because good nuclei put many cuts at active promoters. 10x and Signac use thresholds of about 2–5; it depends on annotation quality. Filtered with `ATAC_MIN_TSS` in step A03.

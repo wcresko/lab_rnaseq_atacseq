@@ -1,4 +1,10 @@
 # 09_wgcna.R — co-expression modules on sample-level pseudobulk. (Module 14.)
+#
+# In plain words:
+#   Finds groups of genes whose expression rises and falls together across
+#   samples (modules) and asks whether any module tracks condition. With few
+#   samples this is exploratory: a way to generate hypotheses, not to test them.
+#
 # NOTE: WGCNA wants many samples; with <8 pseudobulk samples treat module-trait
 # correlations as exploratory. (With one lane of 4 samples this is a sketch,
 # not an inference — see RUN_GUIDE "Species & design notes".)

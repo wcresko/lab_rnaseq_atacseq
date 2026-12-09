@@ -1,6 +1,12 @@
 # 04_doublets.R — doublet calling with scDblFinder, per sample.
 # At ~8k cells/sample loaded, expect ~6-8% doublets; carrying them forward
 # contaminates clusters, markers, DE, and trajectories.
+#
+# In plain words:
+#   Sometimes two cells land in one droplet and look like a single strange cell.
+#   This step finds those doublets by simulating what mixtures of real cells
+#   would look like, then removes or flags them.
+#
 # In:  ${DATA}/03_merged_qc.rds
 # Out: ${DATA}/04_merged_dedoub.rds, table/plot in ${OUT}/04_doublets/
 # DOUBLETS_REMOVE=1 (default) drops called doublets; 0 annotates only.

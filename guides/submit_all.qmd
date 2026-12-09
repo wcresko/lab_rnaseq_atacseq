@@ -5,10 +5,12 @@ subtitle: "scripts/submit_all.sh"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/submit_all.sh" download>`submit_all.sh`</a> ·
-**Runs:** by hand on a login node, from `scripts/`; it submits the jobs and exits ·
-**Reference:** [submit_all.sh](../Reference.qmd#submit-all) ·
-**Settings:** the whole [`config.sh`](../Config.qmd); `SKIP_REF=1` on the command line
+
+- **Script:** <a href="../scripts/submit_all.sh" download>`submit_all.sh`</a>
+- **How it runs:** by hand on a login node, from `scripts/`; it submits the jobs and exits
+- **Settings:** the whole [`config.sh`](../Config.qmd); `SKIP_REF=1` on the command line
+- **To rerun:** runs again on every submission (no checkpoint)
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -31,6 +33,10 @@ Before submitting, it copies `config.sh` and `samples.tsv` into
 settings a run used, and it makes sure the `logs/` folder for job output
 exists. The array sizes for 02 and 11 are set from the number of rows in
 `samples.tsv`.
+
+## Why it matters
+
+Submitting eight jobs by hand in the right order, with the right dependencies, is error-prone and the errors are silent (a job that starts before its input exists just fails). This script makes a run one command, makes it reproducible (the settings snapshot) and makes a failure reportable (which job, which log).
 
 ## How to use it
 
@@ -65,7 +71,7 @@ scVelo and the report always rerun (they are quick). See
 
 | You see | Cause and fix |
 |---|---|
-| `sbatch: error: Batch job submission failed: Invalid account` | The `#SBATCH --account=creskolab` lines are fixed in each script; another PIRG must edit them. |
+| `sbatch: error: Batch job submission failed: Invalid account` | The `#SBATCH --account=nereus` lines are fixed in each script; another PIRG must edit them. |
 | Jobs fail instantly with no log | The `logs/` folder is missing; this script now creates it. If you submit by hand, `mkdir -p ${WF}/logs` first. |
 | You changed settings but results didn't change | Checkpoints were reused. Delete the right ones first: [rerun recipes](../Troubleshooting.qmd#rerun-recipes). |
 
@@ -75,6 +81,14 @@ The submission snapshot records the pipeline `VERSION` and git commit; a
 sample sheet with fewer than two samples prints a warning (DE and DA will
 be skipped); with `LIANA=1` the [15 LIANA](15_cell_communication.qmd) job is
 chained after the R steps and the report waits for it.
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `scripts/submit_all.sh`, run by hand on a login node from `scripts/`. Not a SLURM job itself.
+- **Does:** snapshots `config.sh` and `samples.tsv` into `${WORK}/logs/submitted_<timestamp>/`, creates `../logs/`, then submits [01](01_build_reference.qmd) → [02](02_cellranger_count.qmd) → ([run_R_steps](run_R_steps.qmd) and [11](11_velocyto.qmd) in parallel) → [12](12_velocity.qmd) → [report](render_report.qmd) with `--dependency=afterok`. Array sizes for 02 and 11 come from the number of rows in `samples.tsv`.
+- **Options:** `SKIP_REF=1 ./submit_all.sh` leaves out 01. Step 13 is never submitted. Every `sbatch` gets `${SB_OPTS}` (`--account=${PIRG}`, plus `--mail-type=FAIL --mail-user=${SLURM_MAIL}` when set).
 
 ## Go deeper
 

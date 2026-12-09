@@ -1,15 +1,21 @@
 ---
 title: "10 · Trajectories and the velocity hand-off"
-subtitle: "scripts/10_trajectory_export.R"
+subtitle: "scripts/10_trajectory_export.R · option: 10b_tradeseq.R (TRADESEQ=1)"
+aliases:
+  - 10b_tradeseq.html
 ---
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/10_trajectory_export.R" download>`10_trajectory_export.R`</a> ·
-**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
-**Reference:** [Step 10](../Reference.qmd#s10) ·
-**Settings:** [`TRAJ_START_CLUSTER`, `N_PCS`](../Config.qmd#cfg-analysis) ·
-**Checkpoint:** `${DATA}/10_for_velocity.h5ad`
+
+- **Script:** <a href="../scripts/10_trajectory_export.R" download>`10_trajectory_export.R`</a>
+- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **Comes after:** [06 · Markers and annotation](06_markers_annotate.qmd)
+- **Feeds:** [12 · scVelo](12_velocity.qmd); optionally tradeSeq (below) and [15 · LIANA](15_cell_communication.qmd)
+- **Settings:** [`TRAJ_START_CLUSTER`, `N_PCS`](../Config.qmd#cfg-analysis)
+- **Checkpoint:** `${DATA}/10_for_velocity.h5ad`
+- **To rerun:** delete `${DATA}/10_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -102,14 +108,74 @@ and [Tutorial 15]({{< var workshop >}}/Exercise_Folder/Tutorial_15_Trajectory_Ce
 If the lab adopts it, it would become a new optional step reading
 `06_annotated.rds`.
 
-## New in 0.9: tradeSeq and LIANA as steps
+## Option: genes along pseudotime with tradeSeq (10b, `TRADESEQ=1`) {#tradeseq}
 
-The gene-level follow-up to a trajectory is now a step:
-[10b tradeSeq](10b_tradeseq.qmd) (`TRADESEQ=1`) finds the genes that change
-along each lineage. Cell-cell communication, described below as a possible
-next step, is implemented as [15 LIANA](15_cell_communication.qmd)
-(`LIANA=1`), which handles the human-ortholog mapping that any of these
-tools needs.
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/10b_tradeseq.R" download>`10b_tradeseq.R`</a>
+- **Runs:** inside [run_R_steps](run_R_steps.qmd) right after 10 when `TRADESEQ=1`
+- **Settings:** [`TRADESEQ`, `TRADESEQ_GENES`, `TRADESEQ_MAX_CELLS`](../Config.qmd#cfg-optional)
+- **Input:** the slingshot object from step 10
+- **Checkpoint:** `${DATA}/10b_tradeseq.rds`
+:::
+
+**What it does.** Step 10 draws slingshot lineages and gives every cell a
+pseudotime. tradeSeq asks the follow-up question: **which genes change along
+each lineage, and where?** It fits a smooth curve (a negative binomial GAM)
+of expression against pseudotime for each of the `TRADESEQ_GENES` most
+variable genes, then runs two tests: the *association test* (does the gene
+change at all along the lineage?) and the *start-versus-end test* (is it
+different at the two ends?). Smoothers for the top genes are plotted.
+
+**Why it matters.** A trajectory without genes is just a drawing. The ranked
+gene lists are what turn "cluster 3 seems to become cluster 7" into "these
+transcription factors switch on in the transition", and they feed
+enrichment like any other list.
+
+**What to check.**
+
+- `association_test.tsv`: thousands of significant genes is normal with
+  many cells; the ranking matters more than the count.
+- `top_genes_smoothers.pdf`: curves should be smooth. Spiky curves mean too
+  few knots or too few cells in parts of the lineage.
+- The lineage names come from slingshot; check they match the trajectories
+  you believe in before interpreting.
+
+**Settings.**
+
+| Setting | Default | When to change |
+|---|---|---|
+| `TRADESEQ_GENES` | 2000 | Raise for a full scan (slow: the GAM fit is per gene). |
+| `TRADESEQ_MAX_CELLS` | 10000 | The step subsamples cells above this for speed. |
+
+**Common problems.**
+
+- **Hours of runtime:** fitGAM is the slow part. Keep the cell cap, or run
+  only on the lineage of interest by restricting `TRAJ_START_CLUSTER`.
+- **"No lineages":** step 10 found none; fix the start cluster first.
+
+**Exactly what it reads and writes.**
+
+- **Script:** `10b_tradeseq.R`, runs after 10 when [`TRADESEQ=1`](../Config.qmd#cfg-optional).
+- **Reads:** `06_annotated.rds` and `10_trajectory.rds` (the slingshot object).
+- **Does:** `fitGAM` on the `TRADESEQ_GENES` most variable genes (cells capped at `TRADESEQ_MAX_CELLS`), `associationTest`, `startVsEndTest`, smoother plots for the top genes.
+- **Writes:** `${DATA}/10b_tradeseq.rds`; `${OUT}/10b_tradeseq/association_test.tsv`, `start_vs_end_test.tsv`, `top_genes_smoothers.pdf`.
+
+Paper: Van den Berge et al. 2020, tradeSeq [@vandenberge2020tradeseq].
+
+Cell-cell communication, described below as a possible next step, is
+implemented as [15 LIANA](15_cell_communication.qmd) (`LIANA=1`), which
+handles the human-ortholog mapping that any of these tools needs.
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `10_trajectory_export.R`.
+- **Config:** [`TRAJ_START_CLUSTER`](../Config.qmd#cfg-analysis) (a value of the `celltype` column, e.g. `C3` or a mapped name, since slingshot clusters on `celltype`).
+- **Does:** slingshot in Harmony space, curves re-embedded into UMAP for plotting; exports counts, metadata, UMAP and Harmony to `${DATA}/10_for_velocity.h5ad` through `sceasy` (needs `RETICULATE_PYTHON`, set by `run_R_steps.sbatch`).
+- **Outputs to check:** `slingshot_umap.png`, `pseudotime.tsv`.
 
 ## Go deeper
 

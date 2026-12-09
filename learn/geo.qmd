@@ -11,12 +11,11 @@ sharing]({{< var workshop >}}/Resources_Folder/Chapter_18_FAIR.html) for
 non-model species.
 
 ::: callout-tip
-**Start the metadata sheet when you collect the animals, not when you
-submit.** Most of the work of a deposit is metadata, and the details
-(dissociation protocol, dates, clone or population) are hardest to recover
-later. Download the lab template:
-<a href="../config/geo_metadata_template.tsv" download>`geo_metadata_template.tsv`</a>.
-It extends `samples.tsv` with the fields GEO and reviewers ask for.
+## Start the metadata sheet when you collect the animals
+
+- Most of the work of a deposit is metadata, not file upload.
+- The details (dissociation protocol, dates, clone or population) are hardest to recover later, so record them at collection time, not at submission time.
+- Use the lab template, <a href="../config/geo_metadata_template.tsv" download>`geo_metadata_template.tsv`</a>; it extends `samples.tsv` with the fields GEO and reviewers ask for.
 :::
 
 ## The NCBI records

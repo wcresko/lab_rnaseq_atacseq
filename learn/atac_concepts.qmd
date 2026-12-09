@@ -1,0 +1,282 @@
+---
+title: "scATAC-seq: how it works"
+subtitle: "What chromatin accessibility measures, what the files contain, how the quality metrics and methods in steps A01 to A09 work, and what goes wrong"
+---
+
+This page is the background for the [scATAC-seq track](../Steps.qmd#atac).
+It condenses the chromatin chapters, lectures and tutorials of the
+[lab workshop]({{< var workshop >}}) (Chapters 13 and 16) and adds the
+things that matter for our non-model species. Read it once before your
+first ATAC run; the step pages then assume it.
+
+::: callout-tip
+## The short version
+
+- ATAC-seq maps **open chromatin**: stretches of DNA that are not wrapped in nucleosomes and so are reachable by regulatory proteins.
+- The raw unit is a **fragment** (a pair of Tn5 cut sites); the features are **peaks** (genomic intervals where fragments pile up) instead of genes.
+- Most Seurat habits carry over, but **normalization** (TF-IDF), **dimension reduction** (LSI) and **QC** (TSS enrichment, nucleosome signal, fraction in peaks) are ATAC-specific.
+- Peaks are hard to read directly; **gene activity** scores, **motifs** and **label transfer** from RNA are the bridges back to biology.
+- The whole-genome reference, the fragment file with its `.tbi` index and the exact genome build are the three things that most often go wrong.
+:::
+
+## What ATAC-seq measures
+
+Only about two percent of a eukaryotic genome is accessible at any time in a
+given cell; the rest is packed around nucleosomes. The accessible fraction
+holds the regulatory DNA that is in use: promoters, enhancers, insulators
+and the binding sites of transcription factors. ATAC-seq (Assay for
+Transposase-Accessible Chromatin) finds that fraction by letting a
+hyperactive **Tn5 transposase** cut the DNA wherever it can reach and insert
+sequencing adapters in the same reaction, a process called **tagmentation**
+[@buenrostro2013atacseq]. Tn5 cannot get into chromatin that is wrapped
+around nucleosomes, so almost every sequenced fragment comes from open
+chromatin. Compared with earlier methods (DNase-seq, FAIRE-seq, ChIP-seq for
+histone marks), ATAC-seq needs far less input material and takes hours
+rather than days, which is what made the single-cell version practical.
+
+![Where the chromatin methods sit: ATAC-seq reads open chromatin directly, without an antibody. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/overview_atac.jpeg){fig-alt="Overview of ATAC-seq: Tn5 transposase inserts adapters into open chromatin, which is then sequenced." width="85%"}
+
+**Single-cell ATAC (scATAC-seq)** does the tagmentation in bulk on
+isolated **nuclei** (nuclei, not whole cells, because the assay is about
+DNA), then partitions the nuclei into droplets on the 10x Chromium
+instrument so that every fragment is tagged with a cell barcode, exactly as
+10x scRNA-seq tags each transcript. The 10x **Multiome** kit captures both
+the RNA and the accessible DNA of the same nucleus, with one shared barcode
+([J02](../guides/J02_multiome_wnn.qmd)).
+
+![The 10x Chromium partitioning and library preparation that both the RNA and the ATAC assays use. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/chromium-partitioning-library-prep.png){fig-alt="10x Chromium partitioning: nuclei and barcoded beads are enclosed in droplets, then libraries are prepared." width="85%"}
+
+## RNA and ATAC side by side
+
+The RNA and ATAC tracks have the same shape, which is why the pipeline
+mirrors them. The differences are in what is counted and how it is cleaned.
+
+| | scRNA-seq | scATAC-seq |
+|---|---|---|
+| What is captured | Poly-A mRNA | Tn5-cut DNA fragments from open chromatin |
+| Per-cell unit | UMI count per gene | Fragment count per peak |
+| Features | About 20,000 genes, known in advance | 50,000 to 200,000 peaks, defined from the data |
+| Reference | Transcriptome (genes, with a 3′ bias) | Whole genome plus a TSS annotation |
+| Sparsity | Moderate | Extreme: each site has only two copies per diploid nucleus, so a peak is mostly 0, 1 or 2 |
+| QC metrics | UMIs, genes, percent mitochondrial | Fragments, TSS enrichment, nucleosome signal, fraction in peaks, blacklist ratio |
+| Normalization | LogNormalize or SCTransform | TF-IDF |
+| Dimension reduction | PCA | LSI (SVD of the TF-IDF matrix), first component dropped |
+| Clustering | Louvain or Leiden on the kNN graph | Same, often SLM; clusters are usually coarser |
+| Reading a cluster | Marker genes | Marker peaks, gene activity, motifs, label transfer from RNA |
+| Output of the 10x pipeline | Counts matrix and BAM | `fragments.tsv.gz` (+ `.tbi`), `peaks.bed`, per-barcode QC |
+
+![How accessibility relates to expression: open promoters and enhancers are necessary for transcription but do not guarantee it, so ATAC and RNA tell different parts of the story. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_use_atac_tools_comparison.svg){fig-alt="Comparison of ATAC-seq analysis tools and how accessibility relates to expression." width="100%"}
+
+## From FASTQs to fragments: what cellranger-atac does {#cellranger}
+
+[A02](../guides/A02_cellranger_atac_count.qmd) runs `cellranger-atac count`,
+the ATAC counterpart of `cellranger count`. It aligns every read pair to the
+**whole genome**, removes PCR duplicates at single-fragment resolution,
+calls peaks on all barcodes pooled, decides which barcodes are nuclei, and
+counts fragments per peak per barcode. It takes two to three times longer
+than the RNA equivalent at the same cell number: the search space is the
+whole genome, and de novo peak calling is memory-hungry (about 80 GB for
+10,000 nuclei).
+
+### The reference is different {#reference}
+
+Cell Ranger ATAC needs its **own reference** built with `cellranger-atac
+mkref` ([A01](../guides/A01_build_reference_atac.qmd)). An RNA reference
+(`refdata-gex-…`) will not work, even though both have `fasta/` and `genes/`
+folders: the ATAC reference indexes the whole genome, carries a TSS file
+and, for 10x's own species, a motif file. 10x ships three kinds of reference:
+
+| Reference | Used by | Note |
+|---|---|---|
+| `refdata-gex-…` | `cellranger count` (RNA) | Transcriptome. Never pass it to ATAC. |
+| `refdata-cellranger-atac-…` | `cellranger-atac` | Older ATAC-only builds (for example GRCh37 1.2.0). |
+| `refdata-cellranger-arc-…` | `cellranger-atac` and `cellranger-arc` | Current builds; one reference serves ATAC and Multiome. |
+
+For *Daphnia*, stickleback and pipefish there is no 10x reference, so A01
+builds one from the same FASTA and GTF as the RNA reference. Two things
+break the build on non-model genomes: **contig names** with `_` or `-`
+(cellranger-atac refuses underscores, and Signac splits peak names on `-`),
+and a GTF without `transcript` rows (no TSS positions, so TSS enrichment is
+meaningless). Use the same renamed FASTA and GTF for both tracks, or the
+[join](../guides/J01_join_rna_atac.qmd) will fail on gene names.
+
+### The output files {#files}
+
+| File | What it holds | Who uses it |
+|---|---|---|
+| `fragments.tsv.gz` + `.tbi` | One row per unique fragment: chromosome, start, end, cell barcode, duplicate count. Sorted, bgzipped, tabix-indexed. **The key file.** | A03 (counting against the union peak set, TSS enrichment, nucleosome signal), A05 (MACS3 recount), A09 (footprints) |
+| `peaks.bed` | The sample's peaks called on all nuclei pooled. | A03 (union peak set) |
+| `filtered_peak_bc_matrix.h5` | Peaks × barcodes counts for the barcodes Cell Ranger called as nuclei. | A03 (which barcodes are cells) |
+| `raw_peak_bc_matrix.h5` | The same for every barcode. | Rarely |
+| `singlecell.csv` | Per-barcode QC: total reads, fragments in peaks, fragments in blacklist, TSS fragments, mitochondrial fragments, duplicates, and the `is__cell_barcode` flag. | A03 (FRiP, blacklist ratio) |
+| `summary.csv`, `web_summary.html` | Run-level metrics. | You, first; the run report |
+| `possorted_bam.bam` | Aligned reads. | Only if you re-call peaks outside the pipeline |
+
+The fragment file matters more than the matrix. Peaks can be re-called
+later, but TSS enrichment, nucleosome signal, coverage plots, footprints
+and chromVAR all work at fragment level. Keep `fragments.tsv.gz` **and**
+its `.tbi` index together; Signac uses the index to read one region at a
+time, and `tabix fragments.tsv.gz` regenerates it if lost.
+
+### Cell calling {#cell-calling}
+
+RNA cell calling looks for the knee in the barcode-rank curve. ATAC cell
+calling instead separates barcodes whose fragments fall mostly in peaks
+(nuclei) from barcodes with a background pattern (empty droplets, debris),
+because an empty droplet still picks up free DNA. The A02 page lists the
+[run-level numbers to check](../guides/A02_cellranger_atac_count.qmd#what-to-check);
+A03 then applies per-nucleus thresholds.
+
+## Quality control: the six metrics {#qc}
+
+ATAC has no direct equivalent of percent mitochondrial RNA. Instead,
+[A03](../guides/A03_atac_qc_merge.qmd) computes six per-nucleus metrics, each
+catching a different failure. Look at the distributions before trusting
+any threshold: they shift with tissue, depth and protocol version.
+
+| Metric | What it measures | Good | Worrying |
+|---|---|---|---|
+| **Fragments per nucleus** (`nCount`) | Depth | Thousands | Below 1,000 (too little signal); very high (doublets or clumps) |
+| **TSS enrichment** | Fragments at transcription start sites versus flanking regions. Active promoters are open in essentially every cell, so this is the best signal-to-noise measure. | Above 4 to 5 for a mature annotation; 2 to 3 may be the best a draft GTF gives | Near 1 for every nucleus: the TSS positions are wrong, not the data |
+| **Nucleosome signal** | Ratio of mononucleosome-sized fragments (147 to 294 bp) to nucleosome-free ones (below 147 bp). Good nuclei are dominated by nucleosome-free fragments. | Below 2 to 4 | High: over-digested or low-quality nuclei |
+| **Fraction of fragments in peaks** (FRiP, `pct_reads_in_peaks`) | How much of the library is signal | Above 0.15 to 0.3 | Low: poor capture, background, or the wrong reference |
+| **Blacklist ratio** | Fragments in regions that give artefactual signal in any experiment (repeats, centromeres). ENCODE publishes lists for human, mouse, fly, worm and zebrafish. | Below 0.05 | High: a problematic nucleus. For species without a list the metric is skipped. |
+| **Fragment length distribution** | The histogram of fragment sizes for the sample | A clear ladder: a peak below 147 bp, then at about 200 bp and 400 bp (the nucleosome spacing) | No ladder: the nuclei prep failed |
+
+A good library shows the ladder in every sample and a cloud of nuclei with
+many fragments and high TSS enrichment. A blob of nuclei at high depth but
+low TSS enrichment is a classic bad library: many reads, but not where
+open chromatin should be. Signac's human thresholds are a starting point,
+not a rule; the pipeline's defaults are deliberately loose for a new
+species (see the A03 settings table). An alternative to fixed cut-offs is
+MAD-based outlier detection, as in RNA step 03's `QC_MODE=mad`.
+
+## Doublets {#doublets}
+
+Two nuclei in one droplet produce a barcode with roughly twice the
+fragments and a mixture of two accessibility profiles.
+[A04](../guides/A04_atac_doublets.qmd) offers two methods: scDblFinder's ATAC
+mode, which pools peaks into larger features before simulating artificial
+doublets, and AMULET, which uses a fact unique to DNA: a diploid nucleus
+cannot have more than two fragments at one position, so a barcode with
+many such sites holds more than one nucleus [@thibodeau2021amulet]. AMULET
+needs depth (over about 20,000 fragments per nucleus) and a diploid genome.
+
+## Normalization and dimension reduction: TF-IDF and LSI {#lsi}
+
+A peak matrix is almost binary: most entries are 0, a few are 1 or 2.
+Log-normalization, designed for RNA counts, does not suit it. The ATAC
+standard, borrowed from text retrieval, is **TF-IDF** (term frequency ×
+inverse document frequency): each cell's counts are divided by its total
+(the depth correction) and each peak is up-weighted by how rare it is
+across cells, so widely open promoters stop dominating and cell-type
+specific peaks gain weight. A singular value decomposition (SVD) of the
+TF-IDF matrix then gives the **LSI** components (latent semantic indexing),
+the ATAC counterpart of principal components.
+
+**Component 1 is almost always sequencing depth**, not biology. Signac's
+`DepthCor` plot shows the correlation of each component with fragment count;
+the first bar is usually close to −1 or +1 and the rest near zero. That is
+why [A05](../guides/A05_atac_integrate_cluster.qmd) uses components 2 to
+`ATAC_N_LSI`, and why `lsi_depth_correlation.pdf` is the first plot to check
+after that step. If a second component also tracks depth, drop it too.
+
+Batch correction (Harmony), neighbour graphs, UMAP and graph clustering then
+work as in RNA. Signac's vignettes use the **SLM** algorithm (`algorithm = 3`
+in `FindClusters`), which re-optimizes within clusters and tends to give
+stable partitions on large noisy graphs; Leiden (`algorithm = 4`) is the
+modern default in RNA. Both are fine; the pipeline follows Signac. ATAC
+clusters are usually coarser than RNA clusters, so start with a lower
+resolution.
+
+## Peaks: Cell Ranger's versus re-calling per cluster {#peaks}
+
+Cell Ranger calls peaks on all nuclei pooled, with a MACS-style algorithm
+[@zhang2008macs]. A peak open only in a rare cell type is diluted by the
+other nuclei and can fall below the threshold, and each sample's peaks do
+not line up exactly with the next sample's. The pipeline handles both:
+A03 merges every sample's peaks into one **union** set (dropping very narrow,
+very wide and mitochondrial peaks) and recounts every sample against it, so
+all samples share one feature space. With `ATAC_PEAKS=macs3`, A05 then
+clusters once, calls peaks **per cluster** with MACS3, takes the union and
+recounts, which typically adds 20 to 50 percent more peaks and recovers the
+rare cell types' regulatory elements. Use Cell Ranger's peaks for a first
+look and the per-cluster set for the final analysis
+([alternatives](atac_alternatives.qmd#peaks)).
+
+## Reading the clusters {#interpret}
+
+A cluster of peaks has no names. Three bridges lead back to biology.
+
+- **Gene activity** ([A06](../guides/A06_atac_gene_activity.qmd)): the sum of
+  fragments over each gene body plus 2 kb upstream, a rough proxy for
+  expression. It is noisy and weaker than RNA (accessibility is necessary
+  for expression, not sufficient), but it lets you look at known marker
+  genes and it is what label transfer matches on.
+- **Marker peaks and motifs** ([A06](../guides/A06_atac_gene_activity.qmd),
+  [A08](../guides/A08_atac_motifs.qmd)): the peaks that are more accessible in
+  one cluster, each annotated with its closest gene, and the transcription
+  factor **motifs** over-represented in them. chromVAR [@schep2017chromvar]
+  turns motifs into a per-nucleus score, so motif activity can be compared
+  between clusters like a gene. For non-model species the motif database
+  (JASPAR or CIS-BP) names a vertebrate or insect factor; report the motif
+  *family* unless you have orthology evidence. HOMER is the classic
+  command-line alternative for motif enrichment and is useful when a
+  collaborator works in it; the pipeline stays in R.
+- **Label transfer from RNA** ([J01](../guides/J01_join_rna_atac.qmd)): when
+  an annotated RNA data set from the same tissue exists, Seurat finds
+  anchors between RNA expression and ATAC gene activity and gives each
+  nucleus the RNA label with a confidence score. This is usually the best
+  way to annotate ATAC clusters. For 10x Multiome, no transfer is needed:
+  both measurements come from the same nucleus and are joined with weighted
+  nearest neighbours ([J02](../guides/J02_multiome_wnn.qmd), [@hao2021integrated]).
+
+Beyond annotation, [A07](../guides/A07_atac_pseudobulk_da.qmd) tests
+**differential accessibility** between conditions with the same pseudobulk
+DESeq2 logic as RNA step 07, and [A09](../guides/A09_links_footprints.qmd)
+looks for **peak-gene links** (peaks whose accessibility tracks a gene's
+activity across nuclei, candidate enhancers) and **footprints** (a dip in
+Tn5 cuts at a motif centre, where a bound factor protected the DNA).
+
+## Things that bite {#pitfalls}
+
+- **The wrong reference.** An RNA reference passed to `cellranger-atac`, or an ATAC reference built from a different assembly than the RNA one. Build both from the same files.
+- **The genome build does not match the annotation.** The workshop's PBMC data are hg19 and use `EnsDb.Hsapiens.v75`; the same sample's "Next GEM" release is hg38. Mixing builds gives bizarre coordinate errors. For our species the pipeline builds the annotation from the GTF that made the reference, so this cannot happen unless you point `GENOME_GTF` elsewhere.
+- **A lost `.tbi` index.** Signac cannot read a fragment file without it. `tabix -p bed fragments.tsv.gz` regenerates it.
+- **Mixed chemistries.** scATAC v1 and v1.1 (Next GEM) FASTQs have different barcode conventions; do not put them in one `--fastqs` folder.
+- **Out of memory in peak calling.** The de novo step needs about 80 GB for 10,000 nuclei. A02 asks for 96 GB; raise `--mem` and `--localmem` together for large samples.
+- **"Duplicate fragments" warning** from `CreateChromatinAssay`: usually harmless; if more than about 5 percent, suspect sample mixing upstream.
+- **Moving coordinates between builds.** When a third-party peak set or annotation is on another build, lift the coordinates over with `rtracklayer::liftOver` and the UCSC chain file; never remap by gene name. Some intervals map to several places or none, so check `lengths(result) == 1`.
+
+## Bulk ATAC-seq, for comparison {#bulk}
+
+The lab also runs bulk ATAC-seq. The chemistry is the same, without the
+droplet step, and the analysis is the classic peak pipeline: trim, align
+(Bowtie2 or BWA), remove duplicates and mitochondrial reads, shift reads
+for the Tn5 insertion offset, call peaks with MACS2 or MACS3, build a
+consensus peak set across samples, count, and test differential
+accessibility with DESeq2 or edgeR. The QC vocabulary is identical (TSS
+enrichment, FRiP, fragment-length ladder), so the single-cell track's
+metrics will look familiar. Single-cell adds the barcode, the sparsity,
+and the need to call cell types before comparing conditions.
+
+## Further reading {#reading}
+
+- The method and its single-cell extension: [@buenrostro2013atacseq]; a
+  review of chromatin accessibility and its measurement: [@klemm2019chromatin].
+- The toolkits: Signac [@stuart2021signac], used here; ArchR
+  [@granja2021archr]; cisTopic [@cusanovich2018cistopic]; see
+  [scATAC alternatives](atac_alternatives.qmd).
+- Benchmarks of scATAC methods: [@derop2024benchmark]; [@luo2024benchmark].
+- Multiome and weighted nearest neighbours: [@hao2021integrated].
+- Workshop: [Chapter 13, raw scATAC-seq processing]({{< var workshop >}}/Resources_Folder/Chapter_13_scATAC_CellRanger.html),
+  [Chapter 16, scATAC-seq analysis]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html),
+  [Lecture 13]({{< var workshop >}}/Lecture_Folder/Lecture_13_scATAC_CellRanger.html),
+  [Lecture 16]({{< var workshop >}}/Lecture_Folder/Lecture_16_ATACseq.html),
+  [Tutorial 13]({{< var workshop >}}/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html) and
+  [Tutorial 16]({{< var workshop >}}/Exercise_Folder/Tutorial_16_scATACseq_Signac.html).
+- Signac vignettes: [PBMC scATAC-seq](https://stuartlab.org/signac/articles/pbmc_vignette),
+  [merging](https://stuartlab.org/signac/articles/merging),
+  [motifs](https://stuartlab.org/signac/articles/motif_vignette),
+  [Multiome](https://stuartlab.org/signac/articles/pbmc_multiomic).
+- Glossary: [Fragment](glossary.qmd#f), [Peak](glossary.qmd#p), [TSS enrichment](glossary.qmd#t), [TF-IDF](glossary.qmd#t), [LSI](glossary.qmd#l), [Gene activity](glossary.qmd#g), [chromVAR](glossary.qmd#c).

@@ -1,4 +1,11 @@
 # 07_pseudobulk_de.R — pseudobulk + DESeq2 per cell type. (Module 06.)
+#
+# In plain words:
+#   Which genes change between conditions within a cell type? Counts are summed
+#   per sample and cell type (pseudobulk) so that samples, not cells, are the
+#   replicates, and DESeq2 does the test. This is the main statistical result of
+#   most projects.
+#
 # In:  ${DATA}/06_annotated.rds
 # Out: ${DATA}/07_dds.rds (list: per-celltype results + sample-level vst for
 #      WGCNA), tables/plots in ${OUT}/07_de/

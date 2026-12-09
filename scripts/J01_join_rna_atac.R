@@ -3,6 +3,12 @@
 # as the bridge (workshop Module 13). Use when RNA and ATAC come from the same
 # tissue/conditions (separate libraries or multiome). Labels are predictions;
 # check prediction.score.max before trusting them.
+#
+# In plain words:
+#   Gives ATAC nuclei the cell-type names already decided on the RNA side, by
+#   matching ATAC gene activity to RNA expression. Each nucleus gets a label and
+#   a confidence score.
+#
 # In:  ${JOIN_RNA_OBJECT} (default ${DATA}/06_annotated.rds), ${ATAC_DATA}/A06_annotated.rds
 # Out: ${ATAC_DATA}/J01_joined.rds, ${ATAC_OUT}/J01_join/
 

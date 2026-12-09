@@ -1,5 +1,12 @@
 # A03_atac_qc_merge.R — load each sample's cellranger-atac output, build a
 # common peak set, QC each sample, merge. (Workshop Module 16.)
+#
+# In plain words:
+#   The first ATAC R step. Each sample has its own peaks, so the step first
+#   builds one shared set, counts every sample against it, computes the ATAC
+#   quality metrics for each nucleus, removes poor nuclei and joins the samples
+#   into one object.
+#
 # In:  ${COUNTS_ATAC}/<sample_id>/outs/{peaks.bed, fragments.tsv.gz, filtered_peak_bc_matrix.h5}
 # Out: ${ATAC_DATA}/A03_merged_qc.rds, QC plots + qc_summary.tsv in ${ATAC_OUT}/A03_qc/
 

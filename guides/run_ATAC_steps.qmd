@@ -1,15 +1,18 @@
 ---
-title: "run_ATAC_steps · the ATAC R job"
+title: "A03–A09 · run_ATAC_steps · the ATAC R job"
 subtitle: "scripts/run_ATAC_steps.sbatch"
 ---
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/run_ATAC_steps.sbatch" download>`run_ATAC_steps.sbatch`</a> ·
-**Runs:** one SLURM job, after A02 ·
-**Reference:** [run_ATAC_steps](../Reference.qmd#run-atac-steps) ·
-**Settings:** [`ATAC_ENV`, `ATAC_DATA`, `ATAC_OUT`](../Config.qmd#cfg-atac) ·
-**Output:** checkpoints `A03_…` to `A08_…` in `${ATAC_DATA}`
+
+- **Script:** <a href="../scripts/run_ATAC_steps.sbatch" download>`run_ATAC_steps.sbatch`</a>
+- **How it runs:** one SLURM job, after A02
+- **Resources:** 16 CPU · 128G · 24h · ATAC env ([`ATAC_ENV`](
+- **Settings:** [`ATAC_ENV`, `ATAC_DATA`, `ATAC_OUT`](../Config.qmd#cfg-atac)
+- **Output:** checkpoints `A03_…` to `A08_…` in `${ATAC_DATA}`
+- **To rerun:** runs again on every submission (no checkpoint)
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -28,6 +31,10 @@ ATAC locations first. ATAC-only helpers live in `wf_atac.R`.
 | [A06](A06_atac_gene_activity.qmd) | `A06_annotated.rds` |
 | [A07](A07_atac_pseudobulk_da.qmd) | `A07_da.rds` |
 | [A08](A08_atac_motifs.qmd) | `A08_motifs.rds` |
+
+## Why it matters
+
+As for the RNA job: the checkpoint rule decides what reruns, and this is where the two-pass loop (first pass to see the QC plots, set thresholds and names, second pass for real) plays out for the ATAC track.
 
 ## Rerunning from a step
 
@@ -48,6 +55,21 @@ Provenance (`config_used.sh`, `samples_used.tsv`, `sessionInfo.txt`) goes to
 the end when `ATAC_LINKS=1`; `ATAC_CONTAINER` runs the job inside an image;
 the provenance folder records the pipeline version and commit.
 
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Resources:** 16 CPU · 128G · 24h · ATAC env ([`ATAC_ENV`](../Config.qmd#cfg-atac)).
+- **Runs:** A03–A08, then A09 when [`ATAC_LINKS=1`](../Config.qmd#cfg-atac), skipping any step whose checkpoint exists. Sets `DATA`, `OUT`, `SAMPLES_TSV`, `COUNTS` to the ATAC locations so `wf_common.R` is reused unchanged. With `ATAC_CONTAINER` set, runs inside the image.
+- **Writes:** provenance (`config_used.sh`, `samples_used.tsv`, `sessionInfo.txt`, env lock or container checksum, `pipeline_version.txt`, `pipeline_git_commit.txt`) to `${ANALYSIS}/atac/provenance/`.
+
+## wf_atac.R: the ATAC helper {#wf-atac}
+
+Every R step starts by sourcing this file, so it is where paths, config reading and plotting helpers live. You rarely edit it.
+
+- **Provides:** `atac_annotation()` (gene annotation for Signac built from `GENOME_GTF`; `gene_name` falls back to `gene_id`), `atac_genome()` (indexed FASTA for motifs and GC content), `atac_non_nuclear()` (mito contigs from `ATAC_NON_NUCLEAR`), `safe_plot()` (log and continue if a plot fails).
+
 ## Go deeper
 
 - [Troubleshooting & reruns](../Troubleshooting.qmd)
+- Workshop: [Chapter 10, the Talapas pipeline]({{< var workshop >}}/Resources_Folder/Chapter_10_Talapas_Pipeline.html) (the checkpoint pattern) and [Chapter 16, scATAC-seq analysis]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html).

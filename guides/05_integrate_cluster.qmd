@@ -5,11 +5,15 @@ subtitle: "scripts/05_integrate_cluster.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/05_integrate_cluster.R" download>`05_integrate_cluster.R`</a> ·
-**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
-**Reference:** [Step 05](../Reference.qmd#s05) ·
-**Settings:** [`N_PCS`, `CLUSTER_RES`](../Config.qmd#cfg-analysis) ·
-**Checkpoint:** `${DATA}/05_integrated.rds`
+
+- **Script:** <a href="../scripts/05_integrate_cluster.R" download>`05_integrate_cluster.R`</a>
+- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **Comes after:** [04 · Doublets](04_doublets.qmd)
+- **Feeds:** [06 · Markers and annotation](06_markers_annotate.qmd)
+- **Settings:** [`N_PCS`, `CLUSTER_RES`](../Config.qmd#cfg-analysis)
+- **Checkpoint:** `${DATA}/05_integrated.rds`
+- **To rerun:** delete `${DATA}/05_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -101,6 +105,15 @@ graph, not on the picture.
   only reruns when you delete 05's checkpoint.
 - **Sample-dominated clusters**: `cluster_by_sample_counts.tsv` and a log
   warning when one sample holds over 80 % of a cluster.
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `05_integrate_cluster.R`.
+- **Config:** [`N_PCS`, `NORM_METHOD`, `N_VARIABLE`, `HARMONY_THETA`, `INTEGRATION_METRIC`, `RES_SWEEP`, `CLUSTER_RES`, `CC_GENES_TSV`, `CC_REGRESS`](../Config.qmd#cfg-analysis).
+- **Does:** optional cell-cycle scoring (`CellCycleScoring` with the species list); LogNormalize or SCTransform v2; variable features; PCA (max of `N_PCS` and 50 PCs computed); Harmony via `IntegrateLayers` with `theta=HARMONY_THETA`; sample-mixing metrics (kNN entropy, LISI); a resolution sweep (`FindClusters` per value, silhouette on up to 5000 cells, clustree); final neighbours/clusters/UMAP on the first `N_PCS` Harmony dims.
+- **Outputs to check:** `pca_elbow.pdf`, `integration_metrics.tsv`, `resolution_sweep.tsv` + `resolution_sweep_silhouette.pdf` + `resolution_sweep_clustree.pdf`, `umap_by_sample.pdf` (samples should mix), `umap_clusters.pdf`, `umap_cell_cycle_phase.pdf`, `cluster_by_sample_counts.tsv` (warns when one sample dominates a cluster), `clustering_settings_used.txt`.
 
 ## Go deeper
 

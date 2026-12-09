@@ -5,11 +5,15 @@ subtitle: "scripts/06_markers_annotate.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/06_markers_annotate.R" download>`06_markers_annotate.R`</a> ·
-**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
-**Reference:** [Step 06](../Reference.qmd#s06) ·
-**Settings:** [`CELLTYPE_MAP`, `MARKER_SETS_TSV`](../Config.qmd#cfg-analysis) ·
-**Checkpoint:** `${DATA}/06_annotated.rds`
+
+- **Script:** <a href="../scripts/06_markers_annotate.R" download>`06_markers_annotate.R`</a>
+- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **Comes after:** [05 · Integration and clustering](05_integrate_cluster.qmd)
+- **Feeds:** [07 · Pseudobulk DE](07_pseudobulk_de.qmd), [08 · Differential abundance](08_diff_abundance.qmd), [10 · Trajectories](10_trajectory_export.qmd)
+- **Settings:** [`CELLTYPE_MAP`, `MARKER_SETS_TSV`](../Config.qmd#cfg-analysis)
+- **Checkpoint:** `${DATA}/06_annotated.rds`
+- **To rerun:** delete `${DATA}/06_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -101,6 +105,16 @@ name, which the paper's methods and the next person will need. With a map,
 like two populations, run [tools/subcluster.R](tools.qmd#subcluster) and
 add rows for the sub-clusters. With `NORM_METHOD=sct`, markers run after
 `PrepSCTFindMarkers`.
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `06_markers_annotate.R`.
+- **Config:** [`CELLTYPE_MAP`](../Config.qmd#cfg-analysis), [`MARKER_SETS_TSV`](../Config.qmd#cfg-analysis).
+- **File formats:** `CELLTYPE_MAP` is a TSV **with a header row**, column 1 cluster number, column 2 cell type; extra columns (the annotation log's `n_cells`, `top_markers`, `evidence`, `who`, `date`) are ignored, and `#` lines are comments. Without a map, 06 writes `annotation_log_prefilled.tsv` (one row per cluster with its top markers) to fill in; with one, `annotation_used.tsv` records what was applied. `MARKER_SETS_TSV` is a TSV **with a header row**, column 1 cell type, column 2 gene, one gene per row; sets with fewer than 3 genes in the matrix are dropped.
+- **Does:** `FindAllMarkers` (positive only, `min.pct=0.25`, `logfc=0.25`); optional module scores per marker set; sets `celltype` from the map, or `C0..Cn` when no map is given (unmapped clusters also fall back to `C<n>`).
+- **Outputs to check:** `markers_top20_per_cluster.tsv`, `markerset_scores_by_cluster.tsv`, `umap_celltype.pdf`, `annotation_log_prefilled.tsv` / `annotation_used.tsv`.
 
 ## Go deeper
 

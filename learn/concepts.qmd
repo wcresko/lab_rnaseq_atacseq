@@ -203,7 +203,8 @@ replicate in a second cluster, sample or method?
 ## Where to go next
 
 - [Getting started on Talapas](talapas.qmd) and the [Run Guide](../RUN_GUIDE.qmd) to run things.
-- The [Script Guides](../guides/index.qmd) for each step.
+- The [step pages](../Steps.qmd) for each step.
+- [scATAC-seq: how it works](atac_concepts.qmd) for the chromatin track.
 - The [Glossary](glossary.qmd) for any term you don't recognize, and [File formats](file_formats.qmd) for any file.
 - [Practice on a small dataset](practice.qmd) to try each idea hands-on.
 - The [Reading list](reading.qmd) for the papers behind each method.

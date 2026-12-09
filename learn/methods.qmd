@@ -127,3 +127,24 @@ All of these are in `references.bib` at the top of the pipeline
 repository; import it into Zotero or your reference manager to cite them
 in a manuscript. The [Reading list](reading.qmd) has the benchmark papers
 that justify each default.
+
+## How to cite the pipeline {#cite}
+
+Cite the workflow itself as [@cresko2026pipeline], giving the version from
+your run's `provenance/pipeline_version.txt` (and the commit from
+`pipeline_git_commit.txt` if the version was not a tagged release). The
+entry is `cresko2026pipeline` in the same `references.bib`, so a Quarto
+manuscript that uses that file cites it with `[@cresko2026pipeline]`:
+
+```bibtex
+@software{cresko2026pipeline,
+  title   = {Cresko Lab scRNA-seq and scATAC-seq workflow for non-model species},
+  author  = {Cresko, William A.},
+  year    = {2026},
+  version = {0.9.0},
+  url     = {https://github.com/wcresko/scrnaseq_pipeline}
+}
+```
+
+Update `version` in that entry at each release (it is part of the
+[version bump checklist](contributing.qmd#versioning)).

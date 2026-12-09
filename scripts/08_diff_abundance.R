@@ -1,5 +1,11 @@
 # 08_diff_abundance.R — differential abundance: miloR neighbourhoods (Module 08)
 # plus propeller (speckle) at the cell-type level when PROPELLER=1.
+#
+# In plain words:
+#   Do conditions differ in how many cells of each kind they contain? Two
+#   complementary tests: propeller on cell-type proportions and miloR on small
+#   neighbourhoods of the graph, which can find shifts inside a cell type.
+#
 # In: ${DATA}/06_annotated.rds   Out: ${DATA}/08_milo.rds, plots/tables in ${OUT}/08_da/
 # Design: DE_DESIGN / DE_FACTOR / DE_REFERENCE from config.sh (as in 07).
 

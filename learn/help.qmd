@@ -7,7 +7,7 @@ subtitle: "Where to ask, and where to look things up"
 
 1. **This site.** Search (top right) for the error message or setting name.
    Check [Troubleshooting & Reruns](../Troubleshooting.qmd), then the guide
-   for the step that failed ([all guides](../guides/index.qmd)).
+   for the step that failed ([all steps](../Steps.qmd)).
 2. **The lab.** Ask in the lab's channel with the step number, the job ID,
    the last 20 lines of the `.err` log and the output of `seff <jobid>`.
    Someone has probably hit it before.

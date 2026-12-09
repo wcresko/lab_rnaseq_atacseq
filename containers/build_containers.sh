@@ -5,7 +5,7 @@
 # Usage: bash build_containers.sh [dest_dir]   (default: /projects/$PIRG/shared/containers)
 set -euo pipefail
 cd "$(dirname "$0")"
-dest=${1:-/projects/${PIRG:-creskolab}/shared/containers}; mkdir -p "$dest"
+dest=${1:-/projects/${PIRG:-nereus}/shared/containers}; mkdir -p "$dest"
 module load apptainer 2>/dev/null || true
 for t in r atac python; do
   echo "== building $t =="

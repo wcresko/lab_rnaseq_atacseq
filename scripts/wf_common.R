@@ -1,5 +1,11 @@
 # wf_common.R — shared setup sourced by every step script.
 # All run-specific values come from config/config.sh via environment variables.
+#
+# In plain words:
+#   Every R step starts by sourcing this file. It reads the settings from
+#   config.sh, sets the folder paths, and provides the small helpers (logging,
+#   tables, plots, experimental design checks) so the step scripts stay short.
+#
 
 # `Rscript NN_step.R --help` prints the script's header comment (purpose, inputs,
 # outputs, config variables) and exits, without loading packages or data.
@@ -13,7 +19,7 @@ local({
       hdr <- if (is.na(n)) l else l[seq_len(n - 1)]
       cat(sub("^# ?", "", hdr), sep = "\n")
     }
-    cat("\nConfig: config/config.sh  |  Docs: Config.qmd, Reference.qmd, guides/\n")
+    cat("\nConfig: config/config.sh  |  Docs: Config.qmd, Steps.qmd, guides/<step>.qmd\n")
     quit(save = "no", status = 0)
   }
 })

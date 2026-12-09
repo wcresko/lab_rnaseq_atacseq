@@ -56,11 +56,11 @@ Same rule, with checkpoints in `${ATAC_DATA}` and `sbatch run_ATAC_steps.sbatch`
 | Multiome inputs or `samples_multiome.tsv` | J02 | `rm -f ${ATAC_DATA}/J02_*`, then `sbatch ${SB_OPTS} join_multiome.sbatch` |
 
 ::: callout-tip
-Old figures and tables in `${OUT}/<step>/` are overwritten but not cleared.
-When cell-type names or cluster counts change, files for clusters that no
-longer exist (for example `07_de/de_C7_*.tsv`) stay behind. Clear the step's
-folder too (`rm -rf ${OUT}/07_de`) before rerunning if you will share the
-outputs.
+## Old output files are not cleared
+
+- Rerunning a step overwrites figures and tables in `${OUT}/<step>/` but does not delete the ones it no longer writes.
+- When cell-type names or cluster counts change, files for clusters that no longer exist (for example `07_de/de_C7_*.tsv`) stay behind.
+- If you will share the outputs, clear the step's folder too (`rm -rf ${OUT}/07_de`) before rerunning.
 :::
 
 ## Resuming a failed chain
@@ -153,9 +153,10 @@ you ask.
 - **`00_stage_check.sh` stops on missing samples.** If any `fastq_sample`
   prefix in `samples.tsv` matches no `<prefix>_S*_R1_*.fastq.gz` file, it
   exits with an error. Fix the sheet or `FASTQ_DIR` before submitting 02.
-- **SBATCH account is hard-coded.** Every `.sbatch` header says
-  `--account=creskolab`. Another PIRG must edit the headers, not just
-  `PIRG` in `config.sh`.
+- **SBATCH account.** The submit scripts pass `--account=${PIRG}` from
+  `config.sh` (via `SB_OPTS`), which overrides the fallback
+  `#SBATCH --account=nereus` header. A script submitted by hand without
+  `${SB_OPTS}` uses the header's account.
 - **The 02 and 11 headers say `--array=1-4`.** `submit_all.sh` overrides it
   with the real sample count; a hand submission must pass `--array` itself
   (the Run Guide shows the command).
@@ -213,8 +214,8 @@ UO service, then contact RACS.
 signal; at the prompt, type `2` for a phone call or `3` for a passcode.
 
 **`Invalid account or account/partition combination`.** Add
-`--account=creskolab` (interactive `srun`), or check the `#SBATCH --account`
-line if you're not in `creskolab`.
+`--account=${PIRG}` (interactive `srun`), or submit with `${SB_OPTS}` so the
+account from `config.sh` is used rather than the header's fallback.
 
 **My job has been pending for a long time.** `squeue -j <jobid> --start`
 shows the reason and an estimated start. `Resources` or `Priority` is normal
@@ -222,7 +223,7 @@ queueing. `ReqNodeNotAvail, Reserved for maintenance` means your `--time`
 runs into a maintenance window: shorten it.
 
 **Files disappeared from `/scratch`.** Scratch deletes files untouched for 90
-days. Keep runs in `/projects/creskolab/` and back up results; RACS backs up
+days. Keep runs in `/projects/nereus/` and back up results; RACS backs up
 nothing.
 
 **Can I explore results in Python instead of R?** Yes: `${DATA}/10_for_velocity.h5ad`

@@ -1,5 +1,12 @@
 # 03_qc_merge.R — load each sample's Cell Ranger counts, QC, merge.
 # (Workshop Module 01, adapted for own data / non-model species.)
+#
+# In plain words:
+#   The first R step. It loads each sample's counts, removes droplets that are
+#   empty, dying or contaminated with free-floating RNA, and joins the samples
+#   into one object. Everything downstream inherits the cells kept here, so look
+#   at the QC plots before trusting later results.
+#
 # In:  ${COUNTS}/<sample_id>/outs/filtered_feature_bc_matrix/ (+ raw_feature_bc_matrix/)
 # Out: ${DATA}/03_merged_qc.rds, QC plots + qc_summary.tsv + qc_thresholds.tsv
 #      in ${OUT}/03_qc/

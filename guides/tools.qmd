@@ -25,6 +25,10 @@ from `config/config.sh` where it makes sense. Run the R ones **from
 | [`scripts/preflight.sh`](#preflight) | before a run or a pull request | static checks |
 | `Rscript <step>.R --help` | any time | the step's header: purpose, inputs, outputs, settings |
 
+## Why these exist
+
+The pipeline steps run the same way on every project. The tools below cover the things that happen once per species (ortholog tables, cell-cycle genes, mitochondrial genes, motifs, GTF repair) or once per question (sub-clustering a cell type, comparing two runs, an interactive viewer). None of them run automatically; each page section says when you need it, what it needs from you, and what it writes.
+
 ## Ortholog table {#orthologs}
 
 <a href="../tools/make_ortholog_table.R" download>`make_ortholog_table.R`</a>
@@ -150,7 +154,7 @@ writes a README and `.gitignore`, and runs `git init`, so each analysis has
 its own history and records the pipeline version it started from:
 
 ```bash
-bash tools/new_project.sh scrnaseq_pipefish_2027 /projects/creskolab/$USER/
+bash tools/new_project.sh scrnaseq_pipefish_2027 /projects/nereus/$USER/
 ```
 
 See [Data management](../learn/data_management.qmd) for where runs, raw
@@ -166,7 +170,7 @@ DE genes, whether the report rendered). Base R only, so it runs on a login
 node without the env.
 
 ```bash
-Rscript tools/compare_runs.R /projects/creskolab/$USER/run1 /projects/creskolab/$USER/run2 compare.tsv
+Rscript tools/compare_runs.R /projects/nereus/$USER/run1 /projects/nereus/$USER/run2 compare.tsv
 ```
 
 Run-specific paths (`WORK`, `DATA`, …) are ignored since they always

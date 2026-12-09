@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --account=creskolab
+#SBATCH --account=nereus
 # (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=samap
@@ -15,6 +15,11 @@
 # then from scripts/:  sbatch 16_samap.sbatch
 # Uses its own env (envs/environment_samap.yml): SAMap pins old scanpy/numba.
 # -----------------------------------------------------------------------------
+#
+# In plain words:
+#   The SLURM wrapper for the optional SAMap step; activates its own environment
+#   and runs 16_samap.py.
+#
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 module purge; module load "${CONDA_MODULE}"

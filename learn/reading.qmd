@@ -75,11 +75,16 @@ ligand–receptor methods disagree [@dimitrov2022comparison] **(benchmark)**.
 human lists that `tools/make_cc_genes.R` maps through orthologs); 3′-end
 extension of a non-model GTF with GeneExt [@zolotarov2024geneext].
 
-**ATAC track (A03–A09).** Signac [@stuart2021signac]; MACS peak calling
-[@zhang2008macs]; chromVAR motif deviations [@schep2017chromvar]; AMULET
-doublets [@thibodeau2021amulet]; SnapATAC2, the main alternative toolchain
-[@zhang2024snapatac2]; composition tests with propeller
-[@phipson2022propeller].
+**ATAC track (A01–A09, J01, J02).** The assay [@buenrostro2013atacseq] and
+a review of chromatin accessibility [@klemm2019chromatin] **(start here)**;
+Signac [@stuart2021signac]; MACS peak calling [@zhang2008macs]; chromVAR
+motif deviations [@schep2017chromvar]; AMULET doublets
+[@thibodeau2021amulet]; label transfer and weighted nearest neighbours for
+Multiome [@hao2021integrated]; the alternative toolchains ArchR
+[@granja2021archr], cisTopic [@cusanovich2018cistopic] and SnapATAC2
+[@zhang2024snapatac2]; benchmarks of scATAC methods [@derop2024benchmark;
+@luo2024benchmark] **(benchmark)**; composition tests with propeller
+[@phipson2022propeller]. Background: [scATAC-seq: how it works](atac_concepts.qmd).
 
 **Data sharing.** FAIR principles [@wilkinson2016fair]; GEO
 [@barrett2013geo]. See also [Depositing data in GEO](geo.qmd).

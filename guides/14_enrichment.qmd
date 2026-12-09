@@ -5,11 +5,15 @@ subtitle: "scripts/14_enrichment.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/14_enrichment.R" download>`14_enrichment.R`</a> ·
-**Runs:** inside [run_R_steps](run_R_steps.qmd), only when `EGGNOG_ANNOTATIONS` is set ·
-**Reference:** [Step 14](../Reference.qmd#s14) ·
-**Settings:** [`EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function) ·
-**Checkpoint:** `${DATA}/14_enrichment.rds`
+
+- **Script:** <a href="../scripts/14_enrichment.R" download>`14_enrichment.R`</a>
+- **How it runs:** inside [run_R_steps](run_R_steps.qmd), only when `EGGNOG_ANNOTATIONS` is set
+- **Comes after:** [07](07_pseudobulk_de.qmd), [09](09_wgcna.qmd) and [13](13_eggnog_mapper.qmd)
+- **Feeds:** the run report
+- **Settings:** [`EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function)
+- **Checkpoint:** `${DATA}/14_enrichment.rds`
+- **To rerun:** delete `${DATA}/14_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -26,6 +30,10 @@ the gene-to-GO map. Gene lists tested:
   module genes.
 
 Lists with fewer than 10 genes are skipped.
+
+## Why it matters
+
+A DE list of 300 genes is hard to interpret one gene at a time. Enrichment asks whether the list is dominated by genes with a shared function (a GO term), which is often the headline of a results section. The two tests answer different questions: over-representation asks whether a term is common among the significant genes, GSEA asks whether a term's genes sit at the top or bottom of the whole ranking, which also catches many small changes in the same direction.
 
 ## Why the background matters
 
@@ -82,7 +90,16 @@ In `${OUT}/14_enrichment/`:
 - **Term names** from `GO.db`, so tables read `GO:0006955 immune response`.
 - **Gene sets**: every contrast from `DE_CONTRASTS` separately (keys
   `DE_<celltype>_<alt>_vs_<ref>`), WGCNA modules, and hdWGCNA modules when
-  [09b](09b_hdwgcna.qmd) ran.
+  [09b](09_wgcna.qmd#hdwgcna) ran.
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `14_enrichment.R`, runs inside `run_R_steps.sbatch` only when `EGGNOG_ANNOTATIONS` points at a non-empty file.
+- **ID matching:** uses `${WORK}/ref/eggnog/protein2gene.tsv` (header row, protein then gene) if it exists next to the annotations; otherwise strips a trailing `.N` version from protein IDs. If almost no genes are annotated, this mapping is the first thing to check.
+- **Gene sets:** every per-cell-type, per-contrast DE list at padj < 0.05 (universe: genes tested in that cell type), every WGCNA module except M0 (universe: all module genes), and every hdWGCNA module when 09b ran. Sets under 10 genes are skipped. With [`GSEA=1`](../Config.qmd#cfg-optional), `fgsea` runs on each contrast's full ranked list (Wald statistic). GO term names come from `GO.db`.
+- **Writes:** `${OUT}/14_enrichment/enrich_<label>.tsv` and `.pdf`; `gsea_<label>.tsv` and `.pdf`.
 
 ## Go deeper
 

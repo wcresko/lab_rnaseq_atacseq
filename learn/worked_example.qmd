@@ -4,10 +4,11 @@ subtitle: "Following one run through every step, with real numbers to compare ag
 ---
 
 ::: callout-important
-**Placeholder.** This page is laid out for the first [validated run](validated_runs.qmd)
-on the 10x PBMC 1k test data. Every number marked *tbd* is filled in from
-that run's outputs when it is accepted. Until then, use the shape of the
-page as a checklist of what to look at after each step.
+## This page is a placeholder
+
+- It is laid out for the first [validated run](validated_runs.qmd) on the 10x PBMC 1k test data.
+- Every number marked *tbd* will be filled in from that run's outputs when it is accepted.
+- Until then, use the shape of the page as a checklist of what to look at after each step.
 :::
 
 ## The run

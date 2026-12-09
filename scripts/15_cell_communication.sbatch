@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --account=creskolab
+#SBATCH --account=nereus
 # (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=liana
@@ -15,6 +15,11 @@
 # 'human' column. Submit FROM scripts/ after run_R_steps:
 #   sbatch 15_cell_communication.sbatch
 # -----------------------------------------------------------------------------
+#
+# In plain words:
+#   The SLURM wrapper for the optional LIANA step; activates the Python
+#   environment and runs 15_cell_communication.py.
+#
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 [ "${LIANA:-0}" = "1" ] || { echo "LIANA=0 in config.sh - nothing to do"; exit 0; }

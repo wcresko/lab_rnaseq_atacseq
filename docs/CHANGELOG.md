@@ -39,7 +39,8 @@ results. v1.0.0 is reserved for the first validated run (see Validated runs).
   extension (GeneExt), ShinyCell export, `new_project.sh`.
 - Validation scaffold (`validate/`), Apptainer definitions
   (`containers/`), `VERSION`, this changelog.
-- `LICENSE` (MIT), `CITATION.cff`, pull-request and issue templates,
+- `LICENSE` (MIT), a `cresko2026pipeline` BibTeX entry and "How to cite"
+  section, pull-request and issue templates,
   `TODO_v1.0.md`.
 - `SLURM_MAIL` failure e-mails and `--account=${PIRG}` passed by the submit
   scripts (`SB_OPTS`); `SPECIES_PRESET` with `config/presets/` for Daphnia,

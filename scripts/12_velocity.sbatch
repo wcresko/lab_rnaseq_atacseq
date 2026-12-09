@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --account=creskolab
+#SBATCH --account=nereus
 # (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=scvelo
@@ -16,6 +16,11 @@
 # VELOCITY_MODE=stochastic (default, fast) | dynamical (fits full kinetics,
 # gives latent time; 5-10x slower). PY_CONTAINER: run inside Apptainer.
 # -----------------------------------------------------------------------------
+#
+# In plain words:
+#   The small SLURM wrapper that activates the Python environment and runs
+#   12_velocity.py after steps 10 and 11 have finished.
+#
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 

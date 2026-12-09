@@ -62,6 +62,20 @@ it:
 2. [11 · Environments]({{< var workshop >}}/Exercise_Folder/Tutorial_11_Environments.html): build and use conda environments.
 3. [12 · Cell Ranger and raw data]({{< var workshop >}}/Exercise_Folder/Tutorial_12_CellRanger_RawData.html): FASTQs to a count matrix (pipeline steps 00–02).
 
+## The scATAC-seq route
+
+Two tutorials teach the ATAC track on 10x's public human PBMC data. Read
+[scATAC-seq: how it works](atac_concepts.qmd) first.
+
+| Order | Tutorial | Pipeline step it teaches | Read alongside |
+|---|---|---|---|
+| 1 | [16 · scATAC-seq with Signac]({{< var workshop >}}/Exercise_Folder/Tutorial_16_scATACseq_Signac.html) (laptop, PBMC 10k v1, hg19; about 2 GB of data) | A03 QC, A05 LSI and clustering, A06 gene activity, A08 motifs | [A03](../guides/A03_atac_qc_merge.qmd), [A05](../guides/A05_atac_integrate_cluster.qmd), [A08](../guides/A08_atac_motifs.qmd) |
+| 2 (cluster) | [13 · Raw scATAC-seq with cellranger-atac]({{< var workshop >}}/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html) (Talapas, PBMC 1k) | A01 reference, A02 count, a SLURM array | [A01](../guides/A01_build_reference_atac.qmd), [A02](../guides/A02_cellranger_atac_count.qmd) |
+
+Tutorial 16 comes first because it runs on a laptop and shows every ATAC
+plot the pipeline makes; Tutorial 13 needs a Talapas account, the
+cellranger-atac download and about 30 GB of reference.
+
 ## What to try as you go
 
 Each of these is a decision you'll make on real data. Try it on `ifnb`

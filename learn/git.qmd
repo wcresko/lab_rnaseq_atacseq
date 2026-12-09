@@ -34,7 +34,7 @@ or the free [Pro Git book](https://git-scm.com/book) [@chacon2014progit].
 ## Starting a run
 
 ```bash
-cd /projects/creskolab/${USER}
+cd /projects/nereus/${USER}
 mkdir -p scrnaseq_<species>_<run> && cd scrnaseq_<species>_<run>
 git clone https://github.com/wcresko/scrnaseq_pipeline.git workflow
 cd workflow
@@ -75,7 +75,7 @@ git push -u origin fix-doublet-threshold
 Open the pull request on GitHub, and say in it what you tested. If you
 changed a setting or a step's output, update the matching page on this site
 (the guide, [Config Reference](../Config.qmd) or
-[Step Reference](../Reference.qmd)) in the same pull request.
+[Steps page](../Steps.qmd)) in the same pull request.
 
 ## Commands you'll use
 

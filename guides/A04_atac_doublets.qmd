@@ -5,11 +5,15 @@ subtitle: "scripts/A04_atac_doublets.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/A04_atac_doublets.R" download>`A04_atac_doublets.R`</a> ·
-**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) ·
-**Reference:** [Step A04](../Reference.qmd#a04) ·
-**Settings:** [`ATAC_DOUBLETS_REMOVE`](../Config.qmd#cfg-atac) ·
-**Output:** `${ATAC_DATA}/A04_dedoub.rds`
+
+- **Script:** <a href="../scripts/A04_atac_doublets.R" download>`A04_atac_doublets.R`</a>
+- **How it runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd)
+- **Comes after:** [A03 · ATAC QC and merging](A03_atac_qc_merge.qmd)
+- **Feeds:** [A05 · LSI and clustering](A05_atac_integrate_cluster.qmd)
+- **Settings:** [`ATAC_DOUBLETS_REMOVE`](../Config.qmd#cfg-atac)
+- **Output:** `${ATAC_DATA}/A04_dedoub.rds`
+- **To rerun:** delete `${ATAC_DATA}/A04_*` and every later checkpoint, then resubmit `run_ATAC_steps.sbatch` ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -46,8 +50,16 @@ genome; `both` calls a doublet when either method does. Pick `both` for
 deep libraries, `scdblfinder` otherwise. `doublet_summary.tsv` records the
 method.
 
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Does:** per [`ATAC_DOUBLET_METHOD`](../Config.qmd#cfg-atac): scDblFinder per sample (`aggregateFeatures=TRUE, nfeatures=25, processing="normFeatures"`), and/or AMULET (`scDblFinder::amulet` on each sample's fragment file, q < 0.05); drops or labels per [`ATAC_DOUBLETS_REMOVE`](../Config.qmd#cfg-atac).
+- **Writes:** `A04_dedoub.rds`; `${ATAC_OUT}/A04_doublets/` (`doublet_summary.tsv`, `doublet_scores.pdf`).
+
 ## Go deeper
 
 - [scDblFinder ATAC vignette](https://bioconductor.org/packages/release/bioc/vignettes/scDblFinder/inst/doc/scATAC.html)
 - [Germain *et al.* 2021, *F1000Research*](https://doi.org/10.12688/f1000research.73600.2)
 - Next: [A05 · LSI, integration and clustering](A05_atac_integrate_cluster.qmd).
+- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd#doublets) (why two methods, and when AMULET applies).

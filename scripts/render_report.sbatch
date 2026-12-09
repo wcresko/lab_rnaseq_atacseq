@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --account=creskolab
+#SBATCH --account=nereus
 # (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=run_report
@@ -14,6 +14,11 @@
 # Quarto ships inside the R env (conda-forge), so no laptop round-trip needed.
 # Output: ${ANALYSIS}/run_report.html — self-contained, email/Slack-able.
 # -----------------------------------------------------------------------------
+#
+# In plain words:
+#   Builds the one-page HTML report of a run from its outputs, so the whole run
+#   can be reviewed, emailed or attached to a lab notebook entry.
+#
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 

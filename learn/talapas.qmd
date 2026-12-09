@@ -12,7 +12,7 @@ and its hands-on [Tutorial 09]({{< var workshop >}}/Exercise_Folder/Tutorial_09_
 ## 1. Get an account
 
 1. **Join the lab's PIRG** (Principal Investigator Research Group). Ask Bill
-   to add you to `creskolab`.
+   to add you to `nereus`.
 2. **Request access** at
    [racs.uoregon.edu/request-access](https://racs.uoregon.edu/request-access).
    Your username is your Duck ID and your password is your UO password.
@@ -34,13 +34,15 @@ walks through VS Code step by step.
 | Location | Size | Use it for |
 |---|---|---|
 | `/home/<duckid>` | personal (250 GB as of late 2026) | Scripts, config files, conda environments (default location). Not data. |
-| `/projects/creskolab/<duckid>` | shared lab quota (2 TB per PIRG) | **Runs of this pipeline** (`WORK`), references, the shared eggNOG database. |
-| `/scratch/creskolab` | 20 TB per PIRG | Temporary working data. **Files untouched for 90 days are deleted.** |
+| `/projects/nereus/<duckid>` | shared lab quota (2 TB per PIRG) | **Runs of this pipeline** (`WORK`), references, the shared eggNOG database. |
+| `/scratch/nereus` | 20 TB per PIRG | Temporary working data. **Files untouched for 90 days are deleted.** |
 
 ::: callout-warning
-**Nothing on Talapas is backed up by RACS.** After a milestone run, copy
-`${WORK}/analysis/` (and your `config.sh`) somewhere safe. Raw FASTQs should
-also live in the lab's long-term storage, not only on Talapas.
+## Nothing on Talapas is backed up
+
+- RACS does not back up project space.
+- After a milestone run, copy `${WORK}/analysis/` and your `config.sh` somewhere safe.
+- Raw FASTQs must also live in the lab's long-term storage, not only on Talapas.
 :::
 
 Moving files: `scp`/`rsync` for small transfers, **Globus** for large ones
@@ -67,7 +69,7 @@ heavier than a quick check goes to a compute node through SLURM.
 | `seff <jobid>` | After a job ends: did it complete, and how much memory and time did it really use? |
 | `sacct -j <jobid>` | Accounting details, including the exit state of each array task. |
 | `sinfo` | Partitions and how busy they are. |
-| `srun --account=creskolab --partition=interactive --cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash` | An interactive shell on a compute node, for exploring results in R or Python. |
+| `srun --account=nereus --partition=interactive --cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash` | An interactive shell on a compute node, for exploring results in R or Python. |
 
 **Partitions** used by the pipeline: `compute` (up to 1 day; every step by
 default), `computelong` (up to 14 days; for very deep Cell Ranger samples),

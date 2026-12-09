@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --account=creskolab
+#SBATCH --account=nereus
 # (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=scatac_R_steps
@@ -13,7 +13,6 @@
 # The scATAC R series, run in order inside one job, each step checkpointed
 # to ${ATAC_DATA} (skipped if its checkpoint exists - delete a checkpoint and
 # everything after it to redo):
-#
 #   A03_atac_qc_merge.R          <- workshop Module 16 (Signac QC, merge)
 #   A04_atac_doublets.R          <- lab addition (scDblFinder and/or AMULET)
 #   A05_atac_integrate_cluster.R <- Module 16 (TF-IDF, LSI, Harmony, clusters;
@@ -22,6 +21,10 @@
 #   A07_atac_pseudobulk_da.R     <- Module 06 pattern on peaks (DESeq2, contrasts)
 #   A08_atac_motifs.R            <- Module 16 (JASPAR or CIS-BP motifs, chromVAR)
 #   A09_links_footprints.R       <- ATAC_LINKS=1: peak-gene links, TF footprints
+#
+# In plain words:
+#   The ATAC counterpart of run_R_steps.sbatch: one job that runs A03 to A09 in
+#   order with checkpoints, in the ATAC environment.
 #
 # The R steps reuse wf_common.R unchanged: this script points DATA, OUT and
 # SAMPLES_TSV at the ATAC locations before running them.

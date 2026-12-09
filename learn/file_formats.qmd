@@ -97,6 +97,18 @@ only) and **raw** (every barcode, including empty droplets):
 The matrix is sparse because 90–95% of entries are zero, so only the
 non-zero counts are stored.
 
+## scATAC-seq files
+
+| File | What it is | Notes |
+|---|---|---|
+| `fragments.tsv.gz` + `.tbi` | One row per unique Tn5 fragment: chromosome, 0-based start, exclusive end, cell barcode, duplicate count. Sorted, bgzip-compressed and tabix-indexed. | The raw data of the ATAC track; keep both files together. `tabix -p bed` regenerates the index. |
+| `peaks.bed` | Peak coordinates, one interval per line (BED: chromosome, start, end). | Cell Ranger's pooled peaks; A03 unions them across samples; A05 can replace them with per-cluster MACS3 peaks. |
+| `filtered_peak_bc_matrix.h5` | Peaks × barcodes counts (sparse, HDF5) for the barcodes called as nuclei. Peak names are `chr:start-end` strings. | Same layout as the RNA matrix; Signac stores it as a `ChromatinAssay`. |
+| `singlecell.csv` | Per-barcode QC from Cell Ranger ATAC (total reads, fragments in peaks, in blacklist, at TSSs, mitochondrial, duplicates, `is__cell_barcode`). | Feeds FRiP and blacklist ratio in A03. |
+| `A0N_*.rds` | The ATAC track's checkpoints: a Seurat object whose main assay is a `ChromatinAssay` (peaks), plus `ACTIVITY` (gene activity) from A06 and `chromvar` from A08. | Same rules as the RNA checkpoints. |
+
+Background: [scATAC-seq: how it works](atac_concepts.qmd#files).
+
 ## Analysis objects
 
 **`.rds`** files are R objects saved with `saveRDS()`. The checkpoints in

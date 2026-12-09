@@ -5,11 +5,15 @@ subtitle: "scripts/join_rna_atac.sbatch + J01_join_rna_atac.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/J01_join_rna_atac.R" download>`J01_join_rna_atac.R`</a> + <a href="../scripts/join_rna_atac.sbatch" download>`join_rna_atac.sbatch`</a> ·
-**Runs:** by hand, after both tracks finish: `sbatch join_rna_atac.sbatch` ·
-**Reference:** [Step J01](../Reference.qmd#j01) ·
-**Settings:** [`JOIN_RNA_OBJECT`, `ATAC_N_LSI`](../Config.qmd#cfg-atac) ·
-**Output:** `${ATAC_DATA}/J01_joined.rds`, `${ATAC_OUT}/J01_join/`
+
+- **Script:** <a href="../scripts/J01_join_rna_atac.R" download>`J01_join_rna_atac.R`</a> + <a href="../scripts/join_rna_atac.sbatch" download>`join_rna_atac.sbatch`</a>
+- **How it runs:** by hand, after both tracks finish: `sbatch join_rna_atac.sbatch`
+- **Resources:** 8 CPU · 96G · 8h · ATAC env
+- **Comes after:** RNA [06](06_markers_annotate.qmd) and ATAC [A06](A06_atac_gene_activity.qmd)
+- **Settings:** [`JOIN_RNA_OBJECT`, `ATAC_N_LSI`](../Config.qmd#cfg-atac)
+- **Output:** `${ATAC_DATA}/J01_joined.rds`, `${ATAC_OUT}/J01_join/`
+- **To rerun:** delete `${ATAC_DATA}/J01_*` and resubmit the sbatch file
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -19,12 +23,16 @@ ATAC cells. It finds anchors between RNA expression and ATAC gene activity
 (CCA on shared variable genes), then predicts a label for each ATAC cell,
 with a score from 0 to 1.
 
+## Why it matters
+
+Annotating ATAC clusters from marker peaks and gene activity alone is slow and uncertain. When the lab already has an annotated RNA data set from the same tissue, transferring its labels is the fastest and most defensible way to name the ATAC clusters, and the prediction scores tell you which ATAC states have no RNA counterpart, which can itself be a finding.
+
 ## When to use it
 
 When RNA and ATAC come from the same tissue and conditions, either as
 separate libraries or as 10x Multiome. For true Multiome (both assays from the
 same nucleus) you can also build a joint object with weighted nearest
-neighbours (WNN); that isn't automated here (see the [Signac multiome vignette](https://stuartlab.org/signac/articles/pbmc_multiomic)).
+neighbours (WNN); that is [J02](J02_multiome_wnn.qmd).
 
 ## What to check
 
@@ -42,7 +50,17 @@ neighbours (WNN); that isn't automated here (see the [Signac multiome vignette](
 | "fewer than 200 shared genes" | RNA and ATAC references used different GTFs or gene names. Build both from the same files. |
 | `JOIN_RNA_OBJECT not found` | Run RNA steps 03–06 first, or point the setting at another annotated object. |
 
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `join_rna_atac.sbatch` runs `J01_join_rna_atac.R` · 8 CPU · 96G · 8h · ATAC env. Submit by hand after RNA step 06 and ATAC step A06.
+- **Reads:** [`JOIN_RNA_OBJECT`](../Config.qmd#cfg-atac) (default `${DATA}/06_annotated.rds`) and `A06_annotated.rds`.
+- **Does:** FindTransferAnchors (RNA vs ATAC gene activity, CCA, shared variable genes) → TransferData weighted by LSI 2..`ATAC_N_LSI`.
+- **Writes:** `J01_joined.rds`; `${ATAC_OUT}/J01_join/` (cluster-vs-label table, per-cell predictions, UMAPs, prediction-score plot).
+
 ## Go deeper
 
 - [Signac: joint RNA and ATAC](https://stuartlab.org/signac/articles/pbmc_vignette); [Stuart *et al.* 2019, *Cell*](https://doi.org/10.1016/j.cell.2019.05.031) (anchors).
-- Workshop: [Chapter 13, scATAC-seq, and Chapter 16, chromatin and motifs]({{< var workshop >}}) (open the Resources section of the workshop site).
+- Workshop: [Chapter 16, scATAC-seq analysis]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html) (label transfer) and [Chapter 13, raw scATAC-seq processing]({{< var workshop >}}/Resources_Folder/Chapter_13_scATAC_CellRanger.html) (Multiome, "going further").
+- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd#interpret) (label transfer versus Multiome).

@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --account=creskolab
+#SBATCH --account=nereus
 # (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=cra_count
@@ -15,10 +15,15 @@
 # ARRAY TASK PER SAMPLE in config/samples_atac.tsv. Writes
 # ${COUNTS_ATAC}/<sample_id>/outs/ (fragments.tsv.gz + .tbi, peaks.bed,
 # filtered_peak_bc_matrix.h5, web_summary.html, summary.csv).
-#
 # Submit FROM scripts/ (submit_atac.sh sets --array for you):
 #   sbatch --array=1-$(($(wc -l < ../config/samples_atac.tsv)-1)) A02_cellranger_atac_count.sbatch
 # -----------------------------------------------------------------------------
+#
+# In plain words:
+#   Turns ATAC sequencing reads into, for each sample, a list of DNA fragments
+#   with the cell they came from (the fragments file), a first set of peaks, and
+#   the per-cell quality numbers. Every ATAC R step reads these files.
+#
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 

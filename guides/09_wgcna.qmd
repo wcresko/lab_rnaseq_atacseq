@@ -1,15 +1,21 @@
 ---
 title: "09 · Co-expression networks (WGCNA)"
-subtitle: "scripts/09_wgcna.R"
+subtitle: "scripts/09_wgcna.R · option: 09b_hdwgcna.R (HDWGCNA=1)"
+aliases:
+  - 09b_hdwgcna.html
 ---
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/09_wgcna.R" download>`09_wgcna.R`</a> ·
-**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
-**Reference:** [Step 09](../Reference.qmd#s09) ·
-**Input:** the sample-level pseudobulk matrix from [step 07](07_pseudobulk_de.qmd) ·
-**Checkpoint:** `${DATA}/09_wgcna.rds`
+
+- **Script:** <a href="../scripts/09_wgcna.R" download>`09_wgcna.R`</a>
+- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **Comes after:** [07 · Pseudobulk DE](07_pseudobulk_de.qmd)
+- **Feeds:** [14 · Enrichment](14_enrichment.qmd)
+- **Input:** the sample-level pseudobulk matrix from [step 07](07_pseudobulk_de.qmd)
+- **Checkpoint:** `${DATA}/09_wgcna.rds`
+- **To rerun:** delete `${DATA}/09_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -65,11 +71,76 @@ In `${OUT}/09_wgcna/`:
 | Nearly all genes in M0 | Too few samples or too little variation; lower `minModuleSize`, or wait for a bigger design. |
 | Strange correlation results in your own R session after loading WGCNA | WGCNA replaces R's `cor()`. Not a problem in the pipeline (each step is a fresh R process), but restore `cor <- stats::cor` in interactive sessions. |
 
-## New in 0.9: hdWGCNA
+## Option: hdWGCNA within cell types (09b, `HDWGCNA=1`) {#hdwgcna}
 
-For modules **within** a cell type, with hundreds of metacells instead of
-four samples, turn on [09b hdWGCNA](09b_hdwgcna.qmd) (`HDWGCNA=1`). Step 14
-enriches its modules alongside these.
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/09b_hdwgcna.R" download>`09b_hdwgcna.R`</a>
+- **Runs:** inside [run_R_steps](run_R_steps.qmd) right after 09 when `HDWGCNA=1`
+- **Settings:** [`HDWGCNA`, `HDWGCNA_MIN_CELLS`, `HDWGCNA_GROUPS`](../Config.qmd#cfg-optional)
+- **Input:** `${DATA}/06_annotated.rds`
+- **Checkpoint:** `${DATA}/09b_hdwgcna.rds`
+:::
+
+**What it does.** Classic WGCNA above correlates genes across *samples*, so
+with four samples it has four data points per gene. hdWGCNA instead builds
+**metacells**: small groups of similar cells from the same sample and cell
+type, pooled to tame single-cell sparsity. It then runs the WGCNA network on
+hundreds of metacells per cell type, which gives modules that are specific
+to a cell type and far more stable than the sample-level version. For each
+cell type with at least `HDWGCNA_MIN_CELLS` cells (default 500) it writes
+the module assignments, **hub genes** (the most connected gene of each
+module), module eigengenes per sample, and a dendrogram.
+
+**Why it matters.** Modules found within one cell type (for example "the
+stress response program in epithelial cells") are what you want for
+enrichment ([step 14](14_enrichment.qmd) picks them up automatically) and
+for comparing conditions: the module eigengene averaged per sample becomes
+a pseudobulk trait you can test with the usual replicate-aware statistics.
+
+**What to check.**
+
+- `hub_genes_<celltype>.tsv`: hub genes should include recognisable members
+  of a program (ribosomal, cell-cycle, immune). A module made of
+  mitochondrial or ribosomal genes alone usually reflects QC, not biology.
+- `module_eigengenes_by_sample_<celltype>.tsv`: with two conditions, look
+  for modules whose eigengene separates the groups. Treat it as a hypothesis
+  with fewer than three replicates per group.
+- The dendrogram: a single giant module means the soft-power was too low;
+  the script picks it automatically but logs the chosen power.
+
+**Settings.**
+
+| Setting | Default | When to change |
+|---|---|---|
+| `HDWGCNA_MIN_CELLS` | 500 | Lower to 200 for rare cell types; modules get noisier. |
+| `HDWGCNA_GROUPS` | all cell types | A comma-separated list to restrict to the cell types you care about (faster). |
+
+**Common problems.**
+
+- **Package not installed:** hdWGCNA is a GitHub package;
+  `remotes::install_github("smorabit/hdWGCNA")` in the R env (see
+  [Conda environments](../learn/conda.qmd)).
+- **Too few metacells:** the step skips a cell type and says so; lower
+  `HDWGCNA_MIN_CELLS` or merge related labels in the annotation log.
+
+**Exactly what it reads and writes.**
+
+- **Script:** `09b_hdwgcna.R`, runs when [`HDWGCNA=1`](../Config.qmd#cfg-optional). Needs the GitHub package `hdWGCNA`.
+- **Does:** per cell type with at least `HDWGCNA_MIN_CELLS` cells: metacells (k=25, by sample), soft-power selection, signed network, modules, hub genes, module eigengenes averaged per sample.
+- **Writes:** `${DATA}/09b_hdwgcna.rds`; `${OUT}/09b_hdwgcna/modules_<celltype>.tsv`, `hub_genes_<celltype>.tsv`, `module_eigengenes_by_sample_<celltype>.tsv`, `dendrogram_<celltype>.pdf`. Step 14 enriches the modules.
+
+Paper: Morabito et al. 2023, hdWGCNA [@morabito2023hdwgcna].
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `09_wgcna.R`. Input is 07's sample-level VST, top 5000 most variable genes.
+- **Does:** signed network; soft-threshold power from `pickSoftThreshold`, falling back to 12 when R² never reaches 0.8; correlates module eigengenes with condition coded as 0/1.
+- **Caution:** with fewer than ~8 samples treat module–condition correlations as exploratory. The 0/1 coding only makes sense for two conditions.
+- **Outputs to check:** `soft_threshold.pdf`, `gene_modules.tsv`, `module_trait.tsv`.
 
 ## Go deeper
 

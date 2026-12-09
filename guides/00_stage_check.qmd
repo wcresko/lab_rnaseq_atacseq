@@ -5,10 +5,14 @@ subtitle: "scripts/00_stage_check.sh"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/00_stage_check.sh" download>`00_stage_check.sh`</a> ·
-**Runs:** by hand on a login node, from `scripts/`, in seconds to minutes ·
-**Reference:** [Step 00](../Reference.qmd#s00) ·
-**Settings:** [`FASTQ_DIR`, `SAMPLES_TSV`](../Config.qmd#cfg-rawdata)
+
+- **Script:** <a href="../scripts/00_stage_check.sh" download>`00_stage_check.sh`</a>
+- **How it runs:** by hand on a login node, from `scripts/`, in seconds to minutes
+- **Comes after:** —
+- **Feeds:** [01 · Build the reference](01_build_reference.qmd)
+- **Settings:** [`FASTQ_DIR`, `SAMPLES_TSV`](../Config.qmd#cfg-rawdata)
+- **To rerun:** runs again on every submission (no checkpoint)
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -70,6 +74,16 @@ GC3F delivers demultiplexed files named like
 | `!!  <sample>: NO files match prefix` | `fastq_sample` in `samples.tsv` doesn't match the file names. Compare carefully: GC3F names often use `-` where you might type `_`. |
 | `FASTQ files in …: 0` | `FASTQ_DIR` in `config.sh` points at the wrong folder, or the files are still compressed in a `.tar`. |
 | `$'\r': command not found` or odd sample names | `samples.tsv` was saved from Excel with Windows line endings. The script strips them, but if you edit it, save as tab-separated text. |
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `scripts/00_stage_check.sh`, run by hand on a login node from `scripts/`.
+- **Reads:** `${FASTQ_DIR}/*.fastq.gz`, any delivered checksum file (`md5sum*.txt`, `*.md5`, `MD5*.txt`, `checksums*.txt`), `${SAMPLES_TSV}`.
+- **Writes:** `${FASTQ_DIR}/fastq_manifest.md5`.
+- **Also checks (first):** `GENOME_FASTA`, `GENOME_GTF`, `CELLRANGER` exist (FASTA may be absent when `CR_REF` is built); every set optional file exists; the sample sheet has `sample_id`, `fastq_sample`, `DE_FACTOR` and every `DE_DESIGN` term as columns; the `R_ENV` and `PY_ENV` conda envs exist (warning only). Prints the active `SPECIES_PRESET`.
+- **Fails on:** a config problem above, a checksum mismatch, or any `samples.tsv` prefix with no matching `<prefix>_S*_R1_*.fastq.gz` file (each is listed with `!!`).
 
 ## Go deeper
 

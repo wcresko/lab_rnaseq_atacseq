@@ -12,7 +12,8 @@ Full version with examples: the site's **Learn → Contributing** page
    `_quarto.yml` nav, and write `guides/<step>.qmd` from `guides/_template.qmd`.
 3. **Every new config variable** goes in `config/config.sh` with a comment
    AND in `Config.qmd` (default, read by, rerun from).
-4. **Results change → bump VERSION (MINOR) and add a CHANGELOG entry.**
+4. **Results change → bump VERSION (MINOR), `_variables.yml`, the
+   `cresko2026pipeline` version in `references.bib`, and add a CHANGELOG entry.**
    Docs/bug fixes → PATCH.
 5. **Test before merging:** `bash scripts/preflight.sh` (syntax of every
    shell/R/Python file, config variables, rerun recipes, download links),

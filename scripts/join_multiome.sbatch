@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --account=creskolab
+#SBATCH --account=nereus
 # (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=multiome_wnn
@@ -16,6 +16,11 @@
 #   sbatch join_multiome.sbatch
 # Needs the ATAC env (Signac + Seurat). Checkpoint: ${ATAC_DATA}/J02_multiome.rds
 # -----------------------------------------------------------------------------
+#
+# In plain words:
+#   The SLURM wrapper that runs J02_multiome_wnn.R in the ATAC environment after
+#   cellranger-arc has finished for every sample.
+#
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 module purge; module load "${CONDA_MODULE}"

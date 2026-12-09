@@ -5,11 +5,15 @@ subtitle: "scripts/04_doublets.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/04_doublets.R" download>`04_doublets.R`</a> ·
-**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
-**Reference:** [Step 04](../Reference.qmd#s04) ·
-**Settings:** [`DOUBLETS_REMOVE`](../Config.qmd#cfg-ambient) ·
-**Checkpoint:** `${DATA}/04_merged_dedoub.rds`
+
+- **Script:** <a href="../scripts/04_doublets.R" download>`04_doublets.R`</a>
+- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **Comes after:** [03 · QC and merging](03_qc_merge.qmd)
+- **Feeds:** [05 · Integration and clustering](05_integrate_cluster.qmd)
+- **Settings:** [`DOUBLETS_REMOVE`](../Config.qmd#cfg-ambient)
+- **Checkpoint:** `${DATA}/04_merged_dedoub.rds`
+- **To rerun:** delete `${DATA}/04_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -52,6 +56,14 @@ create fake bridges that trajectory methods happily follow.
 |---|---|
 | Very high doublet rate in one sample | Overloaded lane, or many small fragments; compare with its `web_summary.html`. |
 | A clearly real, rare cell type disappears | Rare types made of genuinely mixed signatures can be over-called. Rerun with `DOUBLETS_REMOVE=0` and check where `dbl_class` falls. |
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `04_doublets.R`.
+- **Config:** [`DOUBLETS_REMOVE`](../Config.qmd#cfg-ambient) (1 drops, 0 only annotates `dbl_class`/`dbl_score`).
+- **Outputs to check:** `${OUT}/04_doublets/doublet_summary.tsv` (expect roughly 6 to 8% at ~8k cells/sample).
 
 ## Go deeper
 

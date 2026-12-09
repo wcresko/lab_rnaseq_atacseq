@@ -20,7 +20,7 @@ from the matching `envs/environment_*.yml`:
 
 ```bash
 cd containers
-bash build_containers.sh /projects/creskolab/shared/containers
+bash build_containers.sh /projects/nereus/shared/containers
 ```
 
 Building needs `--fakeroot` (ask RACS to enable it for your account) or a
@@ -33,9 +33,9 @@ same checksum, so a run is tied to an exact image.
 
 ```bash
 # config.sh
-export R_CONTAINER=/projects/creskolab/shared/containers/scrnaseq-r.sif
-export ATAC_CONTAINER=/projects/creskolab/shared/containers/scrnaseq-atac.sif
-export PY_CONTAINER=/projects/creskolab/shared/containers/scrnaseq-py.sif
+export R_CONTAINER=/projects/nereus/shared/containers/scrnaseq-r.sif
+export ATAC_CONTAINER=/projects/nereus/shared/containers/scrnaseq-atac.sif
+export PY_CONTAINER=/projects/nereus/shared/containers/scrnaseq-py.sif
 ```
 
 Nothing else changes. Cell Ranger, velocyto's `samtools` and eggNOG-mapper

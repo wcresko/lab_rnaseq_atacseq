@@ -5,11 +5,15 @@ subtitle: "scripts/A06_atac_gene_activity.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/A06_atac_gene_activity.R" download>`A06_atac_gene_activity.R`</a> ·
-**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) ·
-**Reference:** [Step A06](../Reference.qmd#a06) ·
-**Settings:** [`ATAC_CELLTYPE_MAP`](../Config.qmd#cfg-atac) ·
-**Output:** `${ATAC_DATA}/A06_annotated.rds`
+
+- **Script:** <a href="../scripts/A06_atac_gene_activity.R" download>`A06_atac_gene_activity.R`</a>
+- **How it runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd)
+- **Comes after:** [A05 · LSI and clustering](A05_atac_integrate_cluster.qmd)
+- **Feeds:** [A07 · Differential accessibility](A07_atac_pseudobulk_da.qmd), [A08 · Motifs](A08_atac_motifs.qmd), [J01 · Join RNA and ATAC](J01_join_rna_atac.qmd)
+- **Settings:** [`ATAC_CELLTYPE_MAP`](../Config.qmd#cfg-atac)
+- **Output:** `${ATAC_DATA}/A06_annotated.rds`
+- **To rerun:** delete `${ATAC_DATA}/A06_*` and every later checkpoint, then resubmit `run_ATAC_steps.sbatch` ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -38,8 +42,16 @@ annotate when matched RNA data exist.
   expect weaker contrast.
 - Marker peaks near genes you'd expect for that cell type.
 
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Does:** GeneActivity → `ACTIVITY` assay; gene-activity markers; LR peak markers (top 25,000 peaks, `nCount_peaks` as latent variable) with ClosestFeature; labels from [`ATAC_CELLTYPE_MAP`](../Config.qmd#cfg-atac) or `C<cluster>`.
+- **Writes:** `A06_annotated.rds`; `${ATAC_OUT}/A06_markers/` (`gene_activity_markers.tsv`, `peak_markers.tsv`, dot plot, UMAP).
+
 ## Go deeper
 
 - [Signac: gene activity](https://stuartlab.org/signac/articles/pbmc_vignette)
-- Workshop: [Chapter 13, scATAC-seq, and Chapter 16, chromatin and motifs]({{< var workshop >}}) (open the Resources section of the workshop site).
+- Workshop: [Chapter 16, scATAC-seq analysis]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html) and [Tutorial 16]({{< var workshop >}}/Exercise_Folder/Tutorial_16_scATACseq_Signac.html) (stretch goal: gene activity).
+- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd#interpret) (the three bridges from peaks back to biology).
 - Next: [A07 · Differential accessibility](A07_atac_pseudobulk_da.qmd), [A08 · Motifs](A08_atac_motifs.qmd), [J01 · Join](J01_join_rna_atac.qmd).

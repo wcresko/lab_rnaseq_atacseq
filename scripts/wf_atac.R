@@ -1,6 +1,12 @@
 # wf_atac.R — shared setup for the scATAC steps, sourced AFTER wf_common.R.
 # Non-model species: gene annotation comes from the GTF and sequence from the
 # genome FASTA, so no BSgenome / EnsDb package is needed.
+#
+# In plain words:
+#   Sourced by the ATAC steps after wf_common.R. It builds the gene annotation
+#   Signac needs from the GTF and opens the genome FASTA, so no species-specific
+#   R package is required.
+#
 
 suppressPackageStartupMessages({
   library(Signac); library(GenomicRanges); library(rtracklayer); library(Rsamtools)

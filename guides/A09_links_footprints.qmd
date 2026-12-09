@@ -5,12 +5,15 @@ subtitle: "scripts/A09_links_footprints.R · ATAC_LINKS=1"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/A09_links_footprints.R" download>`A09_links_footprints.R`</a> ·
-**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) when `ATAC_LINKS=1` (default) ·
-**Reference:** [Step A09](../Reference.qmd#a09) ·
-**Settings:** [`ATAC_LINKS`, `ATAC_FOOTPRINT_N`](../Config.qmd#cfg-atac) ·
-**Input:** `${ATAC_DATA}/A08_motifs.rds` (and `J02_multiome.rds` if present) ·
-**Checkpoint:** `${ATAC_DATA}/A09_links.rds`
+
+- **Script:** <a href="../scripts/A09_links_footprints.R" download>`A09_links_footprints.R`</a>
+- **How it runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) when `ATAC_LINKS=1` (default)
+- **Comes after:** [A08 · Motifs](A08_atac_motifs.qmd) (and [J02](J02_multiome_wnn.qmd) when it exists)
+- **Input:** `${ATAC_DATA}/A08_motifs.rds` (and `J02_multiome.rds` if present)
+- **Settings:** [`ATAC_LINKS`, `ATAC_FOOTPRINT_N`](../Config.qmd#cfg-atac)
+- **Checkpoint:** `${ATAC_DATA}/A09_links.rds`
+- **To rerun:** delete `${ATAC_DATA}/A09_*` and every later checkpoint, then resubmit `run_ATAC_steps.sbatch` ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -30,6 +33,10 @@ sites around every motif instance, corrects for Tn5's own sequence bias, and
 plots the profile per cell type. A dip at the motif centre with raised
 flanks means the factor was bound and protecting the DNA in that cell type.
 
+## Why it matters
+
+Differential accessibility (A07) and motifs (A08) say *which* regions and *which* factors; this step connects them to *which genes*, which is what a regulatory story needs. A peak-gene link is a candidate enhancer, and a footprint is direct evidence that a factor was bound in that cell type rather than merely having a motif present. With ATAC-only data the links are weaker (gene activity stands in for expression); after a Multiome run they use measured RNA.
+
 ## What to check
 
 - `peak_gene_links.tsv`, `links_per_gene.tsv`: genes with many links are
@@ -46,8 +53,17 @@ flanks means the factor was bound and protecting the DNA in that cell type.
 | `ATAC_FOOTPRINT_N` | 6 | More motifs per cluster; each adds minutes. |
 | `ATAC_LINKS` | 1 | `0` to skip the step (saves about an hour). |
 
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `A09_links_footprints.R`, runs in `run_ATAC_steps.sbatch` when [`ATAC_LINKS=1`](../Config.qmd#cfg-atac).
+- **Reads:** `A08_motifs.rds`; uses `J02_multiome.rds` for measured RNA when it exists and shares most cells, otherwise the `ACTIVITY` assay.
+- **Does:** `LinkPeaks` (3000 variable genes, 500 kb, p < 0.05, |score| > 0.05); `Footprint` for the top [`ATAC_FOOTPRINT_N`](../Config.qmd#cfg-atac) enriched motifs per cluster.
+- **Writes:** `A09_links.rds`, `A09_object.rds`; `${ATAC_OUT}/A09_links/` (`peak_gene_links.tsv`, `links_per_gene.tsv`, `coverage_links_<gene>.pdf`, `footprints_*.pdf`, `footprint_profiles.tsv`, `footprinted_motifs.tsv`).
+
 ## Go deeper
 
-- Signac vignettes on linking peaks and footprinting; workshop
-  [Chapter 16]({{< var workshop >}}/Resources_Folder/Chapter_16.html).
+- Signac vignettes on [linking peaks](https://stuartlab.org/signac/articles/pbmc_multiomic) and [footprinting](https://stuartlab.org/signac/articles/footprint); workshop [Chapter 16, scATAC-seq analysis]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html).
+- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd#interpret) (links and footprints in context).
 - Stuart et al. 2021, Signac [@stuart2021signac].

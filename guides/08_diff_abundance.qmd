@@ -5,11 +5,15 @@ subtitle: "scripts/08_diff_abundance.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/08_diff_abundance.R" download>`08_diff_abundance.R`</a> ·
-**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
-**Reference:** [Step 08](../Reference.qmd#s08) ·
-**Settings:** [`N_PCS`](../Config.qmd#cfg-analysis), `condition` in [`samples.tsv`](../Config.qmd#cfg-rawdata) ·
-**Checkpoint:** `${DATA}/08_milo.rds`
+
+- **Script:** <a href="../scripts/08_diff_abundance.R" download>`08_diff_abundance.R`</a>
+- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **Comes after:** [06 · Markers and annotation](06_markers_annotate.qmd)
+- **Feeds:** the run report
+- **Settings:** [`N_PCS`](../Config.qmd#cfg-analysis), `condition` in [`samples.tsv`](../Config.qmd#cfg-rawdata)
+- **Checkpoint:** `${DATA}/08_milo.rds`
+- **To rerun:** delete `${DATA}/08_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -83,6 +87,16 @@ infection". miloR then tests neighbourhoods, per contrast from
 `DE_CONTRASTS`, with the full `DE_DESIGN`
 (`da_results_<alt>_vs_<ref>.tsv`). The replicate rules are the same as in
 [07](07_pseudobulk_de.qmd).
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `08_diff_abundance.R`.
+- **Config:** [`N_PCS`](../Config.qmd#cfg-analysis), [`DE_*`, `PROPELLER`](../Config.qmd#cfg-design).
+- **Design rule:** as in 07 (`check_design()`); otherwise writes a `NULL` checkpoint and exits cleanly.
+- **Does:** cell-type counts and proportions per sample; `propeller` (speckle, logit transform) on cell-type proportions; miloR neighbourhoods tested per contrast with the full `DE_DESIGN`.
+- **Outputs to check:** `celltype_proportions_by_sample.tsv`, `celltype_proportions_boxplot.pdf`, `propeller_celltype_composition.tsv`, `da_results_<alt>_vs_<ref>.tsv` (plus `da_results.tsv` for the first contrast, sorted by SpatialFDR), `nhood_graph_DA.pdf`, `da_beeswarm_by_celltype.pdf`.
 
 ## Go deeper
 

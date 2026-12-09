@@ -5,11 +5,15 @@ subtitle: "scripts/07_pseudobulk_de.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/07_pseudobulk_de.R" download>`07_pseudobulk_de.R`</a> ·
-**Runs:** inside [run_R_steps](run_R_steps.qmd) ·
-**Reference:** [Step 07](../Reference.qmd#s07) ·
-**Settings:** `condition` and `replicate` columns of [`samples.tsv`](../Config.qmd#cfg-rawdata) ·
-**Checkpoint:** `${DATA}/07_dds.rds`
+
+- **Script:** <a href="../scripts/07_pseudobulk_de.R" download>`07_pseudobulk_de.R`</a>
+- **How it runs:** inside [run_R_steps](run_R_steps.qmd)
+- **Comes after:** [06 · Markers and annotation](06_markers_annotate.qmd)
+- **Feeds:** [09 · WGCNA](09_wgcna.qmd) and [14 · Enrichment](14_enrichment.qmd)
+- **Settings:** `condition` and `replicate` columns of [`samples.tsv`](../Config.qmd#cfg-rawdata)
+- **Checkpoint:** `${DATA}/07_dds.rds`
+- **To rerun:** delete `${DATA}/07_*` and every later checkpoint, then resubmit `run_R_steps.sbatch` ([recipes](../Troubleshooting.qmd#rerun-recipes))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -94,6 +98,16 @@ In `${OUT}/07_de/`:
 - **Shrinkage.** `LFC_SHRINK=1` adds `log2FoldChange_shrunk` (apeglm
   [@zhu2019apeglm]); use it for ranking and plotting, the raw value for
   the test.
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `07_pseudobulk_de.R`.
+- **Config:** [`DE_DESIGN`, `DE_FACTOR`, `DE_REFERENCE`, `DE_CONTRASTS`, `PB_MIN_CELLS`, `LFC_SHRINK`](../Config.qmd#cfg-design).
+- **Design rule:** the design comes from `design_spec()`; every level of `DE_FACTOR` needs at least two replicates or DE is skipped with a message (a loud warning below three). Each contrast in `DE_CONTRASTS` (default: every level vs the reference) is tested per cell type. Aggregates with fewer than `PB_MIN_CELLS` cells are dropped and listed.
+- **Always writes:** sample-level VST matrix (`pseudobulk_vst_by_sample.tsv`), which feeds 09, and sample-level PCA plots (`pseudobulk_pca_all_cells.pdf`, `pseudobulk_pca_per_celltype.pdf`).
+- **Outputs to check:** `de_summary.tsv` (with a `contrast` column), `de_<celltype>_<alt>_vs_<ref>.tsv` (with `log2FoldChange_shrunk` when `LFC_SHRINK=1`), `pseudobulk_dropped_small_samples.tsv`.
 
 ## Go deeper
 

@@ -12,7 +12,7 @@
 
 - [ ] `scripts/preflight.sh` passes
 - [ ] New config variables are in `config/config.sh` AND `Config.qmd`
-- [ ] New step: `run_R_steps.sbatch` (checkpoint map + steps list), `Steps.qmd`, `Reference.qmd`, `guides/<step>.qmd`, `guides/index.qmd`, `_quarto.yml`
+- [ ] New step: `run_R_steps.sbatch` (checkpoint map + steps list), `guides/<step>.qmd`, both tables in `Steps.qmd`, the Steps menu in `_quarto.yml`
 - [ ] `quarto render` is clean
 - [ ] `TEST_MODE=1` run on Talapas for anything touching a step
 - [ ] `validate/validate_run.sh` re-run if results change

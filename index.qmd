@@ -18,17 +18,17 @@ dependency-chained submission, provenance capture, and a per-run HTML report.
 
 | Stage | Scripts | What happens |
 |---|---|---|
-| **Stage & verify** | `00` | md5-check the GC3F delivery; match sample sheet to FASTQs |
-| **Reference** | `01` | `cellranger mkref` from the species' FASTA + GTF (once per species) |
-| **Counts** | `02` | `cellranger count`, one SLURM array task per sample |
-| **Core analysis** | `03`–`08` | QC (knee plots, MAD thresholds, SoupX) → doublets → Harmony integration & clustering (cell cycle, resolution sweep) → markers & annotation log → pseudobulk DESeq2 with flexible designs → propeller + miloR differential abundance |
-| **Downstream** | `09`–`12` | WGCNA (+ optional hdWGCNA) → Slingshot trajectories (+ optional tradeSeq) → velocyto → scVelo RNA velocity |
-| **Function** | `13`–`14` | eggNOG-mapper GO annotation → ORA and GSEA on DE lists & modules |
-| **Optional** | `15`, `16` | LIANA cell–cell communication; SAMap cross-species mapping |
-| **scATAC-seq** | `A01`–`A09`, `J01`, `J02` | A parallel track: reference, counts, QC, doublets, LSI, gene activity, accessibility, motifs, links and footprints; joins with RNA and 10x Multiome |
-| **Orchestration** | `submit_all.sh`, `submit_atac.sh` | The whole chain, dependency-ordered, in one command |
-| **Report** | `report.qmd` | Self-contained HTML summary rendered on-cluster per run, stamped with the pipeline version |
-| **Tools** | `tools/` | Ortholog tables, cell-cycle genes, mito genes, sub-clustering, ShinyCell, GeneExt, new projects |
+| **Stage & verify** | [`00`](guides/00_stage_check.qmd) | md5-check the GC3F delivery; match sample sheet to FASTQs |
+| **Reference** | [`01`](guides/01_build_reference.qmd) | `cellranger mkref` from the species' FASTA + GTF (once per species) |
+| **Counts** | [`02`](guides/02_cellranger_count.qmd) | `cellranger count`, one SLURM array task per sample |
+| **Core analysis** | [`03`–`08`](Steps.qmd#rna) | QC (knee plots, MAD thresholds, SoupX) → doublets → Harmony integration & clustering (cell cycle, resolution sweep) → markers & annotation log → pseudobulk DESeq2 with flexible designs → propeller + miloR differential abundance |
+| **Downstream** | [`09`–`12`](Steps.qmd#rna) | WGCNA (+ optional hdWGCNA) → Slingshot trajectories (+ optional tradeSeq) → velocyto → scVelo RNA velocity |
+| **Function** | [`13`–`14`](Steps.qmd#rna) | eggNOG-mapper GO annotation → ORA and GSEA on DE lists & modules |
+| **Optional** | [`15`](guides/15_cell_communication.qmd), [`16`](guides/16_samap.qmd) | LIANA cell–cell communication; SAMap cross-species mapping |
+| **scATAC-seq** | [`A01`–`A09`, `J01`, `J02`](Steps.qmd#atac) | A parallel track: reference, counts, QC, doublets, LSI, gene activity, accessibility, motifs, links and footprints; joins with RNA and 10x Multiome |
+| **Orchestration** | [`submit_all.sh`](guides/submit_all.qmd), [`submit_atac.sh`](guides/submit_atac.qmd) | The whole chain, dependency-ordered, in one command |
+| **Report** | [`report.qmd`](guides/render_report.qmd) | Self-contained HTML summary rendered on-cluster per run, stamped with the pipeline version |
+| **Tools** | [`tools/`](guides/tools.qmd) | Ortholog tables, cell-cycle genes, mito genes, sub-clustering, ShinyCell, GeneExt, new projects |
 
 Every analysis step is **checkpointed** — reruns skip finished work — and
 every run ends with a **provenance folder** (config used, sample sheet,
@@ -51,41 +51,35 @@ cd scripts
 
 ## Find your way around
 
-The site has three menus:
+The site has three menus, one per question:
 
-- **Run**: the [Run Guide](RUN_GUIDE.qmd) (the complete manual, also as a
-  PDF), [Steps & Scripts](Steps.qmd) (every script, downloadable), the
-  [Step Reference](Reference.qmd) (inputs, outputs, checkpoints and a
-  data-flow diagram), the [Config Reference](Config.qmd) (every `config.sh`
-  setting), and [Troubleshooting & Reruns](Troubleshooting.qmd).
-- **Guides**: a plain-language [guide for every script](guides/index.qmd):
-  what it does, what to check in its output, which settings to change, and
-  where to learn more in the lab workshop. The menu has a section for the
-  scRNA-seq track and one for the [scATAC-seq track](Steps.qmd#atac).
-- **Learn**: setting up ([Onboarding](learn/onboarding.qmd),
-  [Talapas](learn/talapas.qmd), [Conda environments](learn/conda.qmd),
-  [Git](learn/git.qmd), [Practice on a small dataset](learn/practice.qmd),
-  [Containers](learn/containers.qmd)); planning
-  ([Designing an experiment](learn/design.qmd),
-  [Which analysis answers my question?](learn/which_analysis.qmd),
-  [Data management](learn/data_management.qmd)); understanding
-  ([Core concepts, biology and statistics](learn/concepts.qmd),
-  [A worked example](learn/worked_example.qmd),
-  [scATAC alternatives](learn/atac_alternatives.qmd),
-  [File formats](learn/file_formats.qmd), the [Glossary](learn/glossary.qmd),
-  the [Reading list](learn/reading.qmd)); publishing
-  ([The lab sample sheet](learn/sample_sheet.qmd),
-  [Writing the methods](learn/methods.qmd),
-  [Depositing data in GEO](learn/geo.qmd)); [Cheat sheets](learn/cheatsheets.qmd)
-  and [Getting help](learn/help.qmd); and the project itself
-  ([Validated runs](learn/validated_runs.qmd), [Contributing](learn/contributing.qmd),
-  [Changelog](learn/changelog.qmd)).
+- **Run: how do I run it?** The [Run Guide](RUN_GUIDE.qmd) is the
+  procedure from a fresh Talapas account to a finished run (also as a PDF).
+  The [Config Reference](Config.qmd) explains every `config.sh` setting, and
+  [Troubleshooting](Troubleshooting.qmd) tells you how to rerun from any
+  step when something goes wrong.
+- **Steps: what does each step do?** [All steps on one page](Steps.qmd)
+  lists the pipeline in order, with one line per step, a link to the
+  step's own page, the workshop chapter that teaches the method, and the
+  script to download. Each step page has the same shape: what it does and
+  why, what to check, settings, common problems, exact inputs and outputs,
+  and where to go deeper. The menu lists the scRNA-seq steps, then the
+  [scATAC-seq steps](Steps.qmd#atac).
+- **Learn: what do I need to understand?** Setting up
+  ([Onboarding](learn/onboarding.qmd), [Talapas](learn/talapas.qmd),
+  [Conda](learn/conda.qmd), [Git](learn/git.qmd),
+  [Practice on a small dataset](learn/practice.qmd)); planning an
+  experiment; the [Core concepts](learn/concepts.qmd),
+  [scATAC-seq: how it works](learn/atac_concepts.qmd), the
+  [Glossary](learn/glossary.qmd) and the [Reading list](learn/reading.qmd);
+  publishing ([methods](learn/methods.qmd), [GEO](learn/geo.qmd)); and
+  [Getting help](learn/help.qmd).
 
 **New to the lab's pipeline?** Follow [Onboarding: your first two weeks](learn/onboarding.qmd).
 In short: read [Core concepts](learn/concepts.qmd), work through
 [Practice on a small dataset](learn/practice.qmd), set up with
 [Getting started on Talapas](learn/talapas.qmd), then follow the
-[Run Guide](RUN_GUIDE.qmd), opening each step's guide as you reach it.
+[Run Guide](RUN_GUIDE.qmd), opening each step's page as you reach it.
 
 ## Design principles
 

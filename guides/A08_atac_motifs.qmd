@@ -5,11 +5,15 @@ subtitle: "scripts/A08_atac_motifs.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/A08_atac_motifs.R" download>`A08_atac_motifs.R`</a> ·
-**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) ·
-**Reference:** [Step A08](../Reference.qmd#a08) ·
-**Settings:** [`ATAC_JASPAR_TAXGROUP`](../Config.qmd#cfg-atac) ·
-**Output:** `${ATAC_DATA}/A08_motifs.rds`, `${ATAC_OUT}/A08_motifs/`
+
+- **Script:** <a href="../scripts/A08_atac_motifs.R" download>`A08_atac_motifs.R`</a>
+- **How it runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd)
+- **Comes after:** [A07 · Differential accessibility](A07_atac_pseudobulk_da.qmd)
+- **Feeds:** [A09 · Links and footprints](A09_links_footprints.qmd)
+- **Settings:** [`ATAC_JASPAR_TAXGROUP`](../Config.qmd#cfg-atac)
+- **Output:** `${ATAC_DATA}/A08_motifs.rds`, `${ATAC_OUT}/A08_motifs/`
+- **To rerun:** delete `${ATAC_DATA}/A08_*` and every later checkpoint, then resubmit `run_ATAC_steps.sbatch` ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -37,6 +41,20 @@ but the specific TF named is a guess. Report motif **families** (e.g.
 "GATA-like") unless you have orthology evidence. For *Daphnia*, try
 `ATAC_JASPAR_TAXGROUP=insects` and compare with `vertebrates`.
 
+## Alternative: HOMER {#alternative-homer}
+
+Signac's `FindMotifs` and chromVAR are the in-R toolchain. **HOMER**
+(`findMotifsGenome.pl`) is the classic command-line alternative, useful when
+a collaborator works in it or you want a known-motif p-value table without
+chromVAR. Export each cluster's marker peaks as a BED file (`chr`, `start`,
+`end`, `+`), run `findMotifsGenome.pl peaks.bed <genome.fa> out/ -size 200`
+(200 bp centred windows suit ATAC peaks; `-size given` uses the whole peak),
+and `annotatePeaks.pl` to find instances of one motif. The genome passed to
+HOMER must be the same assembly as the peaks; for our species pass the FASTA
+path rather than a HOMER genome name. The workshop's
+[Tutorial 16]({{< var workshop >}}/Exercise_Folder/Tutorial_16_scATACseq_Signac.html)
+has the full commands.
+
 ## New in 0.9: CIS-BP motifs
 
 `ATAC_MOTIF_SOURCE=cisbp` uses motifs from CIS-BP for the species (or the
@@ -47,8 +65,17 @@ default once the table exists; for fish, JASPAR vertebrates and CIS-BP
 *Danio* give similar results. `motif_settings_used.txt` records the
 source. Footprints and peak-gene links follow in [A09](A09_links_footprints.qmd).
 
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Does:** motifs from JASPAR2020 CORE for [`ATAC_JASPAR_TAXGROUP`](../Config.qmd#cfg-atac), or from CIS-BP when [`ATAC_MOTIF_SOURCE=cisbp`](../Config.qmd#cfg-atac); AddMotifs and RegionStats on the genome FASTA; FindMotifs on each cluster's significant marker peaks (clusters with <50 are skipped); RunChromVAR (failure is logged, not fatal) and differential motif activity.
+- **Writes:** `A08_motifs.rds`; `${ATAC_OUT}/A08_motifs/` (`motif_enrichment_by_cluster.tsv`, `top_motifs_<cluster>.tsv`, `chromvar_markers.tsv`, `motif_settings_used.txt`).
+
 ## Go deeper
 
 - [Schep *et al.* 2017, *Nature Methods*](https://doi.org/10.1038/nmeth.4401) (chromVAR); [JASPAR](https://jaspar.elixir.no/).
 - [Signac: motif analysis](https://stuartlab.org/signac/articles/motif_vignette)
 - Glossary: [chromVAR](../learn/glossary.qmd#c), [JASPAR](../learn/glossary.qmd#j), [Motif](../learn/glossary.qmd#m).
+- Workshop: [Chapter 16, scATAC-seq analysis]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html), [Lecture 16]({{< var workshop >}}/Lecture_Folder/Lecture_16_ATACseq.html) and [Tutorial 16]({{< var workshop >}}/Exercise_Folder/Tutorial_16_scATACseq_Signac.html) (stretch goals: chromVAR, and motif enrichment with HOMER).
+- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd#interpret) (motifs, families and non-model caveats).

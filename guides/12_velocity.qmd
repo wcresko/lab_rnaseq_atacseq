@@ -5,9 +5,14 @@ subtitle: "scripts/12_velocity.sbatch · scripts/12_velocity.py"
 
 ::: callout-note
 ## At a glance
-**Scripts:** <a href="../scripts/12_velocity.sbatch" download>`12_velocity.sbatch`</a> (the SLURM wrapper) runs <a href="../scripts/12_velocity.py" download>`12_velocity.py`</a> (the analysis) ·
-**Runs:** SLURM job, 8 CPU, 64 GB, up to 6 h, Python env, after steps 10 and 11 ·
-**Reference:** [Step 12](../Reference.qmd#s12)
+
+- **Scripts:** <a href="../scripts/12_velocity.sbatch" download>`12_velocity.sbatch`</a> (the SLURM wrapper) runs <a href="../scripts/12_velocity.py" download>`12_velocity.py`</a> (the analysis)
+- **How it runs:** SLURM job, 8 CPU, 64 GB, up to 6 h, Python env, after steps 10 and 11
+- **Resources:** 8 CPU · 64G · 6h
+- **Comes after:** [10 · Trajectories](10_trajectory_export.qmd) and [11 · velocyto](11_velocyto.qmd)
+- **Feeds:** the run report
+- **To rerun:** runs again on every submission (no checkpoint)
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -25,6 +30,10 @@ The `.sbatch` file only activates the Python environment and runs the
 `.py` file; all analysis choices live in the `.py`.
 
 ![From unspliced/spliced ratios per gene to a velocity field on the embedding. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec12_rna_velocity.svg){fig-alt="From unspliced/spliced ratios per gene to a velocity field on the embedding." width="100%"}
+
+## Why it matters
+
+Clusters and trajectories say where cells are; velocity is the only step that estimates where they are going, from the ratio of new to mature RNA in each cell. In a tissue with ongoing differentiation (development, regeneration, a stress response) it can orient a trajectory and suggest a root. In a stable adult tissue it mostly produces noise, and the arrows will still look convincing. That is why this step is optional and why its outputs must be read with the caveats below.
 
 ## What to check
 
@@ -70,6 +79,16 @@ longer and is for the final analysis. The step writes
 `velocity_settings_used.txt`. Read the caveats in [@bergen2021velocity]
 before interpreting arrows in tissues without ongoing differentiation.
 `PY_CONTAINER` runs the step inside an Apptainer image.
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Scripts:** `12_velocity.sbatch` (the SLURM wrapper: activates the Python env and runs the next file) → `12_velocity.py` (the analysis) · 8 CPU · 64G · 6h.
+- **Reads:** `${DATA}/10_for_velocity.h5ad` and every `${COUNTS}/*/velocyto/*.loom`. Loom cell names `<sample>:<barcode>x` are converted to `<sample>_<barcode>` to match step 03.
+- **Config:** [`VELOCITY_MODE`](../Config.qmd#cfg-optional) (`stochastic` or `dynamical`, which adds `latent_time`), [`PY_CONTAINER`](../Config.qmd#cfg-software).
+- **Fixed settings:** `n_pcs=30`, `n_neighbors=30` (not tied to `N_PCS`).
+- **Writes:** `${OUT}/12_velocity/` plots, `velocity_summary_by_celltype.tsv`, `velocity_settings_used.txt` and `adata_velocity.h5ad`.
 
 ## Go deeper
 

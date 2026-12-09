@@ -1,5 +1,12 @@
 # 09b_hdwgcna.R — single-cell co-expression modules with hdWGCNA (metacells),
 # the within-cell-type complement of 09_wgcna.R (sample-level pseudobulk).
+#
+# In plain words:
+#   The single-cell version of step 09: co-expression modules built within each
+#   cell type from pooled groups of similar cells (metacells), so modules
+#   reflect regulation inside a cell type rather than differences between cell
+#   types.
+#
 # Optional: runs from run_R_steps.sbatch when HDWGCNA=1 and the hdWGCNA package
 # is installed (GitHub: smorabit/hdWGCNA; see envs/environment_r.yml header).
 # In:  ${DATA}/06_annotated.rds   Out: ${DATA}/09b_hdwgcna.rds, ${OUT}/09b_hdwgcna/

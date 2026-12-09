@@ -1,4 +1,11 @@
 # 12_velocity.py — scVelo RNA velocity. (Module 15, Python half.)
+#
+# In plain words:
+#   RNA velocity: combines the analysed cells with the spliced and unspliced
+#   counts and estimates where each cell is heading, drawn as arrows on the
+#   UMAP. Treat the arrows as a hypothesis to confirm with other evidence, not a
+#   result on their own.
+#
 # In:  ${DATA}/10_for_velocity.h5ad  +  ${COUNTS}/<sample>/velocyto/*.loom
 # Out: ${OUT}/12_velocity/ figures + adata_velocity.h5ad
 #

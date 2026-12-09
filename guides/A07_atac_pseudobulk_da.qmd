@@ -5,11 +5,15 @@ subtitle: "scripts/A07_atac_pseudobulk_da.R"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/A07_atac_pseudobulk_da.R" download>`A07_atac_pseudobulk_da.R`</a> ·
-**Runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd) ·
-**Reference:** [Step A07](../Reference.qmd#a07) ·
-**Settings:** `condition` and `replicate` in `samples_atac.tsv` ·
-**Output:** `${ATAC_DATA}/A07_da.rds`, `${ATAC_OUT}/A07_da/`
+
+- **Script:** <a href="../scripts/A07_atac_pseudobulk_da.R" download>`A07_atac_pseudobulk_da.R`</a>
+- **How it runs:** inside [run_ATAC_steps](run_ATAC_steps.qmd)
+- **Comes after:** [A06 · Gene activity and annotation](A06_atac_gene_activity.qmd)
+- **Feeds:** [A08 · Motifs](A08_atac_motifs.qmd)
+- **Settings:** `condition` and `replicate` in `samples_atac.tsv`
+- **Output:** `${ATAC_DATA}/A07_da.rds`, `${ATAC_OUT}/A07_da/`
+- **To rerun:** delete `${ATAC_DATA}/A07_*` and every later checkpoint, then resubmit `run_ATAC_steps.sbatch` ([ATAC recipes](../Troubleshooting.qmd#rerun-atac))
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -30,7 +34,16 @@ Samples are the replicates.
 - `da_summary.tsv`: number of significant peaks per cell type.
 - Per-cell-type tables `da_<celltype>_<alt>_vs_<ref>.tsv`.
 
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Does:** AggregateExpression on peaks (the `macs3` assay when present) by cell type × sample; DESeq2 with [`DE_DESIGN`](../Config.qmd#cfg-design) per cell type and per contrast, `PB_MIN_CELLS` applied; `check_design()` rules as in 07. Significant peaks get their closest gene.
+- **Writes:** `A07_da.rds`; `${ATAC_OUT}/A07_da/` (`da_<celltype>_<alt>_vs_<ref>.tsv`, `da_summary.tsv`, `pseudobulk_dropped_small_samples.tsv`).
+
 ## Go deeper
 
 - [Squair *et al.* 2021, *Nature Communications*](https://doi.org/10.1038/s41467-021-25960-2) (why pseudobulk).
 - Next: [A08 · Motifs](A08_atac_motifs.qmd).
+- Workshop: [Chapter 6, pseudobulk DESeq2]({{< var workshop >}}/Resources_Folder/Chapter_06_DESeq2_DE.html) (the same design logic) and [Chapter 16, scATAC-seq analysis]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html).
+- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd#interpret) (differential accessibility in context).

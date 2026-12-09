@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --account=creskolab
+#SBATCH --account=nereus
 # (fallback account; submit scripts pass --account=${PIRG} from config.sh, which overrides it)
 #SBATCH --partition=compute
 #SBATCH --job-name=eggnog
@@ -14,11 +14,17 @@
 # proteome. Run ONCE per species; its output file is what 14 enrichment
 # consumes. Prereqs: PROTEIN_FASTA set in config.sh; the eggnog databases
 # downloaded to EGGNOG_DATA (see envs/environment_eggnog.yml header).
-#
 # After it finishes, set in config.sh:
 #   EGGNOG_ANNOTATIONS=${WORK}/ref/eggnog/<SPECIES>.emapper.annotations
 # and rerun run_R_steps.sbatch — 14 then runs automatically.
 # -----------------------------------------------------------------------------
+#
+# In plain words:
+#   Gives the species' genes functional labels (GO terms, descriptions) by
+#   matching every protein to a database of orthologous groups. Human and mouse
+#   have these labels ready-made; our species need this step once, and step 14
+#   cannot run without it.
+#
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 

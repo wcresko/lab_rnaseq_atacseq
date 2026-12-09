@@ -3,7 +3,7 @@ title: "scATAC-seq: alternatives to the Signac track"
 subtitle: "ArchR, SnapATAC2, AMULET, cisTopic, and when to use them"
 ---
 
-The ATAC track ([A01 to A09](../guides/index.qmd#scatac-seq-track)) uses
+The ATAC track ([A01 to A09](../Steps.qmd#atac)) uses
 **Signac** because it shares the Seurat object with the RNA track, which
 keeps one set of helpers, one join step and one annotation workflow. It is
 not the fastest or the only option. This page says what else exists and

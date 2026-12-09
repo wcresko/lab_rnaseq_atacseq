@@ -31,7 +31,7 @@ flowchart TD
 | Is this cluster really two populations? | tools | [Sub-clustering](../guides/tools.qmd#subcluster) |
 | How many clusters should I use? | 05 | the resolution sweep in [05](../guides/05_integrate_cluster.qmd) |
 | Is this the same cell type as in stickleback? | 16 | [SAMap](../guides/16_samap.qmd) |
-| What is this cell type's gene program? | 09b, 14 | [hdWGCNA](../guides/09b_hdwgcna.qmd), [Enrichment](../guides/14_enrichment.qmd) |
+| What is this cell type's gene program? | 09b, 14 | [hdWGCNA](../guides/09_wgcna.qmd#hdwgcna), [Enrichment](../guides/14_enrichment.qmd) |
 | Which cells signal to which? | 15 | [LIANA](../guides/15_cell_communication.qmd) |
 | Are these cells dividing? | 05 | cell-cycle scores in [05](../guides/05_integrate_cluster.qmd) |
 
@@ -40,7 +40,7 @@ flowchart TD
 | Question | Step | Read |
 |---|---|---|
 | Is there a differentiation path? | 10 | [Trajectories](../guides/10_trajectory_export.qmd) |
-| Which genes change along it? | 10b | [tradeSeq](../guides/10b_tradeseq.qmd) |
+| Which genes change along it? | 10b | [tradeSeq](../guides/10_trajectory_export.qmd#tradeseq) |
 | Which way does it go? | 11, 12 | [velocyto](../guides/11_velocyto.qmd), [scVelo](../guides/12_velocity.qmd) |
 
 ## Questions about conditions

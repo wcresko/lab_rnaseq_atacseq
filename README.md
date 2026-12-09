@@ -9,7 +9,7 @@ lumholtzi*, *Gasterosteus aculeatus*, *Syngnathus scovelli*) and configured
 per run through one file.
 
 **📖 Documentation site:** rendered from this repo — start at the home page,
-then the **Run Guide** (also available as PDF) and **Steps & Scripts**.
+then the **Run Guide** (also available as PDF) and **Steps** (all steps on one page).
 
 ## Using the pipeline
 
@@ -25,6 +25,9 @@ cd scripts
 Open `analysis/run_report.html` when it finishes. Full instructions:
 `RUN_GUIDE.qmd` (or the rendered site). New analysis: `bash tools/new_project.sh <name>`.
 Version: see `VERSION` and `CHANGELOG.md`; contributing: `CONTRIBUTING.md`.
+Cite the pipeline with the `cresko2026pipeline` entry in `references.bib`
+(see the site's Methods page), giving the version from your run's
+`provenance/pipeline_version.txt`.
 
 ## Building the website
 
@@ -46,19 +49,19 @@ on every render. The Run Guide's PDF build requires a LaTeX installation
 _quarto.yml       site config (render list, nav, theme)
 index.qmd         home page
 RUN_GUIDE.qmd     the manual (renders to html + pdf)
-Steps.qmd         per-step descriptions + script downloads
-Reference.qmd     per-step inputs/outputs/checkpoints + data-flow diagram
+Steps.qmd         all steps on one page: what each does, step page, workshop
+                  chapter, script download; data-flow diagrams; checkpoints
 Config.qmd        every config.sh variable: default, readers, rerun point
 Troubleshooting.qmd  rerun recipes, resuming failed chains, gotchas
-guides/           one guide page per script (RNA 00-16, ATAC A01-A09, J01, J02,
-                  tools), plus _template.qmd for new guides
+guides/           one step page per script (RNA 00-16, ATAC A01-A09, J01, J02,
+                  tools), plus _template.qmd for new step pages
 learn/            background: onboarding, concepts, glossary, file formats,
                   reading list, design, which analysis, data management,
                   worked example, ATAC alternatives, Talapas, conda, Git,
                   containers, practice path, sample sheet, methods, GEO,
                   cheat sheets, help, validated runs, contributing, changelog
 VERSION           pipeline version (also _variables.yml); CHANGELOG.md; CONTRIBUTING.md;
-                  LICENSE (MIT); CITATION.cff; TODO_v1.0.md (what remains before 1.0)
+                  LICENSE (MIT); TODO_v1.0.md (what remains before 1.0)
 .github/          pull-request and issue templates
 images/diagrams/  SVG diagrams from the lab workshop, used in Learn and guides
 references.bib    bibliography (workshop + pipeline); cite with [@key]

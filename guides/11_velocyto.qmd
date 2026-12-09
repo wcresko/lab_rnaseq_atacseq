@@ -5,10 +5,15 @@ subtitle: "scripts/11_velocyto.sbatch"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/11_velocyto.sbatch" download>`11_velocyto.sbatch`</a> ·
-**Runs:** SLURM array, one task per sample, 8 CPU, 64 GB, up to 12 h, Python env ·
-**Reference:** [Step 11](../Reference.qmd#s11) ·
-**Settings:** [`GENOME_GTF`](../Config.qmd#cfg-reference), [`REPEATS_GTF`](../Config.qmd#cfg-velocity)
+
+- **Script:** <a href="../scripts/11_velocyto.sbatch" download>`11_velocyto.sbatch`</a>
+- **How it runs:** SLURM array, one task per sample, 8 CPU, 64 GB, up to 12 h, Python env
+- **Resources:** 8 CPU · 64G · 12h · Python env
+- **Comes after:** [02 · Cell Ranger count](02_cellranger_count.qmd)
+- **Feeds:** [12 · scVelo](12_velocity.qmd)
+- **Settings:** [`GENOME_GTF`](../Config.qmd#cfg-reference), [`REPEATS_GTF`](../Config.qmd#cfg-velocity)
+- **To rerun:** delete `${COUNTS}/<sample_id>/velocyto/` and resubmit the array
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -62,6 +67,15 @@ Samples that already have a loom are skipped. To redo one, delete
 | `possorted_genome_bam.bam` not found | Step 02 ran without `--create-bam=true`; rerun 02 for that sample. |
 | Very slow or out of memory | It is I/O-bound on large BAMs; `seff` to check, raise `--mem` or `--time`. |
 | `velocyto: command not found` | The Python env didn't activate; check `PY_ENV` in `config.sh` ([Conda on Talapas](../learn/conda.qmd)). |
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `11_velocyto.sbatch` · array · 8 CPU · 64G · 12h · Python env.
+- **Config:** [`GENOME_GTF`](../Config.qmd#cfg-reference), [`REPEATS_GTF`](../Config.qmd#cfg-velocity) (optional mask).
+- **Writes:** `${COUNTS}/<sample_id>/velocyto/*.loom`.
+- **Skips:** samples that already have a loom. Delete `${COUNTS}/<sample_id>/velocyto/` to redo one.
 
 ## Go deeper
 

@@ -1,4 +1,10 @@
 # 10b_tradeseq.R — which genes change along each slingshot lineage (tradeSeq).
+#
+# In plain words:
+#   For each lineage from step 10, finds the genes whose expression changes
+#   along it, so a trajectory becomes a list of genes that switch on and off in
+#   order.
+#
 # Optional: runs from run_R_steps.sbatch when TRADESEQ=1 (slow: GAMs per gene).
 # In:  ${DATA}/06_annotated.rds, ${DATA}/10_trajectory.rds (SlingshotDataSet)
 # Out: ${DATA}/10b_tradeseq.rds, ${OUT}/10b_tradeseq/

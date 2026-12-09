@@ -1,6 +1,11 @@
 #!/usr/bin/env python
 """15_cell_communication.py - ligand-receptor cell-cell communication with LIANA+.
 
+In plain words:
+  Asks which cell types may be signalling to which, by scoring pairs of ligands
+  and receptors expressed in sender and receiver cell types. The databases are
+  human, so the species' genes are mapped through orthologs first.
+
 Runs from 15_cell_communication.sbatch when LIANA=1 in config.sh.
 In:  ${DATA}/10_for_velocity.h5ad (normalised counts + celltype from 06/10)
      ${ORTHOLOG_TABLE} with columns gene (this species) and human

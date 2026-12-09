@@ -9,11 +9,11 @@ with their outputs checked against expected ranges, so that a change to a
 script can be tested in an afternoon.
 
 ::: callout-important
-**Status (pipeline {{< var version >}}):** the validation scaffold exists
-(`validate/`), but no validation run has been completed on Talapas yet.
-The first accepted run becomes version 1.0.0 (see [Changelog](changelog.qmd)).
-The ATAC track, J01, J02 and the optional steps (09b, 10b, 15, 16, A09)
-have **never been executed**; treat them as reviewed drafts.
+## Status at pipeline {{< var version >}}
+
+- The validation scaffold exists (`validate/`), but no validation run has been completed on Talapas yet.
+- The first accepted run becomes version 1.0.0 (see [Changelog](changelog.qmd)).
+- The ATAC track, J01, J02 and the optional steps (09b, 10b, 15, 16, A09) have **never been executed**; treat them as reviewed drafts.
 :::
 
 ## The test data
@@ -31,7 +31,7 @@ it, which exercises the same code paths our own species use.
 ## Running the validation
 
 ```bash
-bash validate/fetch_test_data.sh /projects/creskolab/$USER/scrnaseq_validate/testdata
+bash validate/fetch_test_data.sh /projects/nereus/$USER/scrnaseq_validate/testdata
 cp validate/config_test.sh config/config_validate.sh   # review, then:
 cat validate/config_test.sh >> config/config.sh         # overrides at the end
 cp validate/samples_test.tsv config/samples.tsv

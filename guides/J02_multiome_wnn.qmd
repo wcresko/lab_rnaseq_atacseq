@@ -5,11 +5,16 @@ subtitle: "scripts/J02_multiome_wnn.R · join_multiome.sbatch"
 
 ::: callout-note
 ## At a glance
-**Scripts:** <a href="../scripts/join_multiome.sbatch" download>`join_multiome.sbatch`</a> → <a href="../scripts/J02_multiome_wnn.R" download>`J02_multiome_wnn.R`</a> ·
-**Runs:** SLURM job, by hand, after `cellranger-arc count` ·
-**Reference:** [Step J02](../Reference.qmd#j02) ·
-**Settings:** [`MULTIOME_DIR`, `MULTIOME_SAMPLES_TSV`](../Config.qmd#cfg-atac) ·
-**Checkpoint:** `${ATAC_DATA}/J02_multiome.rds`
+
+- **Scripts:** <a href="../scripts/join_multiome.sbatch" download>`join_multiome.sbatch`</a> → <a href="../scripts/J02_multiome_wnn.R" download>`J02_multiome_wnn.R`</a>
+- **How it runs:** SLURM job, by hand, after `cellranger-arc count`
+- **Resources:** 16 CPU · 128G · 12h · ATAC env
+- **Comes after:** `cellranger-arc count` (run by hand)
+- **Feeds:** [A09 · Links and footprints](A09_links_footprints.qmd)
+- **Settings:** [`MULTIOME_DIR`, `MULTIOME_SAMPLES_TSV`](../Config.qmd#cfg-atac)
+- **Checkpoint:** `${ATAC_DATA}/J02_multiome.rds`
+- **To rerun:** delete `${ATAC_DATA}/J02_*` and resubmit the sbatch file
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## J01 or J02?
@@ -34,6 +39,10 @@ UMAP come from the combined graph.
 5. Leaves the object where [A09](A09_links_footprints.qmd) finds it, so
    peak-gene links are computed against measured expression.
 
+## Why it matters
+
+With Multiome there is no guessing which ATAC nucleus corresponds to which RNA cell: they are the same nucleus. That lets every peak be compared with measured expression (A09 uses this automatically), and the weighted graph tells you, per cluster, whether chromatin or transcription carries more of the signal, which is itself informative about how a cell type is regulated.
+
 ## What to check
 
 - `qc_summary.tsv`: cells kept per sample on both modalities.
@@ -53,9 +62,24 @@ UMAP come from the combined graph.
 - Nuclei, so `SAMPLE_TYPE=nuclei`; mito content is low by construction.
 
 ::: callout-warning
-J02 has not yet run on real data on Talapas. Do a `TEST_MODE=1` pass first.
+## Not yet run on real data
+
+- J02 has not yet run on real data on Talapas.
+- Do a `TEST_MODE=1` pass first and report problems ([Getting help](../learn/help.qmd)).
 :::
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `join_multiome.sbatch` runs `J02_multiome_wnn.R` · 16 CPU · 128G · 12h · ATAC env. Submit by hand after `cellranger-arc count`.
+- **Config:** [`MULTIOME_DIR`, `MULTIOME_SAMPLES_TSV`](../Config.qmd#cfg-atac), plus the RNA QC and ATAC QC thresholds, `N_PCS`, `ATAC_N_LSI`, `CLUSTER_RES`, `ATAC_CELLTYPE_MAP`.
+- **Reads:** per sample `filtered_feature_bc_matrix.h5`, `atac_fragments.tsv.gz`, `atac_peaks.bed`.
+- **Does:** union peaks; per-sample QC on both modalities; RNA PCA + Harmony; ATAC LSI + Harmony; `FindMultiModalNeighbors`; WNN clusters and UMAP; RNA markers; gene activity.
+- **Writes:** `J02_multiome.rds`; `${ATAC_OUT}/J02_multiome/` (`qc_summary.tsv`, `wnn_umap_*.pdf`, `wnn_rna_weight_by_cluster.pdf`, `rna_markers_top20_per_cluster.tsv`).
 
 ## Go deeper
 
 - Hao et al. 2021, WNN in Seurat v4 [@hao2021integrated]; Signac multiome vignette.
+- Workshop: [Chapter 13, raw scATAC-seq processing]({{< var workshop >}}/Resources_Folder/Chapter_13_scATAC_CellRanger.html) ("going further": cellranger-arc) and [Chapter 16, scATAC-seq analysis]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html).
+- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd#interpret) (Multiome versus label transfer).

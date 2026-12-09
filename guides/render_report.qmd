@@ -5,9 +5,12 @@ subtitle: "scripts/render_report.sbatch · report.qmd"
 
 ::: callout-note
 ## At a glance
-**Scripts:** <a href="../scripts/render_report.sbatch" download>`render_report.sbatch`</a> renders the template <a href="../report.qmd" download>`report.qmd`</a> ·
-**Runs:** SLURM job, 2 CPU, 16 GB, up to 1 h, R env (Quarto is inside it), last in the chain ·
-**Reference:** [Run report](../Reference.qmd#report)
+
+- **Scripts:** <a href="../scripts/render_report.sbatch" download>`render_report.sbatch`</a> renders the template <a href="../report.qmd" download>`report.qmd`</a>
+- **How it runs:** SLURM job, 2 CPU, 16 GB, up to 1 h, R env (Quarto is inside it), last in the chain
+- **Resources:** 2 CPU · 16G · 1h
+- **To rerun:** runs again on every submission (no checkpoint)
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -20,6 +23,10 @@ Slack and opened anywhere.
 
 `report.qmd` is a template, not a page of this website; it only works
 against a real run's folders.
+
+## Why it matters
+
+A run produces hundreds of files across a dozen folders. The report is the one place where a lab member, or you in six months, can see the whole run at once: how many cells survived, whether the samples integrated, what the clusters were named, what was differentially expressed. It is also the artefact you attach to a lab notebook entry and the starting point for a methods section.
 
 ## How to use it
 
@@ -44,6 +51,13 @@ from the provenance folder) and adds sections for knee plots and QC
 thresholds, integration metrics and the resolution sweep, the annotation
 log, propeller composition, hdWGCNA, tradeSeq, the velocity summary, GSEA
 and LIANA. Every section is skipped silently when its step did not run.
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Scripts:** `render_report.sbatch` renders the template `report.qmd` with Quarto from the R env · 2 CPU · 16G · 1h.
+- **Writes:** `${ANALYSIS}/run_report.html`: pipeline version and the settings used (from the provenance folder), Cell Ranger metrics, knee and QC tables, integration metrics and the resolution sweep, annotation, DE, propeller and miloR, WGCNA/hdWGCNA, trajectory, tradeSeq, velocity, enrichment and LIANA summaries. Provenance is written separately, by [run_R_steps.sbatch](run_R_steps.qmd).
 
 ## Go deeper
 

@@ -5,12 +5,17 @@ subtitle: "scripts/15_cell_communication.py · optional, LIANA=1"
 
 ::: callout-note
 ## At a glance
-**Scripts:** <a href="../scripts/15_cell_communication.sbatch" download>`15_cell_communication.sbatch`</a> → <a href="../scripts/15_cell_communication.py" download>`15_cell_communication.py`</a> ·
-**Runs:** SLURM job, submitted by `submit_all.sh` when `LIANA=1`, or by hand after the R steps ·
-**Reference:** [Step 15](../Reference.qmd#s15) ·
-**Settings:** [`LIANA`, `LIANA_RESOURCE`, `ORTHOLOG_TABLE`](../Config.qmd#cfg-optional) ·
-**Input:** `${DATA}/10_for_velocity.h5ad`, the ortholog table ·
-**Output:** `${OUT}/15_communication/`
+
+- **Scripts:** <a href="../scripts/15_cell_communication.sbatch" download>`15_cell_communication.sbatch`</a> → <a href="../scripts/15_cell_communication.py" download>`15_cell_communication.py`</a>
+- **How it runs:** SLURM job, submitted by `submit_all.sh` when `LIANA=1`, or by hand after the R steps
+- **Resources:** 8 CPU · 64G · 4h · Python env
+- **Comes after:** [10 · Trajectories](10_trajectory_export.qmd) (the `.h5ad` export)
+- **Feeds:** the run report
+- **Input:** `${DATA}/10_for_velocity.h5ad`, the ortholog table
+- **Settings:** [`LIANA`, `LIANA_RESOURCE`, `ORTHOLOG_TABLE`](../Config.qmd#cfg-optional)
+- **Output:** `${OUT}/15_communication/`
+- **To rerun:** runs again on every submission (no checkpoint)
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -52,6 +57,15 @@ against the literature for arthropods or fish.
 | Setting | Default | When to change |
 |---|---|---|
 | `LIANA_RESOURCE` | `consensus` | `cellphonedb` or `cellchatdb` to match a paper's method. |
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Scripts:** `15_cell_communication.sbatch` → `15_cell_communication.py` · 8 CPU · 64G · 4h · Python env. Submitted by `submit_all.sh` when [`LIANA=1`](../Config.qmd#cfg-optional), after the R steps.
+- **Reads:** `${DATA}/10_for_velocity.h5ad`, [`ORTHOLOG_TABLE`](../Config.qmd#cfg-analysis) (needs a `human` column).
+- **Does:** maps genes to one-to-one human orthologs, runs LIANA+ `rank_aggregate` by `celltype` with `LIANA_RESOURCE`, overall and per condition.
+- **Writes:** `${OUT}/15_communication/liana_results[_<condition>].tsv`, `interactions_per_pair.tsv`, `top_interactions.pdf`, `liana_settings_used.txt`.
 
 ## Go deeper
 

@@ -1,11 +1,15 @@
 #!/bin/bash
 # =============================================================================
 # submit_all.sh - one-command run with SLURM dependency chaining.
-#
 #   01 (mkref) --> 02 (count, array) --+--> run_R_steps --+
 #                                      +--> 11 (velocyto)-+--> 12 (scVelo)
 #                                                              +--> [15 LIANA if LIANA=1]
 #                                                              +--> report
+#
+# In plain words:
+#   The one command that starts a whole run. It submits every job and tells
+#   SLURM the order, so later jobs wait for earlier ones, and it saves a copy of
+#   the settings used.
 #
 # Usage, from scripts/ on a login node:
 #   ./submit_all.sh              # full chain, including mkref

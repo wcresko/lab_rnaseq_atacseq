@@ -83,7 +83,7 @@ than expected. These three lines settle it.
 | Location | Environments? |
 |---|---|
 | `/home/<duckid>` | Default. Fine for a few; a big R stack is 8–10 GB. |
-| `/projects/creskolab/…` | Good for a **shared lab environment** (build once, everyone activates by path). Counts against the lab's quota. |
+| `/projects/nereus/…` | Good for a **shared lab environment** (build once, everyone activates by path). Counts against the lab's quota. |
 | `/scratch/…` | **Never**: the 90-day purge silently deletes pieces of the env. |
 
 ## Updating

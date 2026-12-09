@@ -4,7 +4,7 @@
 # =============================================================================
 
 # ---- who/where -------------------------------------------------------------
-export PIRG=creskolab                      # your PIRG (sbatch --account)
+export PIRG=nereus                      # your PIRG (sbatch --account)
 export WORK=/projects/${PIRG}/${USER}/scrnaseq_daphnia_run1   # run directory
 export WF=${WORK}/workflow                 # where this folder lives on Talapas
 export SLURM_MAIL=""                       # e-mail for job FAILURE notices ("" = none);

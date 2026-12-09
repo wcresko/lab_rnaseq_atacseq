@@ -9,9 +9,9 @@ read the outputs with someone who has done it before.
 
 ## Week 1: access, concepts, a first run
 
-1. **Accounts.** Talapas account under the `creskolab` PIRG, GitHub access to
+1. **Accounts.** Talapas account under the `nereus` PIRG, GitHub access to
    the pipeline repo, the lab Slack. [Getting started on Talapas](talapas.qmd).
-2. **Read the overview.** [Home](../index.qmd) and [Steps & Scripts](../Steps.qmd)
+2. **Read the overview.** [Home](../index.qmd) and [Steps](../Steps.qmd)
    once, without trying to remember details.
 3. **The biology and statistics you need.** [Core concepts](concepts.qmd),
    with the [Glossary](glossary.qmd) open. Skim the

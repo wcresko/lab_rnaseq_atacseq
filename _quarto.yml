@@ -22,7 +22,6 @@ project:
     - "config/mito_genes/*"
     - "config/presets/*"
     - "LICENSE"
-    - "CITATION.cff"
     - "TODO_v1.0.md"
     - "envs/*"
     - "scripts/*"
@@ -51,23 +50,19 @@ website:
       - text: Run
         menu:
           - href: RUN_GUIDE.qmd
-            text: "Run Guide"
-          - href: Steps.qmd
-            text: "Steps & Scripts"
-          - href: Reference.qmd
-            text: "Step Reference"
+            text: "Run Guide: the procedure"
           - href: Config.qmd
-            text: "Config Reference"
+            text: "Config Reference: every setting"
           - href: Troubleshooting.qmd
-            text: "Troubleshooting & Reruns"
-      - text: Guides
+            text: "Troubleshooting & reruns"
+      - text: Steps
         menu:
-          - href: guides/index.qmd
-            text: "All guides"
+          - href: Steps.qmd
+            text: "All steps on one page"
           - text: "---"
           - text: "scRNA-seq"
           - href: guides/submit_all.qmd
-            text: "submit_all.sh · launching a run"
+            text: "▶ submit_all.sh · launching a run"
           - href: guides/00_stage_check.qmd
             text: "00 · Checking the FASTQ delivery"
           - href: guides/01_build_reference.qmd
@@ -75,7 +70,7 @@ website:
           - href: guides/02_cellranger_count.qmd
             text: "02 · Cell Ranger count"
           - href: guides/run_R_steps.qmd
-            text: "run_R_steps · the R job"
+            text: "03–14 · run_R_steps.sbatch, the R job"
           - href: guides/03_qc_merge.qmd
             text: "03 · QC and merging"
           - href: guides/04_doublets.qmd
@@ -89,13 +84,9 @@ website:
           - href: guides/08_diff_abundance.qmd
             text: "08 · Differential abundance"
           - href: guides/09_wgcna.qmd
-            text: "09 · WGCNA"
-          - href: guides/09b_hdwgcna.qmd
-            text: "09b · hdWGCNA (optional)"
+            text: "09 · WGCNA (+ hdWGCNA option)"
           - href: guides/10_trajectory_export.qmd
-            text: "10 · Trajectories"
-          - href: guides/10b_tradeseq.qmd
-            text: "10b · tradeSeq (optional)"
+            text: "10 · Trajectories (+ tradeSeq option)"
           - href: guides/11_velocyto.qmd
             text: "11 · velocyto"
           - href: guides/12_velocity.qmd
@@ -109,19 +100,19 @@ website:
           - href: guides/16_samap.qmd
             text: "16 · SAMap (optional)"
           - href: guides/render_report.qmd
-            text: "The run report"
+            text: "■ The run report"
           - href: guides/tools.qmd
-            text: "Tools you run by hand"
+            text: "⚙ Tools you run by hand"
           - text: "---"
           - text: "scATAC-seq"
           - href: guides/submit_atac.qmd
-            text: "submit_atac.sh · launching an scATAC run"
+            text: "▶ submit_atac.sh · launching an scATAC run"
           - href: guides/A01_build_reference_atac.qmd
             text: "A01 · ATAC reference"
           - href: guides/A02_cellranger_atac_count.qmd
             text: "A02 · cellranger-atac count"
           - href: guides/run_ATAC_steps.qmd
-            text: "run_ATAC_steps · the ATAC R job"
+            text: "A03–A09 · run_ATAC_steps.sbatch, the ATAC R job"
           - href: guides/A03_atac_qc_merge.qmd
             text: "A03 · ATAC QC and merging"
           - href: guides/A04_atac_doublets.qmd
@@ -169,6 +160,8 @@ website:
             text: "Core concepts, biology and statistics"
           - href: learn/worked_example.qmd
             text: "A worked example"
+          - href: learn/atac_concepts.qmd
+            text: "scATAC-seq: how it works"
           - href: learn/atac_alternatives.qmd
             text: "scATAC alternatives"
           - href: learn/file_formats.qmd

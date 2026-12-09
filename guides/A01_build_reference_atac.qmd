@@ -5,11 +5,16 @@ subtitle: "scripts/A01_build_reference_atac.sbatch"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/A01_build_reference_atac.sbatch" download>`A01_build_reference_atac.sbatch`</a> ·
-**Runs:** SLURM job (chained by submit_atac) ·
-**Reference:** [Step A01](../Reference.qmd#a01) ·
-**Settings:** [`GENOME_FASTA`, `GENOME_GTF`, `CR_ATAC_REF`, `ATAC_NON_NUCLEAR`](../Config.qmd#cfg-atac) ·
-**Output:** `${CR_ATAC_REF}`
+
+- **Script:** <a href="../scripts/A01_build_reference_atac.sbatch" download>`A01_build_reference_atac.sbatch`</a>
+- **How it runs:** SLURM job (chained by submit_atac)
+- **Resources:** 8 CPU · 64G · 8h
+- **Comes after:** —
+- **Feeds:** [A02 · cellranger-atac count](A02_cellranger_atac_count.qmd)
+- **Settings:** [`GENOME_FASTA`, `GENOME_GTF`, `CR_ATAC_REF`, `ATAC_NON_NUCLEAR`](../Config.qmd#cfg-atac)
+- **Output:** `${CR_ATAC_REF}`
+- **To rerun:** runs again only when submitted without `SKIP_REF=1`
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -47,8 +52,18 @@ impossible, because gene names won't match.
 | Script stops: contig names contain `_` | Rename contigs in FASTA and GTF (for example `sed 's/_/./g'` on the names only) and rerun. Use the same renamed files for the RNA reference if you want to join. |
 | `tss.bed` is empty | GTF has no `transcript` rows. Generate them with `gffread` or AGAT. |
 
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `A01_build_reference_atac.sbatch` · 8 CPU · 64G · 8h. Once per species.
+- **Checks first:** contig names without `_` or `-`; GTF has `transcript` rows and `gene_name`.
+- **Config:** [`GENOME_FASTA`, `GENOME_GTF`](../Config.qmd#cfg-reference), [`CR_ATAC_REF`, `ATAC_NON_NUCLEAR`, `CELLRANGER_ATAC`](../Config.qmd#cfg-atac).
+- **Writes:** `${CR_ATAC_REF}` (via `cellranger-atac mkref --config`).
+
 ## Go deeper
 
 - [10x: cellranger-atac mkref](https://www.10xgenomics.com/support/software/cell-ranger-atac/latest/analysis/inputs/creating-a-reference-package-mkref)
-- Workshop: [Chapter 13, scATAC-seq, and Chapter 16, chromatin and motifs]({{< var workshop >}}) (open the Resources section of the workshop site).
+- Workshop: [Chapter 13, raw scATAC-seq processing]({{< var workshop >}}/Resources_Folder/Chapter_13_scATAC_CellRanger.html) (§ the reference is different), [Lecture 13]({{< var workshop >}}/Lecture_Folder/Lecture_13_scATAC_CellRanger.html) and [Tutorial 13]({{< var workshop >}}/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html) (steps 1 and 2, installing cellranger-atac and the reference).
+- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd#reference) (why ATAC needs its own reference, the three kinds of 10x reference).
 - Next: [A02 · cellranger-atac count](A02_cellranger_atac_count.qmd).

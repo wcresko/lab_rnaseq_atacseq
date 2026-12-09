@@ -5,10 +5,15 @@ subtitle: "scripts/02_cellranger_count.sbatch"
 
 ::: callout-note
 ## At a glance
-**Script:** <a href="../scripts/02_cellranger_count.sbatch" download>`02_cellranger_count.sbatch`</a> ·
-**Runs:** SLURM array, one task per sample, 24 CPU, 128 GB, up to 24 h each ·
-**Reference:** [Step 02](../Reference.qmd#s02) ·
-**Settings:** [`FASTQ_DIR`, `SAMPLES_TSV`, `EXPECT_CELLS`](../Config.qmd#cfg-rawdata), [`CR_REF`](../Config.qmd#cfg-reference)
+
+- **Script:** <a href="../scripts/02_cellranger_count.sbatch" download>`02_cellranger_count.sbatch`</a>
+- **How it runs:** SLURM array, one task per sample, 24 CPU, 128 GB, up to 24 h each
+- **Resources:** 24 CPU · 128G · 24h
+- **Comes after:** [01 · Build the reference](01_build_reference.qmd)
+- **Feeds:** [03 · QC and merging](03_qc_merge.qmd) and [11 · velocyto](11_velocyto.qmd)
+- **Settings:** [`FASTQ_DIR`, `SAMPLES_TSV`, `EXPECT_CELLS`](../Config.qmd#cfg-rawdata), [`CR_REF`](../Config.qmd#cfg-reference)
+- **To rerun:** delete `${COUNTS}/<sample_id>/` for that sample and resubmit the array
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -31,6 +36,10 @@ Output for each sample lands in `${COUNTS}/<sample_id>/outs/`:
 | `possorted_genome_bam.bam` | Step 11 velocyto |
 
 ![What `cellranger count` does inside, from FASTQ to the filtered matrix. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec00_hope_cellranger_pipeline.svg){fig-alt="What cellranger count does inside, from FASTQ to the filtered matrix." width="100%"}
+
+## Why it matters
+
+Everything downstream is built on this matrix. A poor mapping rate, a bad cell call or a missing BAM cannot be repaired later, only rerun, and this is the most expensive job in the pipeline (hours per sample). The web summary is the first place a problem with the library, the reference or the GTF shows up, so read it for every sample before submitting the R job.
 
 ## What to check: `web_summary.html`
 
@@ -91,6 +100,17 @@ keep introns on for nuclei (`SAMPLE_TYPE=nuclei` records the choice in the
 report). Before trusting the counts of a draft annotation, consider the
 [GeneExt gene-end extension](tools.qmd#geneext): 10x reads are 3'-biased and
 genes that end at the stop codon lose them.
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Script:** `02_cellranger_count.sbatch` · array, one task per `samples.tsv` row · 24 CPU · 128G · 24h.
+- **Config:** [`CR_REF`](../Config.qmd#cfg-reference), [`FASTQ_DIR`](../Config.qmd#cfg-rawdata), [`SAMPLES_TSV`](../Config.qmd#cfg-rawdata), [`EXPECT_CELLS`](../Config.qmd#cfg-rawdata), [`CELLRANGER`](../Config.qmd#cfg-software).
+- **Reads:** row *N*+1 of `samples.tsv` for array task *N*; FASTQs matching the `fastq_sample` prefix.
+- **Writes:** `${COUNTS}/<sample_id>/outs/` including the BAM (`--create-bam=true` is required by step 11).
+- **Skips:** samples whose `outs/metrics_summary.csv` already exists. Delete `${COUNTS}/<sample_id>/` to redo one.
+- **Note:** the header says `--array=1-4`; `submit_all.sh` overrides this with the real sample count. If you submit 02 by hand, pass `--array` yourself.
 
 ## Go deeper
 

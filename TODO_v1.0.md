@@ -1,7 +1,7 @@
 # What remains before v1.0
 
 Written 2026-12-08 at pipeline 0.9.0, after the 36 audit items, the deep
-audit and the from-the-desk items (LICENSE, CITATION.cff, templates,
+audit and the from-the-desk items (LICENSE, citation entry, templates,
 `SB_OPTS`/`SLURM_MAIL`, stage-check config checks, glossary and reading
 additions, `preflight.sh`, `--help`, species presets, `compare_runs.R`)
 were put in the working tree. Everything below needs Bill, the Mac or
@@ -21,13 +21,13 @@ CHANGELOG as they land.
    earlier commit recorded `To_parasitize` as a gitlink, `git rm --cached
    To_parasitize` first).
 4. **Push with tags.** `git push && git push --tags`. Check that GitHub
-   Pages serves the new site and the "Cite this repository" button
-   appears (from `CITATION.cff`).
+   Pages serves the new site.
 5. **Verify the workshop URL** in `_variables.yml` by opening one guide's
    "Go deeper" link on the live site.
-6. **Enable Zenodo** for the repository (zenodo.org → GitHub → toggle the
-   repo), then re-tag or make a release so the first DOI is minted. Paste
-   the concept DOI into `CITATION.cff` under `identifiers:` (PATCH bump).
+6. **Citation:** the pipeline is cited with the `cresko2026pipeline`
+   BibTeX entry in `references.bib` (Methods page → How to cite); no
+   CITATION.cff or Zenodo DOI, by decision. Keep the entry's `version`
+   in step with `VERSION` at each release.
 
 ## On Talapas, one session
 
@@ -63,7 +63,7 @@ CHANGELOG as they land.
     accepted-run comment of `config/presets/daphnia_lumholtzi.sh`.
 15. **Size the heavy steps** from `sacct --format=JobName,MaxRSS,Elapsed`:
     set `--mem` and `--time` per step where 128G/24h is wrong (SCTransform,
-    MACS3, tradeSeq, hdWGCNA) and note them in `Reference.qmd`.
+    MACS3, tradeSeq, hdWGCNA) and note them on each step page (`guides/<step>.qmd`, the *Exactly what it reads, writes and checks* section).
 16. **Build the containers once** (`bash containers/build_containers.sh`),
     set `R_CONTAINER` in a test run, confirm `run_r()` works and settle the
     `RETICULATE_PYTHON` caveat in `learn/containers.qmd`.
@@ -91,9 +91,9 @@ CHANGELOG as they land.
     `.github/workflows/publish.yml` (quarto-actions/setup, render, deploy
     to Pages) and untrack `docs/`, so the site can never lag the sources.
     Until then, step 1 above is part of every push.
-24. **Bump to 1.0.0:** `VERSION`, `_variables.yml`, `CITATION.cff`,
-    CHANGELOG entry "first validated run", commit, tag `v1.0.0`, push,
-    release on GitHub (Zenodo mints the DOI).
+24. **Bump to 1.0.0:** `VERSION`, `_variables.yml`, the `version` field
+    of `cresko2026pipeline` in `references.bib`, CHANGELOG entry "first
+    validated run", commit, tag `v1.0.0`, push, release on GitHub.
 
 ## Later (from the suggestions list, not blocking 1.0)
 

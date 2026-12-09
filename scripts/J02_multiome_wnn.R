@@ -1,6 +1,12 @@
 # J02_multiome_wnn.R — joint analysis of 10x Multiome (RNA + ATAC from the SAME
 # nucleus) with weighted nearest neighbours (WNN). Submit by hand with
 # join_multiome.sbatch after cellranger-arc count has run for every sample.
+#
+# In plain words:
+#   For 10x Multiome libraries, where every nucleus has both RNA and ATAC: joins
+#   the two measurements with weighted nearest neighbours so clusters and the
+#   UMAP use both, then annotates from the RNA side.
+#
 # In:  ${MULTIOME_DIR}/<sample_id>/outs/{filtered_feature_bc_matrix.h5,
 #      atac_fragments.tsv.gz, atac_peaks.bed}; ${MULTIOME_SAMPLES_TSV}
 # Out: ${ATAC_DATA}/J02_multiome.rds, ${ATAC_OUT}/J02_multiome/

@@ -11,6 +11,29 @@ results. v1.0.0 is reserved for the first validated run (see Validated runs).
 
 ## [Unreleased]
 
+### Changed (site and docs only; PATCH)
+- Site restructured around one **Steps** page: every step in order with a
+  plain-language line, its step page, the workshop chapter and the script
+  download; data-flow diagrams and the checkpoint table moved there.
+  `Reference.qmd` and `guides/index.qmd` removed (their URLs redirect).
+  Menus: Home · Run · Steps · Learn.
+- Every step page has the same shape; the former Step Reference entries are
+  the "Exactly what it reads, writes and checks" section of each page.
+  09b and 10b are sections of 09 and 10.
+- All note and warning boxes rewritten as titled bullet lists.
+- Plain-language "Why it matters" context added to the thinner step pages,
+  and an "In plain words" paragraph at the top of every script (shown by
+  `--help`).
+- Citations through `references.bib` only; `CITATION.cff` removed
+  (`learn/methods.qmd#cite`). Default PIRG is `nereus`.
+
+### Added
+- `learn/atac_concepts.qmd` (scATAC-seq: how it works) from the workshop's
+  chromatin chapters, lectures and tutorials; A-track pages enriched (output
+  files, QC metrics table, TF-IDF/LSI rationale, HOMER alternative, Multiome
+  via cellranger-arc); glossary (+16 chromatin terms), reading list, practice
+  route and file-formats page extended for ATAC.
+
 ## [0.9.0] - 2026-12-08
 
 ### Added
@@ -39,12 +62,15 @@ results. v1.0.0 is reserved for the first validated run (see Validated runs).
   extension (GeneExt), ShinyCell export, `new_project.sh`.
 - Validation scaffold (`validate/`), Apptainer definitions
   (`containers/`), `VERSION`, this changelog.
-- `LICENSE` (MIT), `CITATION.cff`, pull-request and issue templates,
+- `LICENSE` (MIT), a `cresko2026pipeline` BibTeX entry and "How to cite"
+  section, pull-request and issue templates,
   `TODO_v1.0.md`.
 - `SLURM_MAIL` failure e-mails and `--account=${PIRG}` passed by the submit
   scripts (`SB_OPTS`); `SPECIES_PRESET` with `config/presets/` for Daphnia,
   stickleback and pipefish; `00_stage_check.sh` now checks config paths,
   the DE design against the sample sheet, and the conda envs.
+- Guides: 09b and 10b folded into the 09 and 10 guides as option sections
+  (old URLs redirect); runner guides numbered by the steps they run.
 - `scripts/preflight.sh` static checks; `--help` on every R and Python step;
   `tools/compare_runs.R`.
 - Glossary entries for the 0.9 methods; reading list extended (tradeSeq,

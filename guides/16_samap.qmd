@@ -5,12 +5,16 @@ subtitle: "scripts/16_samap.py · optional, by hand"
 
 ::: callout-note
 ## At a glance
-**Scripts:** <a href="../scripts/16_samap.sbatch" download>`16_samap.sbatch`</a> → <a href="../scripts/16_samap.py" download>`16_samap.py`</a>, plus <a href="../tools/samap_blast.sh" download>`tools/samap_blast.sh`</a> ·
-**Runs:** SLURM job, by hand, after two finished runs ·
-**Reference:** [Step 16](../Reference.qmd#s16) ·
-**Settings:** [`SAMAP_*`](../Config.qmd#cfg-optional) ·
-**Env:** `envs/environment_samap.yml` (its own, because SAMap pins old scanpy) ·
-**Output:** `${OUT}/16_samap/`
+
+- **Scripts:** <a href="../scripts/16_samap.sbatch" download>`16_samap.sbatch`</a> → <a href="../scripts/16_samap.py" download>`16_samap.py`</a>, plus <a href="../tools/samap_blast.sh" download>`tools/samap_blast.sh`</a>
+- **How it runs:** SLURM job, by hand, after two finished runs
+- **Resources:** 16 CPU · 128G · 12h · its own env ([`SAMAP_ENV`](
+- **Environment:** `envs/environment_samap.yml` (its own, because SAMap pins old scanpy)
+- **Comes after:** two finished runs (two species)
+- **Settings:** [`SAMAP_*`](../Config.qmd#cfg-optional)
+- **Output:** `${OUT}/16_samap/`
+- **To rerun:** runs again on every submission (no checkpoint)
+- **Exact inputs, outputs and options:** [below](#details)
 :::
 
 ## What it does
@@ -24,6 +28,10 @@ similar expression over homologous gene groups land together, and then
 iterates, re-weighting gene pairs that agree. The output is a cell type by
 cell type alignment score and, for each strong pair, the gene pairs that
 drive it.
+
+## Why it matters
+
+The lab's comparative question needs cell types matched across species that diverged hundreds of millions of years ago, where most genes have no one-to-one ortholog. Marker-name matching fails there. SAMap is the one method built for that distance, and its alignment scores are evidence, not just a visual overlap.
 
 ## Running it
 
@@ -44,6 +52,14 @@ drive it.
   transcription factors and effector genes you can name.
 - `samap_umap.pdf`: both species should interleave within matched types,
   not sit in separate islands.
+
+## Exactly what it reads, writes and checks {#details}
+
+The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.
+
+- **Scripts:** `16_samap.sbatch` → `16_samap.py` · 16 CPU · 128G · 12h · its own env ([`SAMAP_ENV`](../Config.qmd#cfg-software)). Submit by hand after `tools/samap_blast.sh`.
+- **Config:** [`SAMAP_H5AD_A/B`, `SAMAP_ID_A/B`, `SAMAP_BLAST_DIR`](../Config.qmd#cfg-optional).
+- **Writes:** `${OUT}/16_samap/mapping_table.tsv`, `mapping_top_hits.tsv`, `gene_pairs_<A>_<B>.tsv`, `samap_umap.pdf`, `samap_object.h5ad`.
 
 ## Go deeper
 

@@ -10,7 +10,7 @@ disposable, and what must be archived and deposited.
 ## The folder layout {#layout}
 
 ```
-/projects/creskolab/
+/projects/nereus/
   shared/
     references/<species>/<assembly>/      FASTA, GTF, Cell Ranger refs  (keep; shared)
     eggnog_data/                          emapper databases (50 GB; one copy)
@@ -51,7 +51,7 @@ for raw data and matrices, the lab's archive for outputs.
 
 ## Space hygiene {#space}
 
-- `du -sh /projects/creskolab/$USER/*` monthly; a finished run with BAMs
+- `du -sh /projects/nereus/$USER/*` monthly; a finished run with BAMs
   deleted is about 10 % of its peak size.
 - Delete `counts/*/outs/possorted_genome_bam.bam` once the looms exist and
   the paper is submitted. The looms are small; keep them.

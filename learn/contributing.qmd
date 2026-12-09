@@ -16,7 +16,8 @@ says so in its description and bumps the version.
 
 ## Versioning {#versioning}
 
-`VERSION` (and `version` in `_variables.yml`) follow MAJOR.MINOR.PATCH:
+`VERSION` (and `version` in `_variables.yml`, and the `version` field of the
+`cresko2026pipeline` entry in `references.bib`) follow MAJOR.MINOR.PATCH:
 
 - **PATCH**: documentation, comments, a bug fix that does not change
   numbers for a run that already worked.
@@ -39,9 +40,10 @@ written into every run's provenance folder, so a methods section can say
    optional steps go behind a config flag).
 3. New config variables: `config/config.sh` with a comment, and a row in
    [Config reference](../Config.qmd).
-4. Docs: a row in `Steps.qmd`, the all-scripts table, checkpoint table and
-   a `###` section in `Reference.qmd`, a row in `guides/index.qmd`, the
-   navbar in `_quarto.yml`, and a guide from `guides/_template.qmd`.
+4. Docs: a step page from `guides/_template.qmd` (its *Exactly what it
+   reads, writes and checks* section replaces the old Step Reference), a row
+   in the step table and the checkpoint table of `Steps.qmd`, and an entry
+   in the Steps menu of `_quarto.yml`.
 5. Report: a section in `report.qmd` if the step has a summary table.
 6. Bump `VERSION`, add the changelog entry.
 
@@ -79,7 +81,7 @@ from `references.bib`.
 
 - [ ] Runs in `TEST_MODE=1` on Talapas, log attached or linked.
 - [ ] Config variable documented in config.sh and Config.qmd.
-- [ ] Guide, Reference, Steps, nav updated.
+- [ ] Step page, Steps tables, Steps menu updated.
 - [ ] `quarto render` clean.
 - [ ] VERSION and CHANGELOG.
 - [ ] No data files, logs or `.DS_Store` in the diff.
