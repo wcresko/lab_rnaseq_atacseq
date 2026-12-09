@@ -1,0 +1,65 @@
+---
+title: "B01 · Build the bulk RNA-seq index"
+subtitle: "scripts/B01_build_bulk_index.sbatch"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/B01_build_bulk_index.sbatch" download>`B01_build_bulk_index.sbatch`</a>
+- **How it runs:** first job of [submit_bulk.sh](submit_bulk.qmd); skipped with `SKIP_REF=1`
+- **Feeds:** [B03 · quantify](B03_bulk_quant.qmd)
+- **Input:** the same FASTA and GTF as step 01, prepared by `wf_ref.sh` (mito genome appended when [`MITO_FASTA`](../Config.qmd#cfg-reference) is set)
+- **Settings:** [`BULK_QUANT`](../Config.qmd#cfg-bulk), [`SALMON_INDEX`](../Config.qmd#cfg-bulk), [`BULK_STAR_INDEX`](../Config.qmd#cfg-bulk)
+- **Checkpoint:** `${SALMON_INDEX}/versionInfo.json` (salmon) or `${BULK_STAR_INDEX}/SA` (STAR)
+- **To rerun:** delete the index folder, then `./submit_bulk.sh`
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+Builds the index that quantification needs, once per species. For salmon
+(the default) it extracts transcript sequences from the GTF with gffread,
+adds the whole genome as decoys (the "gentrome"), and indexes that, so reads
+from unannotated regions are not forced onto the wrong transcript. It also
+writes `tx2gene.tsv`, which step B04 uses to sum transcripts to genes. For
+STAR it runs `genomeGenerate` with bin sizes computed for the number of
+scaffolds, which matters for draft assemblies.
+
+## Why it matters
+
+Salmon with decoys is the accuracy-per-CPU-hour choice for gene-level
+expression, and it never writes a BAM. The index is built on exactly the
+reference the single-cell track uses (same mito append, same biotype
+filter), so bulk and single-cell gene ids agree. When the preset points
+`REF_DIR` at the lab's shared refs area, one build serves every project.
+
+## What to check
+
+- `${SALMON_INDEX}/tx2gene.tsv`: two columns, one row per transcript; the gene ids must match those in the single-cell matrix.
+- The log line `transcripts: N` should be close to the number of transcripts in the GTF.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `BULK_QUANT` | `salmon` | `star` when a BAM is needed. |
+| `SALMON_INDEX` | `${REF_DIR}/salmon_${SPECIES}` | Point at the shared area to reuse a build. |
+| `MITO_FASTA` | empty | Set once in the species preset when the assembly lacks the mitochondrial genome. |
+
+## Common problems
+
+- **gffread finds no transcripts:** the GTF lacks `transcript` lines or `transcript_id`; see the [01 guide](01_build_reference.qmd#gtf-problems).
+- **STAR runs out of memory:** raise `--mem` in the header; `genomeSAsparseD 2` halves it at some speed cost.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Reads:** `REF_FASTA_USE` and `REF_GTF_USE` from `wf_ref.sh` (`${REF_DIR}/${SPECIES}.genome.with_mt.fa` when a mito genome is appended).
+- **Does (salmon):** `gffread -w transcripts.fa -g genome.fa genes.gtf`; `decoys.txt` from the FASTA headers; `cat transcripts.fa genome.fa > gentrome.fa`; `salmon index -t gentrome.fa -d decoys.txt -k 31`; `tx2gene.tsv` from the GTF `transcript_id` and `gene_id` attributes.
+- **Does (STAR):** `STAR --runMode genomeGenerate --sjdbOverhang 149 --genomeChrBinNbits <computed>`.
+- **Writes:** `${SALMON_INDEX}/` or `${BULK_STAR_INDEX}/`, `${REF_DIR}/REFERENCE_USED.md`.
+
+## Go deeper
+
+- Salmon [@patro2017salmon]; selective alignment and decoys [@srivastava2020alignment].
+- Next: [B02 · Trim and QC](B02_bulk_trim_qc.qmd).

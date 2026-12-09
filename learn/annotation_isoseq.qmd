@@ -1,0 +1,51 @@
+---
+title: "Extending a genome annotation with single-cell Iso-Seq"
+subtitle: "What the lab did for stickleback and pipefish, and the simpler alternative"
+---
+
+Most 3' scRNA-seq reads land in the last exon and the 3' UTR. A public
+annotation of a non-model species often ends genes early, lacks UTRs or
+merges neighbours, so a third of reads fall outside any gene and are lost,
+unevenly across cell types. Two fixes exist; both are run **once per
+species**, before [01 · mkref](../guides/01_build_reference.qmd), and the result is
+stored under `${LAB_SHARED}/refs/<species>/`.
+
+## The simple fix: GeneExt {#geneext}
+
+[GeneExt](../guides/tools.qmd#geneext) extends 3' ends using the scRNA-seq
+reads themselves, needs no new data, and recovers most of the lost reads.
+Use it first for any new species. Its limit: it extends what is annotated,
+it cannot add missing genes or isoforms.
+
+## The lab's fix: scISOr-Seq {#isoseq}
+
+The lab sequences full-length cDNA from the same 10x library on PacBio
+(single-cell Iso-Seq, [@healey2022isoseq]) and builds transcript models
+from it, which fixes UTRs, adds unannotated genes and gives isoforms. The
+2026 craniofacial study used this for stickleback and the pipefish atlas
+for *Syngnathus leptorhynchus* [@healey2024pipefish; @healey2026cnc]. The
+steps, with the tools the papers used:
+
+1. **Reads to transcripts.** PacBio CCS/HiFi reads, barcodes and UMIs removed with `lima` and `isoseq3 tag/refine` (or 10x's own `cellranger`-compatible kit tools), then `isoseq3 dedup`.
+2. **Align to the genome** with minimap2 [@li2018minimap2]: `minimap2 -ax splice:hq -uf --secondary=no genome.fa flnc.fastq | samtools sort > flnc.bam`.
+3. **Collapse redundant models** with cDNA Cupcake (`collapse_isoforms_by_sam.py --dun-merge-5-shorter`), giving one model per unique splice chain.
+4. **Classify and filter** with SQANTI3 [@tardaguila2018sqanti] against the existing GTF: keep full-splice-match, incomplete-splice-match, novel-in-catalog and novel-not-in-catalog models that pass the filter (no intra-priming, canonical junctions, supported TSS/TTS); drop genic-intron, antisense and fusion artefacts.
+5. **Merge with the public annotation** using TAMA merge, so existing gene ids are kept and new models are added as new transcripts or new genes.
+6. **Convert to a GTF Cell Ranger accepts** (`gffread -T`, `gene_biotype` set) and build the reference with the pipeline's [01](../guides/01_build_reference.qmd) (`GENOME_GTF` pointing at the merged file; the species preset carries the path).
+
+What changes downstream: more reads assigned per cell (compare
+`mapping_summary` before and after), genes that were missing now have
+counts, and isoform-level questions become possible with the Iso-Seq
+matrix. The extended GTF belongs in the Dryad deposit of the paper that
+used it ([GEO and Dryad](geo.qmd#dryad)).
+
+::: callout-note
+## Stickleback
+- The 2026 study's extended stickleback annotation is referenced by the preset as `STICKLEBACK_ISOSEQ_GTF` (a placeholder until its Dryad location is recorded on the [stickleback page](species/stickleback.qmd)).
+- For a new stickleback project without Iso-Seq, the NCBI annotation plus GeneExt is the recommended start.
+:::
+
+## Reading
+
+- Healey, Bassham and Cresko 2022 [@healey2022isoseq]: the method and its effect on scRNA-seq annotation.
+- SQANTI3 documentation and the Iso-Seq workflow at PacBio; TAMA at GitHub (`GenomeRIK/tama`).

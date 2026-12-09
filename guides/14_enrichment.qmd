@@ -92,6 +92,15 @@ In `${OUT}/14_enrichment/`:
   `DE_<celltype>_<alt>_vs_<ref>`), WGCNA modules, and hdWGCNA modules when
   [09b](09_wgcna.qmd#hdwgcna) ran.
 
+## New in 0.10: KEGG, your own gene sets, cluster markers, bulk {#collections}
+
+- **KEGG pathways** (`KEGG=1`). KEGG has few non-model species, so the step follows the 2024 paper's route: map our genes to a model species through `ORTHOLOG_TABLE` (`KEGG_VIA`, zebrafish `dre` by default; `hsa`, `dme`) and fetch that species' pathways with KEGGREST (network needed once; cached in the output folder). `KEGG_ORG` uses the species' own code when KEGG has it. Results carry a `KEGG_` prefix.
+- **Your own sets** (`GENE_SETS_GMT`): a `.gmt` file in this species' ids (MSigDB hallmarks renamed through orthologs, lab-curated sets); `GMT_` prefix.
+- **Cluster markers** (`ENRICH_MARKERS=1`, default): each cluster's significant markers from step 06 against all marker genes, the quickest functional reading of what a cluster is.
+- **Bulk** (`--bulk`): the same code on the bulk contrasts ([B05](B05_bulk_enrichment.qmd)).
+
+Every collection gets both ORA and GSEA on every DE contrast; results are keyed `<collection>|<label>` in `14_enrichment.rds`.
+
 ## Exactly what it reads, writes and checks {#details}
 
 The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.

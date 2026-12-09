@@ -209,6 +209,12 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Confounding**
 : When two factors change together so their effects cannot be separated, e.g. every treated sample processed on one day and every control on another. No analysis can fix a confounded design; balance conditions across batches when planning.
 
+**Connectivity (WGCNA)**
+: The sum of a gene's adjacencies to all other genes in its module (intramodular connectivity, *kME* when expressed as correlation with the module eigengene). Hub genes have the highest connectivity; the drop-out test of [09c](../guides/09_wgcna.qmd#connectivity) ranks hubs by how much module connectivity falls when they are removed.
+
+**Consensus peaks**
+: The peak set shared by at least *n* samples (`BATAC_CONSENSUS_MIN`), built by merging per-sample peaks with bedtools; counting reads in consensus peaks gives every sample the same features so they can be tested. [BA03](../guides/BA03_bulk_atac_peaks.qmd).
+
 **Conserved markers**
 : Genes that mark a cluster consistently across conditions. `FindConservedMarkers` tests each condition separately and combines the p-values, so the marker is not an artifact of a treatment effect. [Learn more →](https://satijalab.org/seurat/)
 
@@ -233,6 +239,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **CSV**
 : Comma-Separated Values — a plain-text file format where each row is a record and columns are delimited by commas. Read into R with `read_csv()` (tidyverse, returns a *tibble*) or `read.csv()` (base R). Preferred for small result tables because it is human-readable and software-agnostic. See also *TSV*. [Learn more →](https://en.wikipedia.org/wiki/Comma-separated_values)
 
+**Cytoscape**
+: Desktop software for drawing and analysing networks (Shannon *et al.* 2003). Cells-mode WGCNA writes `cytoscape_edges.tsv` and `cytoscape_nodes.tsv` that it imports directly; the 2026 GRN figures were drawn in it.
+
 **CytoTRACE**
 : A computational method that scores cells by the breadth of their detected transcriptome (more genes detected ≈ less differentiated) as a proxy for differentiation state; useful for validating *trajectory* root-cell selection without requiring a kinetics model. [Learn more →](https://cytotrace.stanford.edu/)
 
@@ -240,6 +249,12 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Data frame**
 : R's primary tabular data structure — a rectangular table where each column is a *vector* of a single type and each row is an observation. Different columns may hold different types (character, numeric, factor). In Seurat, per-cell metadata (`seu@meta.data`) is a data frame with one row per cell. [Learn more →](https://r4ds.hadley.nz/data-frames)
+
+**Decision log**
+: The per-run table (`config/decisions.md`) of settings chosen, the evidence and what was rejected; the memory a methods section and a reviewer need. [The decision log](decisions.qmd).
+
+**Deconvolution (bulk)**
+: Estimating cell type proportions in a bulk RNA-seq sample from a single-cell reference of the same tissue (MuSiC, BayesPrism). [B07](../guides/B07_bulk_deconvolution.qmd) does it with the pipeline's own annotated object as the reference.
 
 **Demultiplexing**
 : The process of determining which sequencing reads belong to which cell using barcodes. [Learn more →](https://en.wikipedia.org/wiki/Multiplexing)
@@ -406,8 +421,14 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Generalized linear model (GLM)**
 : A framework that extends linear regression to non-normal response variables by linking the mean to a linear predictor through a link function; DESeq2 fits a GLM with a negative-binomial distribution and log link to model count data, where the *design matrix* encodes experimental factors and the estimated coefficients are log fold-changes. [Learn more →](https://en.wikipedia.org/wiki/Generalized_linear_model)
 
+**GENESPACE**
+: A synteny-aware orthology tool (Lovell *et al.* 2022): it runs OrthoFinder, then keeps only orthologs that sit in collinear blocks across genomes, which avoids paralogue swaps after the teleost genome duplication. `tools/make_ortholog_table.R genespace` turns its pangenome table into the pipeline's ortholog table; the 2026 study used 1:1:1 orthologs from it across pipefish, stickleback and zebrafish.
+
 **Genotype**
 : In a *VCF* file, the called alleles at a variant site for a specific sample, encoded in the `GT` field (e.g., `0/1` = heterozygous, `1/1` = homozygous alternate, `0/0` = homozygous reference); the foundation of variant-level population and single-cell genotyping analyses. [Learn more →](https://en.wikipedia.org/wiki/Genotype)
+
+**Genrich**
+: A peak caller written for ATAC-seq that handles replicates jointly, removes PCR duplicates and mitochondrial reads itself and centres on cut sites (`-j`). The 2026 study's bulk ATAC caller; `ATAC_BULK_PEAKS=genrich` in [BA03](../guides/BA03_bulk_atac_peaks.qmd) (MACS3 is the default).
 
 **GFF3 / GTF**
 : Tab-delimited, nine-column annotation formats describing genomic features (genes, transcripts, exons, CDS) on a reference; GTF is the older format required by Cell Ranger and STAR, while GFF3 is the modern fully-specified format used by Ensembl and NCBI — both must match the chromosome naming of the reference *FASTA* and aligned *BAM*. [Learn more →](https://www.ensembl.org/info/website/upload/gff.html)
@@ -494,6 +515,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **Interactive session**
 : A live shell running on a *compute node*, obtained via `srun --pty bash` or `salloc`, in which commands are typed and output appears immediately; appropriate for testing scripts, debugging, and short exploratory runs, but the node stays reserved whether or not you are actively typing, so `exit` immediately when done — contrasted with a *batch job*. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
 
+**Iso-Seq (single-cell)**
+: PacBio long-read sequencing of full-length cDNA from a 10x library, used to build transcript models that extend a genome annotation (UTRs, missing genes, isoforms) before scRNA-seq counting. [Extending an annotation](annotation_isoseq.qmd).
+
 ## J {#j}
 
 **JASPAR**
@@ -541,6 +565,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **liftOver**
 : Converting genomic coordinates from one assembly to another (hg19 to hg38, mm10 to mm39) with a UCSC chain file, in R via `rtracklayer::liftOver`. Needed when a peak set or annotation is on a different build than your data; never remap by gene name. Some intervals map to several places or none, so check the result lengths.
+
+**liftOver / halLiftover**
+: Mapping genomic intervals (peaks, elements) from one genome's coordinates to another through a pairwise chain or a Cactus `.hal` alignment, so that "the same element" can be compared across species. [Conserved elements](conserved_elements.qmd).
 
 **Likelihood-ratio test (LRT)**
 : A statistical test that compares the fit of a full model to a reduced model by computing twice the difference in their log-likelihoods; in DESeq2 it tests whether any level of a multi-level factor contributes significantly to expression, making it suitable for testing a condition with more than two groups where the *Wald test* tests only a single coefficient. [Learn more →](https://en.wikipedia.org/wiki/Likelihood-ratio_test)
@@ -693,6 +720,9 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 
 **Peak calling**
 : Finding the genomic intervals where sequenced fragments pile up above background; those intervals are the *peaks* that become the features of a scATAC-seq matrix. Done by Cell Ranger ATAC on pooled nuclei, and optionally again per cluster with MACS3 in [A05](../guides/A05_atac_integrate_cluster.qmd).
+
+**phastCons**
+: A phylogenetic hidden Markov model that scores each base of a multiple alignment for conservation and calls conserved elements (Siepel *et al.* 2005). Used on a Cactus alignment to ask whether ATAC peaks sit on old sequence. [Conserved elements](conserved_elements.qmd).
 
 **propeller**
 : A test for differences in cell-type **proportions** between conditions (speckle package): per-sample proportions are arcsin- or logit-transformed and compared with a moderated t-test, so replicates, not cells, are the unit. Step 08 runs it beside *miloR* when `PROPELLER=1`; the two answer different questions (whole cell types vs local neighbourhoods). [Learn more →](https://bioconductor.org/packages/speckle/)
@@ -988,11 +1018,17 @@ Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resource
 **stdin / stdout / stderr**
 : The three standard I/O streams every Unix process inherits: **stdin** (stream 0) is the default input (keyboard or redirected file); **stdout** (stream 1) is the default output (terminal or redirected file with `>`); **stderr** (stream 2) carries error and status messages (redirected separately with `2>`). Pipes connect stdout of one command to stdin of the next. [Learn more →](https://en.wikipedia.org/wiki/Standard_streams)
 
+**Sweep (parameter)**
+: Running the same data with one setting changed, in disposable sub-runs, to see whether a result depends on it. `tools/sweep.sh`; the outcome goes in the decision log.
+
 **Symbolic link**
 : <!--adjacent--> A filesystem entry that points to another file or directory rather than containing data itself — analogous to a desktop shortcut. On HPC clusters, symbolic links are used to give projects easy access to shared reference genomes stored in a central location without duplicating large files. [Learn more →](https://en.wikipedia.org/wiki/Symbolic_link)
 
 **Syntax highlighting**
 : The automatic coloring of different parts of source code (keywords, strings, comments, function names) in a code editor. VS Code and RStudio provide syntax highlighting for R, Bash, and Quarto documents, making code easier to read and errors easier to spot. [Learn more →](https://en.wikipedia.org/wiki/Syntax_highlighting)
+
+**Synteny**
+: Conserved gene order between genomes. Synteny-aware orthology (GENESPACE) uses it to tell true orthologs from paralogues that look alike in sequence alone.
 
 ## T {#t}
 

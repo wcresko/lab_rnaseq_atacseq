@@ -71,6 +71,38 @@ In `${OUT}/09_wgcna/`:
 | Nearly all genes in M0 | Too few samples or too little variation; lower `minModuleSize`, or wait for a bigger design. |
 | Strange correlation results in your own R session after loading WGCNA | WGCNA replaces R's `cor()`. Not a problem in the pipeline (each step is a fresh R process), but restore `cor <- stats::cor` in interactive sessions. |
 
+## Mode: single-cell WGCNA as in the lab's papers (`WGCNA_MODE=cells`) {#cells}
+
+The 2024 and 2026 papers built co-expression networks on cells, not samples:
+biweight midcorrelation on up to 20 000 cells × 2 000 to 3 000 variable
+genes, soft threshold 2 to 5, `cutreeDynamic` with `deepSplit 2` and minimum
+module size 15, modules merged at eigengene dissimilarity 0.3, then each
+module tested against each cluster as a *t*-statistic of module eigengene
+scores (cells in the cluster versus the rest) with 1 000 label permutations
+and FDR. `WGCNA_MODE=cells` reproduces that (`WGCNA_N_GENES`, `WGCNA_POWER`,
+`WGCNA_DEEP_SPLIT`, `WGCNA_MIN_MODULE`, `WGCNA_MERGE_CUT`, `WGCNA_MAX_CELLS`,
+`WGCNA_PERMUTATIONS`), per level of `WGCNA_BY` (for example per species on a
+cross-species object, with one network per species) and writes:
+
+- `gene_modules.tsv`, `kME.tsv` (intramodular connectivity per gene), `hub_genes.tsv` (top 10 kME per module);
+- `module_cluster.tsv` and `module_cluster_heatmap.pdf`: *t*, permutation *p* and FDR per module × cell type; the backbone of a gene-regulatory-network figure;
+- `cytoscape_edges.tsv` and `cytoscape_nodes.tsv`: the 200 strongest edges per module with kME and hub flags, ready for `File → Import → Network from File` in Cytoscape ([@shannon2003cytoscape]; the 2026 figures);
+- with `WGCNA_CONNECTIVITY=1`, [09c](#connectivity) runs afterwards.
+
+Compared with hdWGCNA (below), this is the exact method of the papers, with
+no metacells; it is heavier (the adjacency matrix is genes × genes, fine at
+3 000 genes) and treats cells as observations, so module–trait tests against
+*condition* are not valid here (use `samples` mode or 07 for that).
+
+## Option: connectivity drop-out (09c, `WGCNA_CONNECTIVITY=1`) {#connectivity}
+
+<a href="../scripts/09c_wgcna_connectivity.R" download>`09c_wgcna_connectivity.R`</a>
+removes each of a module's top hub genes in turn and measures how far the
+module's mean intramodular connectivity falls (`dropout_<group>.tsv`, column
+`drop_pct`), the 2026 paper's way of ranking candidate regulators; with
+`WGCNA_BY` it also compares hub importance between groups
+(`hub_rank_by_group.tsv`). Checkpoint `${DATA}/09c_connectivity.rds`.
+
 ## Option: hdWGCNA within cell types (09b, `HDWGCNA=1`) {#hdwgcna}
 
 ::: callout-note

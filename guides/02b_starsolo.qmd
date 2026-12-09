@@ -1,0 +1,59 @@
+---
+title: "01b/02b · STARsolo instead of Cell Ranger"
+subtitle: "scripts/01b_starsolo_index.sbatch · scripts/02b_starsolo_count.sbatch"
+---
+
+::: callout-note
+## At a glance
+
+- **Scripts:** <a href="../scripts/01b_starsolo_index.sbatch" download>`01b_starsolo_index.sbatch`</a>, <a href="../scripts/02b_starsolo_count.sbatch" download>`02b_starsolo_count.sbatch`</a>
+- **How it runs:** [submit_all.sh](submit_all.qmd) submits them instead of 01/02 when [`COUNTER=starsolo`](../Config.qmd#cfg-reference)
+- **Feeds:** [03](03_qc_merge.qmd) and everything after, unchanged
+- **Settings:** [`STAR_INDEX`, `STARSOLO_WHITELIST`, `STARSOLO_UMI_LEN`](../Config.qmd#cfg-reference), `EXPECT_CELLS`, `CR_INCLUDE_INTRONS`
+- **Environment:** [`BULK_ENV`](../Config.qmd#cfg-bulk) (STAR lives there)
+- **Checkpoints:** `${STAR_INDEX}/SA`; `${COUNTS}/<sample_id>/outs/metrics_summary.csv`
+:::
+
+## What it does
+
+STARsolo is STAR's droplet mode: it does what `cellranger count` does
+(barcode and UMI handling, gene assignment including introns, EmptyDrops-style
+cell calling) and here writes the Cell Ranger output layout, so steps 03 to
+12 and the report run unchanged. 01b builds the index with bin sizes
+computed for the number of scaffolds; 02b counts one sample per array task
+and converts STAR's summary into `metrics_summary.csv`.
+
+## Why it matters
+
+Cell Ranger's `mkref` and `count` are slow or fail on draft assemblies
+with thousands of scaffolds, and Cell Ranger cannot be modified. STARsolo
+is open, a fraction of the run time, and within a few percent of Cell
+Ranger's counts with these settings. It also lets a species with no
+10x-compatible reference build run the same day.
+
+## What to check
+
+- `outs/metrics_summary.csv`: the same first columns as Cell Ranger (cells, mean reads per cell, median genes, valid barcodes, saturation).
+- `Solo.out/GeneFull/Summary.csv`: `Reads With Valid Barcodes` above 0.9; lower means the wrong whitelist or UMI length.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `STARSOLO_WHITELIST` | empty (required) | The 10x barcode list for the chemistry, shipped inside Cell Ranger under `lib/python/cellranger/barcodes/`. |
+| `STARSOLO_UMI_LEN` | `12` | `10` for 3' v2 libraries. |
+| `CR_INCLUDE_INTRONS` | `true` | `false` reproduces exon-only counting (`Gene` instead of `GeneFull`). |
+
+## Common problems
+
+- **`STARSOLO_WHITELIST not found`:** copy the file from the Cell Ranger install (path in the script header) to the shared refs area.
+- **Very few cells called:** `EXPECT_CELLS` far too low for the EmptyDrops_CR filter, or wrong read order (02b passes R2 then R1, as STARsolo expects cDNA first).
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does (01b):** `prepare_reference`; `STAR --runMode genomeGenerate --sjdbOverhang 149 --genomeChrBinNbits min(18, log2(max(len/n, 150))) --genomeSAindexNbases min(14, log2(len)/2 - 1)`.
+- **Does (02b):** `STAR --soloType CB_UMI_Simple --soloFeatures GeneFull|Gene --soloMultiMappers EM --soloCellFilter EmptyDrops_CR --soloUMIfiltering MultiGeneUMI_CR --soloUMIdedup 1MM_CR --clipAdapterType CellRanger4 --outSAMtype BAM SortedByCoordinate` with CB/UB tags; gzips the filtered and raw matrices into `outs/*_feature_bc_matrix/`; renames the BAM to `outs/possorted_genome_bam.bam` (velocyto reads it); writes `metrics_summary.csv` and `cellranger_flags_used.txt`.
+
+## Go deeper
+
+- STARsolo [@kaminow2021starsolo]; alternatives alevin-fry and kallisto-bustools [@srivastava2019alevin; @melsted2021kallistobustools].

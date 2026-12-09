@@ -26,6 +26,13 @@ on an existing run; the commands are in
 | `WORK` | `/projects/${PIRG}/${USER}/scrnaseq_daphnia_run1` | everything | Run directory. Use a fresh one per run or species. | new run |
 | `WF` | `${WORK}/workflow` | `SAMPLES_TSV` | Where this repo is staged on Talapas. | — |
 | `SLURM_MAIL` | `""` | [submit_all](guides/submit_all.qmd), [submit_atac](guides/submit_atac.qmd) | E-mail address for SLURM `--mail-type=FAIL` notices. Empty = no mail. | — |
+| `LAB_SHARED` | `/projects/${PIRG}/shared` | presets, 13, 14, tools | The lab's shared area: `refs/<species>/`, `eggnog_data/`, `orthologs/`, `markers/`, `motifs/`, `contamination/`, `envs/`, `registry/` (layout in `config/shared_layout.md`; made by [tools/make_shared_area.sh](guides/tools.qmd#shared-area)). Presets point `REF_DIR` and the gene lists here when the folder exists. | — |
+| `SCRATCH` | `/scratch/${PIRG}/${USER}` | derived | Talapas scratch (20 TB per PIRG, purged after 90 days, group `is.racs.pirg.<PIRG>`). | — |
+| `COUNTS_ON_SCRATCH` | `0` | derived | `1` puts `COUNTS` (the Cell Ranger BAMs) on `${SCRATCH}/<run>/counts`; see [Data management](learn/data_management.qmd#lifecycle). | 02 |
+| `KEEP_BAM` | `1` | [11](guides/11_velocyto.qmd), BA02 | `0` deletes `possorted_genome_bam.bam` once the velocyto loom exists (20 to 60 GB per sample). | — |
+| `PACKAGE_GTF` | `0` | [package_results.sh](guides/tools.qmd#package) | `1` copies `GENOME_GTF` into the Dryad bundle (extended annotations). | – |
+| `SLURM_PARTITION` | `compute` | all submit scripts (`wf_slurm.sh`) | Default partition. Talapas2: `compute` (1 day), `computelong` (14 days), `memory`, `gpu`, `interactive`, `preempt` ([Talapas](learn/talapas.qmd#partitions)). | — |
+| `PART_01`, `PART_02`, `PART_R`, `PART_11`, `PART_16`, `PART_ATAC`, `PART_BULK`, `PART_GPU` | `""` (= `SLURM_PARTITION`), `PART_GPU=gpu` | submit scripts | Per-step override, e.g. `PART_01=computelong` for a huge genome, `PART_R=memory` for a 500k-cell run. | — |
 | `SPECIES_PRESET` | `""` | end of config.sh | Name of a file in `config/presets/` (`daphnia_lumholtzi`, `stickleback`, `pipefish`). Sourced **last**, so it overrides the species, mito, cell-cycle, ortholog and motif values. See [Presets](guides/tools.qmd#presets). | 01 |
 
 ## Species and reference {#cfg-reference}
@@ -36,6 +43,13 @@ on an existing run; the commands are in
 | `GENOME_FASTA` | `${WORK}/ref/${SPECIES}.genome.fa` | [01](guides/01_build_reference.qmd) | | 01 |
 | `GENOME_GTF` | `${WORK}/ref/${SPECIES}.genes.gtf` | [01](guides/01_build_reference.qmd), [11](guides/11_velocyto.qmd) | Chromosome names must match the FASTA. | 01 |
 | `CR_REF` | `${WORK}/ref/cellranger_${SPECIES}` | [01](guides/01_build_reference.qmd), [02](guides/02_cellranger_count.qmd) | Output folder of mkref. | 02 |
+| `REF_DIR` | `${WORK}/ref` | 01, 01b, A01, B01, BA01 | Where references and every index live; presets switch it to `${LAB_SHARED}/refs/${SPECIES}` when that exists so one build serves every project. | 01 |
+| `MITO_FASTA` | `""` | `wf_ref.sh` (01, 01b, A01, B01, BA01) | Mitochondrial genome FASTA to append when the assembly lacks it (pipefish: `NC_065499.1.fa`). Writes `${REF_DIR}/${SPECIES}.genome.with_mt.fa`; set `ATAC_NON_NUCLEAR` to the same contig name. | 01 |
+| `MITO_GTF` | `""` | `wf_ref.sh` | Matching mito gene annotation, appended to the GTF. | 01 |
+| `COUNTER` | `cellranger` | [submit_all](guides/submit_all.qmd), 00 | `starsolo` runs [01b/02b](guides/02b_starsolo.qmd) instead of 01/02. | 01 |
+| `STAR_INDEX` | `${REF_DIR}/star_${SPECIES}` | [01b/02b](guides/02b_starsolo.qmd), B01 | | 01b |
+| `STARSOLO_WHITELIST` | `""` | [02b](guides/02b_starsolo.qmd) | 10x barcode whitelist for the chemistry (from the Cell Ranger install). Required for `COUNTER=starsolo`. | 02b |
+| `STARSOLO_UMI_LEN` | `12` | [02b](guides/02b_starsolo.qmd) | `10` for 3' v2. | 02b |
 
 ## Raw data {#cfg-rawdata}
 
@@ -47,6 +61,9 @@ on an existing run; the commands are in
 | `SAMPLE_TYPE` | `cells` | [report](guides/render_report.qmd) | `cells` or `nuclei`; recorded in the run report. Nuclei need `CR_INCLUDE_INTRONS=true`. | — |
 | `CR_CHEMISTRY` | `auto` | [02](guides/02_cellranger_count.qmd) | Cell Ranger `--chemistry`. Set `SC3Pv3`, `SC3Pv4`, `SC5P-R2` when auto-detection fails. | 02 |
 | `CR_INCLUDE_INTRONS` | `true` | [02](guides/02_cellranger_count.qmd) | Cell Ranger `--include-introns`; `false` counts exons only. The flags used are written to `outs/cellranger_flags_used.txt`. | 02 |
+| `CONTAM_SCREEN` | `0` | [submit_all](guides/submit_all.qmd) | `1` submits [tools/contamination_screen.sbatch](guides/tools.qmd#contamination) for every sample alongside the chain. | — |
+| `CONTAM_DB` | `${LAB_SHARED}/contamination` | contamination screen | Folder holding `fastq_screen.conf` (+ bowtie2 indexes) and/or `kraken2/`. | — |
+| `CONTAM_READS` | `1000000` | contamination screen | Reads per sample screened. | — |
 
 ## Software {#cfg-software}
 
@@ -80,6 +97,9 @@ The `#SBATCH --account=nereus` line in every script header is only a fallback: t
 | `CELL_CALLING` | `cellranger` | [03](guides/03_qc_merge.qmd) | `emptydrops` re-calls cells from the raw matrix with `DropletUtils::emptyDrops` instead of trusting Cell Ranger's filtered matrix. Knee plots are written either way. | 03 |
 | `EMPTYDROPS_FDR` | `0.01` | [03](guides/03_qc_merge.qmd) | FDR for `emptyDrops`. | 03 |
 | `EMPTYDROPS_LOWER` | `100` | [03](guides/03_qc_merge.qmd) | Barcodes with at most this many UMIs define the ambient profile. | 03 |
+| `QC_MAX_COUNTS` | `0` (off) | [03](guides/03_qc_merge.qmd) | Max UMIs per cell (the papers used 100 000); catches multiplets and giant cells. | 03 |
+| `STRESS_GENES_TSV` | `""` | [03](guides/03_qc_merge.qmd), [06](guides/06_markers_annotate.qmd) | Dissociation-stress genes for this species (immediate-early, heat shock; from [tools/make_stress_genes.R](guides/tools.qmd#stress)). Adds a stress score per cell, summarised per sample and per cluster. | 03 |
+| `SEX_GENES_TSV` | `""` | [03](guides/03_qc_merge.qmd) | `sex<TAB>gene`: per-sample sex check against the sample sheet (sample swaps, mixed pools). | 03 |
 
 ## Ambient RNA and doublets {#cfg-ambient}
 
@@ -89,6 +109,7 @@ The `#SBATCH --account=nereus` line in every script header is only a fallback: t
 | `SOUPX_CONTAMINATION` | `""` | [03](guides/03_qc_merge.qmd) | A fixed contamination fraction (e.g. `0.1`) used when SoupX's automatic estimate fails, or always when `SOUPX_FORCE_MANUAL=1`. | 03 |
 | `SOUPX_FORCE_MANUAL` | `0` | [03](guides/03_qc_merge.qmd) | `1` skips the automatic estimate. | 03 |
 | `DOUBLETS_REMOVE` | `1` | [04](guides/04_doublets.qmd) | `1` drops doublets, `0` only annotates them. | 04 |
+| `DOUBLET_METHOD` | `scdblfinder` | [04](guides/04_doublets.qmd) | `scrublet` (through reticulate, as in the papers) or `both` (doublet when either calls it; scores from both kept). | 04 |
 
 ## Analysis {#cfg-analysis}
 
@@ -103,6 +124,13 @@ The `#SBATCH --account=nereus` line in every script header is only a fallback: t
 | `CLUSTER_RES` | `0.5` | [05](guides/05_integrate_cluster.qmd) | The resolution used. Pick it from the sweep. | 05 |
 | `CC_GENES_TSV` | `""` | [05](guides/05_integrate_cluster.qmd) | `phase<TAB>gene` for this species (made by [tools/make_cc_genes.R](guides/tools.qmd#cell-cycle)). When set, S/G2M scores and `phase` are added. | 05 |
 | `CC_REGRESS` | `0` | [05](guides/05_integrate_cluster.qmd) | `1` regresses the cell-cycle difference score out before PCA. | 05 |
+| `INTEGRATION_METHOD` | `harmony` | [05](guides/05_integrate_cluster.qmd) | `cca` / `rpca` (Seurat anchors, as in the papers), `none` (no correction; the guard still reports mixing). | 05 |
+| `INTEGRATION_GROUP` | `sample` | [05](guides/05_integrate_cluster.qmd) | Metadata column integrated over. 05 warns when it equals `DE_FACTOR` (integrating away the effect you test). | 05 |
+| `PC_SWEEP` | `""` | [05](guides/05_integrate_cluster.qmd) | e.g. `10,20,30,50`: clusters and mixing at each number of PCs, as the papers' 11 to 50 sweep. | 05 |
+| `MARKER_SCORING` | `modulescore` | [06](guides/06_markers_annotate.qmd) | `ucell` for rank-based marker-set scores. | 06 |
+| `MARKER_SPECIFIC_IN`, `MARKER_SPECIFIC_OUT` | `60`, `10` | [06](guides/06_markers_annotate.qmd) | The papers' DotPlot rule: a specific marker is expressed in ≥ 60 % of the cluster and ≤ 10 % of other cells (`markers_specific.tsv`). | 06 |
+| `CONSERVED_MARKERS_BY` | `""` | [06](guides/06_markers_annotate.qmd) | A metadata column (e.g. `species`, `condition`): `FindConservedMarkers` across its levels. | 06 |
+| `CYTOTRACE` | `0` | [10](guides/10_trajectory_export.qmd) | `1` runs CytoTRACE2 (potency per cell), `CYTOTRACE_N` cells per cluster (125 in the papers), optionally per `CYTOTRACE_BY` level and restricted to `CYTOTRACE_LINEAGES`. | 10 |
 | `ORTHOLOG_TABLE` | `""` | tools, [15](guides/15_cell_communication.qmd), [A08](guides/A08_atac_motifs.qmd) | `gene`, `human`, … from [tools/make_ortholog_table.R](guides/tools.qmd#orthologs). | — |
 | `CELLTYPE_MAP` | `""` | [06](guides/06_markers_annotate.qmd) | TSV with header; the first two columns are cluster and cell type, so a filled **annotation log** (`config/annotation_log_template.tsv`, prefilled by 06 as `annotation_log_prefilled.tsv`) can be used directly. | 06 |
 | `MARKER_SETS_TSV` | `""` | [06](guides/06_markers_annotate.qmd) | TSV with header: cell type, gene (one gene per row). | 06 |
@@ -121,6 +149,8 @@ Used by [07](guides/07_pseudobulk_de.qmd), [08](guides/08_diff_abundance.qmd) an
 | `PB_MIN_CELLS` | `10` | 07, A07 | A cell type × sample aggregate with fewer cells is dropped (listed in `pseudobulk_dropped_small_samples.tsv`). | 07 |
 | `LFC_SHRINK` | `1` | 07 | `apeglm` shrinkage; adds `log2FoldChange_shrunk`. | 07 |
 | `PROPELLER` | `1` | 08 | Cell-type proportion test (speckle `propeller`, logit) next to miloR. | 08 |
+| `DE_METHOD` | `deseq2` | 07, B04, BA04 (`run_de()`) | `edger` (quasi-likelihood) or `limma` (voom). Output columns are the same whatever the engine. | 07 |
+| `CROSS_SPECIES_DE` | `0` | [17](guides/17_cross_species_de.qmd) | `1` runs per-cluster DE between species (`CROSS_SPECIES_COL`, `CROSS_SPECIES_N` cells per species, 1:1:1 orthologs) on `CROSS_SPECIES_OBJECT`. | 17 |
 
 `check_design()` prints a loud warning when any level has fewer than three replicates and skips the test below two.
 
@@ -128,6 +158,7 @@ Used by [07](guides/07_pseudobulk_de.qmd), [08](guides/08_diff_abundance.qmd) an
 
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
+| `WGCNA_DROPOUT_N` | `20` | 09c | Hub genes per module removed one at a time in the connectivity drop-out (`WGCNA_CONNECTIVITY=1`, cells mode). | 09c |
 | `HDWGCNA` | `0` | [run_R_steps](guides/run_R_steps.qmd), [09b](guides/09_wgcna.qmd#hdwgcna) | `1` runs hdWGCNA metacell co-expression per cell type (GitHub package). | 09b |
 | `HDWGCNA_MIN_CELLS` | `500` | 09b | Cell types with fewer cells are skipped. | 09b |
 | `HDWGCNA_GROUPS` | `""` | 09b | Comma-separated cell types to restrict to. | 09b |
@@ -141,6 +172,10 @@ Used by [07](guides/07_pseudobulk_de.qmd), [08](guides/08_diff_abundance.qmd) an
 | `SAMAP_ID_A`, `SAMAP_ID_B` | `dl`, `ga` | 16 | Two-letter ids used in the BLAST file names. | 16 |
 | `SAMAP_BLAST_DIR` | `""` | 16 | Output of `tools/samap_blast.sh`. | 16 |
 | `GSEA` | `1` | [14](guides/14_enrichment.qmd) | fgsea on each contrast's ranked Wald statistics, next to ORA. | 14 |
+| `KEGG` | `0` | [14](guides/14_enrichment.qmd), B05 | `1` adds KEGG pathways: through `KEGG_ORG` when KEGG has the species, otherwise through `ORTHOLOG_TABLE` to `KEGG_VIA` (`dre` zebrafish by default). Needs network at run time (cached). | 14 |
+| `GENE_SETS_GMT` | `""` | [14](guides/14_enrichment.qmd), B05 | Your own `.gmt` gene sets (this species' ids). | 14 |
+| `ENRICH_MARKERS` | `1` | [14](guides/14_enrichment.qmd) | Also enrich each cluster's 06 markers (what is this cluster?). | 14 |
+| `WGCNA_MODE` | `samples` | [09](guides/09_wgcna.qmd) | `cells`: single-cell WGCNA as in the papers (bicor on up to `WGCNA_MAX_CELLS` cells, `WGCNA_N_GENES` variable genes, `WGCNA_POWER` or auto, `WGCNA_DEEP_SPLIT`, `WGCNA_MIN_MODULE`, `WGCNA_MERGE_CUT`; module–cluster t-statistics with `WGCNA_PERMUTATIONS`; optional `WGCNA_BY` species split; `WGCNA_CONNECTIVITY=1` runs 09c). | 09 |
 | `SHINYCELL` | `0` | report | Reminder flag; the export itself is [tools/export_shinycell.R](guides/tools.qmd#shinycell). | — |
 
 ## Functional annotation {#cfg-function}
@@ -201,6 +236,52 @@ the RNA scripts. The ATAC track also uses `WORK`, `SPECIES`, `GENOME_FASTA`,
 | `COUNTS_ATAC` | `${WORK}/counts_atac` | derived | cellranger-atac output, one folder per sample. | — |
 | `ATAC_DATA` | `${ANALYSIS}/atac/data` | derived | ATAC checkpoints. | — |
 | `ATAC_OUT` | `${ANALYSIS}/atac/output` | derived | ATAC figures and tables. | — |
+
+## Bulk RNA-seq track {#cfg-bulk}
+
+Own block in `config.sh`, before the preset block. Shares `SPECIES`,
+`REF_DIR`, `MITO_FASTA`, the `DE_*` design, `EGGNOG_ANNOTATIONS`, `KEGG*`,
+`GENE_SETS_GMT` and `CONDA_MODULE` with the single-cell track.
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `BULK_FASTQ_DIR` | `${WORK}/fastq_bulk` | [B02](guides/B02_bulk_trim_qc.qmd), 00 (`bulk`) | GC3F delivery of the bulk libraries. | B02 |
+| `BULK_SAMPLES_TSV` | `config/samples_bulk.tsv` | all B steps | `sample_id`, `fastq_sample`, `condition`, `replicate`, `sc_sample` (matching 10x sample, for B06). | B02 |
+| `BULK_PAIRED` | `1` | [B02](guides/B02_bulk_trim_qc.qmd), [B03](guides/B03_bulk_quant.qmd) | `0` for single-end. | B02 |
+| `BULK_QUANT` | `salmon` | [B01](guides/B01_build_bulk_index.qmd), [B03](guides/B03_bulk_quant.qmd), [B04](guides/B04_bulk_de.qmd) | `star` for genome alignment with a BAM. | B01 |
+| `BULK_LIBTYPE` | `A` | [B03](guides/B03_bulk_quant.qmd), [B04](guides/B04_bulk_de.qmd) | salmon library type (`A` = detect; `ISR` for dUTP stranded). Picks the STAR strand column too. | B03 |
+| `SALMON_INDEX` | `${REF_DIR}/salmon_${SPECIES}` | B01, B03, B04 | Decoy-aware index + `tx2gene.tsv`. | B01 |
+| `BULK_STAR_INDEX` | `${STAR_INDEX}` | B01, B03 | Shared with 01b. | B01 |
+| `BULK_ENV` | `scrnaseq-wf-bulk-20261209` | B01–B03, BA01–BA03, 01b, 02b, contamination screen | Built from `envs/environment_bulk.yml`. | — |
+| `BULK_MIN_COUNTS` | `10` | [B04](guides/B04_bulk_de.qmd) | Total counts across samples a gene needs to be tested. | B04 |
+| `BULK_COMPARE_SC` | `1` | [run_bulk_steps](guides/run_bulk_steps.qmd) | `1` runs [B06](guides/B06_bulk_vs_pseudobulk.qmd) when `06_annotated.rds` exists. | B06 |
+| `BULK_DECONV` | `0` | [run_bulk_steps](guides/run_bulk_steps.qmd) | `1` runs [B07](guides/B07_bulk_deconvolution.qmd). | B07 |
+| `BULK_DECONV_METHOD` | `music` | [B07](guides/B07_bulk_deconvolution.qmd) | `bayesprism`. | B07 |
+| `BULK_DECONV_REF` | `${DATA}/06_annotated.rds` | [B07](guides/B07_bulk_deconvolution.qmd) | Annotated single-cell reference. | B07 |
+| `BULK_DECONV_EXTRA` | `""` | [B07](guides/B07_bulk_deconvolution.qmd) | Extra genes × samples count TSV (older bulk data) to deconvolve alongside. | B07 |
+| `COUNTS_BULK`, `BULK_DATA`, `BULK_OUT` | `${WORK}/counts_bulk`, `${ANALYSIS}/bulk/data`, `${ANALYSIS}/bulk/output` | derived | Per-sample quantification; checkpoints; tables and figures. | — |
+
+## Bulk ATAC-seq track {#cfg-bulk-atac}
+
+Shares `GENOME_FASTA`, `ATAC_NON_NUCLEAR`, `ATAC_GENOME_SIZE`, the motif
+settings (`ATAC_MOTIF_SOURCE`, `ATAC_JASPAR_TAXGROUP`, `ATAC_CISBP_DIR`),
+the `DE_*` design and `ATAC_ENV` with the scATAC track, `BULK_ENV` with the
+bulk RNA track.
+
+| Variable | Default | Read by | Notes | Rerun from |
+|---|---|---|---|---|
+| `BATAC_FASTQ_DIR` | `${WORK}/fastq_bulk_atac` | [BA02](guides/BA02_bulk_atac_align.qmd), 00 (`bulk_atac`) | Paired-end FASTQs. | BA02 |
+| `BATAC_SAMPLES_TSV` | `config/samples_bulk_atac.tsv` | all BA steps | `sample_id`, `fastq_sample`, `condition`, `replicate`. | BA02 |
+| `BOWTIE2_INDEX` | `${REF_DIR}/bowtie2_${SPECIES}/${SPECIES}` | [BA01](guides/BA01_build_bowtie2_index.qmd), BA02, BA03, contamination screen | Index prefix; `.chrom.sizes` next to it. | BA01 |
+| `BATAC_MIN_MAPQ` | `10` | [BA02](guides/BA02_bulk_atac_align.qmd) | Alignments below this MAPQ are dropped (the papers' q10). | BA02 |
+| `BATAC_MAX_FRAG` | `2000` | [BA02](guides/BA02_bulk_atac_align.qmd) | bowtie2 `-X`. | BA02 |
+| `BATAC_BLACKLIST` | `""` | [BA02](guides/BA02_bulk_atac_align.qmd) | BED of regions to exclude. | BA02 |
+| `ATAC_BULK_PEAKS` | `macs3` | [BA03](guides/BA03_bulk_atac_peaks.qmd) | `macs3` (per sample + consensus, same caller as A05), `genrich` (all replicates at once, Healey 2026), `both`. | BA03 |
+| `BATAC_CONSENSUS_MIN` | `2` | [BA03](guides/BA03_bulk_atac_peaks.qmd) | Samples a MACS3 peak must be found in (`1` = union). | BA03 |
+| `BATAC_MACS_Q` | `0.01` | [BA03](guides/BA03_bulk_atac_peaks.qmd) | MACS3 `-q` (also Genrich `-q`). | BA03 |
+| `BATAC_MOTIFS` | `1` | [run_bulk_atac_steps](guides/run_bulk_atac_steps.qmd) | `1` runs [BA05](guides/BA05_bulk_atac_motifs.qmd). | BA05 |
+| `BATAC_COMPARE_SC` | `1` | [run_bulk_atac_steps](guides/run_bulk_atac_steps.qmd) | `1` runs [BA06](guides/BA06_bulk_vs_scatac.qmd) when the scATAC run exists. | BA06 |
+| `COUNTS_BATAC`, `BATAC_DATA`, `BATAC_OUT` | `${WORK}/counts_bulk_atac`, `${ANALYSIS}/bulk_atac/data`, `${ANALYSIS}/bulk_atac/output` | derived | Per-sample BAMs and `peaks/`; checkpoints; tables and figures. | — |
 
 ## Derived paths (do not edit) {#cfg-derived}
 

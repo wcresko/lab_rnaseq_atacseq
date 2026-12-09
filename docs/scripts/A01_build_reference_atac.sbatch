@@ -29,6 +29,10 @@
 # -----------------------------------------------------------------------------
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
+# mito genome appended when MITO_FASTA is set; biotype filter (scripts/wf_ref.sh)
+source "${SLURM_SUBMIT_DIR}/wf_ref.sh"
+prepare_reference
+GENOME_FASTA="${REF_FASTA_USE}"; GENOME_GTF="${REF_GTF_USE}"
 
 # ---- input checks -------------------------------------------------------------
 if grep '^>' "${GENOME_FASTA}" | cut -d' ' -f1 | grep -q '_'; then

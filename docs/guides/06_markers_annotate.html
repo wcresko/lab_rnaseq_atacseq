@@ -4291,6 +4291,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02b_starsolo.html">
+ <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
@@ -4349,6 +4353,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/16_samap.html">
  <span class="dropdown-text">16 · SAMap (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/17_cross_species_de.html">
+ <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4412,6 +4420,78 @@ display: none;
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk RNA-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk.html">
+ <span class="dropdown-text">▶ submit_bulk.sh · launching a bulk run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B01_build_bulk_index.html">
+ <span class="dropdown-text">B01 · salmon / STAR index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B02_bulk_trim_qc.html">
+ <span class="dropdown-text">B02 · fastp trimming and QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B03_bulk_quant.html">
+ <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+ <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B04_bulk_de.html">
+ <span class="dropdown-text">B04 · Bulk differential expression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B05_bulk_enrichment.html">
+ <span class="dropdown-text">B05 · Enrichment (14 –bulk)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B06_bulk_vs_pseudobulk.html">
+ <span class="dropdown-text">B06 · Bulk vs summed single-cell</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B07_bulk_deconvolution.html">
+ <span class="dropdown-text">B07 · Deconvolution</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk ATAC-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html">
+ <span class="dropdown-text">▶ submit_bulk_atac.sh · launching a bulk ATAC run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA01_build_bowtie2_index.html">
+ <span class="dropdown-text">BA01 · bowtie2 index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA02_bulk_atac_align.html">
+ <span class="dropdown-text">BA02 · Align, filter, QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA03_bulk_atac_peaks.html">
+ <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+ <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA04_bulk_atac_da.html">
+ <span class="dropdown-text">BA04 · Differential accessibility</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA05_bulk_atac_motifs.html">
+ <span class="dropdown-text">BA05 · Motifs in changed peaks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA06_bulk_vs_scatac.html">
+ <span class="dropdown-text">BA06 · Bulk vs single-cell ATAC</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -4427,6 +4507,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/talapas.html">
  <span class="dropdown-text">Getting started on Talapas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/conda.html">
@@ -4458,6 +4542,28 @@ display: none;
     <a class="dropdown-item" href="../learn/data_management.html">
  <span class="dropdown-text">Data management</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/registry.html">
+ <span class="dropdown-text">The run registry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/nfcore.html">
+ <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Beyond the pipeline</li>
+        <li>
+    <a class="dropdown-item" href="../learn/beyond.html">
+ <span class="dropdown-text">What remains by hand</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/annotation_isoseq.html">
+ <span class="dropdown-text">Extending an annotation (Iso-Seq)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/conserved_elements.html">
+ <span class="dropdown-text">Conserved regulatory elements</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Understanding</li>
         <li>
@@ -4476,6 +4582,21 @@ display: none;
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Species</li>
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../learn/file_formats.html">
  <span class="dropdown-text">File formats</span></a>
@@ -4501,6 +4622,14 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/geo.html">
  <span class="dropdown-text">Depositing data in GEO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/decisions.html">
+ <span class="dropdown-text">The decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
@@ -4557,6 +4686,7 @@ display: none;
   <li><a href="#settings-you-might-change" id="toc-settings-you-might-change" class="nav-link" data-scroll-target="#settings-you-might-change">Settings you might change</a></li>
   <li><a href="#common-problems" id="toc-common-problems" class="nav-link" data-scroll-target="#common-problems">Common problems</a></li>
   <li><a href="#new-in-0.9-the-annotation-log" id="toc-new-in-0.9-the-annotation-log" class="nav-link" data-scroll-target="#new-in-0.9-the-annotation-log">New in 0.9: the annotation log</a></li>
+  <li><a href="#specific" id="toc-specific" class="nav-link" data-scroll-target="#specific">New in 0.10: specific markers, suggestions, conserved markers, UCell</a></li>
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
@@ -4724,6 +4854,16 @@ muscle  gene-XYZ2
 <h2 class="anchored" data-anchor-id="new-in-0.9-the-annotation-log">New in 0.9: the annotation log</h2>
 <p>Without a map, 06 now writes <code>annotation_log_prefilled.tsv</code>: one row per cluster with its size and top markers, and empty <code>celltype</code>, <code>evidence</code>, <code>who</code>, <code>date</code> columns (template: <code>config/annotation_log_template.tsv</code>). Fill it, save it as <code>config/annotation_log_&lt;run&gt;.tsv</code>, point <code>CELLTYPE_MAP</code> at it, delete 06’s checkpoint and rerun. The first two columns are what the script reads; the rest are the lab’s record of <em>why</em> a cluster got its name, which the paper’s methods and the next person will need. With a map, <code>annotation_used.tsv</code> records what was applied. For a cluster that looks like two populations, run <a href="../guides/tools.html#subcluster">tools/subcluster.R</a> and add rows for the sub-clusters. With <code>NORM_METHOD=sct</code>, markers run after <code>PrepSCTFindMarkers</code>.</p>
 </section>
+<section id="specific" class="level2">
+<h2 class="anchored" data-anchor-id="specific">New in 0.10: specific markers, suggestions, conserved markers, UCell</h2>
+<ul>
+<li><strong>The 60/10 rule.</strong> <code>markers_specific.tsv</code> keeps markers expressed in at least <code>MARKER_SPECIFIC_IN</code> % of the cluster and at most <code>MARKER_SPECIFIC_OUT</code> % of other cells (60 and 10 by default, the DotPlot rule of Healey et al. 2024); <code>best_marker_per_cluster.tsv</code> lists the top three per cluster and <code>dotplot_specific_markers.pdf</code> draws them. A cluster with no specific marker is a candidate for merging or a sub-state of its neighbour.</li>
+<li><strong><code>annotation_suggestions.tsv</code>.</strong> With <code>MARKER_SETS_TSV</code>, the best-scoring marker set per cluster, z-scored across clusters, with its margin over the runner-up and a confidence (<code>high</code>, <code>medium</code>, <code>low</code>). It is prefilled into the annotation log as a starting point; the decision and the evidence are still yours.</li>
+<li><strong><code>CONSERVED_MARKERS_BY</code></strong> (<code>species</code>, <code>condition</code>, …): <code>FindConservedMarkers</code> per cluster across the levels of that column, written per cluster and as a top-50 table; the cross-species marker definition of the 2026 paper.</li>
+<li><strong><code>MARKER_SCORING=ucell</code></strong>: rank-based set scores <span class="citation" data-cites="andreatta2021ucell">(<a href="#ref-andreatta2021ucell" role="doc-biblioref">Andreatta and Carmona 2021</a>)</span>, robust to depth differences between samples and species, instead of <code>AddModuleScore</code>.</li>
+<li><strong>Stress per cluster.</strong> When step 03 computed a stress score, <code>stress_score_by_cluster.tsv</code> flags clusters whose cells are mostly “stressed”: check them before naming them a cell type.</li>
+</ul>
+</section>
 <section id="details" class="level2">
 <h2 class="anchored" data-anchor-id="details">Exactly what it reads, writes and checks</h2>
 <p>The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.</p>
@@ -4751,6 +4891,9 @@ muscle  gene-XYZ2
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-andreatta2021ucell" class="csl-entry" role="listitem">
+Andreatta, Massimo, and Santiago J. Carmona. 2021. <span>“<span>UCell</span>: Robust and Scalable Single-Cell Gene Signature Scoring.”</span> <em>Computational and Structural Biotechnology Journal</em> 19: 3796–98. <a href="https://doi.org/10.1016/j.csbj.2021.06.043">https://doi.org/10.1016/j.csbj.2021.06.043</a>.
+</div>
 <div id="ref-clarke2021tutorial" class="csl-entry" role="listitem">
 Clarke, Zoe A., Tallulah S. Andrews, Jawairia Atif, et al. 2021. <span>“Tutorial: Guidelines for Annotating Single-Cell Transcriptomic Maps Using Automated and Manual Methods.”</span> <em>Nature Protocols</em> 16 (6): 2749–64. <a href="https://doi.org/10.1038/s41596-021-00534-0">https://doi.org/10.1038/s41596-021-00534-0</a>.
 </div>
@@ -5175,7 +5318,7 @@ Soneson, Charlotte, and Mark D. Robinson. 2018. <span>“Bias, Robustness and Sc
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.9.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
 </div>   
     <div class="nav-footer-center">
        

@@ -55,7 +55,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
 
 
 <script>const headroomChanged = new CustomEvent("quarto-hrChanged", {
@@ -4307,6 +4326,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02b_starsolo.html">
+ <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
@@ -4365,6 +4388,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/16_samap.html">
  <span class="dropdown-text">16 · SAMap (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/17_cross_species_de.html">
+ <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4428,6 +4455,78 @@ display: none;
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk RNA-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk.html">
+ <span class="dropdown-text">▶ submit_bulk.sh · launching a bulk run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B01_build_bulk_index.html">
+ <span class="dropdown-text">B01 · salmon / STAR index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B02_bulk_trim_qc.html">
+ <span class="dropdown-text">B02 · fastp trimming and QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B03_bulk_quant.html">
+ <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+ <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B04_bulk_de.html">
+ <span class="dropdown-text">B04 · Bulk differential expression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B05_bulk_enrichment.html">
+ <span class="dropdown-text">B05 · Enrichment (14 –bulk)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B06_bulk_vs_pseudobulk.html">
+ <span class="dropdown-text">B06 · Bulk vs summed single-cell</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B07_bulk_deconvolution.html">
+ <span class="dropdown-text">B07 · Deconvolution</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk ATAC-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html">
+ <span class="dropdown-text">▶ submit_bulk_atac.sh · launching a bulk ATAC run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA01_build_bowtie2_index.html">
+ <span class="dropdown-text">BA01 · bowtie2 index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA02_bulk_atac_align.html">
+ <span class="dropdown-text">BA02 · Align, filter, QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA03_bulk_atac_peaks.html">
+ <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+ <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA04_bulk_atac_da.html">
+ <span class="dropdown-text">BA04 · Differential accessibility</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA05_bulk_atac_motifs.html">
+ <span class="dropdown-text">BA05 · Motifs in changed peaks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA06_bulk_vs_scatac.html">
+ <span class="dropdown-text">BA06 · Bulk vs single-cell ATAC</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -4443,6 +4542,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/talapas.html">
  <span class="dropdown-text">Getting started on Talapas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/conda.html">
@@ -4474,6 +4577,28 @@ display: none;
     <a class="dropdown-item" href="../learn/data_management.html">
  <span class="dropdown-text">Data management</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/registry.html">
+ <span class="dropdown-text">The run registry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/nfcore.html">
+ <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Beyond the pipeline</li>
+        <li>
+    <a class="dropdown-item" href="../learn/beyond.html">
+ <span class="dropdown-text">What remains by hand</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/annotation_isoseq.html">
+ <span class="dropdown-text">Extending an annotation (Iso-Seq)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/conserved_elements.html">
+ <span class="dropdown-text">Conserved regulatory elements</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Understanding</li>
         <li>
@@ -4492,6 +4617,21 @@ display: none;
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Species</li>
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../learn/file_formats.html">
  <span class="dropdown-text">File formats</span></a>
@@ -4517,6 +4657,14 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/geo.html">
  <span class="dropdown-text">Depositing data in GEO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/decisions.html">
+ <span class="dropdown-text">The decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
@@ -4568,6 +4716,7 @@ display: none;
   <ul>
   <li><a href="#why-these-exist" id="toc-why-these-exist" class="nav-link active" data-scroll-target="#why-these-exist">Why these exist</a></li>
   <li><a href="#orthologs" id="toc-orthologs" class="nav-link" data-scroll-target="#orthologs">Ortholog table</a></li>
+  <li><a href="#rename" id="toc-rename" class="nav-link" data-scroll-target="#rename">Renaming genes to another species</a></li>
   <li><a href="#cell-cycle" id="toc-cell-cycle" class="nav-link" data-scroll-target="#cell-cycle">Cell-cycle genes</a></li>
   <li><a href="#mito" id="toc-mito" class="nav-link" data-scroll-target="#mito">Mitochondrial genes</a></li>
   <li><a href="#subcluster" id="toc-subcluster" class="nav-link" data-scroll-target="#subcluster">Sub-clustering</a></li>
@@ -4576,9 +4725,20 @@ display: none;
   <li><a href="#cisbp" id="toc-cisbp" class="nav-link" data-scroll-target="#cisbp">CIS-BP motifs</a></li>
   <li><a href="#samap" id="toc-samap" class="nav-link" data-scroll-target="#samap">SAMap BLAST maps</a></li>
   <li><a href="#cross-species" id="toc-cross-species" class="nav-link" data-scroll-target="#cross-species">Two runs, same or close species</a></li>
+  <li><a href="#nhoods" id="toc-nhoods" class="nav-link" data-scroll-target="#nhoods">Neighbourhood comparison across species</a></li>
   <li><a href="#new-project" id="toc-new-project" class="nav-link" data-scroll-target="#new-project">Starting a new project</a></li>
+  <li><a href="#shared-area" id="toc-shared-area" class="nav-link" data-scroll-target="#shared-area">The lab’s shared area</a></li>
+  <li><a href="#registry" id="toc-registry" class="nav-link" data-scroll-target="#registry">The run registry</a></li>
+  <li><a href="#storage" id="toc-storage" class="nav-link" data-scroll-target="#storage">Storage report</a></li>
+  <li><a href="#stress" id="toc-stress" class="nav-link" data-scroll-target="#stress">Dissociation-stress genes</a></li>
+  <li><a href="#atlas-markers" id="toc-atlas-markers" class="nav-link" data-scroll-target="#atlas-markers">Atlas marker sets through orthologs</a></li>
+  <li><a href="#power" id="toc-power" class="nav-link" data-scroll-target="#power">Power and depth before sequencing</a></li>
+  <li><a href="#sweep" id="toc-sweep" class="nav-link" data-scroll-target="#sweep">Parameter sweeps</a></li>
   <li><a href="#compare-runs" id="toc-compare-runs" class="nav-link" data-scroll-target="#compare-runs">Comparing two runs</a></li>
+  <li><a href="#methods-text" id="toc-methods-text" class="nav-link" data-scroll-target="#methods-text">Methods draft from provenance</a></li>
+  <li><a href="#package" id="toc-package" class="nav-link" data-scroll-target="#package">Packaging results for Dryad</a></li>
   <li><a href="#presets" id="toc-presets" class="nav-link" data-scroll-target="#presets">Species presets</a></li>
+  <li><a href="#contamination" id="toc-contamination" class="nav-link" data-scroll-target="#contamination">Contamination screen</a></li>
   <li><a href="#preflight" id="toc-preflight" class="nav-link" data-scroll-target="#preflight">Preflight checks</a></li>
   <li><a href="#help" id="toc-help" class="nav-link" data-scroll-target="#help">Help for any step</a></li>
   </ul>
@@ -4673,6 +4833,36 @@ display: none;
 <td>a project folder</td>
 </tr>
 <tr class="odd">
+<td><a href="#rename"><code>rename_matrix.R</code></a></td>
+<td>“merge my species with zebrafish”</td>
+<td>object with zebrafish gene symbols</td>
+</tr>
+<tr class="even">
+<td><a href="#cross-species"><code>cross_species_integrate.R</code></a></td>
+<td>“which cell types are shared?”</td>
+<td>joint object, overlap tables</td>
+</tr>
+<tr class="odd">
+<td><a href="#nhoods"><code>compare_nhoods.R</code></a></td>
+<td>“are the cell states the same?”</td>
+<td>neighbourhood correlations</td>
+</tr>
+<tr class="even">
+<td><a href="#sweep"><code>sweep.sh</code></a></td>
+<td>“would another resolution change this?”</td>
+<td>sub-runs to compare</td>
+</tr>
+<tr class="odd">
+<td><a href="#methods-text"><code>methods_text.R</code></a></td>
+<td>“write the methods”</td>
+<td>methods draft with the run’s numbers</td>
+</tr>
+<tr class="even">
+<td><a href="#package"><code>package_results.sh</code></a></td>
+<td>“what do I upload to Dryad?”</td>
+<td>one bundle with README and md5</td>
+</tr>
+<tr class="odd">
 <td><a href="#compare-runs"><code>compare_runs.R</code></a></td>
 <td>“why does my rerun look different?”</td>
 <td>config diff + headline numbers</td>
@@ -4707,25 +4897,39 @@ display: none;
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># better: from an OrthoFinder run that included the human proteome</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/make_ortholog_table.R orthofinder Orthologues/Orthologues_<span class="va">${SPECIES}</span>/ <span class="dt">\</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">${WORK}</span>/ref/orthologs/<span class="va">${SPECIES}</span>_orthologs.tsv <span class="at">--human-name</span> Homo_sapiens</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Set <code>ORTHOLOG_TABLE</code> to the output. The <code>one_to_one</code> column marks genes whose human name is unique; LIANA and the cell-cycle tool use only those. eggNOG names are a best hit, not a proof of orthology; OrthoFinder is the version to cite in a paper.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># best for cross-species work: GENESPACE syntenic orthologs (Healey 2026), 1:1:1 across genomes</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/make_ortholog_table.R genespace genespace/results/pangenomeDB.txt.gz <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">${LAB_SHARED}</span>/orthologs/<span class="va">${SPECIES}</span>_orthologs.tsv <span class="at">--species</span> pipefish <span class="at">--genomes</span> zebrafish,stickleback,human</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Set <code>ORTHOLOG_TABLE</code> to the output. The <code>one_to_one</code> column marks genes whose partner is unique; LIANA, the cell-cycle tool, step 17 and <code>rename_matrix.R</code> use only those. eggNOG names are a best hit, not a proof of orthology; OrthoFinder and GENESPACE are the versions to cite in a paper.</p>
+<p><strong>Running GENESPACE</strong> <span class="citation" data-cites="lovell2022genespace">(<a href="#ref-lovell2022genespace" role="doc-biblioref">Lovell et al. 2022</a>)</span> (once per set of genomes, on Talapas in an R session with <code>MCScanX</code> and OrthoFinder on <code>PATH</code>): put each genome’s peptide FASTA and gene BED under <code>genespace/rawGenomes/&lt;id&gt;/</code>, then</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GENESPACE)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>gpar <span class="ot">&lt;-</span> <span class="fu">init_genespace</span>(<span class="at">wd =</span> <span class="st">&quot;genespace&quot;</span>, <span class="at">path2mcscanx =</span> <span class="st">&quot;/path/to/MCScanX&quot;</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">genomeIDs =</span> <span class="fu">c</span>(<span class="st">&quot;pipefish&quot;</span>, <span class="st">&quot;stickleback&quot;</span>, <span class="st">&quot;zebrafish&quot;</span>, <span class="st">&quot;human&quot;</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>gpar <span class="ot">&lt;-</span> <span class="fu">run_genespace</span>(gpar)        <span class="co"># hours; writes results/pangenomeDB.txt.gz</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The pangenome table (one row per syntenic orthogroup, one column per genome) is what <code>genespace</code> mode reads. Synteny-aware orthology avoids the paralogue swaps that sequence-only methods make in teleosts after the genome duplication.</p>
+</section>
+<section id="rename" class="level2">
+<h2 class="anchored" data-anchor-id="rename">Renaming genes to another species</h2>
+<p><a href="../tools/rename_matrix.R" download><code>rename_matrix.R</code></a> rewrites an object’s gene ids through a column of the ortholog table (zebrafish by default), keeping 1:1 pairs, so several species can be merged on shared names. The 2026 paper renamed pipefish and stickleback matrices to zebrafish symbols before integration.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/rename_matrix.R <span class="va">${DATA}</span>/06_annotated.rds <span class="va">${DATA}</span>/06_annotated_zf.rds zebrafish</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="cell-cycle" class="level2">
 <h2 class="anchored" data-anchor-id="cell-cycle">Cell-cycle genes</h2>
 <p><a href="../tools/make_cc_genes.R" download><code>make_cc_genes.R</code></a> maps Seurat’s human S and G2M gene lists through the ortholog table:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/make_cc_genes.R <span class="va">${ORTHOLOG_TABLE}</span> <span class="va">${WF}</span>/config/cc_genes_<span class="va">${SPECIES}</span>.tsv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/make_cc_genes.R <span class="va">${ORTHOLOG_TABLE}</span> <span class="va">${WF}</span>/config/cc_genes_<span class="va">${SPECIES}</span>.tsv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>It prints how many of the 43 S and 54 G2M genes were found. Below about 20 per phase the scores in <a href="../guides/05_integrate_cluster.html">step 05</a> are unreliable; add orthologs by hand (the file is just <code>phase&lt;TAB&gt;gene</code>).</p>
 </section>
 <section id="mito" class="level2">
 <h2 class="anchored" data-anchor-id="mito">Mitochondrial genes</h2>
 <p><a href="../tools/find_mito_genes.sh" download><code>find_mito_genes.sh</code></a> looks for a mitochondrial contig and for the 13 standard mt protein genes in the GTF, and prints the config lines to use:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/find_mito_genes.sh ref/<span class="va">${SPECIES}</span>.genes.gtf           <span class="co"># look for the contig</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/find_mito_genes.sh ref/<span class="va">${SPECIES}</span>.genes.gtf NC_012345.1   <span class="co"># list its genes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/find_mito_genes.sh ref/<span class="va">${SPECIES}</span>.genes.gtf           <span class="co"># look for the contig</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/find_mito_genes.sh ref/<span class="va">${SPECIES}</span>.genes.gtf NC_012345.1   <span class="co"># list its genes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>config/mito_genes/</code> holds the standard names and a README. If the assembly has no mito contig at all, step 03 warns and skips the mito filter; use <code>QC_MODE=mad</code> so damaged cells are still caught by their low gene counts.</p>
 </section>
 <section id="subcluster" class="level2">
 <h2 class="anchored" data-anchor-id="subcluster">Sub-clustering</h2>
 <p><a href="../tools/subcluster.R" download><code>subcluster.R</code></a> re-clusters one cell type (or cluster number) on its own, re-choosing variable genes and re-running Harmony, which often separates states that the global clustering merged:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/subcluster.R hemocytes 0.4 20     <span class="co"># label, resolution, PCs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/subcluster.R hemocytes 0.4 20     <span class="co"># label, resolution, PCs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Outputs a UMAP, markers and <code>sub_clusters.tsv</code>. To adopt the sub-clusters, add rows to the annotation log and rerun from step 06.</p>
 </section>
 <section id="shinycell" class="level2">
@@ -4735,7 +4939,7 @@ display: none;
 <section id="geneext" class="level2">
 <h2 class="anchored" data-anchor-id="geneext">Extending gene ends (GeneExt)</h2>
 <p>10x reads come from the 3’ end of transcripts. Non-model annotations often end genes at the stop codon, so many reads land just downstream and are not counted: lower UMIs per cell, missing genes. <a href="../tools/extend_gene_ends.sbatch" download><code>extend_gene_ends.sbatch</code></a> runs <strong>GeneExt</strong> on a BAM from a first Cell Ranger run to extend each gene’s 3’ end to where coverage actually drops:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> ../tools/extend_gene_ends.sbatch daphnia_ctrl_1   <span class="co"># from scripts/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> ../tools/extend_gene_ends.sbatch daphnia_ctrl_1   <span class="co"># from scripts/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Then set <code>GENOME_GTF</code> to the extended GTF, delete <code>${CR_REF}</code>, and rerun steps 01 and 02 (<code>rm -r counts/*</code>). Compare “Median Genes per Cell” before and after in the Cell Ranger metrics: gains of 10 to 40 % are typical for draft annotations. Needs a <code>geneext</code> conda env (see the script header).</p>
 </section>
 <section id="cisbp" class="level2">
@@ -4748,43 +4952,128 @@ display: none;
 </section>
 <section id="cross-species" class="level2">
 <h2 class="anchored" data-anchor-id="cross-species">Two runs, same or close species</h2>
-<p><a href="../tools/cross_species_integrate.R" download><code>cross_species_integrate.R</code></a> merges two finished runs (two populations, two tissues, or two close species with a shared gene naming) on their shared genes and runs Harmony with the run as the batch. Use SAMap for distant species.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/cross_species_integrate.R runA/analysis/data/06_annotated.rds <span class="dt">\</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>        runB/analysis/data/06_annotated.rds <span class="va">${OUT}</span>/cross_runs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="../tools/cross_species_integrate.R" download><code>cross_species_integrate.R</code></a> merges two or more finished runs (species, populations or tissues) on their shared gene ids into one object with joint clusters, the input of the cross-species steps: <a href="../guides/17_cross_species_de.html">17 · cross-species DE</a>, <code>WGCNA_BY=species</code> (<a href="../guides/09_wgcna.html#cells">09</a>), <code>CYTOTRACE_BY=species</code>, <code>CONSERVED_MARKERS_BY=species</code> and <a href="#nhoods">neighbourhood comparison</a>. Rename each object to zebrafish symbols first (<a href="#rename">above</a>); use SAMap for distant species without usable orthologs.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the papers&#39; settings: SCT + CCA anchors, equal cells per species, PC sweep</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/cross_species_integrate.R <span class="va">${DATA}</span>/cross <span class="dt">\</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        pipefish=../../pipefish_run/analysis/data/06_annotated_zf.rds <span class="dt">\</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        stickleback=../../stickleback_run/analysis/data/06_annotated_zf.rds <span class="dt">\</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        zebrafish=<span class="va">${LAB_SHARED}</span>/refs/zebrafish/atlas_zf.rds <span class="dt">\</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">--norm</span> sct <span class="at">--method</span> cca <span class="at">--downsample-equal</span> <span class="at">--pc-sweep</span> 11,20,30,40,50 <span class="at">--expected-clusters</span> 30</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># the fast default: Harmony, all cells</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/cross_species_integrate.R <span class="va">${DATA}</span>/cross A=runA.rds B=runB.rds</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Outputs: <code>cross_integrated.rds</code> (metadata <code>species</code>, <code>celltype_species</code>, <code>joint_celltype</code>), UMAPs by species and by original cell type, <code>cells_per_cluster_by_species.tsv</code> (joint clusters missing a species are the interesting ones), pairwise <code>celltype_overlap_*.tsv</code>, <code>pc_sweep.tsv</code> and <code>settings_used.txt</code>. Set <code>CROSS_SPECIES_OBJECT</code> to the <code>.rds</code>.</p>
+</section>
+<section id="nhoods" class="level2">
+<h2 class="anchored" data-anchor-id="nhoods">Neighbourhood comparison across species</h2>
+<p><a href="../tools/compare_nhoods.R" download><code>compare_nhoods.R</code></a> builds miloR neighbourhoods on the cross-species object (k 40, d 40, prop 0.3, the 2026 paper’s settings), averages the top 8 000 variable genes per neighbourhood per species, and correlates neighbourhood profiles between species: a finer test of conserved cell states than cluster overlap.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/compare_nhoods.R <span class="va">${DATA}</span>/cross/cross_integrated.rds <span class="va">${OUT}</span>/cross_nhoods</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>summary.tsv</code> gives the median best-match correlation per species pair and the fraction of neighbourhoods with a match above 0.5; the per-neighbourhood tables say which states have no counterpart.</p>
 </section>
 <section id="new-project" class="level2">
 <h2 class="anchored" data-anchor-id="new-project">Starting a new project</h2>
+<p>The run id follows the lab rule <code>&lt;species&gt;_&lt;tissue&gt;_&lt;year&gt;_&lt;initials&gt;</code> (<code>pipefish_embryo_2026_cmh</code>); the script warns otherwise and registers the run in the <a href="#registry">registry</a> with <code>status=test</code>.</p>
 <p><a href="../tools/new_project.sh" download><code>new_project.sh</code></a> copies the workflow (scripts, config, tools, envs, validate, containers, VERSION, report template) into a fresh folder, sets <code>WORK</code> in its config.sh, writes a README and <code>.gitignore</code>, and runs <code>git init</code>, so each analysis has its own history and records the pipeline version it started from:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/new_project.sh scrnaseq_pipefish_2027 /projects/nereus/<span class="va">$USER</span>/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/new_project.sh scrnaseq_pipefish_2027 /projects/nereus/<span class="va">$USER</span>/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>See <a href="../learn/data_management.html">Data management</a> for where runs, raw data and references live.</p>
+</section>
+<section id="shared-area" class="level2">
+<h2 class="anchored" data-anchor-id="shared-area">The lab’s shared area</h2>
+<p><a href="../tools/make_shared_area.sh" download><code>make_shared_area.sh</code></a> creates <code>/projects/${PIRG}/shared/</code> (<code>LAB_SHARED</code>) with the folders every run shares and a <code>SOURCES.md</code> stub in each, group-owned and group-readable. Run it once per lab; rerunning is safe. The layout and the rules (nothing modified in place, every folder lists its sources) are in <a href="../config/shared_layout.md" download><code>shared_layout.md</code></a>. The species presets point <code>REF_DIR</code>, the ortholog table, the cell-cycle and marker lists at it automatically when the species folder exists.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/make_shared_area.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="registry" class="level2">
+<h2 class="anchored" data-anchor-id="registry">The run registry</h2>
+<p><a href="../tools/registry_add.sh" download><code>registry_add.sh</code></a> appends a run to <code>runs/registry.tsv</code> and to <code>${LAB_SHARED}/registry/runs.tsv</code>, or updates its status. <code>new_project.sh</code> registers a new run with <code>status=test</code>. Columns and the naming rule: <a href="../learn/registry.html">The run registry</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/registry_add.sh                     <span class="co"># interactive, fields prefilled from config.sh</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/registry_add.sh <span class="at">--status</span> analysed   <span class="co"># this run (WORK) is analysed</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/registry_add.sh <span class="at">--status</span> published <span class="at">--geo-accession</span> GSE123456</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="storage" class="level2">
+<h2 class="anchored" data-anchor-id="storage">Storage report</h2>
+<p><a href="../tools/storage_report.sh" download><code>storage_report.sh</code></a> prints the size of each part of a run, the BAMs that <code>KEEP_BAM=0</code> would delete, the checkpoints, your <code>/projects</code>, <code>/scratch</code> and home usage, the age of the newest file on scratch (the purge clock) and any scratch files missing the PIRG group. Monthly, or before asking for more quota.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/storage_report.sh            <span class="co"># the run in config.sh</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/storage_report.sh /projects/nereus/<span class="va">$USER</span>/old_run</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="stress" class="level2">
+<h2 class="anchored" data-anchor-id="stress">Dissociation-stress genes</h2>
+<p><a href="../tools/make_stress_genes.R" download><code>make_stress_genes.R</code></a> maps the immediate-early and heat-shock genes of van den Brink et al. 2017 <span class="citation" data-cites="vandenbrink2017dissociation">(<a href="#ref-vandenbrink2017dissociation" role="doc-biblioref">Brink et al. 2017</a>)</span> to this species through <code>ORTHOLOG_TABLE</code> and writes one id per line (default <code>${LAB_SHARED}/markers/${SPECIES}/stress_genes.txt</code>). Set <code>STRESS_GENES_TSV</code> to it; step 03 scores every cell and step 06 flags stressed clusters.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/make_stress_genes.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="atlas-markers" class="level2">
+<h2 class="anchored" data-anchor-id="atlas-markers">Atlas marker sets through orthologs</h2>
+<p><a href="../tools/make_atlas_markers.R" download><code>make_atlas_markers.R</code></a> turns any <code>celltype&lt;TAB&gt;gene</code> table from a model-species atlas (zebrafish: Daniocell, ZFIN, the embryo atlases; <em>Drosophila</em>: Fly Cell Atlas; human and mouse: PanglaoDB, CellMarker 2.0) into a <code>MARKER_SETS_TSV</code> in this species’ ids through the named column of <code>ORTHOLOG_TABLE</code>, keeping sets with at least three mapped genes and writing a coverage table. Step 06 then scores every cluster on every set and writes <code>annotation_suggestions.tsv</code>. Which atlas fits which species: the <a href="../learn/species/pipefish.html">species pages</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/make_atlas_markers.R daniocell_markers.tsv zebrafish</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="power" class="level2">
+<h2 class="anchored" data-anchor-id="power">Power and depth before sequencing</h2>
+<p><a href="../tools/power_pseudobulk.R" download><code>power_pseudobulk.R</code></a> answers the three design questions with numbers from the lab’s own pilots:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/power_pseudobulk.R de <span class="at">--lfc</span> 1 <span class="at">--disp</span> 0.1 <span class="at">--reps</span> 2,3,4,6     <span class="co"># power of pseudobulk DE per replicate count</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/power_pseudobulk.R cells <span class="at">--props</span> 0.3,0.1,0.02 <span class="at">--min_cells</span> 10 <span class="co"># cells per sample so rare types reach PB_MIN_CELLS</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/power_pseudobulk.R saturation <span class="va">${COUNTS}</span>                     <span class="co"># is a pilot saturated? (from metrics_summary.csv)</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/power_pseudobulk.R pilot                                    <span class="co"># dispersion and proportions from your own 06/07 outputs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>de</code> mode simulates negative-binomial pseudobulk counts and runs DESeq2; <code>pilot</code> reads the dispersion and cell-type proportions from a finished run so the next design uses real numbers. Interpretation: <a href="../learn/design.html#replicates">Designing an experiment</a>.</p>
+</section>
+<section id="sweep" class="level2">
+<h2 class="anchored" data-anchor-id="sweep">Parameter sweeps</h2>
+<p><a href="../tools/sweep.sh" download><code>sweep.sh</code></a> runs the R steps again with one or more settings changed, in a disposable sub-run under <code>${WORK}/sweeps/&lt;tag&gt;/</code> that shares the counts and the checkpoints before the first affected step, then points you at <code>compare_runs.R</code> for the comparison. It is how a choice of <code>N_PCS</code>, <code>CLUSTER_RES</code>, <code>QC_MODE</code> or <code>DOUBLET_METHOD</code> becomes a documented decision rather than a guess.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scripts</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">../tools/sweep.sh</span> 05 CLUSTER_RES=0.3 CLUSTER_RES=0.8 <span class="st">&quot;N_PCS=20,CLUSTER_RES=0.5&quot;</span>   <span class="co"># three sub-runs from step 05</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> ../tools/compare_runs.R <span class="va">${WORK}</span> <span class="va">${WORK}</span>/sweeps/CLUSTER_RES_0.8                 <span class="co"># when they finish</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Record the choice in <code>config.sh</code> and in the <a href="../learn/decisions.html">decision log</a>, then delete the sub-runs.</p>
 </section>
 <section id="compare-runs" class="level2">
 <h2 class="anchored" data-anchor-id="compare-runs">Comparing two runs</h2>
 <p><a href="../tools/compare_runs.R" download><code>compare_runs.R</code></a> reads each run’s <code>analysis/provenance/</code> and summary tables and prints every config variable that differs between the two runs, then the headline numbers side by side (samples, cells after QC, doublets removed, clusters, cell types, DE genes, whether the report rendered). Base R only, so it runs on a login node without the env.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/compare_runs.R /projects/nereus/<span class="va">$USER</span>/run1 /projects/nereus/<span class="va">$USER</span>/run2 compare.tsv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/compare_runs.R /projects/nereus/<span class="va">$USER</span>/run1 /projects/nereus/<span class="va">$USER</span>/run2 compare.tsv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Run-specific paths (<code>WORK</code>, <code>DATA</code>, …) are ignored since they always differ. The optional third argument writes the same two tables as a TSV.</p>
+</section>
+<section id="methods-text" class="level2">
+<h2 class="anchored" data-anchor-id="methods-text">Methods draft from provenance</h2>
+<p><a href="../tools/methods_text.R" download><code>methods_text.R</code></a> reads a run’s <code>provenance/</code> folder (config used, sample sheet, versions, sessionInfo) and the result tables, and writes <code>methods_draft.md</code>: a methods section with the real thresholds, cell counts, cluster counts and package versions filled in, and ‹angle brackets› where only you know the answer. It follows the <a href="../learn/methods.html">methods template</a> and the options you turned on (Scrublet, SCT, CCA, cells-mode WGCNA, CytoTRACE, cross-species DE, KEGG) change the text.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/methods_text.R <span class="va">${WORK}</span>                      <span class="co"># -&gt; ${OUT}/methods_draft.md</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Regenerate it after any rerun; the paper’s methods are the edited draft plus the <a href="../learn/decisions.html">decision log</a>.</p>
+</section>
+<section id="package" class="level2">
+<h2 class="anchored" data-anchor-id="package">Packaging results for Dryad</h2>
+<p><a href="../tools/package_results.sh" download><code>package_results.sh</code></a> copies a run’s annotated objects (<code>.rds</code>, <code>.h5ad</code>, ATAC and bulk objects when present), every results table and figure, <code>provenance/</code>, the config, sample sheet, decision log and ortholog table into <code>${WORK}/deposit/&lt;run_id&gt;_bundle/</code> with a README (versions, what each folder is) and <code>md5sum.txt</code>. Nothing is moved. <code>--tar</code> adds a single archive.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scripts <span class="kw">&amp;&amp;</span> <span class="ex">../tools/package_results.sh</span>            <span class="co"># or: ../tools/package_results.sh /projects/nereus/$USER/deposits --tar</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Files over 10 GB are flagged; split objects by species if so. Upload with the manuscript (<a href="../learn/geo.html#dryad">GEO and Dryad</a>).</p>
 </section>
 <section id="presets" class="level2">
 <h2 class="anchored" data-anchor-id="presets">Species presets</h2>
 <p><code>config/presets/</code> holds one file per lab species (<code>daphnia_lumholtzi.sh</code>, <code>stickleback.sh</code>, <code>pipefish.sh</code>). Setting <code>SPECIES_PRESET=stickleback</code> in <code>config.sh</code> sources that file <strong>after</strong> everything else, so it overrides the species name, reference paths, mito and ribosomal patterns, cell-cycle and ortholog tables, and the ATAC motif group, while the run paths, SLURM settings, design and optional steps stay as set in <code>config.sh</code>.</p>
 <p>The presets are scaffolding: every value marked <code># VERIFY</code> was filled from the annotation’s naming conventions, not from a run. Check the mito pattern with <a href="#mito"><code>find_mito_genes.sh</code></a> and the QC plots of step 03 before the first real run, then record the accepted cell and cluster counts in the preset’s trailing comment. <code>00_stage_check.sh</code> prints which preset is active. See <code>config/presets/README.md</code> for adding a species.</p>
 </section>
+<section id="contamination" class="level2">
+<h2 class="anchored" data-anchor-id="contamination">Contamination screen</h2>
+<p><a href="../tools/contamination_screen.sbatch" download><code>contamination_screen.sbatch</code></a> screens a subsample (<code>CONTAM_READS</code>, default 1 M) of each sample’s cDNA reads against whatever lives in <code>${CONTAM_DB}</code>: a FastQ Screen configuration (bowtie2 indexes of the genome, food algae, common bacteria, human, PhiX) and/or a Kraken2 database, plus the mapping rate to our own genome when the bowtie2 index from BA01 exists. <code>CONTAM_SCREEN=1</code> makes <code>submit_all.sh</code> submit it for every sample; by hand:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scripts <span class="kw">&amp;&amp;</span> <span class="ex">sbatch</span> <span class="va">${SB_OPTS}</span> <span class="at">--array</span><span class="op">=</span>1-N ../tools/contamination_screen.sbatch</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Output: <code>${OUT}/contamination/&lt;sample&gt;/</code> and one <code>summary.tsv</code> with the genome alignment rate, FastQ Screen hits and the top Kraken2 taxa per sample, plus a MultiQC page. A <em>Daphnia</em> gut brings algae and bacteria; a pooled embryo prep can bring a second species; any library can carry human reads. Low Cell Ranger mapping rates are explained here rather than guessed at. Setting up the database once for the lab: <a href="../learn/species/daphnia.html#contamination">Daphnia notes</a>.</p>
+</section>
 <section id="preflight" class="level2">
 <h2 class="anchored" data-anchor-id="preflight">Preflight checks</h2>
 <p><a href="../scripts/preflight.sh" download><code>preflight.sh</code></a> is the static check that CONTRIBUTING.md asks for before a pull request, and a cheap sanity check before a run. From the repo root:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/preflight.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/preflight.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>It runs <code>bash -n</code> on every shell file, <code>parse()</code> on every R file and <code>py_compile</code> on every Python file (when R and Python are on <code>PATH</code>), then checks that every config variable a script reads is exported in <code>config/config.sh</code>, that every checkpoint in the <code>run_*_steps.sbatch</code> maps has a rerun recipe in <a href="../Troubleshooting.html#rerun-recipes">Troubleshooting</a>, that the <code>#SBATCH --account</code> headers agree, and that every file the site offers for download exists. It exits non-zero on any failure, so it can gate a pull request.</p>
 </section>
 <section id="help" class="level2">
 <h2 class="anchored" data-anchor-id="help">Help for any step</h2>
 <p>Every R step, the Python steps and the tools print their header comment (purpose, inputs, outputs, config variables) with <code>--help</code>, without loading packages or data:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scripts <span class="kw">&amp;&amp;</span> <span class="ex">Rscript</span> 07_pseudobulk_de.R <span class="at">--help</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> 12_velocity.py <span class="at">--help</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scripts <span class="kw">&amp;&amp;</span> <span class="ex">Rscript</span> 07_pseudobulk_de.R <span class="at">--help</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> 12_velocity.py <span class="at">--help</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
 
 
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-vandenbrink2017dissociation" class="csl-entry" role="listitem">
+Brink, Susanne C. van den, Fanny Sage, Ábel Vértesy, et al. 2017. <span>“Single-Cell Sequencing Reveals Dissociation-Induced Gene Expression in Tissue Subpopulations.”</span> <em>Nature Methods</em> 14 (10): 935–36. <a href="https://doi.org/10.1038/nmeth.4437">https://doi.org/10.1038/nmeth.4437</a>.
+</div>
+<div id="ref-lovell2022genespace" class="csl-entry" role="listitem">
+Lovell, John T., Avinash Sreedasyam, M. Eric Schranz, et al. 2022. <span>“<span>GENESPACE</span> Tracks Regions of Interest and Gene Copy Number Variation Across Multiple Genomes.”</span> <em>eLife</em> 11: e78526. <a href="https://doi.org/10.7554/eLife.78526">https://doi.org/10.7554/eLife.78526</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -5202,7 +5491,7 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.9.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
 </div>   
     <div class="nav-footer-center">
        

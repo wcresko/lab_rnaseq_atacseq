@@ -48,8 +48,8 @@ PIPELINE_VERSION <- local({
   if (file.exists(vf)) trimws(readLines(vf, n = 1, warn = FALSE)) else "unknown"
 })
 
-read_samples <- function() {
-  st <- read.delim(ev("SAMPLES_TSV"), stringsAsFactors = FALSE)
+read_samples <- function(path = ev("SAMPLES_TSV")) {
+  st <- read.delim(path, stringsAsFactors = FALSE)
   st[] <- lapply(st, function(x) if (is.character(x)) sub("\r$", "", x) else x)  # Excel CRLF
   stopifnot(all(c("sample_id", "fastq_sample", "condition", "replicate") %in% names(st)))
   st
@@ -150,4 +150,78 @@ read_orthologs <- function() {
   o <- read.delim(f, stringsAsFactors = FALSE)
   stopifnot("gene" %in% names(o))
   o
+}
+
+# ---- differential testing engine (07, B04): DE_METHOD = deseq2 | edger | limma ------
+# One interface, three engines, the same output columns (baseMean, log2FoldChange,
+# pvalue, padj, stat; log2FoldChange_shrunk for DESeq2 when LFC_SHRINK=1), so the
+# enrichment step and the report read any of them. `counts` = genes x samples
+# (integer), `coldata` rows in the same order, `design` a formula, `contrasts` a
+# list of c(alt, ref) over `factor_name`. Returns list(results = named list of
+# data.frames keyed "alt_vs_ref", vst = variance-stabilised matrix, fit = engine object).
+run_de <- function(counts, coldata, design, factor_name, contrasts,
+                   method = tolower(ev("DE_METHOD", "deseq2")), min_counts = 10,
+                   shrink = evn("LFC_SHRINK", 1) == 1) {
+  counts <- round(as.matrix(counts)); counts <- counts[rowSums(counts) >= min_counts, , drop = FALSE]
+  res <- list()
+  if (method == "deseq2") {
+    suppressPackageStartupMessages(library(DESeq2))
+    dds <- DESeqDataSetFromMatrix(counts, coldata, design = design)
+    dds <- DESeq(dds, quiet = TRUE)
+    vst_m <- tryCatch(assay(vst(dds, blind = TRUE)), error = function(e) log2(counts(dds, normalized = TRUE) + 1))
+    do_shrink <- shrink && has_pkg("apeglm")
+    for (con in contrasts) {
+      alt <- con[1]; ref <- con[2]
+      r <- results(dds, contrast = c(factor_name, alt, ref))
+      if (do_shrink) safe_plot({
+        coefn <- paste0(factor_name, "_", alt, "_vs_", ref)
+        d2 <- dds
+        if (!coefn %in% resultsNames(d2)) { d2[[factor_name]] <- relevel(d2[[factor_name]], ref = ref); d2 <- nbinomWaldTest(d2, quiet = TRUE) }
+        sh <- lfcShrink(d2, coef = coefn, type = "apeglm", quiet = TRUE)
+        r$log2FoldChange_shrunk <- sh$log2FoldChange[match(rownames(r), rownames(sh))]
+      })
+      res[[paste0(alt, "_vs_", ref)]] <- as.data.frame(r[order(r$padj), ])
+    }
+    return(list(results = res, vst = vst_m, fit = dds, method = "deseq2"))
+  }
+  if (method == "edger") {
+    suppressPackageStartupMessages(library(edgeR))
+    y <- DGEList(counts, samples = coldata); y <- calcNormFactors(y)
+    mm <- model.matrix(design, data = coldata); y <- estimateDisp(y, mm)
+    fit <- glmQLFit(y, mm)
+    cpm_m <- edgeR::cpm(y, log = TRUE, prior.count = 2)
+    for (con in contrasts) {
+      alt <- con[1]; ref <- con[2]
+      cd2 <- coldata; cd2[[factor_name]] <- relevel(factor(cd2[[factor_name]]), ref = ref)
+      mm2 <- model.matrix(design, data = cd2); y2 <- estimateDisp(DGEList(counts, samples = cd2) |> calcNormFactors(), mm2)
+      f2 <- glmQLFit(y2, mm2); coefn <- paste0(factor_name, alt)
+      t <- glmQLFTest(f2, coef = coefn); tt <- topTags(t, n = Inf)$table
+      r <- data.frame(baseMean = 2^tt$logCPM, log2FoldChange = tt$logFC, stat = tt$F * sign(tt$logFC),
+                      pvalue = tt$PValue, padj = tt$FDR, row.names = rownames(tt))
+      res[[paste0(alt, "_vs_", ref)]] <- r[order(r$padj), ]
+    }
+    return(list(results = res, vst = cpm_m, fit = fit, method = "edger"))
+  }
+  if (method == "limma") {
+    suppressPackageStartupMessages({ library(edgeR); library(limma) })
+    y <- calcNormFactors(DGEList(counts, samples = coldata))
+    for (con in contrasts) {
+      alt <- con[1]; ref <- con[2]
+      cd2 <- coldata; cd2[[factor_name]] <- relevel(factor(cd2[[factor_name]]), ref = ref)
+      mm2 <- model.matrix(design, data = cd2); v <- voom(y, mm2); fit <- eBayes(lmFit(v, mm2))
+      tt <- topTable(fit, coef = paste0(factor_name, alt), n = Inf, sort.by = "none")
+      r <- data.frame(baseMean = 2^tt$AveExpr, log2FoldChange = tt$logFC, stat = tt$t,
+                      pvalue = tt$P.Value, padj = tt$adj.P.Val, row.names = rownames(tt))
+      res[[paste0(alt, "_vs_", ref)]] <- r[order(r$padj), ]
+    }
+    v <- voom(y, model.matrix(design, data = coldata))
+    return(list(results = res, vst = v$E, fit = fit, method = "limma"))
+  }
+  stop("DE_METHOD must be deseq2, edger or limma (got '", method, "')")
+}
+
+# Metadata column used to split an atlas by species (cross-species tools, 17,
+# WGCNA_BY, CYTOTRACE_BY): NULL when the object has no such column.
+species_col <- function(obj, col = ev("CROSS_SPECIES_COL", "species")) {
+  if (col %in% colnames(obj@meta.data) && length(unique(obj@meta.data[[col]])) > 1) col else NULL
 }

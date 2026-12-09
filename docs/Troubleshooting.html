@@ -4307,6 +4307,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="./guides/02b_starsolo.html">
+ <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./guides/run_R_steps.html">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
@@ -4365,6 +4369,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="./guides/16_samap.html">
  <span class="dropdown-text">16 · SAMap (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/17_cross_species_de.html">
+ <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/render_report.html">
@@ -4428,6 +4436,78 @@ display: none;
     <a class="dropdown-item" href="./guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk RNA-seq</li>
+        <li>
+    <a class="dropdown-item" href="./guides/submit_bulk.html">
+ <span class="dropdown-text">▶ submit_bulk.sh · launching a bulk run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B01_build_bulk_index.html">
+ <span class="dropdown-text">B01 · salmon / STAR index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B02_bulk_trim_qc.html">
+ <span class="dropdown-text">B02 · fastp trimming and QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B03_bulk_quant.html">
+ <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/run_bulk_steps.html">
+ <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B04_bulk_de.html">
+ <span class="dropdown-text">B04 · Bulk differential expression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B05_bulk_enrichment.html">
+ <span class="dropdown-text">B05 · Enrichment (14 –bulk)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B06_bulk_vs_pseudobulk.html">
+ <span class="dropdown-text">B06 · Bulk vs summed single-cell</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B07_bulk_deconvolution.html">
+ <span class="dropdown-text">B07 · Deconvolution</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk ATAC-seq</li>
+        <li>
+    <a class="dropdown-item" href="./guides/submit_bulk_atac.html">
+ <span class="dropdown-text">▶ submit_bulk_atac.sh · launching a bulk ATAC run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA01_build_bowtie2_index.html">
+ <span class="dropdown-text">BA01 · bowtie2 index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA02_bulk_atac_align.html">
+ <span class="dropdown-text">BA02 · Align, filter, QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA03_bulk_atac_peaks.html">
+ <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/run_bulk_atac_steps.html">
+ <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA04_bulk_atac_da.html">
+ <span class="dropdown-text">BA04 · Differential accessibility</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA05_bulk_atac_motifs.html">
+ <span class="dropdown-text">BA05 · Motifs in changed peaks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA06_bulk_vs_scatac.html">
+ <span class="dropdown-text">BA06 · Bulk vs single-cell ATAC</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -4443,6 +4523,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="./learn/talapas.html">
  <span class="dropdown-text">Getting started on Talapas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./learn/conda.html">
@@ -4474,6 +4558,28 @@ display: none;
     <a class="dropdown-item" href="./learn/data_management.html">
  <span class="dropdown-text">Data management</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/registry.html">
+ <span class="dropdown-text">The run registry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/nfcore.html">
+ <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Beyond the pipeline</li>
+        <li>
+    <a class="dropdown-item" href="./learn/beyond.html">
+ <span class="dropdown-text">What remains by hand</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/annotation_isoseq.html">
+ <span class="dropdown-text">Extending an annotation (Iso-Seq)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/conserved_elements.html">
+ <span class="dropdown-text">Conserved regulatory elements</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Understanding</li>
         <li>
@@ -4492,6 +4598,21 @@ display: none;
     <a class="dropdown-item" href="./learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Species</li>
+        <li>
+    <a class="dropdown-item" href="./learn/species/pipefish.html">
+ <span class="dropdown-text">Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/species/stickleback.html">
+ <span class="dropdown-text">Threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/species/daphnia.html">
+ <span class="dropdown-text">Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./learn/file_formats.html">
  <span class="dropdown-text">File formats</span></a>
@@ -4517,6 +4638,14 @@ display: none;
         <li>
     <a class="dropdown-item" href="./learn/geo.html">
  <span class="dropdown-text">Depositing data in GEO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/decisions.html">
+ <span class="dropdown-text">The decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
@@ -4651,9 +4780,59 @@ display: none;
 <td><code>rm -f ${DATA}/0[7-9]*_* ${DATA}/14_*</code></td>
 </tr>
 <tr class="even">
+<td><code>WGCNA_*</code> (mode, genes, power, split, merge, permutations)</td>
+<td>09</td>
+<td><code>rm -f ${DATA}/09*_* ${DATA}/14_*</code></td>
+</tr>
+<tr class="odd">
 <td><code>HDWGCNA*</code></td>
 <td>09b</td>
 <td><code>rm -f ${DATA}/09b_* ${DATA}/14_*</code></td>
+</tr>
+<tr class="even">
+<td><code>WGCNA_CONNECTIVITY</code>, <code>WGCNA_DROPOUT_N</code></td>
+<td>09c</td>
+<td><code>rm -f ${DATA}/09c_*</code></td>
+</tr>
+<tr class="odd">
+<td><code>CROSS_SPECIES_*</code>, a new joint object</td>
+<td>17</td>
+<td><code>rm -f ${DATA}/17_*</code></td>
+</tr>
+<tr class="even">
+<td><code>CYTOTRACE*</code></td>
+<td>10</td>
+<td><code>rm -f ${DATA}/10*_*</code>, then rerun 12</td>
+</tr>
+<tr class="odd">
+<td><code>DOUBLET_METHOD</code></td>
+<td>04</td>
+<td><code>rm -f ${DATA}/0[4-9]*_* ${DATA}/1[047]*_*</code></td>
+</tr>
+<tr class="even">
+<td><code>INTEGRATION_METHOD</code>, <code>INTEGRATION_GROUP</code>, <code>PC_SWEEP</code></td>
+<td>05</td>
+<td><code>rm -f ${DATA}/0[5-9]*_* ${DATA}/1[047]*_*</code></td>
+</tr>
+<tr class="odd">
+<td><code>MARKER_SCORING</code>, <code>MARKER_SPECIFIC_*</code>, <code>CONSERVED_MARKERS_BY</code></td>
+<td>06</td>
+<td><code>rm -f ${DATA}/0[6-9]*_* ${DATA}/1[047]*_*</code></td>
+</tr>
+<tr class="even">
+<td><code>QC_MAX_COUNTS</code>, <code>STRESS_GENES_TSV</code>, <code>SEX_GENES_TSV</code></td>
+<td>03</td>
+<td><code>rm -f ${DATA}/0[3-9]*_* ${DATA}/1[047]*_*</code></td>
+</tr>
+<tr class="odd">
+<td><code>DE_METHOD</code></td>
+<td>07</td>
+<td><code>rm -f ${DATA}/0[7-9]*_* ${DATA}/14_*</code></td>
+</tr>
+<tr class="even">
+<td><code>KEGG*</code>, <code>GENE_SETS_GMT</code>, <code>ENRICH_MARKERS</code></td>
+<td>14</td>
+<td><code>rm -f ${DATA}/14_*</code></td>
 </tr>
 <tr class="odd">
 <td><code>TRAJ_START_CLUSTER</code></td>
@@ -4699,7 +4878,7 @@ display: none;
 </table>
 <p>Why the extra deletions: 07, 08, 09b and 10 all read 06’s output; 09 reads 07; 14 reads 07, 09’s <code>gene_modules.tsv</code> and 09b’s modules. The table follows that chain.</p>
 <section id="rerun-atac" class="level3">
-<h3 class="anchored" data-anchor-id="rerun-atac">ATAC track</h3>
+<h3 class="anchored">ATAC track</h3>
 <p>Same rule, with checkpoints in <code>${ATAC_DATA}</code> and <code>sbatch run_ATAC_steps.sbatch</code>.</p>
 <table class="caption-top table">
 <colgroup>
@@ -4762,21 +4941,101 @@ display: none;
 </tr>
 </tbody>
 </table>
-<div class="callout callout-style-default callout-tip callout-titled">
+<div id="rerun-bulk" class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Old output files are not cleared
+<span class="screen-reader-only">Tip</span>Bulk tracks
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>The bulk R jobs (<code>run_bulk_steps.sbatch</code>, <code>run_bulk_atac_steps.sbatch</code>) checkpoint in <code>${BULK_DATA}</code> and <code>${BATAC_DATA}</code>. Resubmit the R job after deleting; resubmit the whole chain (<code>./submit_bulk.sh</code>, <code>SKIP_REF=1</code>) after deleting per-sample folders.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>You changed</th>
+<th>Redo from</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>samples_bulk.tsv</code>, <code>BULK_LIBTYPE</code>, <code>BULK_QUANT</code></td>
+<td>B03</td>
+<td><code>rm -rf ${COUNTS_BULK}/*/salmon ${COUNTS_BULK}/*/star</code> and <code>rm -f ${BULK_DATA}/B0[4-7]_*</code>, then <code>SKIP_REF=1 ./submit_bulk.sh</code></td>
+</tr>
+<tr class="even">
+<td><code>DE_*</code>, <code>DE_METHOD</code>, <code>BULK_MIN_COUNTS</code>, <code>LFC_SHRINK</code></td>
+<td>B04</td>
+<td><code>rm -f ${BULK_DATA}/B0[4-7]_*</code></td>
+</tr>
+<tr class="odd">
+<td><code>EGGNOG_ANNOTATIONS</code>, <code>GSEA</code>, <code>KEGG*</code>, <code>GENE_SETS_GMT</code></td>
+<td>B05</td>
+<td><code>rm -f ${BULK_DATA}/B05_*</code></td>
+</tr>
+<tr class="even">
+<td><code>sc_sample</code> column, a new RNA step 06 object</td>
+<td>B06</td>
+<td><code>rm -f ${BULK_DATA}/B06_*</code></td>
+</tr>
+<tr class="odd">
+<td><code>BULK_DECONV*</code></td>
+<td>B07</td>
+<td><code>rm -f ${BULK_DATA}/B07_*</code></td>
+</tr>
+<tr class="even">
+<td>Index (<code>SALMON_INDEX</code>, <code>BULK_STAR_INDEX</code>, reference)</td>
+<td>B01</td>
+<td><code>rm -rf ${SALMON_INDEX} ${COUNTS_BULK}/*</code> and <code>rm -f ${BULK_DATA}/*</code>, then <code>./submit_bulk.sh</code></td>
+</tr>
+<tr class="odd">
+<td><code>samples_bulk_atac.tsv</code>, <code>BATAC_MIN_MAPQ</code>, <code>BATAC_MAX_FRAG</code>, <code>BATAC_BLACKLIST</code>, <code>ATAC_NON_NUCLEAR</code></td>
+<td>BA02</td>
+<td><code>rm -rf ${COUNTS_BATAC}/*</code> and <code>rm -f ${BATAC_DATA}/BA0[4-6]_*</code>, then <code>SKIP_REF=1 ./submit_bulk_atac.sh</code></td>
+</tr>
+<tr class="even">
+<td><code>ATAC_BULK_PEAKS</code>, <code>BATAC_CONSENSUS_MIN</code>, <code>BATAC_MACS_Q</code>, <code>ATAC_GENOME_SIZE</code></td>
+<td>BA03</td>
+<td><code>rm -rf ${COUNTS_BATAC}/peaks</code> and <code>rm -f ${BATAC_DATA}/BA0[4-6]_*</code>, then <code>SKIP_REF=1 ./submit_bulk_atac.sh</code></td>
+</tr>
+<tr class="odd">
+<td><code>DE_*</code>, <code>DE_METHOD</code></td>
+<td>BA04</td>
+<td><code>rm -f ${BATAC_DATA}/BA0[4-6]_*</code></td>
+</tr>
+<tr class="even">
+<td><code>ATAC_MOTIF_SOURCE</code>, <code>ATAC_JASPAR_TAXGROUP</code>, <code>ATAC_CISBP_DIR</code></td>
+<td>BA05</td>
+<td><code>rm -f ${BATAC_DATA}/BA05_*</code></td>
+</tr>
+<tr class="odd">
+<td>A new scATAC A05/A06 object</td>
+<td>BA06</td>
+<td><code>rm -f ${BATAC_DATA}/BA06_*</code></td>
+</tr>
+<tr class="even">
+<td><code>COUNTER</code> (Cell Ranger ↔︎ STARsolo)</td>
+<td>01b</td>
+<td><code>rm -rf ${COUNTS}/*</code> and <code>rm -f ${DATA}/*</code>, then <code>./submit_all.sh</code></td>
+</tr>
+</tbody>
+</table>
+<section id="old-output-files-are-not-cleared" class="level2">
+<h2 class="anchored" data-anchor-id="old-output-files-are-not-cleared">Old output files are not cleared</h2>
 <ul>
 <li>Rerunning a step overwrites figures and tables in <code>${OUT}/&lt;step&gt;/</code> but does not delete the ones it no longer writes.</li>
 <li>When cell-type names or cluster counts change, files for clusters that no longer exist (for example <code>07_de/de_C7_*.tsv</code>) stay behind.</li>
 <li>If you will share the outputs, clear the step’s folder too (<code>rm -rf ${OUT}/07_de</code>) before rerunning.</li>
 </ul>
+</section>
 </div>
 </div>
 </section>
@@ -4806,7 +5065,7 @@ display: none;
 <tbody>
 <tr class="odd">
 <td><code>${WF}/logs/&lt;job&gt;_&lt;jobid&gt;.out</code> / <code>.err</code></td>
-<td>Each job’s output. Array jobs (02, 11) add <code>_&lt;task&gt;</code>.</td>
+<td>Each job’s output. Array jobs (02, 11, B02, B03, BA02) add <code>_&lt;task&gt;</code>.</td>
 </tr>
 <tr class="even">
 <td><code>seff &lt;jobid&gt;</code></td>
@@ -5341,7 +5600,7 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.9.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
 </div>   
     <div class="nav-footer-center">
        

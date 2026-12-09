@@ -4326,6 +4326,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02b_starsolo.html">
+ <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
@@ -4384,6 +4388,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/16_samap.html">
  <span class="dropdown-text">16 · SAMap (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/17_cross_species_de.html">
+ <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4447,6 +4455,78 @@ display: none;
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk RNA-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk.html">
+ <span class="dropdown-text">▶ submit_bulk.sh · launching a bulk run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B01_build_bulk_index.html">
+ <span class="dropdown-text">B01 · salmon / STAR index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B02_bulk_trim_qc.html">
+ <span class="dropdown-text">B02 · fastp trimming and QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B03_bulk_quant.html">
+ <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+ <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B04_bulk_de.html">
+ <span class="dropdown-text">B04 · Bulk differential expression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B05_bulk_enrichment.html">
+ <span class="dropdown-text">B05 · Enrichment (14 –bulk)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B06_bulk_vs_pseudobulk.html">
+ <span class="dropdown-text">B06 · Bulk vs summed single-cell</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B07_bulk_deconvolution.html">
+ <span class="dropdown-text">B07 · Deconvolution</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk ATAC-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html">
+ <span class="dropdown-text">▶ submit_bulk_atac.sh · launching a bulk ATAC run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA01_build_bowtie2_index.html">
+ <span class="dropdown-text">BA01 · bowtie2 index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA02_bulk_atac_align.html">
+ <span class="dropdown-text">BA02 · Align, filter, QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA03_bulk_atac_peaks.html">
+ <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+ <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA04_bulk_atac_da.html">
+ <span class="dropdown-text">BA04 · Differential accessibility</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA05_bulk_atac_motifs.html">
+ <span class="dropdown-text">BA05 · Motifs in changed peaks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA06_bulk_vs_scatac.html">
+ <span class="dropdown-text">BA06 · Bulk vs single-cell ATAC</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -4462,6 +4542,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/talapas.html">
  <span class="dropdown-text">Getting started on Talapas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/conda.html">
@@ -4493,6 +4577,28 @@ display: none;
     <a class="dropdown-item" href="../learn/data_management.html">
  <span class="dropdown-text">Data management</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/registry.html">
+ <span class="dropdown-text">The run registry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/nfcore.html">
+ <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Beyond the pipeline</li>
+        <li>
+    <a class="dropdown-item" href="../learn/beyond.html">
+ <span class="dropdown-text">What remains by hand</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/annotation_isoseq.html">
+ <span class="dropdown-text">Extending an annotation (Iso-Seq)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/conserved_elements.html">
+ <span class="dropdown-text">Conserved regulatory elements</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Understanding</li>
         <li>
@@ -4511,6 +4617,21 @@ display: none;
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Species</li>
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../learn/file_formats.html">
  <span class="dropdown-text">File formats</span></a>
@@ -4536,6 +4657,14 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/geo.html">
  <span class="dropdown-text">Depositing data in GEO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/decisions.html">
+ <span class="dropdown-text">The decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
@@ -4587,6 +4716,7 @@ display: none;
   <ul>
   <li><a href="#where-the-numbers-come-from" id="toc-where-the-numbers-come-from" class="nav-link active" data-scroll-target="#where-the-numbers-come-from">Where the numbers come from</a></li>
   <li><a href="#template" id="toc-template" class="nav-link" data-scroll-target="#template">Template</a></li>
+  <li><a href="#reproduce" id="toc-reproduce" class="nav-link" data-scroll-target="#reproduce">Reproducing a published analysis</a></li>
   <li><a href="#citations-to-include" id="toc-citations-to-include" class="nav-link" data-scroll-target="#citations-to-include">Citations to include</a></li>
   <li><a href="#cite" id="toc-cite" class="nav-link" data-scroll-target="#cite">How to cite the pipeline</a></li>
   </ul>
@@ -4690,6 +4820,32 @@ display: none;
 <p><strong>Computing and reproducibility.</strong> Analyses ran on the University of Oregon Talapas HPC cluster using a SLURM pipeline (‹repository URL and commit›). Software environments were managed with conda; environment lockfiles and all run settings are provided in ‹Supplementary / repository›. ‹Talapas acknowledgment text.›</p>
 <p><strong>Data availability.</strong> Raw FASTQs and processed count matrices are available from GEO under accession ‹GSE…› (see <a href="../learn/geo.html">Depositing data in GEO</a>).</p>
 </section>
+<section id="reproduce" class="level2">
+<h2 class="anchored" data-anchor-id="reproduce">Reproducing a published analysis</h2>
+<p>Each of the lab’s papers maps onto a species preset plus a handful of settings. Set <code>SPECIES_PRESET</code>, then the rows below, and run; the methods draft from <code>tools/methods_text.R</code> will describe the same choices.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Paper</th>
+<th>Preset</th>
+<th>Settings beyond the preset</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Healey et al. 2025, pipefish embryo atlas <span class="citation" data-cites="healey2024pipefish">(<a href="#ref-healey2024pipefish" role="doc-biblioref">Healey et al. 2025</a>)</span></td>
+<td><code>pipefish</code></td>
+<td><code>DOUBLET_METHOD=scrublet</code>, <code>QC_MODE=fixed</code> with the preset’s caps, <code>NORM_METHOD=sct</code>, <code>INTEGRATION_METHOD=cca</code>, <code>PC_SWEEP=11,20,30,40,50</code>, <code>CLUSTER_RES=1.9</code>, <code>CONSERVED_MARKERS_BY=sample</code>, <code>KEGG=1 KEGG_VIA=dre</code>, <code>CYTOTRACE=1</code></td>
+</tr>
+<tr class="even">
+<td>Healey et al. 2026, craniofacial GRNs across fishes <span class="citation" data-cites="healey2026cnc">(<a href="#ref-healey2026cnc" role="doc-biblioref">Healey et al. 2026</a>)</span></td>
+<td><code>pipefish</code>, <code>stickleback</code> (extended annotation), zebrafish atlas</td>
+<td>the above, plus <code>tools/rename_matrix.R</code> to zebrafish symbols, <code>tools/cross_species_integrate.R --norm sct --method cca --downsample-equal</code>, <code>CROSS_SPECIES_DE=1 CROSS_SPECIES_N=100</code>, <code>WGCNA_MODE=cells WGCNA_BY=species WGCNA_CONNECTIVITY=1</code>, <code>tools/compare_nhoods.R</code>; bulk ATAC with <code>ATAC_BULK_PEAKS=genrich</code>; then <a href="../learn/conserved_elements.html">conserved elements</a></td>
+</tr>
+</tbody>
+</table>
+<p>Exact numbers (cells kept, PCs chosen) will differ slightly from the papers: package versions moved, and the papers’ scripts are at the Dryad records cited in each. Where the pipeline’s default differs from the paper’s choice, the species pages say why (<a href="../learn/species/pipefish.html">pipefish</a>, <a href="../learn/species/stickleback.html">stickleback</a>).</p>
+</section>
 <section id="citations-to-include" class="level2">
 <h2 class="anchored" data-anchor-id="citations-to-include">Citations to include</h2>
 <p>Cell Ranger <span class="citation" data-cites="zheng2017chromium">(<a href="#ref-zheng2017chromium" role="doc-biblioref"><span class="nocase">Zheng et al.</span> 2017</a>)</span>, SoupX <span class="citation" data-cites="young2020soupx">(<a href="#ref-young2020soupx" role="doc-biblioref">Young and Behjati 2020</a>)</span>, scDblFinder <span class="citation" data-cites="germain2021scdblfinder">(<a href="#ref-germain2021scdblfinder" role="doc-biblioref">Germain et al. 2021</a>)</span>, Seurat <span class="citation" data-cites="hao2024dictionary">(<a href="#ref-hao2024dictionary" role="doc-biblioref">Hao et al. 2024</a>)</span>, Harmony <span class="citation" data-cites="korsunsky2019harmony">(<a href="#ref-korsunsky2019harmony" role="doc-biblioref">Korsunsky et al. 2019</a>)</span>, DESeq2 <span class="citation" data-cites="love2014deseq2">(<a href="#ref-love2014deseq2" role="doc-biblioref">Love et al. 2014</a>)</span>, the pseudobulk rationale <span class="citation" data-cites="squair2021confronting">(<a href="#ref-squair2021confronting" role="doc-biblioref"><span class="nocase">Squair et al.</span> 2021</a>)</span>, miloR <span class="citation" data-cites="dann2022milo">(<a href="#ref-dann2022milo" role="doc-biblioref">Dann et al. 2022</a>)</span>, WGCNA <span class="citation" data-cites="langfelder2008wgcna">(<a href="#ref-langfelder2008wgcna" role="doc-biblioref">Langfelder and Horvath 2008</a>)</span>, eggNOG-mapper <span class="citation" data-cites="cantalapiedra2021eggnog">(<a href="#ref-cantalapiedra2021eggnog" role="doc-biblioref">Cantalapiedra et al. 2021</a>)</span>, clusterProfiler <span class="citation" data-cites="wu2021clusterprofiler">(<a href="#ref-wu2021clusterprofiler" role="doc-biblioref"><span class="nocase">Wu et al.</span> 2021</a>)</span>, Slingshot <span class="citation" data-cites="street2018slingshot">(<a href="#ref-street2018slingshot" role="doc-biblioref">Street et al. 2018</a>)</span>, velocyto <span class="citation" data-cites="lamanno2018rnavelocity">(<a href="#ref-lamanno2018rnavelocity" role="doc-biblioref"><span class="nocase">La Manno et al.</span> 2018</a>)</span> and scVelo <span class="citation" data-cites="bergen2020scvelo">(<a href="#ref-bergen2020scvelo" role="doc-biblioref">Bergen et al. 2020</a>)</span>.</p>
@@ -4729,6 +4885,12 @@ Germain, Pierre-Luc, Aaron Lun, Carlos Garcia Meixide, Will Macnair, and Mark D.
 </div>
 <div id="ref-hao2024dictionary" class="csl-entry" role="listitem">
 Hao, Yuhan, Tim Stuart, Madeline H. Kowalski, et al. 2024. <span>“Dictionary Learning for Integrative, Multimodal and Scalable Single-Cell Analysis.”</span> <em>Nature Biotechnology</em> 42 (2): 293–304. <a href="https://doi.org/10.1038/s41587-023-01767-y">https://doi.org/10.1038/s41587-023-01767-y</a>.
+</div>
+<div id="ref-healey2024pipefish" class="csl-entry" role="listitem">
+Healey, Hope M., Hayden B. Penn, Clayton M. Small, et al. 2025. <span>“Single-Cell Sequencing Provides Clues about the Developmental Genetic Basis of Evolutionary Adaptations in Syngnathid Fishes.”</span> <em>eLife</em> 13: RP97764. <a href="https://doi.org/10.7554/eLife.97764">https://doi.org/10.7554/eLife.97764</a>.
+</div>
+<div id="ref-healey2026cnc" class="csl-entry" role="listitem">
+Healey, Hope, Clara Rehmann, Susan Bassham, and William A. Cresko. 2026. <span>“Lineage-Specific Change in Craniofacial Gene Regulatory Networks of Syngnathid Fishes Revealed by Integrating Multiomics Across Fishes.”</span> <em>bioRxiv</em>, ahead of print. <a href="https://doi.org/10.64898/2026.07.16.738491">https://doi.org/10.64898/2026.07.16.738491</a>.
 </div>
 <div id="ref-korsunsky2019harmony" class="csl-entry" role="listitem">
 Korsunsky, Ilya, Nghia Millard, Jean Fan, et al. 2019. <span>“Fast, Sensitive and Accurate Integration of Single-Cell Data with <span>Harmony</span>.”</span> <em>Nature Methods</em> 16 (12): 1289–96. <a href="https://doi.org/10.1038/s41592-019-0619-0">https://doi.org/10.1038/s41592-019-0619-0</a>.
@@ -5175,7 +5337,7 @@ Young, Matthew D., and Sam Behjati. 2020. <span>“<span>SoupX</span> Removes Am
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.9.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
 </div>   
     <div class="nav-footer-center">
        

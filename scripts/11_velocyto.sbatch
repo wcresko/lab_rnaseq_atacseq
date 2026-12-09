@@ -51,3 +51,10 @@ velocyto run10x --samtools-threads "${SLURM_CPUS_PER_TASK}" "${mask_opt[@]}" \
   "${GENOME_GTF}"
 
 echo "==== done: ${COUNTS}/${sample_id}/velocyto/ ===="
+
+# KEEP_BAM=0: the BAM (often 20-60 GB/sample) is only needed by velocyto; once
+# the loom exists, drop it. Cell Ranger can regenerate it from the FASTQs.
+if [ "${KEEP_BAM:-1}" = "0" ] && compgen -G "${COUNTS}/${sample_id}/velocyto/*.loom" > /dev/null; then
+  bam="${COUNTS}/${sample_id}/outs/possorted_genome_bam.bam"
+  [ -f "${bam}" ] && { echo "KEEP_BAM=0: removing ${bam} ($(du -h "${bam}" | cut -f1))"; rm -f "${bam}" "${bam}.bai"; }
+fi

@@ -189,6 +189,23 @@ if (length(ef) || length(gf)) kable(data.frame(table = c(ef, gf))) else
 first_img(file.path(OUT, "14_enrichment"), "^gsea_.*png$")
 ```
 
+## Bulk RNA-seq and bulk ATAC-seq (when run)
+
+```{r bulk}
+BULK_OUT  <- Sys.getenv("BULK_OUT",  file.path(WORK, "analysis", "bulk", "output"))
+BATAC_OUT <- Sys.getenv("BATAC_OUT", file.path(WORK, "analysis", "bulk_atac", "output"))
+bs <- tsv(file.path(BULK_OUT, "B04_de", "de_summary.tsv"))
+if (!is.null(bs)) kable(bs, caption = "Bulk RNA-seq: genes at padj < 0.05 per contrast (B04)") else cat("bulk RNA-seq track not run\n")
+bc <- tsv(file.path(BULK_OUT, "B06_compare", "bulk_vs_pseudobulk.tsv"))
+if (!is.null(bc)) kable(bc, caption = "Bulk vs summed single-cell, per pair (B06)")
+bp <- tsv(file.path(BULK_OUT, "B07_deconv", "proportions.tsv"))
+if (!is.null(bp)) kable(head(bp, 20), caption = "Estimated cell-type proportions in bulk samples (B07)")
+aq <- tsv(file.path(BATAC_OUT, "BA02_qc", "qc_all_samples.tsv"))
+if (!is.null(aq)) kable(aq, caption = "Bulk ATAC QC per sample (BA02)") else cat("bulk ATAC-seq track not run\n")
+as <- tsv(file.path(BATAC_OUT, "BA04_da", "da_summary.tsv"))
+if (!is.null(as)) kable(as, caption = "Bulk ATAC: peaks at padj < 0.05 per contrast (BA04)")
+```
+
 ## Cell-cell communication (LIANA)
 
 ```{r liana}

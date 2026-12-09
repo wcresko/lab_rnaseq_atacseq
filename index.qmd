@@ -20,13 +20,15 @@ dependency-chained submission, provenance capture, and a per-run HTML report.
 |---|---|---|
 | **Stage & verify** | [`00`](guides/00_stage_check.qmd) | md5-check the GC3F delivery; match sample sheet to FASTQs |
 | **Reference** | [`01`](guides/01_build_reference.qmd) | `cellranger mkref` from the species' FASTA + GTF (once per species) |
-| **Counts** | [`02`](guides/02_cellranger_count.qmd) | `cellranger count`, one SLURM array task per sample |
+| **Counts** | [`02`](guides/02_cellranger_count.qmd) | `cellranger count`, one SLURM array task per sample (or [STARsolo](guides/02b_starsolo.qmd), `COUNTER=starsolo`) |
 | **Core analysis** | [`03`–`08`](Steps.qmd#rna) | QC (knee plots, MAD thresholds, SoupX) → doublets → Harmony integration & clustering (cell cycle, resolution sweep) → markers & annotation log → pseudobulk DESeq2 with flexible designs → propeller + miloR differential abundance |
 | **Downstream** | [`09`–`12`](Steps.qmd#rna) | WGCNA (+ optional hdWGCNA) → Slingshot trajectories (+ optional tradeSeq) → velocyto → scVelo RNA velocity |
 | **Function** | [`13`–`14`](Steps.qmd#rna) | eggNOG-mapper GO annotation → ORA and GSEA on DE lists & modules |
 | **Optional** | [`15`](guides/15_cell_communication.qmd), [`16`](guides/16_samap.qmd) | LIANA cell–cell communication; SAMap cross-species mapping |
+| **Bulk RNA-seq** | [`B01`–`B07`](Steps.qmd#bulk) | A thin track on the same config and design: salmon/STAR → the shared DE engine → enrichment → bulk versus summed single-cell → deconvolution |
+| **Bulk ATAC-seq** | [`BA01`–`BA06`](Steps.qmd#bulk-atac) | bowtie2 → filtering and QC → MACS3 or Genrich peaks → differential accessibility → motifs → overlap with scATAC |
 | **scATAC-seq** | [`A01`–`A09`, `J01`, `J02`](Steps.qmd#atac) | A parallel track: reference, counts, QC, doublets, LSI, gene activity, accessibility, motifs, links and footprints; joins with RNA and 10x Multiome |
-| **Orchestration** | [`submit_all.sh`](guides/submit_all.qmd), [`submit_atac.sh`](guides/submit_atac.qmd) | The whole chain, dependency-ordered, in one command |
+| **Orchestration** | [`submit_all.sh`](guides/submit_all.qmd), [`submit_atac.sh`](guides/submit_atac.qmd), [`submit_bulk.sh`](guides/submit_bulk.qmd), [`submit_bulk_atac.sh`](guides/submit_bulk_atac.qmd) | The whole chain, dependency-ordered, in one command |
 | **Report** | [`report.qmd`](guides/render_report.qmd) | Self-contained HTML summary rendered on-cluster per run, stamped with the pipeline version |
 | **Tools** | [`tools/`](guides/tools.qmd) | Ortholog tables, cell-cycle genes, mito genes, sub-clustering, ShinyCell, GeneExt, new projects |
 

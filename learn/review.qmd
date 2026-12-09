@@ -1,0 +1,44 @@
+---
+title: "Reviewing an analysis before it leaves the lab"
+subtitle: "What a lab-mate or PI checks, in order, in a run that is about to become a figure"
+---
+
+A run is reviewed twice: once by the person who ran it, against the "What to
+check" boxes on each [step page](../Steps.qmd), and once by someone else
+before a result goes into a talk, a grant or a manuscript. The second review
+is this page. It takes an hour with the [run report](../guides/render_report.qmd)
+open, and it catches the mistakes that are invisible to the person who made
+them. Record the outcome in the run's [decision log](decisions.qmd).
+
+## Before the numbers: the design
+
+- **The question is written down** and the design in `config.sh` (`DESIGN`, `DE_FACTOR`) answers it. A factor with one sample per level cannot be tested ([design](design.qmd)).
+- **Batch and condition are not the same thing.** If every treated sample was dissociated on a different day from every control, say so in the methods and do not claim the effect is treatment ([integration can erase your effect](design.qmd#integration)).
+- **The sample sheet matches the delivery record** from the core (barcode-to-sample map) and the lab manager has the duplicate copy ([GC3F](gc3f.qmd)).
+
+## The run itself
+
+- **Provenance exists**: `analysis/provenance/` has the config, sample sheet, lockfile and version. The commit is one the repository has. No step was run by hand outside the pipeline, or if it was, the command is in the decision log.
+- **Cells per sample after QC** are within a factor of two of each other, or the difference is explained. A sample with a tenth of the cells is a failed sample, not a replicate.
+- **The QC thresholds were chosen from the distributions**, not inherited (`03_qc/qc_violin.pdf`). Fixed caps should sit in the troughs.
+- **Doublet rate** is near the expected rate for the loading (about 0.8 % per 1 000 cells recovered). Zero and 30 % are both wrong.
+- **Integration did not over-correct**: `umap_before_after_integration.pdf` shows the batch effect going away and the biology staying. Per-cluster mixing (`mixing_per_cluster.tsv`) is not uniformly perfect when conditions should differ.
+- **Clusters have markers** (`markers_specific.tsv`): a cluster with no specific marker at resolution *r* is probably two halves of one type.
+- **Annotations are backed by two sources**: the marker table and a prior (atlas, in situ, literature), with the `evidence` column of the annotation log filled.
+- **Stress score** (`stress_score_by_cluster.tsv`) does not single out one cluster or one condition; if it does, that cluster is an artefact of dissociation until shown otherwise.
+
+## The result
+
+- **The headline number survives a sweep.** The cluster, module or DE gene that the story rests on is still there at a neighbouring resolution, PC count or threshold ([sweeps](../guides/tools.qmd#sweep)).
+- **DE is pseudobulk with replicates**, and the number of DE genes is plausible for the effect: thousands for a developmental stage, tens for a subtle treatment.
+- **Enrichment uses the right universe** (genes expressed, not the genome) and ortholog-based terms are labelled as such.
+- **Trajectories have a defensible root** (CytoTRACE or a known progenitor marker, `cytotrace_vs_pseudotime.tsv` not positive) and the velocity agrees with the pseudotime direction or the disagreement is discussed.
+- **Cross-species claims** are on 1:1 orthologs with equal cells per species, and the "lost in species X" genes were checked in the raw matrix for annotation gaps (a gene missing from the GTF is not a lost expression).
+- **Figures match the tables**: the fold change in the plot is the one in the TSV; the cell counts on the UMAP add up to the QC table.
+
+## Writing it down
+
+The reviewer leaves a dated row in the decision log for each point that
+changed something, and the methods draft (`tools/methods_text.R`) is
+regenerated after the changes. A result is ready to leave the lab when every
+box above is a yes or a documented no.

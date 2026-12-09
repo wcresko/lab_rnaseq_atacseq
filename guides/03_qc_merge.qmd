@@ -117,6 +117,12 @@ and subtracts it. If SoupX fails for one sample, the log says
   [@fleming2023cellbender] (GPU, runs on the raw matrix before 03) and
   DecontX [@yang2020decontx] (in `celda`, no clusters needed).
 
+## New in 0.10: a UMI cap, a stress score and a sex check
+
+- **`QC_MAX_COUNTS`** (default off; the lab's papers used 100 000) drops cells with more UMIs than the cap: multiplets that scDblFinder misses and giant cells. The threshold is recorded in `qc_thresholds.tsv`.
+- **Dissociation stress.** With `STRESS_GENES_TSV` set (made by [tools/make_stress_genes.R](tools.qmd#stress) from the van den Brink 2017 immediate-early and heat-shock set through orthologs), every cell gets a `stress_score`; `stress_score_by_sample.tsv` and the violin plot show which samples were handled roughly, and step 06 flags clusters that are "stress" rather than a cell type.
+- **Sex check.** With `SEX_GENES_TSV` (`sex<TAB>gene`; the stickleback preset points at the lab's list), `sex_check_by_sample.tsv` infers each sample's sex from the mean expression of each set and compares it with the `sex` column of the sample sheet when present. A disagreement is printed loudly: a sample swap or a mixed pool, both of which would otherwise surface as a mysterious cluster.
+
 ## Exactly what it reads, writes and checks {#details}
 
 The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.

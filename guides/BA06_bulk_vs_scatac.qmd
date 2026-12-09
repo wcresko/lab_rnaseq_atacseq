@@ -1,0 +1,44 @@
+---
+title: "BA06 · Bulk ATAC versus single-cell ATAC"
+subtitle: "scripts/BA06_bulk_vs_scatac.R"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/BA06_bulk_vs_scatac.R" download>`BA06_bulk_vs_scatac.R`</a>
+- **How it runs:** inside [run_bulk_atac_steps](run_bulk_atac_steps.qmd) when [`BATAC_COMPARE_SC=1`](../Config.qmd#cfg-bulk-atac) and `${DATA}/A05_clustered.rds` exists
+- **Input:** `BA04_da.rds`, the scATAC object (A06 when annotated, else A05)
+- **Checkpoint:** `${BATAC_DATA}/BA06_compare.rds`
+- **To rerun:** `rm -f ${BATAC_DATA}/BA06_*` and resubmit
+:::
+
+## What it does
+
+Overlaps the bulk peak set with the scATAC peak set and reports the
+fraction of each found in the other. For every bulk peak that changed
+between conditions, it looks up the overlapping single-cell peak and
+reports the fraction of cells of each cell type (or cluster) in which that
+peak is open, so a bulk change can be attributed to a cell type or to a
+change in composition.
+
+## Why it matters
+
+A bulk differential peak has no cell type attached. If the scATAC data
+shows it open only in one cell type, the bulk difference is a change in that
+cell type or in its abundance; if it is open everywhere, it is a tissue-wide
+regulatory change. This is the chromatin version of [B06](B06_bulk_vs_pseudobulk.qmd).
+
+## What to check
+
+- `overlap_summary.tsv`: `frac_bulk_in_sc` is typically 0.6 to 0.9 for the same tissue.
+- `heatmap_da_peaks_by_celltype.pdf`: which cell types carry the up and down peaks of each contrast.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does:** `findOverlaps` between bulk peaks and `granges(obj)` (the `macs3` assay when present); fraction of cells with ≥ 1 fragment in the overlapping peak, by `celltype` or `seurat_clusters`.
+- **Writes:** `${BATAC_OUT}/BA06_compare/` (`overlap_summary.tsv`, `da_peaks_by_celltype.tsv`, `da_peaks_mean_accessibility_by_celltype.tsv`, `heatmap_da_peaks_by_celltype.pdf`); `${BATAC_DATA}/BA06_compare.rds`.
+
+## Go deeper
+
+- The scATAC side: [A05](A05_atac_integrate_cluster.qmd) and [A07](A07_atac_pseudobulk_da.qmd).

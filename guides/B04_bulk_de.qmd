@@ -1,0 +1,65 @@
+---
+title: "B04 · Bulk differential expression"
+subtitle: "scripts/B04_bulk_de.R"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/B04_bulk_de.R" download>`B04_bulk_de.R`</a>
+- **How it runs:** inside [run_bulk_steps](run_bulk_steps.qmd)
+- **Comes after:** [B03 · quantify](B03_bulk_quant.qmd)
+- **Feeds:** [B05 · enrichment](B05_bulk_enrichment.qmd), [B06](B06_bulk_vs_pseudobulk.qmd), [B07](B07_bulk_deconvolution.qmd)
+- **Input:** `quant.sf` (salmon, through tximport) or `ReadsPerGene.out.tab` (STAR) per sample; `samples_bulk.tsv`
+- **Settings:** [`DE_DESIGN`, `DE_FACTOR`, `DE_REFERENCE`, `DE_CONTRASTS`, `DE_METHOD`, `LFC_SHRINK`](../Config.qmd#cfg-design), [`BULK_MIN_COUNTS`](../Config.qmd#cfg-bulk)
+- **Checkpoint:** `${BULK_DATA}/B04_dds.rds`
+- **To rerun:** `rm -f ${BULK_DATA}/B0[4-7]_*` and resubmit
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+Imports every sample's quantification into one genes × samples count table
+(tximport with length-scaled TPM for salmon), applies the same design and
+contrasts as step 07, and tests with the engine chosen by `DE_METHOD`:
+DESeq2 (default, with apeglm shrinkage), edgeR quasi-likelihood, or
+limma-voom. It writes one table per contrast with the same columns whatever
+the engine, a sample PCA, and the normalised matrix.
+
+## Why it matters
+
+A bulk result and a pseudobulk result from this pipeline differ only in
+where the counts came from. That makes "does the bulk experiment agree with
+the single-cell one?" a direct comparison (see [B06](B06_bulk_vs_pseudobulk.qmd))
+and lets one methods paragraph cover both ([methods text](../learn/methods.qmd)).
+
+## What to check
+
+- `pca_samples.pdf`: replicates of a condition should sit together. One sample far from its group is the first thing to investigate (swap? degraded?).
+- `de_summary.tsv`: genes at padj < 0.05 per contrast. Zero everywhere with a clean PCA usually means the design is wrong (`DE_FACTOR` typo, wrong reference level).
+- `mapping_rates.tsv` (salmon): consistent across samples.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `DE_METHOD` | `deseq2` | `edger` or `limma` to reproduce an older analysis, or limma when there are many samples and a complex design. |
+| `BULK_MIN_COUNTS` | `10` | Total counts a gene needs across samples to be tested. |
+| `LFC_SHRINK` | `1` | `0` to skip apeglm (DESeq2 only). |
+
+## Common problems
+
+- **`DE skipped: not enough replicates`:** every level of `DE_FACTOR` needs at least two samples.
+- **`all(file.exists(files)) is not TRUE`:** a B03 task failed; check its log and resubmit.
+- **STAR counts all zero:** `BULK_LIBTYPE` picked the wrong strand column; set it explicitly.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Reads:** `${COUNTS_BULK}/<sample_id>/salmon/quant.sf` + `${SALMON_INDEX}/tx2gene.tsv`, or `star/ReadsPerGene.out.tab` (column by `BULK_LIBTYPE`); `${BULK_SAMPLES_TSV}` through `read_samples(path)` and `design_spec()`.
+- **Does:** `tximport(countsFromAbundance = "lengthScaledTPM")`; `check_design(min_reps = 2)`; `run_de()` from `wf_common.R` (DESeq2 Wald + apeglm, edgeR `glmQLFTest`, or `voom` + `eBayes`); PCA on the 500 most variable genes.
+- **Writes:** `${BULK_OUT}/B04_de/` (`counts_by_sample.tsv`, `tpm_by_sample.tsv`, `vst_by_sample.tsv`, `mapping_rates.tsv`, `pca_samples.pdf`, `de_<alt>_vs_<ref>.tsv`, `de_summary.tsv`); `${BULK_DATA}/B04_dds.rds` (list: results, vst, counts, coldata, method, design).
+
+## Go deeper
+
+- tximport [@soneson2015tximport]; DESeq2 [@love2014deseq2]; edgeR [@robinson2010edger]; limma-voom [@law2014voom].
+- The design rules: [07 · Pseudobulk DE](07_pseudobulk_de.qmd) and [Designing an experiment](../learn/design.qmd).

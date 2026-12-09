@@ -1,0 +1,67 @@
+---
+title: "▶ submit_bulk.sh · Launching a bulk RNA-seq run"
+subtitle: "scripts/submit_bulk.sh"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/submit_bulk.sh" download>`submit_bulk.sh`</a>
+- **How it runs:** by hand on a login node, from `scripts/`, after `./00_stage_check.sh bulk` passes
+- **Submits:** [B01 · index](B01_build_bulk_index.qmd) → [B02 · fastp](B02_bulk_trim_qc.qmd) (array) → [B03 · quantify](B03_bulk_quant.qmd) (array) → [run_bulk_steps](run_bulk_steps.qmd) (B04 to B07)
+- **Input:** `config/samples_bulk.tsv`, [`BULK_*`](../Config.qmd#cfg-bulk) in `config.sh`
+- **Settings:** `SKIP_REF=1` skips the index build; [`PART_BULK`](../Config.qmd#cfg-where) picks the partition
+- **Snapshot:** `${WORK}/logs/submitted_bulk_<timestamp>/` keeps the config and sample sheet used
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+One command submits the whole bulk RNA-seq chain with SLURM dependencies:
+the salmon (or STAR) index, trimming and QC per sample, quantification per
+sample, then the R job that runs differential expression, enrichment, the
+comparison with the single-cell pseudobulk and, if asked, deconvolution.
+It is the bulk twin of [submit_all.sh](submit_all.qmd) and uses the same
+`config.sh`, the same `DE_*` design and the same `--account=${PIRG}`.
+
+## Why it matters
+
+Most lab projects pair a few 10x samples with many cheaper bulk libraries,
+or revisit bulk data from an earlier paper. Running bulk through the same
+settings file means the bulk and pseudobulk results share genes, model,
+contrasts and output columns, so they can be put side by side in a figure
+without reconciling two pipelines.
+
+## What to check
+
+- The printed job ids: four lines (three when `SKIP_REF=1`). `squeue -u $USER` should show them pending on each other.
+- `bulk samples: N` matches the data rows of `samples_bulk.tsv`.
+- After the chain: `${BULK_OUT}/B02_qc/multiqc_report.html` first, then `${BULK_OUT}/B04_de/de_summary.tsv`.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `SKIP_REF=1` | off | The salmon/STAR index already exists (every rerun after the first). |
+| [`BULK_QUANT`](../Config.qmd#cfg-bulk) | `salmon` | `star` when you need a BAM (variant calling, coverage tracks) or exact Cell Ranger-like gene counts. |
+| [`BULK_COMPARE_SC`](../Config.qmd#cfg-bulk) | `1` | `0` when there is no matching single-cell run. |
+| [`BULK_DECONV`](../Config.qmd#cfg-bulk) | `0` | `1` to estimate cell-type proportions in the bulk samples from the annotated single-cell object. |
+| [`PART_BULK`](../Config.qmd#cfg-where) | `SLURM_PARTITION` | `computelong` for very deep libraries. |
+
+## Common problems
+
+- **`No row N in samples_bulk.tsv`:** the sample sheet has blank or Windows line endings. `tr -d '\r'` is applied, but blank lines are not allowed.
+- **B02 fails with `no R1 files for prefix`:** `fastq_sample` in the sheet must be the exact GC3F prefix before `_S`.
+- **The R job skips B06:** needs `${DATA}/06_annotated.rds` and a filled `sc_sample` column.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Reads:** `config/config.sh`, `wf_slurm.sh` (partition per step), `${BULK_SAMPLES_TSV}`, `VERSION`, the git commit.
+- **Does:** `sbatch --parsable ${SB_OPTS} $(part_for 01|BULK)` for B01 (unless `SKIP_REF=1`), `--array=1-N` for B02 and B03 with `afterok` dependencies, then `run_bulk_steps.sbatch`.
+- **Writes:** `${LOGS}/submitted_bulk_<timestamp>/` (config.sh, samples_bulk.tsv, pipeline_version.txt, pipeline_git_commit.txt); job logs in `${WF}/logs/`.
+
+## Go deeper
+
+- Next: [B01 · Build the salmon/STAR index](B01_build_bulk_index.qmd).
+- The design shared with the single-cell track: [07 · Pseudobulk DE](07_pseudobulk_de.qmd#design).
+- When to use nf-core/rnaseq instead: [nf-core pipelines](../learn/nfcore.qmd).

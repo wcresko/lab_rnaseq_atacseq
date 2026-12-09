@@ -1,0 +1,30 @@
+---
+title: "Beyond the pipeline"
+subtitle: "What the lab's papers did that no script can do, and where the hand-off is"
+---
+
+The pipeline takes a project from FASTQs to annotated objects, tables and a
+report. The papers [@healey2024pipefish; @healey2026cnc] went further, and
+most of that work is judgement, not code. This page marks where each
+hand-off is so a student knows what remains after the last job finishes.
+
+| Stage | The pipeline gives | What the papers then did by hand | Start from |
+|---|---|---|---|
+| Annotation | marker tables, specific markers, atlas-based suggestions (06) | read the literature per cluster, checked in situ patterns, named cell types with the evidence column filled | `annotation_log_prefilled.tsv`, [06](../guides/06_markers_annotate.qmd) |
+| Cross-species cell types | joint clusters, overlap tables, neighbourhood correlations | decided which joint clusters are homologous cell types and which are lineage-specific, with marker and developmental arguments | [tools](../guides/tools.qmd#cross-species), [17](../guides/17_cross_species_de.qmd) |
+| Gene regulatory networks | modules, hub genes, module–cell-type statistics, Cytoscape edge lists (09 cells mode) | built and laid out the network figures in Cytoscape, chose which modules to show, read hub genes against known craniofacial regulators | `cytoscape_edges.tsv`, [09](../guides/09_wgcna.qmd#cells) |
+| Regulatory elements | DA peaks, nearest genes, motifs (BA04, BA05, A08) | whole-genome alignment, conservation scoring, liftOver, intersection with DE genes | [conserved elements](conserved_elements.qmd) |
+| Annotation of the genome | reference build from a GTF (01) | extended the annotation with single-cell Iso-Seq before any of the above | [Iso-Seq annotation](annotation_isoseq.qmd) |
+| Trajectories | pseudotime, CytoTRACE scores, velocity | argued the direction from known developmental sequence and in situ data | [10](../guides/10_trajectory_export.qmd) |
+| Validation | nothing | in situ hybridisation, imaging, morphology | the wet lab |
+| The paper | methods draft, provenance, Dryad bundle | the story, figures, response to reviewers | [methods](methods.qmd), [review](review.qmd), [decision log](decisions.qmd) |
+
+Three habits make the hand-off smooth:
+
+- **Keep the decision log** as you go, so the judgement calls are as traceable as the code.
+- **Do not edit objects outside the pipeline** and then feed them back; if an exploratory script changed a label, write it into the annotation log and rerun from 06.
+- **Spatial transcriptomics** is coming to the lab on a separate site; this pipeline's objects are its starting point (`06_annotated.rds`), so keep cell type names stable.
+
+See also [Which analysis?](which_analysis.qmd) for choosing among the
+optional steps, and [Reproducing a published analysis](methods.qmd#reproduce)
+for the settings of each paper.

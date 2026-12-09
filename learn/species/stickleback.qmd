@@ -1,0 +1,61 @@
+---
+title: "Threespine stickleback, *Gasterosteus aculeatus*"
+subtitle: "Reference and the Iso-Seq-extended annotation, sex check, QC thresholds, annotation resources"
+---
+
+The preset: <a href="../../config/presets/stickleback.sh" download>`config/presets/stickleback.sh`</a>
+(`SPECIES_PRESET=stickleback`).
+
+## Reference {#reference}
+
+- **Assembly:** NCBI `GCF_016920845.1` (the chromosome-level assembly with the XIX sex chromosome) or Ensembl `GAculeatus_UGA_version5`. Chromosome names must match between FASTA and GTF; check before step 01.
+- **The extended annotation.** For the 2026 study the lab extended the annotation with single-cell Iso-Seq (scISOr-Seq) reads: minimap2 alignment, cDNA Cupcake collapse, SQANTI3 classification and TAMA merge, recovering 3' UTRs and isoforms the NCBI annotation lacks ([how](../annotation_isoseq.qmd)). The preset carries a **placeholder**, `STICKLEBACK_ISOSEQ_GTF` (the file is on Dryad with the paper; its exact location is not yet recorded here). To reproduce the paper, download it to `${LAB_SHARED}/refs/stickleback/` and set `GENOME_GTF` to it; for a new project the NCBI GTF plus GeneExt ([Tools](../../guides/tools.qmd#geneext)) is the simpler choice.
+- **Repeats:** a repeat-rich genome; set `REPEATS_GTF` for velocyto's mask (`-m`) once the RepeatMasker GTF is in the shared area.
+
+## Sex {#sex}
+
+Stickleback has an XY system on chromosome XIX with a degenerated Y. Mixed-
+sex pools hide sex-linked expression in every cluster and a mislabeled sample
+looks like a batch effect. The preset points `SEX_GENES_TSV` at
+`${LAB_SHARED}/markers/stickleback/sex_genes.tsv` (`sex<TAB>gene`, genes on
+XIX that are expressed from the X only, plus any Y-specific genes in the
+annotation); step 03 infers each sample's sex and compares it with the
+`sex` column of the sample sheet. Build the list once from the annotation
+(genes on `chrXIX` / `NC_053230`) and the lab's knowledge of which are X-
+specific; keep it in the shared area with a `SOURCES.md` line.
+
+## QC thresholds the lab used {#qc}
+
+| Setting | 2026 study | Preset |
+|---|---|---|
+| Genes per cell | 500 to 10 000 | `QC_MIN_FEATURES=500`, `QC_MAX_FEATURES=10000` |
+| UMIs per cell | < 100 000 | `QC_MAX_COUNTS=100000` |
+| Mitochondrial fraction | < 5 % | `QC_MAX_MT=5` |
+| Doublets | Scrublet | `DOUBLET_METHOD=scrublet` to match |
+| Cross-species integration | SCT, CCA anchors, equal downsampling to 5 469 cells per species | `tools/cross_species_integrate.R` with `DOWNSAMPLE_EQUAL=1` |
+
+## Annotation resources {#annotation}
+
+Zebrafish is close enough that the ortholog route works well: ZFIN and
+Daniocell markers through `tools/make_atlas_markers.R`, GENESPACE 1:1:1
+orthologs with pipefish and zebrafish for the cross-species object, KEGG via
+`dre`. Mito gene names follow the annotation source: Ensembl uses `mt-nd1`,
+`mt-co1` (`MITO_PATTERN="^mt-"`, the preset default), NCBI uses `ND1`,
+`COX1` (`"^(COX|ND|ATP|CYTB)"`); `tools/find_mito_genes.sh` settles it.
+
+## Tissues the lab works on {#tissues}
+
+Cranial neural crest and craniofacial tissue (2026), with bulk ATAC from
+the same stages; earlier bulk RNA-seq and ATAC-seq from freshwater and
+marine populations, which `BULK_DECONV_EXTRA` can bring into a deconvolution
+against a single-cell reference ([B07](../../guides/B07_bulk_deconvolution.qmd)).
+
+## Gotchas {#gotchas}
+
+- Ensembl and NCBI gene ids differ (`ENSGACG…` vs `LOC…` / symbols); pick one source per project and build every index and table from it.
+- `ATAC_GENOME_SIZE` is set to 4.3e8 in the preset as an estimate (about 460 Mb assembly minus Ns); verify.
+- Population structure: marine and freshwater fish differ at many loci; `strain_or_population` and `population_or_site` in the sample sheet are not optional.
+
+## The papers {#papers}
+
+- Healey, H. M., Rehmann, C., Bassham, S. and Cresko, W. A. (2026). *bioRxiv* [@healey2026cnc].

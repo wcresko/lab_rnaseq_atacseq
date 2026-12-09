@@ -1,0 +1,45 @@
+---
+title: "BA01 · bowtie2 index for bulk ATAC"
+subtitle: "scripts/BA01_build_bowtie2_index.sbatch"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/BA01_build_bowtie2_index.sbatch" download>`BA01_build_bowtie2_index.sbatch`</a>
+- **How it runs:** first job of [submit_bulk_atac.sh](submit_bulk_atac.qmd); skipped with `SKIP_REF=1`
+- **Feeds:** [BA02](BA02_bulk_atac_align.qmd); also the [contamination screen](tools.qmd#contamination)
+- **Input:** the prepared reference from `wf_ref.sh` (mito appended when [`MITO_FASTA`](../Config.qmd#cfg-reference) is set)
+- **Settings:** [`BOWTIE2_INDEX`](../Config.qmd#cfg-bulk-atac)
+- **Checkpoint:** `${BOWTIE2_INDEX}.1.bt2`
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+Builds the bowtie2 index of the genome, plus a `chrom.sizes` file, once per
+species. Because the mitochondrial genome is appended when the assembly
+lacks it, mitochondrial reads (often 20 to 50 % of an ATAC library) map to
+a named contig and can be counted and removed in BA02 rather than
+scattering over nuclear pseudogenes.
+
+## Why it matters
+
+Reads that cannot map to the mitochondrial genome because it is missing from
+the assembly do not disappear; they mis-map. Appending it is the single
+largest clean-up for pipefish, whose RefSeq assembly lacks it
+(`NC_065499.1` in the preset).
+
+## What to check
+
+- `${BOWTIE2_INDEX}.chrom.sizes` lists the mito contig when one was appended.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does:** `prepare_reference` from `wf_ref.sh`; `bowtie2-build --threads N`; `samtools faidx`; `cut -f1,2 .fai > chrom.sizes`.
+- **Writes:** `${BOWTIE2_INDEX}.*.bt2`, `${BOWTIE2_INDEX}.chrom.sizes`, `${REF_DIR}/REFERENCE_USED.md`.
+
+## Go deeper
+
+- bowtie2 [@langmead2012bowtie2].
+- Next: [BA02 · Align and filter](BA02_bulk_atac_align.qmd).

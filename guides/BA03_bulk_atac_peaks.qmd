@@ -1,0 +1,66 @@
+---
+title: "BA03 · Peaks and a counts matrix"
+subtitle: "scripts/BA03_bulk_atac_peaks.sbatch"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/BA03_bulk_atac_peaks.sbatch" download>`BA03_bulk_atac_peaks.sbatch`</a>
+- **How it runs:** one job over all samples, after every [BA02](BA02_bulk_atac_align.qmd) task
+- **Feeds:** [BA04 · Differential accessibility](BA04_bulk_atac_da.qmd)
+- **Settings:** [`ATAC_BULK_PEAKS`, `BATAC_CONSENSUS_MIN`, `BATAC_MACS_Q`](../Config.qmd#cfg-bulk-atac), [`ATAC_GENOME_SIZE`](../Config.qmd#cfg-atac)
+- **Checkpoint:** `${COUNTS_BATAC}/peaks/counts_peaks.tsv`
+- **To rerun:** `rm -rf ${COUNTS_BATAC}/peaks` and resubmit
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+Calls peaks and counts fragments in them for every sample. Two callers are
+offered. **MACS3** (default) calls peaks per sample in paired-end mode and
+keeps a consensus set of regions found in at least `BATAC_CONSENSUS_MIN`
+samples; this is the same caller and settings the scATAC track uses in
+A05, so bulk and single-cell peaks are comparable. **Genrich** runs on all
+replicates at once in its ATAC mode, removing the mitochondrial contig and
+PCR duplicates itself; this is what Healey et al. 2026 used. `both` runs
+both and tests the MACS3 consensus. featureCounts then counts fragments per
+peak per sample.
+
+## Why it matters
+
+The peak set defines what can be tested. A per-sample-then-consensus set
+is robust to one noisy sample; a joint call is more sensitive for weak
+peaks shared by all. Keeping both as options means an old result can be
+reproduced and a new one can use the lab's current default.
+
+## What to check
+
+- The log: peaks per sample (tens of thousands for a good library) and the consensus count. A sample with far fewer peaks than the rest is the weak one from BA02.
+- `counts_peaks.tsv.summary`: `Assigned` fraction (fraction of fragments in peaks) per sample, the bulk FRiP; above 0.2 is good for a non-model species.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `ATAC_BULK_PEAKS` | `macs3` | `genrich` or `both`. |
+| `BATAC_CONSENSUS_MIN` | `2` | Number of samples a MACS3 peak must appear in. |
+| `BATAC_MACS_Q` | `0.01` | Looser (`0.05`) for weak libraries. |
+| `ATAC_GENOME_SIZE` | `0.8 × FASTA length` | Set when you know the mappable size. |
+
+## Common problems
+
+- **Genrich `-e` error:** `ATAC_NON_NUCLEAR` must name a contig in the BAM header.
+- **featureCounts assigns 0:** `peaks.saf` is empty; check the consensus threshold against the number of samples.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does (macs3):** `macs3 callpeak -f BAMPE -g <size> -q ${BATAC_MACS_Q} --keep-dup all --nomodel` per sample; `bedtools merge` over all peaks; a merged region is kept when it overlaps peaks of ≥ `BATAC_CONSENSUS_MIN` samples.
+- **Does (genrich):** name-sorted BAMs; `Genrich -j -r -q ${BATAC_MACS_Q} -e ${ATAC_NON_NUCLEAR}`.
+- **Does (counts):** SAF from the chosen BED; `featureCounts -p --countReadPairs -F SAF`; header renamed to sample ids.
+- **Writes:** `${COUNTS_BATAC}/peaks/` (`macs3/<sample>_peaks.narrowPeak`, `consensus_peaks.bed`, `genrich_peaks.narrowPeak`, `peaks_for_counts.bed`, `peaks.saf`, `counts_peaks.tsv`, `counts_peaks.tsv.summary`, `samples_used.tsv`).
+
+## Go deeper
+
+- MACS [@zhang2008macs]; Genrich (<https://github.com/jsh58/Genrich>); featureCounts [@liao2014featurecounts].
+- Next: [run_bulk_atac_steps](run_bulk_atac_steps.qmd).

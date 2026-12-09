@@ -4272,6 +4272,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02b_starsolo.html">
+ <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
@@ -4330,6 +4334,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/16_samap.html">
  <span class="dropdown-text">16 · SAMap (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/17_cross_species_de.html">
+ <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4393,6 +4401,78 @@ display: none;
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk RNA-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk.html">
+ <span class="dropdown-text">▶ submit_bulk.sh · launching a bulk run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B01_build_bulk_index.html">
+ <span class="dropdown-text">B01 · salmon / STAR index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B02_bulk_trim_qc.html">
+ <span class="dropdown-text">B02 · fastp trimming and QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B03_bulk_quant.html">
+ <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+ <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B04_bulk_de.html">
+ <span class="dropdown-text">B04 · Bulk differential expression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B05_bulk_enrichment.html">
+ <span class="dropdown-text">B05 · Enrichment (14 –bulk)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B06_bulk_vs_pseudobulk.html">
+ <span class="dropdown-text">B06 · Bulk vs summed single-cell</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B07_bulk_deconvolution.html">
+ <span class="dropdown-text">B07 · Deconvolution</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk ATAC-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html">
+ <span class="dropdown-text">▶ submit_bulk_atac.sh · launching a bulk ATAC run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA01_build_bowtie2_index.html">
+ <span class="dropdown-text">BA01 · bowtie2 index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA02_bulk_atac_align.html">
+ <span class="dropdown-text">BA02 · Align, filter, QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA03_bulk_atac_peaks.html">
+ <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+ <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA04_bulk_atac_da.html">
+ <span class="dropdown-text">BA04 · Differential accessibility</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA05_bulk_atac_motifs.html">
+ <span class="dropdown-text">BA05 · Motifs in changed peaks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA06_bulk_vs_scatac.html">
+ <span class="dropdown-text">BA06 · Bulk vs single-cell ATAC</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -4408,6 +4488,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/talapas.html">
  <span class="dropdown-text">Getting started on Talapas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/conda.html">
@@ -4439,6 +4523,28 @@ display: none;
     <a class="dropdown-item" href="../learn/data_management.html">
  <span class="dropdown-text">Data management</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/registry.html">
+ <span class="dropdown-text">The run registry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/nfcore.html">
+ <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Beyond the pipeline</li>
+        <li>
+    <a class="dropdown-item" href="../learn/beyond.html">
+ <span class="dropdown-text">What remains by hand</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/annotation_isoseq.html">
+ <span class="dropdown-text">Extending an annotation (Iso-Seq)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/conserved_elements.html">
+ <span class="dropdown-text">Conserved regulatory elements</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Understanding</li>
         <li>
@@ -4457,6 +4563,21 @@ display: none;
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Species</li>
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../learn/file_formats.html">
  <span class="dropdown-text">File formats</span></a>
@@ -4482,6 +4603,14 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/geo.html">
  <span class="dropdown-text">Depositing data in GEO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/decisions.html">
+ <span class="dropdown-text">The decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
@@ -4532,6 +4661,7 @@ display: none;
    
   <ul>
   <li><a href="#layout" id="toc-layout" class="nav-link active" data-scroll-target="#layout">The folder layout</a></li>
+  <li><a href="#lifecycle" id="toc-lifecycle" class="nav-link" data-scroll-target="#lifecycle">The data lifecycle</a></li>
   <li><a href="#keep" id="toc-keep" class="nav-link" data-scroll-target="#keep">What to keep, and where</a></li>
   <li><a href="#space" id="toc-space" class="nav-link" data-scroll-target="#space">Space hygiene</a></li>
   <li><a href="#naming" id="toc-naming" class="nav-link" data-scroll-target="#naming">Naming</a></li>
@@ -4572,14 +4702,15 @@ display: none;
 <section id="layout" class="level2">
 <h2 class="anchored" data-anchor-id="layout">The folder layout</h2>
 <pre><code>/projects/nereus/
-  shared/
-    references/&lt;species&gt;/&lt;assembly&gt;/      FASTA, GTF, Cell Ranger refs  (keep; shared)
+  shared/                                 LAB_SHARED: one copy of what every run uses
+    refs/&lt;species&gt;/                       FASTA, GTF, proteins, Cell Ranger / STAR / salmon / bowtie2 indexes
     eggnog_data/                          emapper databases (50 GB; one copy)
-    containers/                           .sif images (keep)
-    orthologs/&lt;species&gt;_orthologs.tsv     ortholog tables (keep)
+    orthologs/  markers/&lt;species&gt;/        ortholog tables, atlas markers, stress and sex gene lists
+    motifs/  contamination/  containers/  CIS-BP, FastQ Screen + Kraken2 dbs, .sif images
+    envs/  validation/  registry/         lock files, test data, the run registry
   &lt;user&gt;/
-    raw/&lt;GC3F_delivery_id&gt;/               FASTQs + md5 as delivered  (keep until in SRA)
-    &lt;project&gt;_&lt;run&gt;/                      one run = one WORK directory
+    raw/&lt;GC3F_delivery_id&gt;/               FASTQs + md5 + delivery_record.txt as delivered
+    &lt;species&gt;_&lt;tissue&gt;_&lt;year&gt;_&lt;initials&gt;/ one run = one WORK directory (learn/registry naming rule)
       workflow/                           this repo at the version used (git clone)
       fastq -&gt; ../raw/&lt;delivery&gt;          a symlink, not a copy
       ref/                                this run&#39;s reference build (regenerable)
@@ -4589,7 +4720,67 @@ display: none;
       analysis/provenance/                config, versions, lock files (keep, small)
       analysis/run_report.html            (keep)
       logs/                               SLURM logs (keep for the paper&#39;s lifetime)</code></pre>
-<p><code>tools/new_project.sh</code> creates the run folder and clones the workflow into it (<a href="../guides/tools.html#new-project">Tools</a>).</p>
+<p><code>tools/new_project.sh</code> creates the run folder, clones the workflow into it and registers the run (<a href="../guides/tools.html#new-project">Tools</a>); the shared area is made once by <code>tools/make_shared_area.sh</code> (layout: <a href="../config/shared_layout.md" download><code>shared_layout.md</code></a>).</p>
+</section>
+<section id="lifecycle" class="level2">
+<h2 class="anchored" data-anchor-id="lifecycle">The data lifecycle</h2>
+<p>Where each copy lives at each stage, and who owns it. The rule behind the table: <strong>the lab manager’s copy is the record, Talapas is for working, GEO is the public copy</strong>; nothing on Talapas is backed up.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Raw FASTQs</th>
+<th>Cell Ranger / bulk BAMs</th>
+<th>Checkpoints</th>
+<th>Outputs, provenance, report</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GC3F e-mails “ready”</td>
+<td>GC3F server (temporary)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Delivery (<a href="../learn/gc3f.html#delivery">GC3F</a>)</td>
+<td><strong>1.</strong> you → <code>raw/</code> on <code>/projects</code> · <strong>2.</strong> Mark Currey → UO long-term storage (duplicate) · <code>delivery_record.txt</code> filled</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Run</td>
+<td><code>raw/</code> (symlinked as <code>fastq/</code>)</td>
+<td><code>counts/</code> on <code>/projects</code>, or <code>/scratch</code> with <code>COUNTS_ON_SCRATCH=1</code> (purged after 90 days; keep the PIRG group)</td>
+<td><code>analysis/data/</code></td>
+<td><code>analysis/output/</code>, <code>provenance/</code>, <code>run_report.html</code></td>
+</tr>
+<tr class="even">
+<td>QC passed, velocyto done</td>
+<td></td>
+<td><code>KEEP_BAM=0</code> deletes BAMs once looms exist; or delete by hand (<code>tools/storage_report.sh</code> lists them)</td>
+<td>keep <code>06_annotated.rds</code> and the final objects</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Paper submitted</td>
+<td>deposit to GEO/SRA (<a href="../learn/geo.html">GEO</a>); objects and tables to Dryad/Zenodo when the paper asks</td>
+<td>delete (regenerable)</td>
+<td>copy final objects to the lab archive (LSRS or Mark)</td>
+<td>tarball to the lab archive; registry <code>status=published</code></td>
+</tr>
+<tr class="even">
+<td>Archived</td>
+<td>one copy (Mark) + SRA</td>
+<td>gone</td>
+<td>gone from Talapas</td>
+<td>archive + GEO; registry <code>status=archived</code></td>
+</tr>
+</tbody>
+</table>
+<p>Transfers between these places: Globus for anything large (<a href="../learn/talapas.html#storage">Talapas storage</a>). Each finished run is one row in the <a href="../learn/registry.html">run registry</a>, which is how the next person finds it.</p>
 </section>
 <section id="keep" class="level2">
 <h2 class="anchored" data-anchor-id="keep">What to keep, and where</h2>
@@ -4667,7 +4858,7 @@ display: none;
 <section id="naming" class="level2">
 <h2 class="anchored" data-anchor-id="naming">Naming</h2>
 <ul>
-<li>Runs: <code>&lt;project&gt;_&lt;species&gt;_&lt;yyyymm&gt;</code> (e.g. <code>heat_daphnia_202701</code>).</li>
+<li>Runs: <code>&lt;species&gt;_&lt;tissue&gt;_&lt;year&gt;_&lt;initials&gt;</code> (e.g. <code>pipefish_embryo_2026_cmh</code>); <code>tools/new_project.sh</code> checks it and the <a href="../learn/registry.html">registry</a> uses it as the key.</li>
 <li>Samples: the <code>sample_id</code> convention in <a href="../learn/sample_sheet.html">The lab sample sheet</a>.</li>
 <li>Never rename a sample after step 02; the id is baked into every cell name.</li>
 </ul>
@@ -5101,7 +5292,7 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.9.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
 </div>   
     <div class="nav-footer-center">
        

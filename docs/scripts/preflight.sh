@@ -47,7 +47,7 @@ else echo "  (python3 not on PATH: py_compile skipped)"; fi
 echo "== 3. config variables used by scripts are defined in config/config.sh"
 defined=$(grep -oE '^export [A-Z_0-9]+' config/config.sh config/presets/*.sh 2>/dev/null | awk '{print $2}' | sort -u)
 # variables sbatch/SLURM/the harness provide, not config.sh
-builtin='SLURM_SUBMIT_DIR|SLURM_ARRAY_TASK_ID|SLURM_CPUS_PER_TASK|SLURM_JOB_ID|SLURM_JOB_NAME|USER|HOME|PATH|PWD|SKIP_REF|RETICULATE_PYTHON|OMP_NUM_THREADS|TMPDIR|SB_OPTS|SKIP_SLURM_ARGS|BASH_SOURCE'
+builtin='SLURM_SUBMIT_DIR|SLURM_ARRAY_TASK_ID|SLURM_ARRAY_TASK_MAX|SLURM_CPUS_PER_TASK|SLURM_JOB_ID|SLURM_JOB_NAME|REF_FASTA_USE|REF_GTF_USE|STAGE_SKIP_RECORD|SWEEP_DRY|USER|HOME|PATH|PWD|SKIP_REF|RETICULATE_PYTHON|OMP_NUM_THREADS|TMPDIR|SB_OPTS|SKIP_SLURM_ARGS|BASH_SOURCE'
 used=$( { grep -ohE 'ev[n]?\("[A-Z_0-9]+"' scripts/*.R tools/*.R | grep -oE '[A-Z_0-9]+' ;
           grep -ohE 'Sys\.getenv\("[A-Z_0-9]+"' scripts/*.R tools/*.R report.qmd | grep -oE '"[A-Z_0-9]+"' | tr -d '"' ;
           grep -ohE "ev\(\"[A-Z_0-9]+\"|environ(\.get)?\[?\(?\"[A-Z_0-9]+\"" scripts/*.py | grep -oE '"[A-Z_0-9]+"' | tr -d '"' ;
@@ -63,8 +63,8 @@ done
 echo "  checked $(echo "$used" | wc -w) variable names"
 
 echo "== 4. checkpoints have a rerun recipe in Troubleshooting.qmd"
-pats=$(grep -oE 'rm -f \$\{(ATAC_)?DATA\}/[^` ]+' Troubleshooting.qmd | sed 's/.*}\///' | sort -u)
-for ck in $(grep -ohE '="\$\{(ATAC_)?DATA\}/[0-9A-Za-z_.]+' scripts/run_R_steps.sbatch scripts/run_ATAC_steps.sbatch | sed 's/.*}\///'); do
+pats=$(grep -oE 'rm -f \$\{(ATAC_|BULK_|BATAC_)?DATA\}/[^` ]+' Troubleshooting.qmd | sed 's/.*}\///' | sort -u)
+for ck in $(grep -ohE '="\$\{(ATAC_|BULK_|BATAC_)?DATA\}/[0-9A-Za-z_.]+' scripts/run_R_steps.sbatch scripts/run_ATAC_steps.sbatch scripts/run_bulk_steps.sbatch scripts/run_bulk_atac_steps.sbatch | sed 's/.*}\///'); do
   hit=0; for pat in $pats; do [[ "$ck" == $pat ]] && { hit=1; break; }; done
   [ $hit -eq 1 ] && ok "$ck" || bad "no rerun recipe in Troubleshooting.qmd removes checkpoint $ck"
 done

@@ -20,6 +20,12 @@ from `config/config.sh` where it makes sense. Run the R ones **from
 | [`samap_blast.sh`](#samap) | before step 16 | BLAST maps |
 | [`cross_species_integrate.R`](#cross-species) | two runs of the same or close species | a joint object |
 | [`new_project.sh`](#new-project) | starting an analysis | a project folder |
+| [`rename_matrix.R`](#rename) | "merge my species with zebrafish" | object with zebrafish gene symbols |
+| [`cross_species_integrate.R`](#cross-species) | "which cell types are shared?" | joint object, overlap tables |
+| [`compare_nhoods.R`](#nhoods) | "are the cell states the same?" | neighbourhood correlations |
+| [`sweep.sh`](#sweep) | "would another resolution change this?" | sub-runs to compare |
+| [`methods_text.R`](#methods-text) | "write the methods" | methods draft with the run's numbers |
+| [`package_results.sh`](#package) | "what do I upload to Dryad?" | one bundle with README and md5 |
 | [`compare_runs.R`](#compare-runs) | "why does my rerun look different?" | config diff + headline numbers |
 | [`config/presets/*.sh`](#presets) | switching species | overrides in config.sh |
 | [`scripts/preflight.sh`](#preflight) | before a run or a pull request | static checks |
@@ -44,10 +50,44 @@ Rscript ../tools/make_ortholog_table.R orthofinder Orthologues/Orthologues_${SPE
         ${WORK}/ref/orthologs/${SPECIES}_orthologs.tsv --human-name Homo_sapiens
 ```
 
+```bash
+# best for cross-species work: GENESPACE syntenic orthologs (Healey 2026), 1:1:1 across genomes
+Rscript ../tools/make_ortholog_table.R genespace genespace/results/pangenomeDB.txt.gz \
+        ${LAB_SHARED}/orthologs/${SPECIES}_orthologs.tsv --species pipefish --genomes zebrafish,stickleback,human
+```
+
 Set `ORTHOLOG_TABLE` to the output. The `one_to_one` column marks genes
-whose human name is unique; LIANA and the cell-cycle tool use only those.
-eggNOG names are a best hit, not a proof of orthology; OrthoFinder is the
-version to cite in a paper.
+whose partner is unique; LIANA, the cell-cycle tool, step 17 and
+`rename_matrix.R` use only those. eggNOG names are a best hit, not a proof
+of orthology; OrthoFinder and GENESPACE are the versions to cite in a paper.
+
+**Running GENESPACE** [@lovell2022genespace] (once per set of genomes, on
+Talapas in an R session with `MCScanX` and OrthoFinder on `PATH`): put each
+genome's peptide FASTA and gene BED under `genespace/rawGenomes/<id>/`, then
+
+```r
+library(GENESPACE)
+gpar <- init_genespace(wd = "genespace", path2mcscanx = "/path/to/MCScanX",
+                       genomeIDs = c("pipefish", "stickleback", "zebrafish", "human"))
+gpar <- run_genespace(gpar)        # hours; writes results/pangenomeDB.txt.gz
+```
+
+The pangenome table (one row per syntenic orthogroup, one column per genome)
+is what `genespace` mode reads. Synteny-aware orthology avoids the
+paralogue swaps that sequence-only methods make in teleosts after the
+genome duplication.
+
+## Renaming genes to another species {#rename}
+
+<a href="../tools/rename_matrix.R" download>`rename_matrix.R`</a> rewrites an
+object's gene ids through a column of the ortholog table (zebrafish by
+default), keeping 1:1 pairs, so several species can be merged on shared
+names. The 2026 paper renamed pipefish and stickleback matrices to zebrafish
+symbols before integration.
+
+```bash
+Rscript ../tools/rename_matrix.R ${DATA}/06_annotated.rds ${DATA}/06_annotated_zf.rds zebrafish
+```
 
 ## Cell-cycle genes {#cell-cycle}
 
@@ -136,16 +176,52 @@ needs. Submit it; it takes hours.
 ## Two runs, same or close species {#cross-species}
 
 <a href="../tools/cross_species_integrate.R" download>`cross_species_integrate.R`</a>
-merges two finished runs (two populations, two tissues, or two close species
-with a shared gene naming) on their shared genes and runs Harmony with the
-run as the batch. Use SAMap for distant species.
+merges two or more finished runs (species, populations or tissues) on their
+shared gene ids into one object with joint clusters, the input of the
+cross-species steps: [17 · cross-species DE](17_cross_species_de.qmd),
+`WGCNA_BY=species` ([09](09_wgcna.qmd#cells)), `CYTOTRACE_BY=species`,
+`CONSERVED_MARKERS_BY=species` and [neighbourhood comparison](#nhoods).
+Rename each object to zebrafish symbols first ([above](#rename)); use SAMap
+for distant species without usable orthologs.
 
 ```bash
-Rscript ../tools/cross_species_integrate.R runA/analysis/data/06_annotated.rds \
-        runB/analysis/data/06_annotated.rds ${OUT}/cross_runs
+# the papers' settings: SCT + CCA anchors, equal cells per species, PC sweep
+Rscript ../tools/cross_species_integrate.R ${DATA}/cross \
+        pipefish=../../pipefish_run/analysis/data/06_annotated_zf.rds \
+        stickleback=../../stickleback_run/analysis/data/06_annotated_zf.rds \
+        zebrafish=${LAB_SHARED}/refs/zebrafish/atlas_zf.rds \
+        --norm sct --method cca --downsample-equal --pc-sweep 11,20,30,40,50 --expected-clusters 30
+# the fast default: Harmony, all cells
+Rscript ../tools/cross_species_integrate.R ${DATA}/cross A=runA.rds B=runB.rds
 ```
 
+Outputs: `cross_integrated.rds` (metadata `species`, `celltype_species`,
+`joint_celltype`), UMAPs by species and by original cell type,
+`cells_per_cluster_by_species.tsv` (joint clusters missing a species are the
+interesting ones), pairwise `celltype_overlap_*.tsv`, `pc_sweep.tsv` and
+`settings_used.txt`. Set `CROSS_SPECIES_OBJECT` to the `.rds`.
+
+## Neighbourhood comparison across species {#nhoods}
+
+<a href="../tools/compare_nhoods.R" download>`compare_nhoods.R`</a> builds
+miloR neighbourhoods on the cross-species object (k 40, d 40, prop 0.3, the
+2026 paper's settings), averages the top 8 000 variable genes per
+neighbourhood per species, and correlates neighbourhood profiles between
+species: a finer test of conserved cell states than cluster overlap.
+
+```bash
+Rscript ../tools/compare_nhoods.R ${DATA}/cross/cross_integrated.rds ${OUT}/cross_nhoods
+```
+
+`summary.tsv` gives the median best-match correlation per species pair and
+the fraction of neighbourhoods with a match above 0.5; the per-neighbourhood
+tables say which states have no counterpart.
+
 ## Starting a new project {#new-project}
+
+The run id follows the lab rule `<species>_<tissue>_<year>_<initials>`
+(`pipefish_embryo_2026_cmh`); the script warns otherwise and registers the
+run in the [registry](#registry) with `status=test`.
 
 <a href="../tools/new_project.sh" download>`new_project.sh`</a> copies the
 workflow (scripts, config, tools, envs, validate, containers, VERSION,
@@ -159,6 +235,110 @@ bash tools/new_project.sh scrnaseq_pipefish_2027 /projects/nereus/$USER/
 
 See [Data management](../learn/data_management.qmd) for where runs, raw
 data and references live.
+
+## The lab's shared area {#shared-area}
+
+<a href="../tools/make_shared_area.sh" download>`make_shared_area.sh`</a>
+creates `/projects/${PIRG}/shared/` (`LAB_SHARED`) with the folders every
+run shares and a `SOURCES.md` stub in each, group-owned and group-readable.
+Run it once per lab; rerunning is safe. The layout and the rules (nothing
+modified in place, every folder lists its sources) are in
+<a href="../config/shared_layout.md" download>`shared_layout.md`</a>. The
+species presets point `REF_DIR`, the ortholog table, the cell-cycle and
+marker lists at it automatically when the species folder exists.
+
+```bash
+bash tools/make_shared_area.sh
+```
+
+## The run registry {#registry}
+
+<a href="../tools/registry_add.sh" download>`registry_add.sh`</a> appends a
+run to `runs/registry.tsv` and to `${LAB_SHARED}/registry/runs.tsv`, or
+updates its status. `new_project.sh` registers a new run with
+`status=test`. Columns and the naming rule: [The run registry](../learn/registry.qmd).
+
+```bash
+bash tools/registry_add.sh                     # interactive, fields prefilled from config.sh
+bash tools/registry_add.sh --status analysed   # this run (WORK) is analysed
+bash tools/registry_add.sh --status published --geo-accession GSE123456
+```
+
+## Storage report {#storage}
+
+<a href="../tools/storage_report.sh" download>`storage_report.sh`</a> prints
+the size of each part of a run, the BAMs that `KEEP_BAM=0` would delete,
+the checkpoints, your `/projects`, `/scratch` and home usage, the age of the
+newest file on scratch (the purge clock) and any scratch files missing the
+PIRG group. Monthly, or before asking for more quota.
+
+```bash
+bash tools/storage_report.sh            # the run in config.sh
+bash tools/storage_report.sh /projects/nereus/$USER/old_run
+```
+
+## Dissociation-stress genes {#stress}
+
+<a href="../tools/make_stress_genes.R" download>`make_stress_genes.R`</a>
+maps the immediate-early and heat-shock genes of van den Brink et al. 2017
+[@vandenbrink2017dissociation] to this species through `ORTHOLOG_TABLE` and
+writes one id per line (default `${LAB_SHARED}/markers/${SPECIES}/stress_genes.txt`).
+Set `STRESS_GENES_TSV` to it; step 03 scores every cell and step 06 flags
+stressed clusters.
+
+```bash
+Rscript tools/make_stress_genes.R
+```
+
+## Atlas marker sets through orthologs {#atlas-markers}
+
+<a href="../tools/make_atlas_markers.R" download>`make_atlas_markers.R`</a>
+turns any `celltype<TAB>gene` table from a model-species atlas (zebrafish:
+Daniocell, ZFIN, the embryo atlases; *Drosophila*: Fly Cell Atlas; human and
+mouse: PanglaoDB, CellMarker 2.0) into a `MARKER_SETS_TSV` in this species'
+ids through the named column of `ORTHOLOG_TABLE`, keeping sets with at least
+three mapped genes and writing a coverage table. Step 06 then scores every
+cluster on every set and writes `annotation_suggestions.tsv`. Which atlas
+fits which species: the [species pages](../learn/species/pipefish.qmd).
+
+```bash
+Rscript tools/make_atlas_markers.R daniocell_markers.tsv zebrafish
+```
+
+## Power and depth before sequencing {#power}
+
+<a href="../tools/power_pseudobulk.R" download>`power_pseudobulk.R`</a>
+answers the three design questions with numbers from the lab's own pilots:
+
+```bash
+Rscript tools/power_pseudobulk.R de --lfc 1 --disp 0.1 --reps 2,3,4,6     # power of pseudobulk DE per replicate count
+Rscript tools/power_pseudobulk.R cells --props 0.3,0.1,0.02 --min_cells 10 # cells per sample so rare types reach PB_MIN_CELLS
+Rscript tools/power_pseudobulk.R saturation ${COUNTS}                     # is a pilot saturated? (from metrics_summary.csv)
+Rscript tools/power_pseudobulk.R pilot                                    # dispersion and proportions from your own 06/07 outputs
+```
+
+The `de` mode simulates negative-binomial pseudobulk counts and runs
+DESeq2; `pilot` reads the dispersion and cell-type proportions from a
+finished run so the next design uses real numbers. Interpretation:
+[Designing an experiment](../learn/design.qmd#replicates).
+
+## Parameter sweeps {#sweep}
+
+<a href="../tools/sweep.sh" download>`sweep.sh`</a> runs the R steps again
+with one or more settings changed, in a disposable sub-run under
+`${WORK}/sweeps/<tag>/` that shares the counts and the checkpoints before the
+first affected step, then points you at `compare_runs.R` for the comparison.
+It is how a choice of `N_PCS`, `CLUSTER_RES`, `QC_MODE` or `DOUBLET_METHOD`
+becomes a documented decision rather than a guess.
+
+```bash
+cd scripts
+../tools/sweep.sh 05 CLUSTER_RES=0.3 CLUSTER_RES=0.8 "N_PCS=20,CLUSTER_RES=0.5"   # three sub-runs from step 05
+Rscript ../tools/compare_runs.R ${WORK} ${WORK}/sweeps/CLUSTER_RES_0.8                 # when they finish
+```
+
+Record the choice in `config.sh` and in the [decision log](../learn/decisions.qmd),
+then delete the sub-runs.
 
 ## Comparing two runs {#compare-runs}
 
@@ -176,6 +356,40 @@ Rscript tools/compare_runs.R /projects/nereus/$USER/run1 /projects/nereus/$USER/
 Run-specific paths (`WORK`, `DATA`, …) are ignored since they always
 differ. The optional third argument writes the same two tables as a TSV.
 
+## Methods draft from provenance {#methods-text}
+
+<a href="../tools/methods_text.R" download>`methods_text.R`</a> reads a
+run's `provenance/` folder (config used, sample sheet, versions,
+sessionInfo) and the result tables, and writes `methods_draft.md`: a
+methods section with the real thresholds, cell counts, cluster counts and
+package versions filled in, and ‹angle brackets› where only you know the
+answer. It follows the [methods template](../learn/methods.qmd) and the
+options you turned on (Scrublet, SCT, CCA, cells-mode WGCNA, CytoTRACE,
+cross-species DE, KEGG) change the text.
+
+```bash
+Rscript tools/methods_text.R ${WORK}                      # -> ${OUT}/methods_draft.md
+```
+
+Regenerate it after any rerun; the paper's methods are the edited draft plus
+the [decision log](../learn/decisions.qmd).
+
+## Packaging results for Dryad {#package}
+
+<a href="../tools/package_results.sh" download>`package_results.sh`</a>
+copies a run's annotated objects (`.rds`, `.h5ad`, ATAC and bulk objects when
+present), every results table and figure, `provenance/`, the config, sample
+sheet, decision log and ortholog table into `${WORK}/deposit/<run_id>_bundle/`
+with a README (versions, what each folder is) and `md5sum.txt`. Nothing is
+moved. `--tar` adds a single archive.
+
+```bash
+cd scripts && ../tools/package_results.sh            # or: ../tools/package_results.sh /projects/nereus/$USER/deposits --tar
+```
+
+Files over 10 GB are flagged; split objects by species if so. Upload with
+the manuscript ([GEO and Dryad](../learn/geo.qmd#dryad)).
+
 ## Species presets {#presets}
 
 `config/presets/` holds one file per lab species (`daphnia_lumholtzi.sh`,
@@ -191,6 +405,28 @@ with [`find_mito_genes.sh`](#mito) and the QC plots of step 03 before the
 first real run, then record the accepted cell and cluster counts in the
 preset's trailing comment. `00_stage_check.sh` prints which preset is
 active. See `config/presets/README.md` for adding a species.
+
+## Contamination screen {#contamination}
+
+<a href="../tools/contamination_screen.sbatch" download>`contamination_screen.sbatch`</a>
+screens a subsample (`CONTAM_READS`, default 1 M) of each sample's cDNA
+reads against whatever lives in `${CONTAM_DB}`: a FastQ Screen
+configuration (bowtie2 indexes of the genome, food algae, common bacteria,
+human, PhiX) and/or a Kraken2 database, plus the mapping rate to our own
+genome when the bowtie2 index from BA01 exists. `CONTAM_SCREEN=1` makes
+`submit_all.sh` submit it for every sample; by hand:
+
+```bash
+cd scripts && sbatch ${SB_OPTS} --array=1-N ../tools/contamination_screen.sbatch
+```
+
+Output: `${OUT}/contamination/<sample>/` and one `summary.tsv` with the
+genome alignment rate, FastQ Screen hits and the top Kraken2 taxa per
+sample, plus a MultiQC page. A *Daphnia* gut brings algae and bacteria; a
+pooled embryo prep can bring a second species; any library can carry human
+reads. Low Cell Ranger mapping rates are explained here rather than guessed
+at. Setting up the database once for the lab:
+[Daphnia notes](../learn/species/daphnia.qmd#contamination).
 
 ## Preflight checks {#preflight}
 

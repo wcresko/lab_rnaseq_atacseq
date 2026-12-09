@@ -1,0 +1,64 @@
+---
+title: "Conserved regulatory elements across species"
+subtitle: "Whole-genome alignment, phastCons and liftOver around the ATAC peaks"
+---
+
+Differential accessibility says *where* chromatin changed between species;
+conservation says whether the sequence under a peak is old. The 2026 study
+asked both: which pipefish craniofacial peaks sit on elements conserved
+across teleosts, and which have been lost or gained [@healey2026cnc]. The
+pipeline stops at the peak tables ([BA04](../guides/BA04_bulk_atac_da.qmd),
+[A08](../guides/A08_atac_motifs.qmd)); this page is the manual
+continuation, run once per set of genomes.
+
+## 1 · Align the genomes
+
+Progressive Cactus [@armstrong2020cactus] builds a reference-free
+whole-genome alignment from a guide tree and soft-masked FASTAs. It is a
+day or more on Talapas for four fish genomes; run it on `computelong` with
+the Cactus container:
+
+```bash
+# seqFile: newick tree on line 1, then "name /path/genome.fa" lines
+cactus jobstore seqFile.txt fishes.hal --binariesMode singularity --maxCores 48
+```
+
+The `.hal` file is the alignment; `halStats` lists the genomes, and
+`hal2maf` exports a MAF against a chosen reference for phastCons.
+
+## 2 · Score conservation
+
+phastCons [@siepel2005phastcons] fits a conserved and a neutral model to
+the MAF and writes per-base scores and conserved elements:
+
+```bash
+hal2maf fishes.hal ref.maf --refGenome stickleback --noAncestors
+phyloFit --tree "(zebrafish,(pipefish,stickleback))" --msa-format MAF --out-root neutral ref.maf
+phastCons --target-coverage 0.25 --expected-length 12 --most-conserved conserved.bed ref.maf neutral.mod > scores.wig
+```
+
+`conserved.bed` is the set of conserved elements in the reference's
+coordinates.
+
+## 3 · Move peaks between genomes
+
+`halLiftover` maps a BED of peaks from one genome to another through the
+alignment, which is what makes "the same element" testable:
+
+```bash
+halLiftover fishes.hal pipefish ${BATAC_OUT}/BA04_da/da_peaks_up.bed stickleback da_up_in_stickleback.bed
+bedtools intersect -u -a da_up_in_stickleback.bed -b conserved.bed | wc -l      # DA peaks on conserved elements
+bedtools intersect -v -a ${BATAC_OUT}/BA03_peaks/consensus_peaks.bed -b <(halLiftover fishes.hal stickleback stickleback_peaks.bed pipefish /dev/stdout)   # pipefish peaks with no stickleback counterpart
+```
+
+Report the fraction of DA peaks on conserved elements against the fraction
+for all peaks (a hypergeometric test, as in [BA05](../guides/BA05_bulk_atac_motifs.qmd)
+for motifs), and the motif content of lineage-specific peaks.
+
+## Where this leads
+
+Lineage-specific accessible elements near genes whose expression also
+differs in the matched cell type ([17](../guides/17_cross_species_de.qmd))
+are the candidates for the regulatory changes behind a trait; the 2026
+study's craniofacial GRN figures are built from exactly that intersection.
+The next step is functional: reporter assays or editing, outside this site.

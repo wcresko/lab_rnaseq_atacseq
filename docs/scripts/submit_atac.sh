@@ -19,6 +19,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 export SLURM_SUBMIT_DIR="$PWD"
 source ../config/config.sh
+source ./wf_slurm.sh                 # part_for(): per-step partition from PART_* / SLURM_PARTITION
 echo "sbatch options: ${SB_OPTS}"   # --account from PIRG, --mail-* when SLURM_MAIL is set
 mkdir -p ../logs
 
@@ -34,17 +35,17 @@ echo "samples in ${ATAC_SAMPLES_TSV}: ${n_samples}"
 
 dep=""
 if [ "${SKIP_REF:-0}" != "1" ]; then
-  ref=$(sbatch --parsable ${SB_OPTS} A01_build_reference_atac.sbatch)
+  ref=$(sbatch --parsable ${SB_OPTS} $(part_for ATAC) A01_build_reference_atac.sbatch)
   echo "A01 mkref:          job ${ref}"
   dep="--dependency=afterok:${ref}"
 else
   echo "A01 mkref:          skipped (SKIP_REF=1)"
 fi
 
-count=$(sbatch --parsable ${SB_OPTS} ${dep} --array=1-${n_samples} A02_cellranger_atac_count.sbatch)
+count=$(sbatch --parsable ${SB_OPTS} $(part_for ATAC) ${dep} --array=1-${n_samples} A02_cellranger_atac_count.sbatch)
 echo "A02 count (array):  job ${count}"
 
-rsteps=$(sbatch --parsable ${SB_OPTS} --dependency=afterok:${count} run_ATAC_steps.sbatch)
+rsteps=$(sbatch --parsable ${SB_OPTS} $(part_for ATAC) --dependency=afterok:${count} run_ATAC_steps.sbatch)
 echo "ATAC R steps A03-A09: job ${rsteps}"
 
 echo

@@ -1,0 +1,57 @@
+---
+title: "Gulf pipefish, *Syngnathus scovelli*"
+subtitle: "Reference, mitochondrial genome, QC thresholds, annotation resources and what the lab has published"
+---
+
+The species page is the first thing to read before a pipefish run: what the
+preset sets, where the gotchas are, and which paper to reproduce. The
+preset: <a href="../../config/presets/pipefish.sh" download>`config/presets/pipefish.sh`</a>
+(`SPECIES_PRESET=pipefish`).
+
+## Reference {#reference}
+
+- **Assembly and annotation:** NCBI RefSeq `GCF_024217435.1` (the Healey et al. 2024 and 2026 reference). NCBI GTFs carry pseudogenes and odd biotypes; step 01 applies the `mkgtf` filter through `wf_ref.sh`.
+- **The assembly has no mitochondrial genome.** Without it, `percent.mt` is zero for every cell and damaged cells pass QC. The preset sets `MITO_FASTA` to the RefSeq Gulf pipefish mitogenome `NC_065499.1` (download the FASTA and GFF, convert the GFF to GTF with `gffread -T`); `wf_ref.sh` appends it before every index is built (Cell Ranger, STAR, salmon, bowtie2) and `ATAC_NON_NUCLEAR` names the same contig so bulk and single-cell ATAC remove mitochondrial reads by name. This is what the 2024 atlas did.
+- **Shared copy:** `${LAB_SHARED}/refs/pipefish/` ([shared area](../data_management.qmd#layout)); the preset points there when it exists.
+
+## QC thresholds the lab used {#qc}
+
+| Setting | 2024 atlas (embryo) | Preset |
+|---|---|---|
+| Genes per cell | 500 to 9 000 | `QC_MIN_FEATURES=500`, `QC_MAX_FEATURES=9000` |
+| UMIs per cell | < 100 000 | `QC_MAX_COUNTS=100000` |
+| Mitochondrial fraction | < 10 % | `QC_MAX_MT=10` |
+| Doublets | Scrublet | `DOUBLET_METHOD=scrublet` to match; scDblFinder by default |
+| Normalisation and integration | SCTransform + Seurat CCA anchors | `NORM_METHOD=sct`, `INTEGRATION_METHOD=cca` to match |
+| PCs, resolution | 30 PCs (sweep 11 to 50), resolution 1.9 | `N_PCS=30`, `PC_SWEEP=11,20,30,40,50`, `CLUSTER_RES=1.9` |
+
+`QC_MODE=both` applies these and the per-sample MAD thresholds together.
+
+## Annotation resources {#annotation}
+
+Pipefish has no atlas of its own. The ladder the lab used:
+
+1. **Zebrafish markers through orthologs.** ZFIN expression, Daniocell and the zebrafish embryo atlases (Farrell 2018, Wagner 2018) give `celltype<TAB>gene` tables; `tools/make_atlas_markers.R` maps them through the ortholog table to a `MARKER_SETS_TSV` ([Tools](../../guides/tools.qmd#atlas-markers)). Step 06 then writes `annotation_suggestions.tsv`.
+2. **Orthologs from GENESPACE** (1:1:1 pipefish, stickleback, zebrafish) rather than eggNOG when the question is cross-species: [Tools](../../guides/tools.qmd#orthologs).
+3. **Conserved markers** across species with `CONSERVED_MARKERS_BY=species` on a cross-species object ([06](../../guides/06_markers_annotate.qmd#specific)).
+4. **KEGG through zebrafish** (`KEGG=1`, `KEGG_VIA=dre`), as in the 2024 paper.
+5. **SAMap** against a zebrafish atlas for cell-type correspondence without orthologs ([16](../../guides/16_samap.qmd)).
+
+## Tissues the lab works on {#tissues}
+
+- **Whole embryos** (the 2024 atlas: two samples, 35 785 cells after integration, 30 PCs, 2 lanes).
+- **Cranial neural crest and craniofacial tissue** (the 2026 cross-species study, with stickleback and zebrafish): the brood-pouch and snout evolution questions.
+- Bulk ATAC on the same tissues (bowtie2, Genrich; [bulk ATAC track](../../Steps.qmd#bulk-atac)).
+
+## Gotchas {#gotchas}
+
+- NCBI gene symbols are often `LOC…` ids; the eggNOG descriptions (step 13) and the ortholog table are how a `LOC` becomes a name in a figure. `tools/rename_matrix.R` renames to zebrafish symbols for cross-species work.
+- NCBI mito gene names are `COX1`, `ND1`, `ATP6`, `CYTB`: `MITO_PATTERN="^(COX|ND|ATP|CYTB)"` after the append. Check with `tools/find_mito_genes.sh`.
+- `ATAC_GENOME_SIZE` is unset in the preset (assembly size minus Ns); MACS3 uses 0.8 × the FASTA length until it is filled in.
+
+## The papers {#papers}
+
+- Healey, H. M. *et al.* (2024). A single-cell atlas of the Gulf pipefish embryo. *eLife* 13:RP97764 [@healey2024pipefish].
+- Healey, H. M., Rehmann, C., Bassham, S. and Cresko, W. A. (2026). Cranial neural crest gene regulatory networks across pipefish, stickleback and zebrafish. *bioRxiv* [@healey2026cnc].
+
+Reproducing their settings: [Reproducing a published analysis](../methods.qmd#reproduce).

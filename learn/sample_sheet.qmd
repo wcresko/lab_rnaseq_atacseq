@@ -40,6 +40,10 @@ collected, dissociated and sequenced.
 | `collection_date`, `dissociation_protocol`, `suspension_type` | Collection | Protocol as a name + version, ideally a protocols.io DOI. `cell` or `nucleus`. |
 | `assay`, `assay_ontology_term`, `cells_targeted`, `sequencer` | Library prep / sequencing | e.g. `10x 3' v3.1`, `EFO:0009922`. |
 | `fastq_files`, `processed_files` | Before deposit | File names exactly as uploaded. |
+| `clone_or_family`, `population_or_site` | Planning / collection | The lab's unit of genetic identity: *Daphnia* clone id, fish family or cross, wild population and collection site (with coordinates where known). This is what reviewers of a non-model study ask for first. |
+| `animals_pooled` | Collection | Number of individuals in the sample (a pool of 20 embryos is one sample; say so). |
+| `dissociation_protocol_version`, `dissociation_date`, `viability_pct`, `cells_loaded` | Hand-off | Protocol version and the numbers from the counter at GC3F hand-off; viability and loading explain doublet and ambient rates later. |
+| `gc3f_job_id`, `gc3f_index`, `delivery_date` | When GC3F delivers | The run id from the e-mail, the index or library name GC3F assigned, the date. `gc3f_index` ↔ `sample_id` **is the barcode-to-sample map the lab manager needs** ([GC3F](gc3f.qmd)). |
 | `notes` | Any time | Anything odd: a clog, a low-viability sample, a re-sequenced library. |
 
 Commit the sheet to your run's clone (or keep it next to the raw data in
@@ -59,7 +63,9 @@ cat samples.tsv
 cd ../scripts && ./00_stage_check.sh   # confirms every fastq_sample has files
 ```
 
-Do the same for `samples_atac.tsv` if the experiment has scATAC libraries.
+Do the same for `samples_atac.tsv`, `samples_bulk.tsv` (add `sc_sample`, the
+matching 10x `sample_id`, when a bulk library pairs with a single-cell one)
+and `samples_bulk_atac.tsv`.
 
 ## Making the repository uploads from it
 

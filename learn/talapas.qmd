@@ -29,13 +29,21 @@ Setting up an SSH key saves typing your password each time (Duo still applies).
 Workshop [§9.3]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html)
 walks through VS Code step by step.
 
-## 3. Where things go
+## 3. Where things go {#storage}
 
 | Location | Size | Use it for |
 |---|---|---|
 | `/home/<duckid>` | personal (250 GB as of late 2026) | Scripts, config files, conda environments (default location). Not data. |
-| `/projects/nereus/<duckid>` | shared lab quota (2 TB per PIRG) | **Runs of this pipeline** (`WORK`), references, the shared eggNOG database. |
-| `/scratch/nereus` | 20 TB per PIRG | Temporary working data. **Files untouched for 90 days are deleted.** |
+| `/projects/nereus/<duckid>` | shared lab quota (2 TB per PIRG) | **Runs of this pipeline** (`WORK`), results, provenance. |
+| `/projects/nereus/shared` | part of the same 2 TB | **The lab's shared area** (`LAB_SHARED`): references and indexes, eggNOG database, ortholog and marker tables, motif and contamination databases, containers, the run registry. Layout in <a href="../config/shared_layout.md" download>`shared_layout.md`</a>; created by [tools/make_shared_area.sh](../guides/tools.qmd#shared-area). |
+| `/scratch/nereus/<duckid>` | 20 TB per PIRG | Large temporary data: Cell Ranger BAMs (`COUNTS_ON_SCRATCH=1`), bulk alignments. **Files not accessed for 90 days are deleted**, and files must carry the group `is.racs.pirg.nereus` or the quota and purge rules misbehave (`chgrp -R is.racs.pirg.nereus <folder>`; step 00 and `tools/storage_report.sh` check this). |
+| LSRS (RACS long-term research storage) | paid, about $35 per TB per year | Archive copies of raw data and finished runs; the lab manager's duplicate of every GC3F delivery lives in UO long-term storage ([GC3F page](gc3f.qmd)). Ask RACS for a share. |
+
+**Moving data:** `scp`/`rsync` for small transfers; **Globus**
+(`uoregon#talapas` collection, <https://app.globus.org>) for anything over a
+few GB or between institutions; the Open OnDemand file browser for a quick
+look. The full lifecycle (which copy lives where, for how long) is on
+[Data management](data_management.qmd#lifecycle).
 
 ::: callout-warning
 ## Nothing on Talapas is backed up
@@ -71,11 +79,22 @@ heavier than a quick check goes to a compute node through SLURM.
 | `sinfo` | Partitions and how busy they are. |
 | `srun --account=nereus --partition=interactive --cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash` | An interactive shell on a compute node, for exploring results in R or Python. |
 
-**Partitions** used by the pipeline: `compute` (up to 1 day; every step by
-default), `computelong` (up to 14 days; for very deep Cell Ranger samples),
-`memory` (high-RAM nodes; for the R job above ~100k cells),
-`interactive` (short sessions). Use `memory` only when a job truly needs it;
-those nodes are scarce.
+### Partitions {#partitions}
+
+| Partition | Max time | Nodes | Use it for |
+|---|---|---|---|
+| `compute` | 1 day | standard (up to ~500 GB RAM) | Every pipeline step by default (`SLURM_PARTITION`). |
+| `computelong` | 14 days | standard | Very deep Cell Ranger samples, huge STAR / bowtie2 index builds, long GENESPACE runs (`PART_02=computelong`). |
+| `memory` | 1 day | up to 4 TB RAM | The R job above ~150 000 cells, cross-species integration of several atlases (`PART_R=memory`). Scarce: use only when needed. |
+| `gpu`, `gpulong` | 1 / 14 days | A100 GPUs | scVI/scANVI, CellBender, large SAMap (`PART_GPU=gpu`). |
+| `interactive` | 12 hours | standard | `srun --pty bash` sessions for exploring results. |
+| `preempt` | until pre-empted | spare nodes | Cheap reruns of checkpointed jobs you do not mind restarting. |
+
+Set the default with `SLURM_PARTITION` and a per-step override with
+`PART_<step>` in `config.sh` (`PART_01`, `PART_02`, `PART_R`, `PART_11`,
+`PART_16`, `PART_ATAC`, `PART_BULK`, `PART_GPU`); every submit script applies
+them through `wf_slurm.sh` and prints the choice. Limits change; `sinfo -s`
+shows the current list and `scontrol show partition <name>` the limits.
 
 **Right-sizing** is the central skill: request a bit more than you expect,
 check `seff` afterwards, and tighten next time. The pipeline's requests per

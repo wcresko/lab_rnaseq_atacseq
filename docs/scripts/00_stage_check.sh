@@ -8,8 +8,10 @@
 #   A bad transfer or a typo in a sample name found here costs seconds; found
 #   inside Cell Ranger it costs a day.
 #
-# Run on a login node from scripts/:   ./00_stage_check.sh        (scRNA-seq)
-#                                       ./00_stage_check.sh atac   (scATAC-seq)
+# Run on a login node from scripts/:   ./00_stage_check.sh            (scRNA-seq)
+#                                       ./00_stage_check.sh atac       (scATAC-seq)
+#                                       ./00_stage_check.sh bulk       (bulk RNA-seq)
+#                                       ./00_stage_check.sh bulk_atac  (bulk ATAC-seq)
 #
 # 1. If GC3F shipped checksum files (md5sum.txt / *.md5), verify them —
 #    a truncated scp/rsync fails cryptically deep inside cellranger otherwise.
@@ -17,30 +19,39 @@
 # 3. Check every fastq_sample prefix in samples.tsv matches real files.
 # 4. Check config.sh itself: paths that must exist, the DE design against the
 #    sample sheet, and the environment names (the commonest first-run failures).
+# 5. Check the lab's delivery record (delivery_record.txt in the FASTQ folder):
+#    the lab manager must hold a second copy of the raw data and must have the
+#    barcode-to-sample map before anything is computed (learn/gc3f).
+# 6. On /scratch, check the files carry the PIRG group, or the purge rule
+#    will not find them and quota accounting breaks (learn/talapas).
 # =============================================================================
 set -euo pipefail
 cd "$(dirname "$0")"
 export SLURM_SUBMIT_DIR="$PWD"
 source ../config/config.sh
 
-# "atac" switches to the scATAC delivery and sample sheet; nothing else changes.
-if [ "${1:-}" = "atac" ]; then
-  FASTQ_DIR="${ATAC_FASTQ_DIR}"; SAMPLES_TSV="${ATAC_SAMPLES_TSV}"
-  echo "== scATAC mode: ${FASTQ_DIR}, ${SAMPLES_TSV}"
-fi
+# the track argument switches delivery folder, sample sheet and the tools checked
+mode="${1:-rna}"
+case "${mode}" in
+  atac)      FASTQ_DIR="${ATAC_FASTQ_DIR}";  SAMPLES_TSV="${ATAC_SAMPLES_TSV}";  tools="CELLRANGER_ATAC"; envs="ATAC_ENV" ;;
+  bulk)      FASTQ_DIR="${BULK_FASTQ_DIR}";  SAMPLES_TSV="${BULK_SAMPLES_TSV}";  tools=""; envs="BULK_ENV R_ENV" ;;
+  bulk_atac) FASTQ_DIR="${BATAC_FASTQ_DIR}"; SAMPLES_TSV="${BATAC_SAMPLES_TSV}"; tools=""; envs="BULK_ENV ATAC_ENV" ;;
+  rna)       tools="CELLRANGER"; envs="R_ENV PY_ENV"; [ "${COUNTER:-cellranger}" = "starsolo" ] && tools="" ;;
+  *) echo "usage: $0 [atac|bulk|bulk_atac]"; exit 1 ;;
+esac
+echo "== mode: ${mode}: ${FASTQ_DIR}, ${SAMPLES_TSV}"
 
 # ---- 4. config sanity, before anything is submitted ------------------------------
 echo "== config: PIRG=${PIRG} WORK=${WORK} SPECIES=${SPECIES} preset='${SPECIES_PRESET:-}'"
 cfg_fail=0
-for v in GENOME_FASTA GENOME_GTF CELLRANGER; do
-  [ "${1:-}" = "atac" ] && [ "$v" = CELLRANGER ] && v=CELLRANGER_ATAC
+for v in GENOME_FASTA GENOME_GTF ${tools}; do
   if [ -e "${!v}" ]; then echo "   OK  ${v}=${!v}"
   elif [ "$v" = GENOME_FASTA ] && [ -d "${CR_REF}" ]; then echo "   --  ${v} absent but CR_REF exists (SKIP_REF=1 run)"
   else echo "   !!  ${v}=${!v} does not exist"; cfg_fail=1; fi
 done
 [ -e "${FASTQ_DIR}" ]   || { echo "   !!  FASTQ_DIR=${FASTQ_DIR} does not exist"; cfg_fail=1; }
 [ -s "${SAMPLES_TSV}" ] || { echo "   !!  SAMPLES_TSV=${SAMPLES_TSV} missing or empty"; cfg_fail=1; }
-for f in ORTHOLOG_TABLE CC_GENES_TSV MITO_GENES_FILE CELLTYPE_MAP MARKER_SETS_TSV EGGNOG_ANNOTATIONS; do
+for f in ORTHOLOG_TABLE CC_GENES_TSV MITO_GENES_FILE CELLTYPE_MAP MARKER_SETS_TSV EGGNOG_ANNOTATIONS MITO_FASTA MITO_GTF STRESS_GENES_TSV SEX_GENES_TSV GENE_SETS_GMT BATAC_BLACKLIST BULK_DECONV_EXTRA; do
   [ -n "${!f:-}" ] && [ ! -e "${!f}" ] && { echo "   !!  ${f}=${!f} is set but does not exist"; cfg_fail=1; }
 done
 if [ -s "${SAMPLES_TSV}" ]; then
@@ -57,12 +68,40 @@ if [ -s "${SAMPLES_TSV}" ]; then
   [ "$n" -lt 2 ] && echo "   note: <2 samples, 07/08 will be skipped"
 fi
 if command -v conda >/dev/null 2>&1 || module load "${CONDA_MODULE}" 2>/dev/null; then
-  for e in R_ENV PY_ENV; do
+  for e in ${envs}; do
     conda env list 2>/dev/null | awk '{print $1}' | grep -qx "${!e}" && echo "   OK  conda env ${!e}" || echo "   ??  conda env ${!e} (${e}) not found - build it from envs/ before submitting"
   done
 fi
 [ $cfg_fail -eq 0 ] || { echo "!! config problems above - fix config/config.sh before submitting"; exit 1; }
 echo "== config OK"
+
+# ---- 5. lab delivery record: second copy with the lab manager + barcode map ------------
+rec="${FASTQ_DIR}/delivery_record.txt"
+if [ ! -s "${rec}" ]; then
+  echo "!! ${rec} is missing. Copy config/delivery_record_template.txt there and fill it in."
+  echo "   Lab rule: raw data is downloaded by you AND by the lab manager (Mark Currey) for duplicate"
+  echo "   long-term storage, and he needs the sample metadata, above all the barcode-to-sample map."
+  echo "   Set STAGE_SKIP_RECORD=1 to pass without it (own test data only)."
+  [ "${STAGE_SKIP_RECORD:-0}" = "1" ] || exit 1
+else
+  rec_fail=0
+  for k in retrieved_by_lab_manager barcode_map; do
+    val=$(grep -E "^${k}=" "${rec}" | head -1 | cut -d= -f2- | sed 's/#.*//' | xargs)
+    if [ -z "${val}" ]; then echo "   !!  delivery_record.txt: ${k} is empty"; rec_fail=1; else echo "   OK  ${k}=${val}"; fi
+  done
+  bm=$(grep -E "^barcode_map=" "${rec}" | head -1 | cut -d= -f2- | sed 's/#.*//' | xargs)
+  [ -n "${bm}" ] && [ ! -e "${bm}" ] && [ ! -e "${FASTQ_DIR}/${bm}" ] && echo "   ??  barcode_map file '${bm}' not found (path relative to the FASTQ folder or absolute)"
+  [ $rec_fail -eq 0 ] || { echo "!! fill retrieved_by_lab_manager and barcode_map in ${rec} (or STAGE_SKIP_RECORD=1 for test data)"; [ "${STAGE_SKIP_RECORD:-0}" = "1" ] || exit 1; }
+fi
+
+# ---- 6. scratch group ownership (Talapas purge + quota rule) ------------------------------
+case "${FASTQ_DIR}" in /scratch/*|/projects/*)
+  want="is.racs.pirg.${PIRG}"
+  bad=$(find "${FASTQ_DIR}" -maxdepth 1 -name '*.fastq.gz' ! -group "${want}" 2>/dev/null | wc -l)
+  if getent group "${want}" >/dev/null 2>&1 && [ "${bad}" -gt 0 ]; then
+    echo "   ??  ${bad} FASTQ file(s) are not in group ${want}; fix with: chgrp -R ${want} ${FASTQ_DIR}  (learn/talapas#storage)"
+  fi ;;
+esac
 
 cd "${FASTQ_DIR}"
 echo "== FASTQ files in ${FASTQ_DIR}: $(ls *.fastq.gz 2>/dev/null | wc -l)"
@@ -80,7 +119,7 @@ fi
 md5sum *.fastq.gz > fastq_manifest.md5
 echo "== wrote ${FASTQ_DIR}/fastq_manifest.md5"
 
-echo "== matching samples.tsv prefixes to files:"
+echo "== matching sample-sheet prefixes to files:"
 ok=1
 # Read from process substitution, not a pipe: a piped while-loop runs in a
 # subshell, so ok=0 set inside it would be lost and a mismatch never failed.
@@ -89,5 +128,8 @@ while IFS=$'\t' read -r sid fq rest; do
   if [ "$n" -gt 0 ]; then echo "   OK  ${sid}: ${n} R1 file(s) for prefix '${fq}'"
   else echo "   !!  ${sid}: NO files match prefix '${fq}'"; ok=0; fi
 done < <(tail -n +2 "${SAMPLES_TSV}" | tr -d '\r')
-[ "$ok" -eq 1 ] || { echo "!! samples.tsv prefixes without FASTQs - fix the sample sheet or FASTQ directory before running counts"; exit 1; }
-echo "== stage check complete"
+[ "$ok" -eq 1 ] || { echo "!! sample-sheet prefixes without FASTQs - fix the sample sheet or FASTQ directory before running counts"; exit 1; }
+if [ -s "${rec}" ] && ! grep -qE "^md5_verified=[^ #]" "${rec}"; then
+  sed -i "s/^md5_verified=.*/md5_verified=$(date +%F)/" "${rec}" 2>/dev/null && echo "== recorded md5_verified=$(date +%F) in delivery_record.txt"
+fi
+echo "== stage check complete (${mode})"

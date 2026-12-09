@@ -1,0 +1,61 @@
+---
+title: "17 · Cross-species differential expression"
+subtitle: "scripts/17_cross_species_de.R"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/17_cross_species_de.R" download>`17_cross_species_de.R`</a>
+- **How it runs:** inside [run_R_steps](run_R_steps.qmd) when `CROSS_SPECIES_DE=1` and the cross-species object exists
+- **Comes after:** [tools/cross_species_integrate.R](tools.qmd#cross-species) (and [rename_matrix.R](tools.qmd#rename))
+- **Feeds:** [14 · Enrichment](14_enrichment.qmd) by hand on the tables; the methods
+- **Input:** [`CROSS_SPECIES_OBJECT`](../Config.qmd#cfg-design), `ORTHOLOG_TABLE`
+- **Settings:** [`CROSS_SPECIES_COL`, `CROSS_SPECIES_N`](../Config.qmd#cfg-design)
+- **Checkpoint:** `${DATA}/17_cross_species_de.rds`
+- **To rerun:** `rm -f ${DATA}/17_*` and resubmit
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+For every joint cluster that has cells from every species, it draws the same
+number of cells per species (`CROSS_SPECIES_N`, 100 in the 2026 paper), runs
+a Wilcoxon test between each pair of species on 1:1 orthologs, and keeps
+genes at padj < 0.05 with |log2 fold change| > 1 in either direction. One
+table per cluster and pair, a summary of counts, and a bar plot.
+
+## Why it matters
+
+A matched cell type expressing a gene in one species and not another is the
+unit of evolutionary change the lab studies (brood pouch, craniofacial
+shape). Equal cell numbers keep the test from favouring the better-sampled
+species; 1:1 orthologs keep paralogue swaps out of the list.
+
+## What to check
+
+- `summary.tsv`: `n_cells_each` (should equal `CROSS_SPECIES_N` for most clusters) and the two directions. Clusters skipped for too few cells are listed in the log.
+- A cluster with hundreds of differences in both directions is probably not the same cell type in both species; look at it on the joint UMAP.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `CROSS_SPECIES_N` | 100 | Lower (50) when the rarer species has small clusters; power drops. |
+| `CROSS_SPECIES_COL` | `species` | The column `cross_species_integrate.R` wrote. |
+| `CROSS_SPECIES_OBJECT` | `${DATA}/cross/cross_integrated.rds` | Where you wrote the joint object. |
+
+## Common problems
+
+- **`no cluster had enough cells in every species`:** the joint clustering did not mix the species; see `cells_per_cluster_by_species.tsv` from the integration and try `--method cca` or a lower resolution.
+- **Few 1:1 genes:** the ortholog table came from eggNOG; use GENESPACE or OrthoFinder.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does:** restricts to `one_to_one` genes when the table has the column; `Idents` = `joint_celltype` (or `seurat_clusters`); per cluster, per species pair, `FindMarkers(test.use = "wilcox", logfc.threshold = 0, min.pct = 0.1)` on the sampled cells; significance padj < 0.05 and |avg_log2FC| > 1.
+- **Writes:** `${OUT}/17_cross_species_de/` (`de_<cluster>_<A>_vs_<B>.tsv`, `summary.tsv`, `n_de_by_cluster.pdf`); `${DATA}/17_cross_species_de.rds`.
+
+## Go deeper
+
+- Healey et al. 2026 [@healey2026cnc]; cross-species comparison frameworks [@tarashansky2021samap; @shafer2019crossspecies].
+- The other half of the question, conserved regulatory elements: [Conserved elements](../learn/conserved_elements.qmd).

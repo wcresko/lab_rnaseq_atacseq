@@ -1,0 +1,45 @@
+---
+title: "B05 · Enrichment on the bulk DE lists"
+subtitle: "scripts/14_enrichment.R --bulk"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/14_enrichment.R" download>`14_enrichment.R`</a>, called with `--bulk`
+- **How it runs:** inside [run_bulk_steps](run_bulk_steps.qmd) when [`EGGNOG_ANNOTATIONS`](../Config.qmd#cfg-function) is set
+- **Comes after:** [B04](B04_bulk_de.qmd)
+- **Input:** `${BULK_DATA}/B04_dds.rds`, the eggNOG annotations, optional KEGG and `.gmt` sets
+- **Settings:** [`GSEA`, `KEGG`, `KEGG_ORG`, `KEGG_VIA`, `GENE_SETS_GMT`](../Config.qmd#cfg-function)
+- **Checkpoint:** `${BULK_DATA}/B05_enrichment.rds`
+- **To rerun:** `rm -f ${BULK_DATA}/B05_*` and resubmit
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+The same enrichment code as [step 14](14_enrichment.qmd), pointed at the
+bulk contrasts: over-representation (ORA) of GO terms among genes at
+padj < 0.05, and GSEA on the full ranked list, for every gene-set collection
+configured (GO from eggNOG always; KEGG pathways through orthologs when
+`KEGG=1`; your own `.gmt` when `GENE_SETS_GMT` is set).
+
+## Why it matters
+
+Bulk contrasts usually have more power than per-cell-type pseudobulk, so
+enrichment here is often the cleanest functional summary of a treatment
+effect, and it uses exactly the same gene universe and term tables as the
+single-cell enrichment, so the two can be compared term by term.
+
+## What to check
+
+- `enrich_DE_<contrast>.tsv` and `gsea_DE_<contrast>.tsv` per collection (`KEGG_` and `GMT_` prefixes for the extra collections).
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does:** reads `b$results` from `B04_dds.rds`; for each contrast, `enricher()` on padj < 0.05 genes against all tested genes and `fgsea()` on `stat`, for each collection; then quits before the single-cell sections.
+- **Writes:** `${BULK_OUT}/B05_enrichment/`, `${BULK_DATA}/B05_enrichment.rds`.
+
+## Go deeper
+
+- Everything about term sources, KEGG via orthologs and `.gmt` files: [14 · Enrichment](14_enrichment.qmd).

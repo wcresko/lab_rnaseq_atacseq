@@ -197,6 +197,12 @@ cluster number.
 
 ## 3 · Species & design notes
 
+One page per species carries the reference, the QC thresholds the lab's
+papers used, the annotation resources and the gotchas:
+[pipefish](learn/species/pipefish.qmd), [stickleback](learn/species/stickleback.qmd),
+[*Daphnia*](learn/species/daphnia.qmd). The notes below are the general
+rules.
+
 **Mitochondrial QC.** Non-model GTFs rarely name mito genes `MT-...`. Either
 find the pattern your annotation uses and set `MITO_PATTERN`, or extract the
 gene IDs on the mitochondrial scaffold into a file and set
@@ -320,6 +326,38 @@ J01 labels), delete `A06`–`A08` and rerun.
 
 **Outputs** go to `${WORK}/analysis/atac/`: `data/` (checkpoints),
 `output/A03_qc` … `A08_motifs`, `J01_join`, and `provenance/`.
+
+## 4c · Running the bulk tracks {#bulk}
+
+Both bulk tracks read the same `config.sh` and `DE_*` design. See the
+[bulk RNA-seq](Steps.qmd#bulk) and [bulk ATAC-seq](Steps.qmd#bulk-atac)
+steps for the scripts, and [nf-core pipelines](learn/nfcore.qmd) for when
+to use those instead.
+
+**One-time setup**
+
+1. Build the env: `conda env create --solver=libmamba -f envs/environment_bulk.yml` (fastp, salmon, STAR, bowtie2, Picard, MACS3, Genrich, featureCounts, MultiQC).
+2. Install the GitHub R packages your options need (MuSiC for `BULK_DECONV=1`; commands in `envs/environment_r.yml`).
+3. Fill in `config/samples_bulk.tsv` (`sc_sample` = the matching 10x `sample_id`, when there is one) or `config/samples_bulk_atac.tsv`, and the `BULK_*` / `BATAC_*` blocks of `config.sh`.
+4. Put `delivery_record.txt` in the FASTQ folder, as for every delivery ([GC3F](learn/gc3f.qmd)).
+
+**Run**
+
+```bash
+cd scripts
+./00_stage_check.sh bulk                 # or: bulk_atac
+./submit_bulk.sh                         # or: ./submit_bulk_atac.sh
+SKIP_REF=1 ./submit_bulk.sh              # reruns, once the index exists
+```
+
+**What to look at first.** `${BULK_OUT}/B02_qc/multiqc_report.html` and
+`${BULK_OUT}/B04_de/pca_samples.pdf`; for ATAC,
+`${BATAC_OUT}/BA02_qc/qc_all_samples.tsv` (TSS enrichment, mito fraction,
+duplication) and `${BATAC_OUT}/BA04_da/pca_samples.pdf`.
+
+**Outputs** go to `${WORK}/analysis/bulk/` and `${WORK}/analysis/bulk_atac/`
+(`data/` checkpoints, `output/B04_de` … `B07_deconv`, `BA04_da` … `BA06_compare`),
+with `config_used_*.sh` and `samples_*_used.tsv` as provenance.
 
 ## 5 · Troubleshooting quick hits
 

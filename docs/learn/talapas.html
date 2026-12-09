@@ -4272,6 +4272,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02b_starsolo.html">
+ <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
@@ -4330,6 +4334,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/16_samap.html">
  <span class="dropdown-text">16 · SAMap (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/17_cross_species_de.html">
+ <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4393,6 +4401,78 @@ display: none;
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk RNA-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk.html">
+ <span class="dropdown-text">▶ submit_bulk.sh · launching a bulk run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B01_build_bulk_index.html">
+ <span class="dropdown-text">B01 · salmon / STAR index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B02_bulk_trim_qc.html">
+ <span class="dropdown-text">B02 · fastp trimming and QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B03_bulk_quant.html">
+ <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+ <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B04_bulk_de.html">
+ <span class="dropdown-text">B04 · Bulk differential expression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B05_bulk_enrichment.html">
+ <span class="dropdown-text">B05 · Enrichment (14 –bulk)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B06_bulk_vs_pseudobulk.html">
+ <span class="dropdown-text">B06 · Bulk vs summed single-cell</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B07_bulk_deconvolution.html">
+ <span class="dropdown-text">B07 · Deconvolution</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk ATAC-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html">
+ <span class="dropdown-text">▶ submit_bulk_atac.sh · launching a bulk ATAC run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA01_build_bowtie2_index.html">
+ <span class="dropdown-text">BA01 · bowtie2 index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA02_bulk_atac_align.html">
+ <span class="dropdown-text">BA02 · Align, filter, QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA03_bulk_atac_peaks.html">
+ <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+ <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA04_bulk_atac_da.html">
+ <span class="dropdown-text">BA04 · Differential accessibility</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA05_bulk_atac_motifs.html">
+ <span class="dropdown-text">BA05 · Motifs in changed peaks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA06_bulk_vs_scatac.html">
+ <span class="dropdown-text">BA06 · Bulk vs single-cell ATAC</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -4408,6 +4488,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/talapas.html">
  <span class="dropdown-text">Getting started on Talapas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/conda.html">
@@ -4439,6 +4523,28 @@ display: none;
     <a class="dropdown-item" href="../learn/data_management.html">
  <span class="dropdown-text">Data management</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/registry.html">
+ <span class="dropdown-text">The run registry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/nfcore.html">
+ <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Beyond the pipeline</li>
+        <li>
+    <a class="dropdown-item" href="../learn/beyond.html">
+ <span class="dropdown-text">What remains by hand</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/annotation_isoseq.html">
+ <span class="dropdown-text">Extending an annotation (Iso-Seq)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/conserved_elements.html">
+ <span class="dropdown-text">Conserved regulatory elements</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Understanding</li>
         <li>
@@ -4457,6 +4563,21 @@ display: none;
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Species</li>
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../learn/file_formats.html">
  <span class="dropdown-text">File formats</span></a>
@@ -4482,6 +4603,14 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/geo.html">
  <span class="dropdown-text">Depositing data in GEO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/decisions.html">
+ <span class="dropdown-text">The decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
@@ -4533,9 +4662,12 @@ display: none;
   <ul>
   <li><a href="#get-an-account" id="toc-get-an-account" class="nav-link active" data-scroll-target="#get-an-account">1. Get an account</a></li>
   <li><a href="#log-in" id="toc-log-in" class="nav-link" data-scroll-target="#log-in">2. Log in</a></li>
-  <li><a href="#where-things-go" id="toc-where-things-go" class="nav-link" data-scroll-target="#where-things-go">3. Where things go</a></li>
+  <li><a href="#storage" id="toc-storage" class="nav-link" data-scroll-target="#storage">3. Where things go</a></li>
   <li><a href="#software-modules-and-conda" id="toc-software-modules-and-conda" class="nav-link" data-scroll-target="#software-modules-and-conda">4. Software: modules and conda</a></li>
-  <li><a href="#running-jobs-with-slurm" id="toc-running-jobs-with-slurm" class="nav-link" data-scroll-target="#running-jobs-with-slurm">5. Running jobs with SLURM</a></li>
+  <li><a href="#running-jobs-with-slurm" id="toc-running-jobs-with-slurm" class="nav-link" data-scroll-target="#running-jobs-with-slurm">5. Running jobs with SLURM</a>
+  <ul class="collapse">
+  <li><a href="#partitions" id="toc-partitions" class="nav-link" data-scroll-target="#partitions">Partitions</a></li>
+  </ul></li>
   <li><a href="#why-is-my-job-waiting" id="toc-why-is-my-job-waiting" class="nav-link" data-scroll-target="#why-is-my-job-waiting">6. Why is my job waiting?</a></li>
   <li><a href="#be-a-good-cluster-citizen" id="toc-be-a-good-cluster-citizen" class="nav-link" data-scroll-target="#be-a-good-cluster-citizen">7. Be a good cluster citizen</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
@@ -4608,14 +4740,9 @@ display: none;
 </table>
 <p>Setting up an SSH key saves typing your password each time (Duo still applies). Workshop <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_09_SLURM_Basics.html">§9.3</a> walks through VS Code step by step.</p>
 </section>
-<section id="where-things-go" class="level2">
-<h2 class="anchored" data-anchor-id="where-things-go">3. Where things go</h2>
+<section id="storage" class="level2">
+<h2 class="anchored" data-anchor-id="storage">3. Where things go</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Location</th>
@@ -4632,15 +4759,26 @@ display: none;
 <tr class="even">
 <td><code>/projects/nereus/&lt;duckid&gt;</code></td>
 <td>shared lab quota (2 TB per PIRG)</td>
-<td><strong>Runs of this pipeline</strong> (<code>WORK</code>), references, the shared eggNOG database.</td>
+<td><strong>Runs of this pipeline</strong> (<code>WORK</code>), results, provenance.</td>
 </tr>
 <tr class="odd">
-<td><code>/scratch/nereus</code></td>
+<td><code>/projects/nereus/shared</code></td>
+<td>part of the same 2 TB</td>
+<td><strong>The lab’s shared area</strong> (<code>LAB_SHARED</code>): references and indexes, eggNOG database, ortholog and marker tables, motif and contamination databases, containers, the run registry. Layout in <a href="../config/shared_layout.md" download><code>shared_layout.md</code></a>; created by <a href="../guides/tools.html#shared-area">tools/make_shared_area.sh</a>.</td>
+</tr>
+<tr class="even">
+<td><code>/scratch/nereus/&lt;duckid&gt;</code></td>
 <td>20 TB per PIRG</td>
-<td>Temporary working data. <strong>Files untouched for 90 days are deleted.</strong></td>
+<td>Large temporary data: Cell Ranger BAMs (<code>COUNTS_ON_SCRATCH=1</code>), bulk alignments. <strong>Files not accessed for 90 days are deleted</strong>, and files must carry the group <code>is.racs.pirg.nereus</code> or the quota and purge rules misbehave (<code>chgrp -R is.racs.pirg.nereus &lt;folder&gt;</code>; step 00 and <code>tools/storage_report.sh</code> check this).</td>
+</tr>
+<tr class="odd">
+<td>LSRS (RACS long-term research storage)</td>
+<td>paid, about $35 per TB per year</td>
+<td>Archive copies of raw data and finished runs; the lab manager’s duplicate of every GC3F delivery lives in UO long-term storage (<a href="../learn/gc3f.html">GC3F page</a>). Ask RACS for a share.</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Moving data:</strong> <code>scp</code>/<code>rsync</code> for small transfers; <strong>Globus</strong> (<code>uoregon#talapas</code> collection, <a href="https://app.globus.org" class="uri">https://app.globus.org</a>) for anything over a few GB or between institutions; the Open OnDemand file browser for a quick look. The full lifecycle (which copy lives where, for how long) is on <a href="../learn/data_management.html#lifecycle">Data management</a>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -4709,8 +4847,65 @@ display: none;
 </tr>
 </tbody>
 </table>
-<p><strong>Partitions</strong> used by the pipeline: <code>compute</code> (up to 1 day; every step by default), <code>computelong</code> (up to 14 days; for very deep Cell Ranger samples), <code>memory</code> (high-RAM nodes; for the R job above ~100k cells), <code>interactive</code> (short sessions). Use <code>memory</code> only when a job truly needs it; those nodes are scarce.</p>
+<section id="partitions" class="level3">
+<h3 class="anchored" data-anchor-id="partitions">Partitions</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Partition</th>
+<th>Max time</th>
+<th>Nodes</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>compute</code></td>
+<td>1 day</td>
+<td>standard (up to ~500 GB RAM)</td>
+<td>Every pipeline step by default (<code>SLURM_PARTITION</code>).</td>
+</tr>
+<tr class="even">
+<td><code>computelong</code></td>
+<td>14 days</td>
+<td>standard</td>
+<td>Very deep Cell Ranger samples, huge STAR / bowtie2 index builds, long GENESPACE runs (<code>PART_02=computelong</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>memory</code></td>
+<td>1 day</td>
+<td>up to 4 TB RAM</td>
+<td>The R job above ~150 000 cells, cross-species integration of several atlases (<code>PART_R=memory</code>). Scarce: use only when needed.</td>
+</tr>
+<tr class="even">
+<td><code>gpu</code>, <code>gpulong</code></td>
+<td>1 / 14 days</td>
+<td>A100 GPUs</td>
+<td>scVI/scANVI, CellBender, large SAMap (<code>PART_GPU=gpu</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>interactive</code></td>
+<td>12 hours</td>
+<td>standard</td>
+<td><code>srun --pty bash</code> sessions for exploring results.</td>
+</tr>
+<tr class="even">
+<td><code>preempt</code></td>
+<td>until pre-empted</td>
+<td>spare nodes</td>
+<td>Cheap reruns of checkpointed jobs you do not mind restarting.</td>
+</tr>
+</tbody>
+</table>
+<p>Set the default with <code>SLURM_PARTITION</code> and a per-step override with <code>PART_&lt;step&gt;</code> in <code>config.sh</code> (<code>PART_01</code>, <code>PART_02</code>, <code>PART_R</code>, <code>PART_11</code>, <code>PART_16</code>, <code>PART_ATAC</code>, <code>PART_BULK</code>, <code>PART_GPU</code>); every submit script applies them through <code>wf_slurm.sh</code> and prints the choice. Limits change; <code>sinfo -s</code> shows the current list and <code>scontrol show partition &lt;name&gt;</code> the limits.</p>
 <p><strong>Right-sizing</strong> is the central skill: request a bit more than you expect, check <code>seff</code> afterwards, and tighten next time. The pipeline’s requests per job are in the <a href="../RUN_GUIDE.html#resources-what-each-job-requests-and-when-to-change-it">Run Guide resources table</a>.</p>
+</section>
 </section>
 <section id="why-is-my-job-waiting" class="level2">
 <h2 class="anchored" data-anchor-id="why-is-my-job-waiting">6. Why is my job waiting?</h2>
@@ -5184,7 +5379,7 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.9.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
 </div>   
     <div class="nav-footer-center">
        

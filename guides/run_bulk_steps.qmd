@@ -1,0 +1,45 @@
+---
+title: "B04–B07 · run_bulk_steps.sbatch, the bulk R job"
+subtitle: "scripts/run_bulk_steps.sbatch"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/run_bulk_steps.sbatch" download>`run_bulk_steps.sbatch`</a>
+- **How it runs:** last job of [submit_bulk.sh](submit_bulk.qmd); or by hand, `sbatch ${SB_OPTS} run_bulk_steps.sbatch` from `scripts/`
+- **Runs:** MultiQC, then [B04](B04_bulk_de.qmd) → [B05](B05_bulk_enrichment.qmd) → [B06](B06_bulk_vs_pseudobulk.qmd) → [B07](B07_bulk_deconvolution.qmd), each checkpointed in `${BULK_DATA}`
+- **Environment:** [`R_ENV`](../Config.qmd#cfg-software) (or the R container), MultiQC from [`BULK_ENV`](../Config.qmd#cfg-bulk)
+- **To rerun:** delete the checkpoint of the step to redo and every later one ([bulk recipes](../Troubleshooting.qmd#rerun-bulk))
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+One SLURM job that runs the bulk statistics in order. It first gathers all
+fastp and salmon/STAR reports into one MultiQC page, then runs the R steps,
+skipping any whose checkpoint exists. B05 runs when `EGGNOG_ANNOTATIONS`
+is set, B06 when `BULK_COMPARE_SC=1` and the single-cell object exists, B07
+when `BULK_DECONV=1`. At the end it copies the config and sample sheet used
+and writes `sessionInfo`.
+
+## Why it matters
+
+Same pattern as [run_R_steps](run_R_steps.qmd): one job, one log, resumable.
+A failed step leaves no checkpoint, so resubmitting picks up where it
+stopped.
+
+## What to check
+
+- The log: `==== RUNNING ... ====` and `==== SKIP ... ====` lines say what was reused.
+- `${BULK_OUT}/B02_qc/multiqc_report.html`: the whole run's QC on one page.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Checkpoint map:** `B04_bulk_de.R → ${BULK_DATA}/B04_dds.rds`; `14_enrichment.R --bulk → ${BULK_DATA}/B05_enrichment.rds`; `B06_bulk_vs_pseudobulk.R → ${BULK_DATA}/B06_compare.rds`; `B07_bulk_deconvolution.R → ${BULK_DATA}/B07_deconv.rds`.
+- **Writes:** `${BULK_OUT}/B02_qc/`, `${BULK_OUT}/config_used_bulk.sh`, `samples_bulk_used.tsv`, `sessionInfo_bulk.txt`.
+- **Fails** if a step ends without writing its checkpoint.
+
+## Go deeper
+
+- Next: [B04 · Differential expression](B04_bulk_de.qmd).

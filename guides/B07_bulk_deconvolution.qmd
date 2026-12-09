@@ -1,0 +1,52 @@
+---
+title: "B07 · Cell-type proportions in bulk samples"
+subtitle: "scripts/B07_bulk_deconvolution.R"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/B07_bulk_deconvolution.R" download>`B07_bulk_deconvolution.R`</a>
+- **How it runs:** inside [run_bulk_steps](run_bulk_steps.qmd) when [`BULK_DECONV=1`](../Config.qmd#cfg-bulk)
+- **Input:** bulk counts from B04, the annotated single-cell object ([`BULK_DECONV_REF`](../Config.qmd#cfg-bulk)), optional extra bulk matrix ([`BULK_DECONV_EXTRA`](../Config.qmd#cfg-bulk))
+- **Settings:** [`BULK_DECONV_METHOD`](../Config.qmd#cfg-bulk) `music` (default) or `bayesprism`
+- **Checkpoint:** `${BULK_DATA}/B07_deconv.rds`
+- **To rerun:** `rm -f ${BULK_DATA}/B07_*` and resubmit
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+Estimates what fraction of each bulk sample came from each cell type, using
+the annotated single-cell object as the reference. MuSiC weights genes by
+their consistency across single-cell samples; BayesPrism is a Bayesian
+alternative that is more robust to reference and bulk coming from different
+conditions. Proportions are then tested between the levels of `DE_FACTOR`
+with the same logit-linear model as propeller in step 08.
+
+## Why it matters
+
+A composition change seen in three 10x samples is suggestive. Seeing the
+same shift across twenty bulk samples, or across the lab's older bulk data
+(`BULK_DECONV_EXTRA`), is a replicated result at a fraction of the cost. It
+also explains bulk DE: a gene "up" in bulk because a cell type expanded
+looks different from a gene up within a cell type.
+
+## What to check
+
+- `proportions.tsv` and `proportions_barplot.pdf`: the sum per sample is 1; a cell type at 0 everywhere is not represented in the reference's marker space.
+- `propeller_proportions.tsv`: which cell types differ between conditions.
+
+## Common problems
+
+- **The reference has cluster numbers, not cell types:** apply `CELLTYPE_MAP` and rerun 06 first; proportions per cluster are hard to interpret.
+- **Package not installed:** MuSiC and BayesPrism come from GitHub (commands in `envs/environment_r.yml`).
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does:** intersects genes; `MuSiC::music_prop(clusters = "celltype", samples = "sample")` or `BayesPrism::run.prism()`; appends `BULK_DECONV_EXTRA` (genes × samples TSV) to the bulk matrix; logit-transformed proportions tested with limma on `DE_DESIGN` for samples in `samples_bulk.tsv`.
+- **Writes:** `${BULK_OUT}/B07_deconv/` (`proportions.tsv`, `proportions_barplot.pdf`, `propeller_proportions.tsv`); `${BULK_DATA}/B07_deconv.rds`.
+
+## Go deeper
+
+- MuSiC [@wang2019music]; BayesPrism [@chu2022bayesprism]; propeller [@phipson2022propeller].

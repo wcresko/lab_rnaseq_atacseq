@@ -112,6 +112,23 @@ lockfiles and all run settings are provided in ‹Supplementary / repository›.
 available from GEO under accession ‹GSE…› (see
 [Depositing data in GEO](geo.qmd)).
 
+## Reproducing a published analysis {#reproduce}
+
+Each of the lab's papers maps onto a species preset plus a handful of
+settings. Set `SPECIES_PRESET`, then the rows below, and run; the methods
+draft from `tools/methods_text.R` will describe the same choices.
+
+| Paper | Preset | Settings beyond the preset |
+|---|---|---|
+| Healey et al. 2025, pipefish embryo atlas [@healey2024pipefish] | `pipefish` | `DOUBLET_METHOD=scrublet`, `QC_MODE=fixed` with the preset's caps, `NORM_METHOD=sct`, `INTEGRATION_METHOD=cca`, `PC_SWEEP=11,20,30,40,50`, `CLUSTER_RES=1.9`, `CONSERVED_MARKERS_BY=sample`, `KEGG=1 KEGG_VIA=dre`, `CYTOTRACE=1` |
+| Healey et al. 2026, craniofacial GRNs across fishes [@healey2026cnc] | `pipefish`, `stickleback` (extended annotation), zebrafish atlas | the above, plus `tools/rename_matrix.R` to zebrafish symbols, `tools/cross_species_integrate.R --norm sct --method cca --downsample-equal`, `CROSS_SPECIES_DE=1 CROSS_SPECIES_N=100`, `WGCNA_MODE=cells WGCNA_BY=species WGCNA_CONNECTIVITY=1`, `tools/compare_nhoods.R`; bulk ATAC with `ATAC_BULK_PEAKS=genrich`; then [conserved elements](conserved_elements.qmd) |
+
+Exact numbers (cells kept, PCs chosen) will differ slightly from the papers:
+package versions moved, and the papers' scripts are at the Dryad records
+cited in each. Where the pipeline's default differs from the paper's choice,
+the species pages say why ([pipefish](species/pipefish.qmd),
+[stickleback](species/stickleback.qmd)).
+
 ## Citations to include
 
 Cell Ranger [@zheng2017chromium], SoupX [@young2020soupx], scDblFinder

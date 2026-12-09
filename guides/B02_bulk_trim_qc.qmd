@@ -1,0 +1,60 @@
+---
+title: "B02 · Trim reads and QC each sample"
+subtitle: "scripts/B02_bulk_trim_qc.sbatch"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/B02_bulk_trim_qc.sbatch" download>`B02_bulk_trim_qc.sbatch`</a>
+- **How it runs:** one SLURM array task per row of `samples_bulk.tsv`, submitted by [submit_bulk.sh](submit_bulk.qmd)
+- **Comes after:** [B01 · index](B01_build_bulk_index.qmd)
+- **Feeds:** [B03 · quantify](B03_bulk_quant.qmd); MultiQC in [run_bulk_steps](run_bulk_steps.qmd)
+- **Input:** `${BULK_FASTQ_DIR}/<fastq_sample>_S*_R1_001.fastq.gz` (+ R2 when [`BULK_PAIRED=1`](../Config.qmd#cfg-bulk))
+- **Checkpoint:** `${COUNTS_BULK}/<sample_id>/fastp.json`
+- **To rerun:** `rm -rf ${COUNTS_BULK}/<sample_id>` and resubmit
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+Runs fastp on each sample: detects and removes adapters, trims poly-G tails
+from NovaSeq two-colour chemistry, drops reads shorter than 30 bases, and
+writes a JSON and HTML report with read counts, duplication, insert size and
+quality by position. All lanes of a sample are concatenated on the fly.
+
+## Why it matters
+
+Cell Ranger trims internally; salmon and STAR do not. Adapter read-through
+in short-insert libraries lowers mapping rates and can shift quantification.
+The per-sample reports, combined into one MultiQC page, are where a bad
+library (low quality, high duplication, odd insert size) shows up before it
+distorts the differential expression.
+
+## What to check
+
+- `${BULK_OUT}/B02_qc/multiqc_report.html` after the chain: all samples should look alike. One sample with much higher duplication or a different insert size is the one to doubt.
+- `fastp.json` → `summary.after_filtering.total_reads` per sample; fewer than ~10 M reads for a differential-expression library is thin.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `BULK_PAIRED` | `1` | `0` for single-end libraries. |
+| `--length_required` (in the script) | 30 | Raise to 50 for STAR if the genome is repeat-rich. |
+
+## Common problems
+
+- **`no R1 files for prefix`:** `fastq_sample` must be the GC3F prefix before `_S`.
+- **Very high adapter content:** short inserts; still fine for salmon after trimming, but note it in the methods.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Reads:** the row `SLURM_ARRAY_TASK_ID` of `${BULK_SAMPLES_TSV}`; all `_S*_R1_*.fastq.gz` (and R2) files for the prefix.
+- **Does:** `fastp --detect_adapter_for_pe --trim_poly_g --length_required 30 -j fastp.json -h fastp.html`.
+- **Writes:** `${COUNTS_BULK}/<sample_id>/trimmed_R1.fastq.gz` (+ `trimmed_R2.fastq.gz`), `fastp.json`, `fastp.html`.
+
+## Go deeper
+
+- fastp [@chen2018fastp]; MultiQC [@ewels2016multiqc].
+- Next: [B03 · Quantify](B03_bulk_quant.qmd).

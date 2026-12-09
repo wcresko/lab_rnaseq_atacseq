@@ -1,0 +1,59 @@
+---
+title: "*Daphnia lumholtzi*"
+subtitle: "A draft-genome, no-atlas, whole-animal species: reference, contamination, mito genes, annotation"
+---
+
+The preset: <a href="../../config/presets/daphnia_lumholtzi.sh" download>`config/presets/daphnia_lumholtzi.sh`</a>
+(`SPECIES_PRESET=daphnia_lumholtzi`). *Daphnia* is the species the pipeline
+was first written for and the one with the least outside help: no atlas, a
+scaffold-level assembly, and animals that carry their food and microbiome
+into the suspension.
+
+## Reference {#reference}
+
+- **Assembly:** the NCBI assembly (download FASTA and GTF with `datasets download genome accession <GCA_…> --include genome,gtf`). Thousands of scaffolds: if `cellranger mkref` fails or takes days, set `COUNTER=starsolo` ([01b/02b](../../guides/02b_starsolo.qmd)).
+- **Mitochondrial genes** are not named consistently in crustacean annotations. `tools/find_mito_genes.sh` finds the mito scaffold and writes the gene-id list the preset points `MITO_GENES_FILE` at ([Tools](../../guides/tools.qmd#mito)). Set `ATAC_NON_NUCLEAR` to the same scaffold for ATAC.
+- **Gene ends.** Draft annotations end genes at the stop codon; 10x reads are 3' biased. After the first count run, `tools/extend_gene_ends.sbatch` (GeneExt) recovers 10 to 40 % of reads ([Tools](../../guides/tools.qmd#geneext)).
+
+## Contamination {#contamination}
+
+A whole-animal or gut-containing suspension carries algae (*Chlorella*,
+*Scenedesmus* from the culture food), bacteria and, in a pooled prep,
+possibly other clones. The preset sets `CONTAM_SCREEN=1`, so `submit_all.sh`
+runs [tools/contamination_screen.sbatch](../../guides/tools.qmd#contamination)
+on every sample. Setting up `${CONTAM_DB}` once for the lab:
+
+1. `fastq_screen --get_genomes` downloads the standard set (human, mouse, *E. coli*, PhiX, adapters, vectors) into `${CONTAM_DB}/FastQ_Screen_Genomes/`.
+2. Add bowtie2 indexes of the food algae (NCBI assemblies of *Chlorella vulgaris* and *Scenedesmus obliquus*) and of the *Daphnia* genome itself, and list each as a `DATABASE` line in `${CONTAM_DB}/fastq_screen.conf`.
+3. Optionally a Kraken2 database (`k2_standard_08gb` is enough) in `${CONTAM_DB}/kraken2/`.
+
+Read `summary.tsv`: a few percent algae is normal for fed animals; tens of
+percent means the gut was not cleared (starve 12 to 24 h before
+dissociation) and explains a low Cell Ranger mapping rate.
+
+## QC {#qc}
+
+The preset leaves `QC_MAX_MT` and `QC_MAX_COUNTS` at 0 (off) until the
+first `03` QC plots exist for a new clone or tissue; `QC_MODE=mad` catches
+most damaged cells meanwhile. Record the thresholds you settle on in the
+preset's accepted-run block.
+
+## Annotation resources {#annotation}
+
+- **No atlas.** Annotation is de novo: step 06 marker tables, eggNOG descriptions of the top markers (step 13), and the *D. pulex* and *D. magna* single-cell studies, whose marker lists mapped by orthology make the first `MARKER_SETS_TSV`.
+- **Fly Cell Atlas through orthologs** (`tools/make_atlas_markers.R` with the `drosophila` column of the ortholog table) gives broad classes (muscle, neuron, epithelium, hemocyte, gut) that transfer across arthropods; the preset points `MARKER_SETS_TSV` at that file.
+- **KEGG:** *D. pulex* is `dpx` in KEGG; *D. lumholtzi* is not listed, so `KEGG_VIA=dme` or `hsa` through orthologs.
+- **Motifs:** JASPAR `insects` is the closest group; CIS-BP has *D. pulex* motifs for `ATAC_MOTIF_SOURCE=cisbp`.
+
+Expect labels like "epipodite-like" with honest uncertainty, and record the
+evidence in the annotation log.
+
+## Gotchas {#gotchas}
+
+- Clones, not populations, are the genetic unit: `clone_or_family` in the sample sheet, and keep clone constant within a comparison unless the clone is the question.
+- Sex and reproductive mode (parthenogenetic females, induced males, ephippia) change the transcriptome more than most treatments; fix them or record them (`sex`, `developmental_stage`).
+- Carapace and gut tissue dissociate differently; viability and the stress score (`STRESS_GENES_TSV`) tell you which samples were hurt.
+
+## Reading {#reading}
+
+- *Daphnia* genome and ecology: [@colbourne2011daphnia]; Fly Cell Atlas: [@li2022flycellatlas].

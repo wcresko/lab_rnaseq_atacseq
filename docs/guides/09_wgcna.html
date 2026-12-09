@@ -4291,6 +4291,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02b_starsolo.html">
+ <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
@@ -4349,6 +4353,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/16_samap.html">
  <span class="dropdown-text">16 · SAMap (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/17_cross_species_de.html">
+ <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4412,6 +4420,78 @@ display: none;
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk RNA-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk.html">
+ <span class="dropdown-text">▶ submit_bulk.sh · launching a bulk run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B01_build_bulk_index.html">
+ <span class="dropdown-text">B01 · salmon / STAR index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B02_bulk_trim_qc.html">
+ <span class="dropdown-text">B02 · fastp trimming and QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B03_bulk_quant.html">
+ <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+ <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B04_bulk_de.html">
+ <span class="dropdown-text">B04 · Bulk differential expression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B05_bulk_enrichment.html">
+ <span class="dropdown-text">B05 · Enrichment (14 –bulk)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B06_bulk_vs_pseudobulk.html">
+ <span class="dropdown-text">B06 · Bulk vs summed single-cell</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B07_bulk_deconvolution.html">
+ <span class="dropdown-text">B07 · Deconvolution</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk ATAC-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html">
+ <span class="dropdown-text">▶ submit_bulk_atac.sh · launching a bulk ATAC run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA01_build_bowtie2_index.html">
+ <span class="dropdown-text">BA01 · bowtie2 index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA02_bulk_atac_align.html">
+ <span class="dropdown-text">BA02 · Align, filter, QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA03_bulk_atac_peaks.html">
+ <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+ <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA04_bulk_atac_da.html">
+ <span class="dropdown-text">BA04 · Differential accessibility</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA05_bulk_atac_motifs.html">
+ <span class="dropdown-text">BA05 · Motifs in changed peaks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA06_bulk_vs_scatac.html">
+ <span class="dropdown-text">BA06 · Bulk vs single-cell ATAC</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -4427,6 +4507,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/talapas.html">
  <span class="dropdown-text">Getting started on Talapas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/conda.html">
@@ -4458,6 +4542,28 @@ display: none;
     <a class="dropdown-item" href="../learn/data_management.html">
  <span class="dropdown-text">Data management</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/registry.html">
+ <span class="dropdown-text">The run registry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/nfcore.html">
+ <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Beyond the pipeline</li>
+        <li>
+    <a class="dropdown-item" href="../learn/beyond.html">
+ <span class="dropdown-text">What remains by hand</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/annotation_isoseq.html">
+ <span class="dropdown-text">Extending an annotation (Iso-Seq)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/conserved_elements.html">
+ <span class="dropdown-text">Conserved regulatory elements</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Understanding</li>
         <li>
@@ -4476,6 +4582,21 @@ display: none;
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Species</li>
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../learn/file_formats.html">
  <span class="dropdown-text">File formats</span></a>
@@ -4501,6 +4622,14 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/geo.html">
  <span class="dropdown-text">Depositing data in GEO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/decisions.html">
+ <span class="dropdown-text">The decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
@@ -4555,6 +4684,8 @@ display: none;
   <li><a href="#what-to-check" id="toc-what-to-check" class="nav-link" data-scroll-target="#what-to-check">What to check</a></li>
   <li><a href="#settings-you-might-change-all-in-the-script" id="toc-settings-you-might-change-all-in-the-script" class="nav-link" data-scroll-target="#settings-you-might-change-all-in-the-script">Settings you might change (all in the script)</a></li>
   <li><a href="#common-problems" id="toc-common-problems" class="nav-link" data-scroll-target="#common-problems">Common problems</a></li>
+  <li><a href="#cells" id="toc-cells" class="nav-link" data-scroll-target="#cells">Mode: single-cell WGCNA as in the lab’s papers (<code>WGCNA_MODE=cells</code>)</a></li>
+  <li><a href="#connectivity" id="toc-connectivity" class="nav-link" data-scroll-target="#connectivity">Option: connectivity drop-out (09c, <code>WGCNA_CONNECTIVITY=1</code>)</a></li>
   <li><a href="#hdwgcna" id="toc-hdwgcna" class="nav-link" data-scroll-target="#hdwgcna">Option: hdWGCNA within cell types (09b, <code>HDWGCNA=1</code>)</a></li>
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
@@ -4702,6 +4833,21 @@ display: none;
 </tbody>
 </table>
 </section>
+<section id="cells" class="level2">
+<h2 class="anchored" data-anchor-id="cells">Mode: single-cell WGCNA as in the lab’s papers (<code>WGCNA_MODE=cells</code>)</h2>
+<p>The 2024 and 2026 papers built co-expression networks on cells, not samples: biweight midcorrelation on up to 20 000 cells × 2 000 to 3 000 variable genes, soft threshold 2 to 5, <code>cutreeDynamic</code> with <code>deepSplit 2</code> and minimum module size 15, modules merged at eigengene dissimilarity 0.3, then each module tested against each cluster as a <em>t</em>-statistic of module eigengene scores (cells in the cluster versus the rest) with 1 000 label permutations and FDR. <code>WGCNA_MODE=cells</code> reproduces that (<code>WGCNA_N_GENES</code>, <code>WGCNA_POWER</code>, <code>WGCNA_DEEP_SPLIT</code>, <code>WGCNA_MIN_MODULE</code>, <code>WGCNA_MERGE_CUT</code>, <code>WGCNA_MAX_CELLS</code>, <code>WGCNA_PERMUTATIONS</code>), per level of <code>WGCNA_BY</code> (for example per species on a cross-species object, with one network per species) and writes:</p>
+<ul>
+<li><code>gene_modules.tsv</code>, <code>kME.tsv</code> (intramodular connectivity per gene), <code>hub_genes.tsv</code> (top 10 kME per module);</li>
+<li><code>module_cluster.tsv</code> and <code>module_cluster_heatmap.pdf</code>: <em>t</em>, permutation <em>p</em> and FDR per module × cell type; the backbone of a gene-regulatory-network figure;</li>
+<li><code>cytoscape_edges.tsv</code> and <code>cytoscape_nodes.tsv</code>: the 200 strongest edges per module with kME and hub flags, ready for <code>File → Import → Network from File</code> in Cytoscape (<span class="citation" data-cites="shannon2003cytoscape">(<a href="#ref-shannon2003cytoscape" role="doc-biblioref">Shannon et al. 2003</a>)</span>; the 2026 figures);</li>
+<li>with <code>WGCNA_CONNECTIVITY=1</code>, <a href="#connectivity">09c</a> runs afterwards.</li>
+</ul>
+<p>Compared with hdWGCNA (below), this is the exact method of the papers, with no metacells; it is heavier (the adjacency matrix is genes × genes, fine at 3 000 genes) and treats cells as observations, so module–trait tests against <em>condition</em> are not valid here (use <code>samples</code> mode or 07 for that).</p>
+</section>
+<section id="connectivity" class="level2">
+<h2 class="anchored" data-anchor-id="connectivity">Option: connectivity drop-out (09c, <code>WGCNA_CONNECTIVITY=1</code>)</h2>
+<p><a href="../scripts/09c_wgcna_connectivity.R" download><code>09c_wgcna_connectivity.R</code></a> removes each of a module’s top hub genes in turn and measures how far the module’s mean intramodular connectivity falls (<code>dropout_&lt;group&gt;.tsv</code>, column <code>drop_pct</code>), the 2026 paper’s way of ranking candidate regulators; with <code>WGCNA_BY</code> it also compares hub importance between groups (<code>hub_rank_by_group.tsv</code>). Checkpoint <code>${DATA}/09c_connectivity.rds</code>.</p>
+</section>
 <section id="hdwgcna" class="level2">
 <h2 class="anchored" data-anchor-id="hdwgcna">Option: hdWGCNA within cell types (09b, <code>HDWGCNA=1</code>)</h2>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -4800,6 +4946,9 @@ Langfelder, Peter, and Steve Horvath. 2008. <span>“<span>WGCNA</span>: An <spa
 </div>
 <div id="ref-morabito2023hdwgcna" class="csl-entry" role="listitem">
 Morabito, Samuel, Fairlie Reese, Negin Rahimzadeh, Emily Miyoshi, and Vivek Swarup. 2023. <span>“<span class="nocase">hdWGCNA</span> Identifies Co-Expression Networks in High-Dimensional Transcriptomics Data.”</span> <em>Cell Reports Methods</em> 3 (6): 100498. <a href="https://doi.org/10.1016/j.crmeth.2023.100498">https://doi.org/10.1016/j.crmeth.2023.100498</a>.
+</div>
+<div id="ref-shannon2003cytoscape" class="csl-entry" role="listitem">
+Shannon, Paul, Andrew Markiel, Owen Ozier, et al. 2003. <span>“Cytoscape: A Software Environment for Integrated Models of Biomolecular Interaction Networks.”</span> <em>Genome Research</em> 13 (11): 2498–504. <a href="https://doi.org/10.1101/gr.1239303">https://doi.org/10.1101/gr.1239303</a>.
 </div>
 <div id="ref-zhang2005general" class="csl-entry" role="listitem">
 Zhang, Bin, and Steve Horvath. 2005. <span>“A General Framework for Weighted Gene Co-Expression Network Analysis.”</span> <em>Statistical Applications in Genetics and Molecular Biology</em> 4 (1): Article 17. <a href="https://doi.org/10.2202/1544-6115.1128">https://doi.org/10.2202/1544-6115.1128</a>.
@@ -5222,7 +5371,7 @@ Zhang, Bin, and Steve Horvath. 2005. <span>“A General Framework for Weighted G
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.9.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
 </div>   
     <div class="nav-footer-center">
        

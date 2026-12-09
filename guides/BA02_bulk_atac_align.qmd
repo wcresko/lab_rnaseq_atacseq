@@ -1,0 +1,66 @@
+---
+title: "BA02 · Align, filter and QC each bulk ATAC sample"
+subtitle: "scripts/BA02_bulk_atac_align.sbatch"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/BA02_bulk_atac_align.sbatch" download>`BA02_bulk_atac_align.sbatch`</a>
+- **How it runs:** one array task per row of `samples_bulk_atac.tsv`, after [BA01](BA01_build_bowtie2_index.qmd)
+- **Feeds:** [BA03 · peaks](BA03_bulk_atac_peaks.qmd)
+- **Input:** paired FASTQs in [`BATAC_FASTQ_DIR`](../Config.qmd#cfg-bulk-atac)
+- **Settings:** [`BATAC_MIN_MAPQ`, `BATAC_MAX_FRAG`, `BATAC_BLACKLIST`](../Config.qmd#cfg-bulk-atac), [`ATAC_NON_NUCLEAR`](../Config.qmd#cfg-atac)
+- **Checkpoint:** `${COUNTS_BATAC}/<sample_id>/filtered.bam.bai`
+- **To rerun:** `rm -rf ${COUNTS_BATAC}/<sample_id>` and resubmit
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+fastp trims adapters (Nextera read-through is common in ATAC), bowtie2
+aligns the pairs with `--very-sensitive` and a maximum fragment length,
+then the BAM is reduced to properly paired, uniquely mapped (MAPQ ≥ 10)
+nuclear reads with duplicates removed (Picard MarkDuplicates, or samtools
+markdup when Picard is absent) and blacklist regions excluded when a
+blacklist exists. Two QC profiles are computed: the fragment-size
+distribution and cut-site density around transcription start sites, from
+which the TSS enrichment score is derived. This is the recipe of
+Healey et al. 2026 (bowtie2, mito removal, q10, Picard).
+
+## Why it matters
+
+ATAC quality is decided here. Low TSS enrichment means the library is
+mostly background; a high mitochondrial fraction means the nuclei prep
+was poor; a fragment-size plot without the nucleosome ladder means
+over-tagmentation or degraded chromatin. Each is cheaper to learn from a
+table than from a flat differential result.
+
+## What to check
+
+- `qc.tsv` per sample, gathered as `${BATAC_OUT}/BA02_qc/qc_all_samples.tsv`: `tss_enrichment` above ~5 is good for a non-model species (ENCODE asks for > 7 on human), `frac_mito` below 0.3 after a good nuclei prep, `dup_rate` below 0.3.
+- `fragment_sizes.txt` (plotted in BA04): a sub-100 bp peak and a ~200 bp mono-nucleosome bump.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `BATAC_MIN_MAPQ` | `10` | `30` for a very repeat-rich genome. |
+| `BATAC_MAX_FRAG` | `2000` | Rarely. |
+| `BATAC_BLACKLIST` | empty | A BED of artefact regions when one exists for the species (none published for ours; a lab-made one from input or high-signal regions is fine). |
+
+## Common problems
+
+- **bowtie2 `overall alignment rate` under 50 %:** contamination or wrong species; run the [contamination screen](tools.qmd#contamination).
+- **`picard: command not found`:** the fallback samtools markdup runs automatically; results are equivalent.
+- **TSS enrichment `NA`:** the GTF has no `transcript`/`gene` lines on the contigs with reads.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does:** `fastp --length_required 25`; `bowtie2 --very-sensitive -X ${BATAC_MAX_FRAG} --no-mixed --no-discordant`; counts reads on `ATAC_NON_NUCLEAR` contigs then excludes them; `samtools view -q ${BATAC_MIN_MAPQ} -f 0x2 -F 0x904`; `picard MarkDuplicates REMOVE_DUPLICATES=true` or `samtools markdup -r`; `bedtools intersect -v` with the blacklist; fragment-size histogram from TLEN; cut sites (fragment midpoints) within ±1 kb of TSSs from `GENOME_GTF`, binned at 10 bp; TSS enrichment = centre bins ÷ mean of the outer 100 bp on each side.
+- **Writes:** `${COUNTS_BATAC}/<sample_id>/` (`filtered.bam` + `.bai`, `qc.tsv`, `fragment_sizes.txt`, `tss_profile.txt`, `fastp.json/html`, `bowtie2.log`, `picard_dup_metrics.txt` or `markdup_stats.txt`); `tss.bed` next to the index (made once).
+
+## Go deeper
+
+- ATAC-seq [@buenrostro2013atacseq]; ENCODE ATAC standards [@encode2020atac].
+- Next: [BA03 · Peaks and counts](BA03_bulk_atac_peaks.qmd).

@@ -22,6 +22,8 @@
 #   08_diff_abundance.R      <- Module 08   (propeller + miloR)
 #   09_wgcna.R               <- Module 14   (co-expression networks)
 #   09b_hdwgcna.R            <- optional, HDWGCNA=1 (single-cell co-expression)
+#   09c_wgcna_connectivity.R <- optional, WGCNA_MODE=cells + WGCNA_CONNECTIVITY=1
+#   17_cross_species_de.R    <- optional, CROSS_SPECIES_DE=1 (needs a cross-species object)
 #   10_trajectory_export.R   <- Module 15   (slingshot + .h5ad export)
 #   10b_tradeseq.R           <- optional, TRADESEQ=1 (genes along pseudotime)
 #   14_enrichment.R          <- runs only when EGGNOG_ANNOTATIONS is set
@@ -74,6 +76,8 @@ declare -A checkpoint=(
   [08_diff_abundance.R]="${DATA}/08_milo.rds"
   [09_wgcna.R]="${DATA}/09_wgcna.rds"
   [09b_hdwgcna.R]="${DATA}/09b_hdwgcna.rds"
+  [09c_wgcna_connectivity.R]="${DATA}/09c_connectivity.rds"
+  [17_cross_species_de.R]="${DATA}/17_cross_species_de.rds"
   [10_trajectory_export.R]="${DATA}/10_for_velocity.h5ad"
   [10b_tradeseq.R]="${DATA}/10b_tradeseq.rds"
   [14_enrichment.R]="${DATA}/14_enrichment.rds"
@@ -83,12 +87,17 @@ steps=(03_qc_merge.R 04_doublets.R 05_integrate_cluster.R
        06_markers_annotate.R 07_pseudobulk_de.R 08_diff_abundance.R
        09_wgcna.R)
 [ "${HDWGCNA:-0}" = "1" ] && steps+=(09b_hdwgcna.R)
+[ "${WGCNA_CONNECTIVITY:-0}" = "1" ] && [ "${WGCNA_MODE:-samples}" = "cells" ] && steps+=(09c_wgcna_connectivity.R)
 steps+=(10_trajectory_export.R)
 [ "${TRADESEQ:-0}" = "1" ] && steps+=(10b_tradeseq.R)
 if [ -n "${EGGNOG_ANNOTATIONS:-}" ] && [ -s "${EGGNOG_ANNOTATIONS}" ]; then
   steps+=(14_enrichment.R)
 else
   echo "==== 14 enrichment skipped (EGGNOG_ANNOTATIONS not set - see 13) ===="
+fi
+if [ "${CROSS_SPECIES_DE:-0}" = "1" ]; then
+  if [ -s "${CROSS_SPECIES_OBJECT:-${DATA}/cross/cross_integrated.rds}" ]; then steps+=(17_cross_species_de.R)
+  else echo "==== 17 cross-species DE skipped (CROSS_SPECIES_OBJECT not found - run tools/cross_species_integrate.R) ===="; fi
 fi
 
 for step in "${steps[@]}"; do

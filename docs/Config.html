@@ -4272,6 +4272,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="./guides/02b_starsolo.html">
+ <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./guides/run_R_steps.html">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
@@ -4330,6 +4334,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="./guides/16_samap.html">
  <span class="dropdown-text">16 · SAMap (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/17_cross_species_de.html">
+ <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/render_report.html">
@@ -4393,6 +4401,78 @@ display: none;
     <a class="dropdown-item" href="./guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk RNA-seq</li>
+        <li>
+    <a class="dropdown-item" href="./guides/submit_bulk.html">
+ <span class="dropdown-text">▶ submit_bulk.sh · launching a bulk run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B01_build_bulk_index.html">
+ <span class="dropdown-text">B01 · salmon / STAR index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B02_bulk_trim_qc.html">
+ <span class="dropdown-text">B02 · fastp trimming and QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B03_bulk_quant.html">
+ <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/run_bulk_steps.html">
+ <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B04_bulk_de.html">
+ <span class="dropdown-text">B04 · Bulk differential expression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B05_bulk_enrichment.html">
+ <span class="dropdown-text">B05 · Enrichment (14 –bulk)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B06_bulk_vs_pseudobulk.html">
+ <span class="dropdown-text">B06 · Bulk vs summed single-cell</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B07_bulk_deconvolution.html">
+ <span class="dropdown-text">B07 · Deconvolution</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk ATAC-seq</li>
+        <li>
+    <a class="dropdown-item" href="./guides/submit_bulk_atac.html">
+ <span class="dropdown-text">▶ submit_bulk_atac.sh · launching a bulk ATAC run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA01_build_bowtie2_index.html">
+ <span class="dropdown-text">BA01 · bowtie2 index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA02_bulk_atac_align.html">
+ <span class="dropdown-text">BA02 · Align, filter, QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA03_bulk_atac_peaks.html">
+ <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/run_bulk_atac_steps.html">
+ <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA04_bulk_atac_da.html">
+ <span class="dropdown-text">BA04 · Differential accessibility</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA05_bulk_atac_motifs.html">
+ <span class="dropdown-text">BA05 · Motifs in changed peaks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA06_bulk_vs_scatac.html">
+ <span class="dropdown-text">BA06 · Bulk vs single-cell ATAC</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -4408,6 +4488,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="./learn/talapas.html">
  <span class="dropdown-text">Getting started on Talapas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./learn/conda.html">
@@ -4439,6 +4523,28 @@ display: none;
     <a class="dropdown-item" href="./learn/data_management.html">
  <span class="dropdown-text">Data management</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/registry.html">
+ <span class="dropdown-text">The run registry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/nfcore.html">
+ <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Beyond the pipeline</li>
+        <li>
+    <a class="dropdown-item" href="./learn/beyond.html">
+ <span class="dropdown-text">What remains by hand</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/annotation_isoseq.html">
+ <span class="dropdown-text">Extending an annotation (Iso-Seq)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/conserved_elements.html">
+ <span class="dropdown-text">Conserved regulatory elements</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Understanding</li>
         <li>
@@ -4457,6 +4563,21 @@ display: none;
     <a class="dropdown-item" href="./learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Species</li>
+        <li>
+    <a class="dropdown-item" href="./learn/species/pipefish.html">
+ <span class="dropdown-text">Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/species/stickleback.html">
+ <span class="dropdown-text">Threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/species/daphnia.html">
+ <span class="dropdown-text">Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./learn/file_formats.html">
  <span class="dropdown-text">File formats</span></a>
@@ -4482,6 +4603,14 @@ display: none;
         <li>
     <a class="dropdown-item" href="./learn/geo.html">
  <span class="dropdown-text">Depositing data in GEO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/decisions.html">
+ <span class="dropdown-text">The decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
@@ -4544,6 +4673,8 @@ display: none;
   <li><a href="#cfg-velocity" id="toc-cfg-velocity" class="nav-link" data-scroll-target="#cfg-velocity">Velocity</a></li>
   <li><a href="#cfg-testing" id="toc-cfg-testing" class="nav-link" data-scroll-target="#cfg-testing">Testing</a></li>
   <li><a href="#cfg-atac" id="toc-cfg-atac" class="nav-link" data-scroll-target="#cfg-atac">scATAC-seq track</a></li>
+  <li><a href="#cfg-bulk" id="toc-cfg-bulk" class="nav-link" data-scroll-target="#cfg-bulk">Bulk RNA-seq track</a></li>
+  <li><a href="#cfg-bulk-atac" id="toc-cfg-bulk-atac" class="nav-link" data-scroll-target="#cfg-bulk-atac">Bulk ATAC-seq track</a></li>
   <li><a href="#cfg-derived" id="toc-cfg-derived" class="nav-link" data-scroll-target="#cfg-derived">Derived paths (do not edit)</a></li>
   </ul>
 </nav>
@@ -4636,6 +4767,55 @@ display: none;
 <td>—</td>
 </tr>
 <tr class="odd">
+<td><code>LAB_SHARED</code></td>
+<td><code>/projects/${PIRG}/shared</code></td>
+<td>presets, 13, 14, tools</td>
+<td>The lab’s shared area: <code>refs/&lt;species&gt;/</code>, <code>eggnog_data/</code>, <code>orthologs/</code>, <code>markers/</code>, <code>motifs/</code>, <code>contamination/</code>, <code>envs/</code>, <code>registry/</code> (layout in <code>config/shared_layout.md</code>; made by <a href="./guides/tools.html#shared-area">tools/make_shared_area.sh</a>). Presets point <code>REF_DIR</code> and the gene lists here when the folder exists.</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>SCRATCH</code></td>
+<td><code>/scratch/${PIRG}/${USER}</code></td>
+<td>derived</td>
+<td>Talapas scratch (20 TB per PIRG, purged after 90 days, group <code>is.racs.pirg.&lt;PIRG&gt;</code>).</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>COUNTS_ON_SCRATCH</code></td>
+<td><code>0</code></td>
+<td>derived</td>
+<td><code>1</code> puts <code>COUNTS</code> (the Cell Ranger BAMs) on <code>${SCRATCH}/&lt;run&gt;/counts</code>; see <a href="./learn/data_management.html#lifecycle">Data management</a>.</td>
+<td>02</td>
+</tr>
+<tr class="even">
+<td><code>KEEP_BAM</code></td>
+<td><code>1</code></td>
+<td><a href="./guides/11_velocyto.html">11</a>, BA02</td>
+<td><code>0</code> deletes <code>possorted_genome_bam.bam</code> once the velocyto loom exists (20 to 60 GB per sample).</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>PACKAGE_GTF</code></td>
+<td><code>0</code></td>
+<td><a href="./guides/tools.html#package">package_results.sh</a></td>
+<td><code>1</code> copies <code>GENOME_GTF</code> into the Dryad bundle (extended annotations).</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td><code>SLURM_PARTITION</code></td>
+<td><code>compute</code></td>
+<td>all submit scripts (<code>wf_slurm.sh</code>)</td>
+<td>Default partition. Talapas2: <code>compute</code> (1 day), <code>computelong</code> (14 days), <code>memory</code>, <code>gpu</code>, <code>interactive</code>, <code>preempt</code> (<a href="./learn/talapas.html#partitions">Talapas</a>).</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>PART_01</code>, <code>PART_02</code>, <code>PART_R</code>, <code>PART_11</code>, <code>PART_16</code>, <code>PART_ATAC</code>, <code>PART_BULK</code>, <code>PART_GPU</code></td>
+<td><code>&quot;&quot;</code> (= <code>SLURM_PARTITION</code>), <code>PART_GPU=gpu</code></td>
+<td>submit scripts</td>
+<td>Per-step override, e.g. <code>PART_01=computelong</code> for a huge genome, <code>PART_R=memory</code> for a 500k-cell run.</td>
+<td>—</td>
+</tr>
+<tr class="even">
 <td><code>SPECIES_PRESET</code></td>
 <td><code>&quot;&quot;</code></td>
 <td>end of config.sh</td>
@@ -4685,6 +4865,55 @@ display: none;
 <td><a href="./guides/01_build_reference.html">01</a>, <a href="./guides/02_cellranger_count.html">02</a></td>
 <td>Output folder of mkref.</td>
 <td>02</td>
+</tr>
+<tr class="odd">
+<td><code>REF_DIR</code></td>
+<td><code>${WORK}/ref</code></td>
+<td>01, 01b, A01, B01, BA01</td>
+<td>Where references and every index live; presets switch it to <code>${LAB_SHARED}/refs/${SPECIES}</code> when that exists so one build serves every project.</td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td><code>MITO_FASTA</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><code>wf_ref.sh</code> (01, 01b, A01, B01, BA01)</td>
+<td>Mitochondrial genome FASTA to append when the assembly lacks it (pipefish: <code>NC_065499.1.fa</code>). Writes <code>${REF_DIR}/${SPECIES}.genome.with_mt.fa</code>; set <code>ATAC_NON_NUCLEAR</code> to the same contig name.</td>
+<td>01</td>
+</tr>
+<tr class="odd">
+<td><code>MITO_GTF</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><code>wf_ref.sh</code></td>
+<td>Matching mito gene annotation, appended to the GTF.</td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td><code>COUNTER</code></td>
+<td><code>cellranger</code></td>
+<td><a href="./guides/submit_all.html">submit_all</a>, 00</td>
+<td><code>starsolo</code> runs <a href="./guides/02b_starsolo.html">01b/02b</a> instead of 01/02.</td>
+<td>01</td>
+</tr>
+<tr class="odd">
+<td><code>STAR_INDEX</code></td>
+<td><code>${REF_DIR}/star_${SPECIES}</code></td>
+<td><a href="./guides/02b_starsolo.html">01b/02b</a>, B01</td>
+<td></td>
+<td>01b</td>
+</tr>
+<tr class="even">
+<td><code>STARSOLO_WHITELIST</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><a href="./guides/02b_starsolo.html">02b</a></td>
+<td>10x barcode whitelist for the chemistry (from the Cell Ranger install). Required for <code>COUNTER=starsolo</code>.</td>
+<td>02b</td>
+</tr>
+<tr class="odd">
+<td><code>STARSOLO_UMI_LEN</code></td>
+<td><code>12</code></td>
+<td><a href="./guides/02b_starsolo.html">02b</a></td>
+<td><code>10</code> for 3’ v2.</td>
+<td>02b</td>
 </tr>
 </tbody>
 </table>
@@ -4743,6 +4972,27 @@ display: none;
 <td><a href="./guides/02_cellranger_count.html">02</a></td>
 <td>Cell Ranger <code>--include-introns</code>; <code>false</code> counts exons only. The flags used are written to <code>outs/cellranger_flags_used.txt</code>.</td>
 <td>02</td>
+</tr>
+<tr class="odd">
+<td><code>CONTAM_SCREEN</code></td>
+<td><code>0</code></td>
+<td><a href="./guides/submit_all.html">submit_all</a></td>
+<td><code>1</code> submits <a href="./guides/tools.html#contamination">tools/contamination_screen.sbatch</a> for every sample alongside the chain.</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>CONTAM_DB</code></td>
+<td><code>${LAB_SHARED}/contamination</code></td>
+<td>contamination screen</td>
+<td>Folder holding <code>fastq_screen.conf</code> (+ bowtie2 indexes) and/or <code>kraken2/</code>.</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>CONTAM_READS</code></td>
+<td><code>1000000</code></td>
+<td>contamination screen</td>
+<td>Reads per sample screened.</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -4913,6 +5163,27 @@ display: none;
 <td>Barcodes with at most this many UMIs define the ambient profile.</td>
 <td>03</td>
 </tr>
+<tr class="even">
+<td><code>QC_MAX_COUNTS</code></td>
+<td><code>0</code> (off)</td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
+<td>Max UMIs per cell (the papers used 100 000); catches multiplets and giant cells.</td>
+<td>03</td>
+</tr>
+<tr class="odd">
+<td><code>STRESS_GENES_TSV</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><a href="./guides/03_qc_merge.html">03</a>, <a href="./guides/06_markers_annotate.html">06</a></td>
+<td>Dissociation-stress genes for this species (immediate-early, heat shock; from <a href="./guides/tools.html#stress">tools/make_stress_genes.R</a>). Adds a stress score per cell, summarised per sample and per cluster.</td>
+<td>03</td>
+</tr>
+<tr class="even">
+<td><code>SEX_GENES_TSV</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
+<td><code>sex&lt;TAB&gt;gene</code>: per-sample sex check against the sample sheet (sample swaps, mixed pools).</td>
+<td>03</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -4955,6 +5226,13 @@ display: none;
 <td><code>1</code></td>
 <td><a href="./guides/04_doublets.html">04</a></td>
 <td><code>1</code> drops doublets, <code>0</code> only annotates them.</td>
+<td>04</td>
+</tr>
+<tr class="odd">
+<td><code>DOUBLET_METHOD</code></td>
+<td><code>scdblfinder</code></td>
+<td><a href="./guides/04_doublets.html">04</a></td>
+<td><code>scrublet</code> (through reticulate, as in the papers) or <code>both</code> (doublet when either calls it; scores from both kept).</td>
 <td>04</td>
 </tr>
 </tbody>
@@ -5037,27 +5315,76 @@ display: none;
 <td>05</td>
 </tr>
 <tr class="even">
+<td><code>INTEGRATION_METHOD</code></td>
+<td><code>harmony</code></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a></td>
+<td><code>cca</code> / <code>rpca</code> (Seurat anchors, as in the papers), <code>none</code> (no correction; the guard still reports mixing).</td>
+<td>05</td>
+</tr>
+<tr class="odd">
+<td><code>INTEGRATION_GROUP</code></td>
+<td><code>sample</code></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a></td>
+<td>Metadata column integrated over. 05 warns when it equals <code>DE_FACTOR</code> (integrating away the effect you test).</td>
+<td>05</td>
+</tr>
+<tr class="even">
+<td><code>PC_SWEEP</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a></td>
+<td>e.g. <code>10,20,30,50</code>: clusters and mixing at each number of PCs, as the papers’ 11 to 50 sweep.</td>
+<td>05</td>
+</tr>
+<tr class="odd">
+<td><code>MARKER_SCORING</code></td>
+<td><code>modulescore</code></td>
+<td><a href="./guides/06_markers_annotate.html">06</a></td>
+<td><code>ucell</code> for rank-based marker-set scores.</td>
+<td>06</td>
+</tr>
+<tr class="even">
+<td><code>MARKER_SPECIFIC_IN</code>, <code>MARKER_SPECIFIC_OUT</code></td>
+<td><code>60</code>, <code>10</code></td>
+<td><a href="./guides/06_markers_annotate.html">06</a></td>
+<td>The papers’ DotPlot rule: a specific marker is expressed in ≥ 60 % of the cluster and ≤ 10 % of other cells (<code>markers_specific.tsv</code>).</td>
+<td>06</td>
+</tr>
+<tr class="odd">
+<td><code>CONSERVED_MARKERS_BY</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><a href="./guides/06_markers_annotate.html">06</a></td>
+<td>A metadata column (e.g. <code>species</code>, <code>condition</code>): <code>FindConservedMarkers</code> across its levels.</td>
+<td>06</td>
+</tr>
+<tr class="even">
+<td><code>CYTOTRACE</code></td>
+<td><code>0</code></td>
+<td><a href="./guides/10_trajectory_export.html">10</a></td>
+<td><code>1</code> runs CytoTRACE2 (potency per cell), <code>CYTOTRACE_N</code> cells per cluster (125 in the papers), optionally per <code>CYTOTRACE_BY</code> level and restricted to <code>CYTOTRACE_LINEAGES</code>.</td>
+<td>10</td>
+</tr>
+<tr class="odd">
 <td><code>ORTHOLOG_TABLE</code></td>
 <td><code>&quot;&quot;</code></td>
 <td>tools, <a href="./guides/15_cell_communication.html">15</a>, <a href="./guides/A08_atac_motifs.html">A08</a></td>
 <td><code>gene</code>, <code>human</code>, … from <a href="./guides/tools.html#orthologs">tools/make_ortholog_table.R</a>.</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>CELLTYPE_MAP</code></td>
 <td><code>&quot;&quot;</code></td>
 <td><a href="./guides/06_markers_annotate.html">06</a></td>
 <td>TSV with header; the first two columns are cluster and cell type, so a filled <strong>annotation log</strong> (<code>config/annotation_log_template.tsv</code>, prefilled by 06 as <code>annotation_log_prefilled.tsv</code>) can be used directly.</td>
 <td>06</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>MARKER_SETS_TSV</code></td>
 <td><code>&quot;&quot;</code></td>
 <td><a href="./guides/06_markers_annotate.html">06</a></td>
 <td>TSV with header: cell type, gene (one gene per row).</td>
 <td>06</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>TRAJ_START_CLUSTER</code></td>
 <td><code>&quot;&quot;</code></td>
 <td><a href="./guides/10_trajectory_export.html">10</a></td>
@@ -5071,13 +5398,6 @@ display: none;
 <h2 class="anchored" data-anchor-id="cfg-design">Design and statistics</h2>
 <p>Used by <a href="./guides/07_pseudobulk_de.html">07</a>, <a href="./guides/08_diff_abundance.html">08</a> and <a href="./guides/A07_atac_pseudobulk_da.html">A07</a> through <code>design_spec()</code> in <code>wf_common.R</code>. With the defaults the behaviour is the original: <code>~ condition</code>, every level against the alphabetically first.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Variable</th>
@@ -5137,6 +5457,20 @@ display: none;
 <td>Cell-type proportion test (speckle <code>propeller</code>, logit) next to miloR.</td>
 <td>08</td>
 </tr>
+<tr class="even">
+<td><code>DE_METHOD</code></td>
+<td><code>deseq2</code></td>
+<td>07, B04, BA04 (<code>run_de()</code>)</td>
+<td><code>edger</code> (quasi-likelihood) or <code>limma</code> (voom). Output columns are the same whatever the engine.</td>
+<td>07</td>
+</tr>
+<tr class="odd">
+<td><code>CROSS_SPECIES_DE</code></td>
+<td><code>0</code></td>
+<td><a href="./guides/17_cross_species_de.html">17</a></td>
+<td><code>1</code> runs per-cluster DE between species (<code>CROSS_SPECIES_COL</code>, <code>CROSS_SPECIES_N</code> cells per species, 1:1:1 orthologs) on <code>CROSS_SPECIES_OBJECT</code>.</td>
+<td>17</td>
+</tr>
 </tbody>
 </table>
 <p><code>check_design()</code> prints a loud warning when any level has fewer than three replicates and skips the test below two.</p>
@@ -5155,97 +5489,132 @@ display: none;
 </thead>
 <tbody>
 <tr class="odd">
+<td><code>WGCNA_DROPOUT_N</code></td>
+<td><code>20</code></td>
+<td>09c</td>
+<td>Hub genes per module removed one at a time in the connectivity drop-out (<code>WGCNA_CONNECTIVITY=1</code>, cells mode).</td>
+<td>09c</td>
+</tr>
+<tr class="even">
 <td><code>HDWGCNA</code></td>
 <td><code>0</code></td>
 <td><a href="./guides/run_R_steps.html">run_R_steps</a>, <a href="./guides/09_wgcna.html#hdwgcna">09b</a></td>
 <td><code>1</code> runs hdWGCNA metacell co-expression per cell type (GitHub package).</td>
 <td>09b</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>HDWGCNA_MIN_CELLS</code></td>
 <td><code>500</code></td>
 <td>09b</td>
 <td>Cell types with fewer cells are skipped.</td>
 <td>09b</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>HDWGCNA_GROUPS</code></td>
 <td><code>&quot;&quot;</code></td>
 <td>09b</td>
 <td>Comma-separated cell types to restrict to.</td>
 <td>09b</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>TRADESEQ</code></td>
 <td><code>0</code></td>
 <td>run_R_steps, <a href="./guides/10_trajectory_export.html#tradeseq">10b</a></td>
 <td><code>1</code> fits tradeSeq GAMs along slingshot lineages.</td>
 <td>10b</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>TRADESEQ_GENES</code></td>
 <td><code>2000</code></td>
 <td>10b</td>
 <td>Variable genes tested.</td>
 <td>10b</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>TRADESEQ_MAX_CELLS</code></td>
 <td><code>10000</code></td>
 <td>10b</td>
 <td>Cells are subsampled above this.</td>
 <td>10b</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>VELOCITY_MODE</code></td>
 <td><code>stochastic</code></td>
 <td><a href="./guides/12_velocity.html">12</a></td>
 <td><code>dynamical</code> fits the full kinetics (latent time; several times slower).</td>
 <td>12</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>LIANA</code></td>
 <td><code>0</code></td>
 <td><a href="./guides/submit_all.html">submit_all</a>, <a href="./guides/15_cell_communication.html">15</a></td>
 <td><code>1</code> runs LIANA cell-cell communication (needs <code>ORTHOLOG_TABLE</code> with a <code>human</code> column).</td>
 <td>15</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>LIANA_RESOURCE</code></td>
 <td><code>consensus</code></td>
 <td>15</td>
 <td>Ligand-receptor resource.</td>
 <td>15</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>SAMAP_H5AD_A</code>, <code>SAMAP_H5AD_B</code></td>
 <td><code>&quot;&quot;</code></td>
 <td><a href="./guides/16_samap.html">16</a></td>
 <td>The two runs’ <code>10_for_velocity.h5ad</code>.</td>
 <td>16</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>SAMAP_ID_A</code>, <code>SAMAP_ID_B</code></td>
 <td><code>dl</code>, <code>ga</code></td>
 <td>16</td>
 <td>Two-letter ids used in the BLAST file names.</td>
 <td>16</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>SAMAP_BLAST_DIR</code></td>
 <td><code>&quot;&quot;</code></td>
 <td>16</td>
 <td>Output of <code>tools/samap_blast.sh</code>.</td>
 <td>16</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>GSEA</code></td>
 <td><code>1</code></td>
 <td><a href="./guides/14_enrichment.html">14</a></td>
 <td>fgsea on each contrast’s ranked Wald statistics, next to ORA.</td>
 <td>14</td>
 </tr>
+<tr class="odd">
+<td><code>KEGG</code></td>
+<td><code>0</code></td>
+<td><a href="./guides/14_enrichment.html">14</a>, B05</td>
+<td><code>1</code> adds KEGG pathways: through <code>KEGG_ORG</code> when KEGG has the species, otherwise through <code>ORTHOLOG_TABLE</code> to <code>KEGG_VIA</code> (<code>dre</code> zebrafish by default). Needs network at run time (cached).</td>
+<td>14</td>
+</tr>
 <tr class="even">
+<td><code>GENE_SETS_GMT</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><a href="./guides/14_enrichment.html">14</a>, B05</td>
+<td>Your own <code>.gmt</code> gene sets (this species’ ids).</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td><code>ENRICH_MARKERS</code></td>
+<td><code>1</code></td>
+<td><a href="./guides/14_enrichment.html">14</a></td>
+<td>Also enrich each cluster’s 06 markers (what is this cluster?).</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td><code>WGCNA_MODE</code></td>
+<td><code>samples</code></td>
+<td><a href="./guides/09_wgcna.html">09</a></td>
+<td><code>cells</code>: single-cell WGCNA as in the papers (bicor on up to <code>WGCNA_MAX_CELLS</code> cells, <code>WGCNA_N_GENES</code> variable genes, <code>WGCNA_POWER</code> or auto, <code>WGCNA_DEEP_SPLIT</code>, <code>WGCNA_MIN_MODULE</code>, <code>WGCNA_MERGE_CUT</code>; module–cluster t-statistics with <code>WGCNA_PERMUTATIONS</code>; optional <code>WGCNA_BY</code> species split; <code>WGCNA_CONNECTIVITY=1</code> runs 09c).</td>
+<td>09</td>
+</tr>
+<tr class="odd">
 <td><code>SHINYCELL</code></td>
 <td><code>0</code></td>
 <td>report</td>
@@ -5560,6 +5929,229 @@ display: none;
 <td><code>${ANALYSIS}/atac/output</code></td>
 <td>derived</td>
 <td>ATAC figures and tables.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cfg-bulk" class="level2">
+<h2 class="anchored" data-anchor-id="cfg-bulk">Bulk RNA-seq track</h2>
+<p>Own block in <code>config.sh</code>, before the preset block. Shares <code>SPECIES</code>, <code>REF_DIR</code>, <code>MITO_FASTA</code>, the <code>DE_*</code> design, <code>EGGNOG_ANNOTATIONS</code>, <code>KEGG*</code>, <code>GENE_SETS_GMT</code> and <code>CONDA_MODULE</code> with the single-cell track.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Default</th>
+<th>Read by</th>
+<th>Notes</th>
+<th>Rerun from</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>BULK_FASTQ_DIR</code></td>
+<td><code>${WORK}/fastq_bulk</code></td>
+<td><a href="./guides/B02_bulk_trim_qc.html">B02</a>, 00 (<code>bulk</code>)</td>
+<td>GC3F delivery of the bulk libraries.</td>
+<td>B02</td>
+</tr>
+<tr class="even">
+<td><code>BULK_SAMPLES_TSV</code></td>
+<td><code>config/samples_bulk.tsv</code></td>
+<td>all B steps</td>
+<td><code>sample_id</code>, <code>fastq_sample</code>, <code>condition</code>, <code>replicate</code>, <code>sc_sample</code> (matching 10x sample, for B06).</td>
+<td>B02</td>
+</tr>
+<tr class="odd">
+<td><code>BULK_PAIRED</code></td>
+<td><code>1</code></td>
+<td><a href="./guides/B02_bulk_trim_qc.html">B02</a>, <a href="./guides/B03_bulk_quant.html">B03</a></td>
+<td><code>0</code> for single-end.</td>
+<td>B02</td>
+</tr>
+<tr class="even">
+<td><code>BULK_QUANT</code></td>
+<td><code>salmon</code></td>
+<td><a href="./guides/B01_build_bulk_index.html">B01</a>, <a href="./guides/B03_bulk_quant.html">B03</a>, <a href="./guides/B04_bulk_de.html">B04</a></td>
+<td><code>star</code> for genome alignment with a BAM.</td>
+<td>B01</td>
+</tr>
+<tr class="odd">
+<td><code>BULK_LIBTYPE</code></td>
+<td><code>A</code></td>
+<td><a href="./guides/B03_bulk_quant.html">B03</a>, <a href="./guides/B04_bulk_de.html">B04</a></td>
+<td>salmon library type (<code>A</code> = detect; <code>ISR</code> for dUTP stranded). Picks the STAR strand column too.</td>
+<td>B03</td>
+</tr>
+<tr class="even">
+<td><code>SALMON_INDEX</code></td>
+<td><code>${REF_DIR}/salmon_${SPECIES}</code></td>
+<td>B01, B03, B04</td>
+<td>Decoy-aware index + <code>tx2gene.tsv</code>.</td>
+<td>B01</td>
+</tr>
+<tr class="odd">
+<td><code>BULK_STAR_INDEX</code></td>
+<td><code>${STAR_INDEX}</code></td>
+<td>B01, B03</td>
+<td>Shared with 01b.</td>
+<td>B01</td>
+</tr>
+<tr class="even">
+<td><code>BULK_ENV</code></td>
+<td><code>scrnaseq-wf-bulk-20261209</code></td>
+<td>B01–B03, BA01–BA03, 01b, 02b, contamination screen</td>
+<td>Built from <code>envs/environment_bulk.yml</code>.</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>BULK_MIN_COUNTS</code></td>
+<td><code>10</code></td>
+<td><a href="./guides/B04_bulk_de.html">B04</a></td>
+<td>Total counts across samples a gene needs to be tested.</td>
+<td>B04</td>
+</tr>
+<tr class="even">
+<td><code>BULK_COMPARE_SC</code></td>
+<td><code>1</code></td>
+<td><a href="./guides/run_bulk_steps.html">run_bulk_steps</a></td>
+<td><code>1</code> runs <a href="./guides/B06_bulk_vs_pseudobulk.html">B06</a> when <code>06_annotated.rds</code> exists.</td>
+<td>B06</td>
+</tr>
+<tr class="odd">
+<td><code>BULK_DECONV</code></td>
+<td><code>0</code></td>
+<td><a href="./guides/run_bulk_steps.html">run_bulk_steps</a></td>
+<td><code>1</code> runs <a href="./guides/B07_bulk_deconvolution.html">B07</a>.</td>
+<td>B07</td>
+</tr>
+<tr class="even">
+<td><code>BULK_DECONV_METHOD</code></td>
+<td><code>music</code></td>
+<td><a href="./guides/B07_bulk_deconvolution.html">B07</a></td>
+<td><code>bayesprism</code>.</td>
+<td>B07</td>
+</tr>
+<tr class="odd">
+<td><code>BULK_DECONV_REF</code></td>
+<td><code>${DATA}/06_annotated.rds</code></td>
+<td><a href="./guides/B07_bulk_deconvolution.html">B07</a></td>
+<td>Annotated single-cell reference.</td>
+<td>B07</td>
+</tr>
+<tr class="even">
+<td><code>BULK_DECONV_EXTRA</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><a href="./guides/B07_bulk_deconvolution.html">B07</a></td>
+<td>Extra genes × samples count TSV (older bulk data) to deconvolve alongside.</td>
+<td>B07</td>
+</tr>
+<tr class="odd">
+<td><code>COUNTS_BULK</code>, <code>BULK_DATA</code>, <code>BULK_OUT</code></td>
+<td><code>${WORK}/counts_bulk</code>, <code>${ANALYSIS}/bulk/data</code>, <code>${ANALYSIS}/bulk/output</code></td>
+<td>derived</td>
+<td>Per-sample quantification; checkpoints; tables and figures.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cfg-bulk-atac" class="level2">
+<h2 class="anchored" data-anchor-id="cfg-bulk-atac">Bulk ATAC-seq track</h2>
+<p>Shares <code>GENOME_FASTA</code>, <code>ATAC_NON_NUCLEAR</code>, <code>ATAC_GENOME_SIZE</code>, the motif settings (<code>ATAC_MOTIF_SOURCE</code>, <code>ATAC_JASPAR_TAXGROUP</code>, <code>ATAC_CISBP_DIR</code>), the <code>DE_*</code> design and <code>ATAC_ENV</code> with the scATAC track, <code>BULK_ENV</code> with the bulk RNA track.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Default</th>
+<th>Read by</th>
+<th>Notes</th>
+<th>Rerun from</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>BATAC_FASTQ_DIR</code></td>
+<td><code>${WORK}/fastq_bulk_atac</code></td>
+<td><a href="./guides/BA02_bulk_atac_align.html">BA02</a>, 00 (<code>bulk_atac</code>)</td>
+<td>Paired-end FASTQs.</td>
+<td>BA02</td>
+</tr>
+<tr class="even">
+<td><code>BATAC_SAMPLES_TSV</code></td>
+<td><code>config/samples_bulk_atac.tsv</code></td>
+<td>all BA steps</td>
+<td><code>sample_id</code>, <code>fastq_sample</code>, <code>condition</code>, <code>replicate</code>.</td>
+<td>BA02</td>
+</tr>
+<tr class="odd">
+<td><code>BOWTIE2_INDEX</code></td>
+<td><code>${REF_DIR}/bowtie2_${SPECIES}/${SPECIES}</code></td>
+<td><a href="./guides/BA01_build_bowtie2_index.html">BA01</a>, BA02, BA03, contamination screen</td>
+<td>Index prefix; <code>.chrom.sizes</code> next to it.</td>
+<td>BA01</td>
+</tr>
+<tr class="even">
+<td><code>BATAC_MIN_MAPQ</code></td>
+<td><code>10</code></td>
+<td><a href="./guides/BA02_bulk_atac_align.html">BA02</a></td>
+<td>Alignments below this MAPQ are dropped (the papers’ q10).</td>
+<td>BA02</td>
+</tr>
+<tr class="odd">
+<td><code>BATAC_MAX_FRAG</code></td>
+<td><code>2000</code></td>
+<td><a href="./guides/BA02_bulk_atac_align.html">BA02</a></td>
+<td>bowtie2 <code>-X</code>.</td>
+<td>BA02</td>
+</tr>
+<tr class="even">
+<td><code>BATAC_BLACKLIST</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><a href="./guides/BA02_bulk_atac_align.html">BA02</a></td>
+<td>BED of regions to exclude.</td>
+<td>BA02</td>
+</tr>
+<tr class="odd">
+<td><code>ATAC_BULK_PEAKS</code></td>
+<td><code>macs3</code></td>
+<td><a href="./guides/BA03_bulk_atac_peaks.html">BA03</a></td>
+<td><code>macs3</code> (per sample + consensus, same caller as A05), <code>genrich</code> (all replicates at once, Healey 2026), <code>both</code>.</td>
+<td>BA03</td>
+</tr>
+<tr class="even">
+<td><code>BATAC_CONSENSUS_MIN</code></td>
+<td><code>2</code></td>
+<td><a href="./guides/BA03_bulk_atac_peaks.html">BA03</a></td>
+<td>Samples a MACS3 peak must be found in (<code>1</code> = union).</td>
+<td>BA03</td>
+</tr>
+<tr class="odd">
+<td><code>BATAC_MACS_Q</code></td>
+<td><code>0.01</code></td>
+<td><a href="./guides/BA03_bulk_atac_peaks.html">BA03</a></td>
+<td>MACS3 <code>-q</code> (also Genrich <code>-q</code>).</td>
+<td>BA03</td>
+</tr>
+<tr class="even">
+<td><code>BATAC_MOTIFS</code></td>
+<td><code>1</code></td>
+<td><a href="./guides/run_bulk_atac_steps.html">run_bulk_atac_steps</a></td>
+<td><code>1</code> runs <a href="./guides/BA05_bulk_atac_motifs.html">BA05</a>.</td>
+<td>BA05</td>
+</tr>
+<tr class="odd">
+<td><code>BATAC_COMPARE_SC</code></td>
+<td><code>1</code></td>
+<td><a href="./guides/run_bulk_atac_steps.html">run_bulk_atac_steps</a></td>
+<td><code>1</code> runs <a href="./guides/BA06_bulk_vs_scatac.html">BA06</a> when the scATAC run exists.</td>
+<td>BA06</td>
+</tr>
+<tr class="even">
+<td><code>COUNTS_BATAC</code>, <code>BATAC_DATA</code>, <code>BATAC_OUT</code></td>
+<td><code>${WORK}/counts_bulk_atac</code>, <code>${ANALYSIS}/bulk_atac/data</code>, <code>${ANALYSIS}/bulk_atac/output</code></td>
+<td>derived</td>
+<td>Per-sample BAMs and <code>peaks/</code>; checkpoints; tables and figures.</td>
 <td>—</td>
 </tr>
 </tbody>
@@ -6032,7 +6624,7 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.9.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
 </div>   
     <div class="nav-footer-center">
        

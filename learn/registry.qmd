@@ -1,0 +1,52 @@
+---
+title: "The run registry"
+subtitle: "One row per run, so the lab knows what was sequenced, where it is and what state it is in"
+---
+
+Every run of this pipeline gets one row in the lab's run registry. The
+registry is a tab-separated file, `registry/runs.tsv`, in the lab's shared
+area on Talapas (`${LAB_SHARED}/registry/`), with a copy in each project
+(`runs/registry.tsv` in the workflow checkout). It answers the questions
+that come up when a student leaves or a reviewer asks: which species and
+tissue, which delivery, where the raw data and the results are, which
+pipeline version, and whether the run is a test, in progress, published or
+archived.
+
+## The columns
+
+| Column | Example | Notes |
+|---|---|---|
+| `run_id` | `pipefish_embryo_2026_cmh` | The naming rule: `<species>_<tissue>_<year>_<initials>`. `tools/new_project.sh` makes the folder with this name. |
+| `species`, `tissue` | `pipefish`, `embryo` | |
+| `track` | `rna`, `atac`, `multiome`, `bulk`, `bulk_atac` | |
+| `owner` | Duck ID | Who ran it. |
+| `gc3f_job` | GC3F run id | From the delivery e-mail. |
+| `delivery_date` | 2026-03-14 | |
+| `raw_path` | `/projects/nereus/<user>/raw/<run>` | Talapas copy; Mark's copy is in `delivery_record.txt`. |
+| `work_path` | `/projects/nereus/<user>/<run_id>` | `WORK` of the run. |
+| `n_samples` | 6 | |
+| `pipeline_version` | 0.10.0 | From `VERSION`. |
+| `status` | `test`, `running`, `qc_pass`, `analysed`, `published`, `archived` | Update it; the registry is only useful when current. |
+| `geo_accession` | GSE… | When deposited. |
+| `notes` | free text | |
+
+## Adding and updating rows
+
+```bash
+bash tools/registry_add.sh                      # interactive: asks for each field, appends a row
+bash tools/registry_add.sh --status analysed    # update the status of this run (WORK from config.sh)
+```
+
+`tools/new_project.sh` appends a row with `status=test` when it creates a
+project. The script writes to both copies (shared and project) and never
+deletes a row.
+
+## Why a file and not a database
+
+A TSV lives next to the data, is readable in a terminal, diffs in git, and
+needs no server. If the lab outgrows it, the columns above map onto a
+spreadsheet or a Notion database one-to-one.
+
+## Go deeper
+
+- [Data management](data_management.qmd); [GC3F and the lab's data rule](gc3f.qmd); [Tools](../guides/tools.qmd#registry).

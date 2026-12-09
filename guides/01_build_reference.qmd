@@ -71,7 +71,7 @@ that do not exist in the FASTA, which will break `mkref`.
 | `SPECIES`, `GENOME_FASTA`, `GENOME_GTF`, `CR_REF` | *Daphnia lumholtzi* paths | Each new species or genome build. Use a new `WORK` folder too. |
 | `--mem` / `--time` in the script header | 96 GB / 8 h | Plenty for all three species; raise only for genomes much larger than ~1 Gb. |
 
-## Common problems
+## Common problems {#gtf-problems}
 
 | You see | Cause and fix |
 |---|---|

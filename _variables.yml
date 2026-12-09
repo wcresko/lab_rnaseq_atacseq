@@ -3,4 +3,4 @@
 # If the workshop site moves, change it here and every guide link follows.
 workshop: "https://wcresko.github.io/scRNAseq_tutorial"
 # Pipeline version: keep equal to the VERSION file (bump both; see CHANGELOG.md).
-version: "0.9.0"
+version: "0.10.0"

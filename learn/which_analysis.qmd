@@ -54,7 +54,12 @@ flowchart TD
 | Do co-expression modules track the condition? | 09 | [WGCNA](../guides/09_wgcna.qmd) (needs replicates) |
 | Does chromatin change? | A07 | [Differential accessibility](../guides/A07_atac_pseudobulk_da.qmd) |
 | Which transcription factors? | A08, A09 | [Motifs](../guides/A08_atac_motifs.qmd), [Footprints](../guides/A09_links_footprints.qmd) |
-| My design has more than one factor | 07, 08, A07 | `DE_DESIGN` in the [Config reference](../Config.qmd#cfg-design) |
+| Does the bulk experiment agree with the single-cell one? | B04, B06 | [Bulk DE](../guides/B04_bulk_de.qmd), [Bulk vs summed single-cell](../guides/B06_bulk_vs_pseudobulk.qmd) |
+| Does the composition shift hold across many cheap samples? | B07 | [Deconvolution](../guides/B07_bulk_deconvolution.qmd) |
+| Does my suspension represent the tissue (what did dissociation lose)? | B06 | [Bulk vs summed single-cell](../guides/B06_bulk_vs_pseudobulk.qmd) |
+| Which regions differ in accessibility between populations (no single cells)? | BA04, BA05 | [Bulk differential accessibility](../guides/BA04_bulk_atac_da.qmd), [Motifs](../guides/BA05_bulk_atac_motifs.qmd) |
+| Which cell type carries a bulk chromatin change? | BA06 | [Bulk vs single-cell ATAC](../guides/BA06_bulk_vs_scatac.qmd) |
+| My design has more than one factor | 07, 08, A07, B04, BA04 | `DE_DESIGN` in the [Config reference](../Config.qmd#cfg-design) |
 
 ## Questions the pipeline does not answer
 

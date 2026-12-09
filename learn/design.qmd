@@ -59,6 +59,23 @@ rescue that. If samples must be split across chips or days, spread each
 condition across both. Record it in the sample sheet (a `batch` column
 works with `DE_DESIGN="~ batch + condition"`).
 
+## Integration can erase your effect {#integration}
+
+Integration (Harmony, Seurat anchors) removes variation associated with the
+grouping it is given. Given `sample`, it removes sample-to-sample batch
+effects and keeps the condition effect, because every condition has several
+samples. Given `condition`, it removes the condition effect itself: the
+pseudobulk test in step 07 then sees a flattened difference and the
+differential-abundance test in 08 sees mixed neighbourhoods, both false
+negatives by construction. Integrate over `sample` (the default,
+`INTEGRATION_GROUP`); step 05 prints a loud warning when the group equals
+`DE_FACTOR`, and its before/after UMAPs show whether the condition still
+separates within cell types after integration. Across species the same
+logic applies: the species is the grouping to integrate over for a shared
+cell-type map, and the species difference is then read from the
+cross-species DE ([17](../guides/17_cross_species_de.qmd)), not from the
+integrated embedding.
+
 ## Sex, stage, and other covariates {#covariates}
 
 Sex and developmental stage drive large expression differences in fish and

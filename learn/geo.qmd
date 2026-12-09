@@ -76,6 +76,27 @@ dataset searchable and combinable with others.
 
 Keep all of this in the experiment's [lab sample sheet](sample_sheet.qmd) from the start, and generate the GEO and BioSample spreadsheets from it rather than typing them.
 
+## Objects, tables and code: Dryad and Zenodo {#dryad}
+
+GEO holds reads and count matrices. Journals (eLife, PLOS, Evolution)
+increasingly ask for the **analysed objects and the code** too, and the
+lab's papers deposit them in **Dryad** (data) with the code on GitHub and
+archived in **Zenodo** (a DOI per release). What goes where:
+
+| What | Where | From |
+|---|---|---|
+| FASTQs, count matrices, cell metadata | GEO / SRA | above |
+| Annotated Seurat objects (`.rds`) and the `.h5ad` export, per species | Dryad | `${DATA}/06_annotated.rds`, `10_for_velocity.h5ad`; `tools/package_results.sh` collects them |
+| Ortholog table, extended annotation (GTF), marker lists | Dryad | `${LAB_SHARED}/orthologs/`, `refs/<species>/` |
+| DE, DA, module and enrichment tables | Dryad (or supplementary tables) | `analysis/output/` |
+| Pipeline version and config used | GitHub release + Zenodo; `provenance/` in the Dryad bundle | `tools/package_results.sh` |
+
+Dryad charges a data publication fee that UO covers through its membership;
+submit through <https://datadryad.org> with the manuscript, and cite the
+Dryad DOI in the data availability statement next to the GEO accession.
+Keep the objects under 10 GB each (split by species) and include a README
+that names the Seurat and Signac versions (`sessionInfo.txt`).
+
 ## Checklist before submitting
 
 1. Metadata sheet complete for every sample, matching `samples.tsv`.

@@ -25,6 +25,7 @@ dependencies:
   - python-igraph
   - leidenalg
   - matplotlib
+  - scrublet           # DOUBLET_METHOD=scrublet|both (04, through reticulate)
   - ipykernel
   - pip
   - pip:

@@ -19,6 +19,12 @@
 #   QC_MODE       fixed | mad | both — fixed QC_* thresholds, per-sample adaptive
 #                 (median +/- QC_MADS MADs on log counts, log genes and %mito), or both.
 #   MITO_PATTERN / MITO_GENES_FILE, RIBO_PATTERN — mito and ribosomal fractions.
+#   QC_MAX_COUNTS — max UMIs per cell (0 = off; the lab's papers used 1e5).
+#   STRESS_GENES_TSV — dissociation-stress gene list (this species): a stress
+#                 score per cell (AddModuleScore), summarised per sample.
+#   SEX_GENES_TSV — sex<TAB>gene: per-sample sex check against the sample sheet
+#                 (column `sex` when present) from the mean expression of each
+#                 sex's genes; catches sample swaps and mixed pools.
 
 source("wf_common.R")
 od <- outdir("03_qc")
@@ -27,6 +33,8 @@ st <- read_samples()
 min_feat <- evn("QC_MIN_FEATURES", 300)
 max_feat <- evn("QC_MAX_FEATURES", 0)       # 0 = no cap
 max_mt   <- evn("QC_MAX_MT", 0)             # 0 = skip mito filter
+max_counts <- evn("QC_MAX_COUNTS", 0)       # 0 = no cap
+stress_file <- ev("STRESS_GENES_TSV"); sex_file <- ev("SEX_GENES_TSV")
 mito_pat <- ev("MITO_PATTERN")
 mito_file <- ev("MITO_GENES_FILE")
 ribo_pat <- ev("RIBO_PATTERN", "^RP[SL]\\d")
@@ -149,9 +157,10 @@ for (i in seq_len(nrow(st))) {
   keep_fixed <- obj$nFeature_RNA >= min_feat
   if (max_feat > 0) keep_fixed <- keep_fixed & obj$nFeature_RNA <= max_feat
   if (max_mt   > 0) keep_fixed <- keep_fixed & obj$percent.mt   <= max_mt
+  if (max_counts > 0) keep_fixed <- keep_fixed & obj$nCount_RNA <= max_counts
   thr_rows[[paste0(sid, "_fixed")]] <- data.frame(sample = sid,
-    metric = c("nFeature_RNA", "percent.mt"), lower = c(min_feat, NA),
-    upper = c(ifelse(max_feat > 0, max_feat, NA), ifelse(max_mt > 0, max_mt, NA)), mode = "fixed")
+    metric = c("nFeature_RNA", "percent.mt", "nCount_RNA"), lower = c(min_feat, NA, NA),
+    upper = c(ifelse(max_feat > 0, max_feat, NA), ifelse(max_mt > 0, max_mt, NA), ifelse(max_counts > 0, max_counts, NA)), mode = "fixed")
 
   o_umi  <- is_outlier(obj$nCount_RNA,   n_mads, "lower",  log = TRUE)
   o_gene <- is_outlier(obj$nFeature_RNA, n_mads, "lower",  log = TRUE)
@@ -186,6 +195,37 @@ for (i in seq_len(nrow(st))) {
 }
 
 merged <- if (length(objs) > 1) merge(objs[[1]], objs[-1]) else objs[[1]]
+
+# ---- dissociation-stress score (van den Brink 2017 genes through orthologs) --------
+if (nzchar(stress_file) && file.exists(stress_file)) safe_plot({
+  sg <- intersect(trimws(readLines(stress_file)), rownames(merged)); sg <- sg[nzchar(sg)]
+  if (length(sg) >= 5) {
+    tmp <- NormalizeData(merged, verbose = FALSE)
+    tmp <- AddModuleScore(tmp, features = list(sg), name = "stress", seed = 1)
+    merged$stress_score <- tmp$stress1
+    ss <- merged@meta.data |> group_by(sample) |>
+      summarise(median_stress = round(median(stress_score), 3), frac_high = round(mean(stress_score > quantile(stress_score, 0.9)), 3), .groups = "drop")
+    write_tsv(ss, file.path(od, "stress_score_by_sample.tsv")); print(ss)
+    save_plot(VlnPlot(merged, "stress_score", group.by = "sample", pt.size = 0) + ggtitle(paste("Dissociation-stress score (", length(sg), "genes)")),
+              file.path(od, "stress_score_by_sample.pdf"), w = 8, h = 5)
+    msg("stress score from", length(sg), "genes; a sample far above the others was handled roughly (or slowly)")
+  } else msg("STRESS_GENES_TSV: fewer than 5 genes found in the matrix - score skipped")
+})
+# ---- sex check per sample (sex<TAB>gene) ------------------------------------------
+if (nzchar(sex_file) && file.exists(sex_file)) safe_plot({
+  sx <- read.delim(sex_file, header = TRUE, stringsAsFactors = FALSE); names(sx)[1:2] <- c("sex", "gene")
+  sx <- sx[sx$gene %in% rownames(merged), ]
+  if (nrow(sx)) {
+    m <- LayerData(JoinLayers(merged), layer = "counts"); cpm <- t(t(m[unique(sx$gene), , drop = FALSE]) / Matrix::colSums(m)) * 1e4
+    rows <- lapply(split(sx$gene, sx$sex), function(g) tapply(Matrix::colMeans(cpm[g, , drop = FALSE]), merged$sample, mean))
+    tab <- as.data.frame(do.call(cbind, rows)); tab <- cbind(sample = rownames(tab), round(tab, 3))
+    tab$inferred_sex <- names(rows)[max.col(as.matrix(tab[, names(rows), drop = FALSE]))]
+    if ("sex" %in% names(st)) { tab$sheet_sex <- st$sex[match(tab$sample, st$sample_id)]
+      tab$agrees <- tolower(tab$sheet_sex) == tolower(tab$inferred_sex)
+      if (any(!tab$agrees, na.rm = TRUE)) cat("\n!!!! sex check: inferred sex disagrees with the sample sheet for", paste(tab$sample[!tab$agrees], collapse = ", "), "!!!!\n\n") }
+    write_tsv(tab, file.path(od, "sex_check_by_sample.tsv")); print(tab)
+  }
+})
 
 # QC plots (inspect these, tighten QC_* in config.sh, delete the checkpoint,
 # and resubmit run_R_steps.sbatch for a second pass)

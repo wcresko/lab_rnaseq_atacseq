@@ -4308,6 +4308,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="./guides/02b_starsolo.html">
+ <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./guides/run_R_steps.html">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
@@ -4366,6 +4370,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="./guides/16_samap.html">
  <span class="dropdown-text">16 · SAMap (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/17_cross_species_de.html">
+ <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/render_report.html">
@@ -4429,6 +4437,78 @@ display: none;
     <a class="dropdown-item" href="./guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk RNA-seq</li>
+        <li>
+    <a class="dropdown-item" href="./guides/submit_bulk.html">
+ <span class="dropdown-text">▶ submit_bulk.sh · launching a bulk run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B01_build_bulk_index.html">
+ <span class="dropdown-text">B01 · salmon / STAR index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B02_bulk_trim_qc.html">
+ <span class="dropdown-text">B02 · fastp trimming and QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B03_bulk_quant.html">
+ <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/run_bulk_steps.html">
+ <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B04_bulk_de.html">
+ <span class="dropdown-text">B04 · Bulk differential expression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B05_bulk_enrichment.html">
+ <span class="dropdown-text">B05 · Enrichment (14 –bulk)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B06_bulk_vs_pseudobulk.html">
+ <span class="dropdown-text">B06 · Bulk vs summed single-cell</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/B07_bulk_deconvolution.html">
+ <span class="dropdown-text">B07 · Deconvolution</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk ATAC-seq</li>
+        <li>
+    <a class="dropdown-item" href="./guides/submit_bulk_atac.html">
+ <span class="dropdown-text">▶ submit_bulk_atac.sh · launching a bulk ATAC run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA01_build_bowtie2_index.html">
+ <span class="dropdown-text">BA01 · bowtie2 index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA02_bulk_atac_align.html">
+ <span class="dropdown-text">BA02 · Align, filter, QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA03_bulk_atac_peaks.html">
+ <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/run_bulk_atac_steps.html">
+ <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA04_bulk_atac_da.html">
+ <span class="dropdown-text">BA04 · Differential accessibility</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA05_bulk_atac_motifs.html">
+ <span class="dropdown-text">BA05 · Motifs in changed peaks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/BA06_bulk_vs_scatac.html">
+ <span class="dropdown-text">BA06 · Bulk vs single-cell ATAC</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -4444,6 +4524,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="./learn/talapas.html">
  <span class="dropdown-text">Getting started on Talapas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./learn/conda.html">
@@ -4475,6 +4559,28 @@ display: none;
     <a class="dropdown-item" href="./learn/data_management.html">
  <span class="dropdown-text">Data management</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/registry.html">
+ <span class="dropdown-text">The run registry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/nfcore.html">
+ <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Beyond the pipeline</li>
+        <li>
+    <a class="dropdown-item" href="./learn/beyond.html">
+ <span class="dropdown-text">What remains by hand</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/annotation_isoseq.html">
+ <span class="dropdown-text">Extending an annotation (Iso-Seq)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/conserved_elements.html">
+ <span class="dropdown-text">Conserved regulatory elements</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Understanding</li>
         <li>
@@ -4493,6 +4599,21 @@ display: none;
     <a class="dropdown-item" href="./learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Species</li>
+        <li>
+    <a class="dropdown-item" href="./learn/species/pipefish.html">
+ <span class="dropdown-text">Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/species/stickleback.html">
+ <span class="dropdown-text">Threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/species/daphnia.html">
+ <span class="dropdown-text">Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./learn/file_formats.html">
  <span class="dropdown-text">File formats</span></a>
@@ -4518,6 +4639,14 @@ display: none;
         <li>
     <a class="dropdown-item" href="./learn/geo.html">
  <span class="dropdown-text">Depositing data in GEO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/decisions.html">
+ <span class="dropdown-text">The decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
@@ -4577,6 +4706,7 @@ display: none;
   <li><a href="#species-design-notes" id="toc-species-design-notes" class="nav-link" data-scroll-target="#species-design-notes">3 · Species &amp; design notes</a></li>
   <li><a href="#what-comes-out" id="toc-what-comes-out" class="nav-link" data-scroll-target="#what-comes-out">4 · What comes out</a></li>
   <li><a href="#atac" id="toc-atac" class="nav-link" data-scroll-target="#atac">4b · Running the scATAC-seq track</a></li>
+  <li><a href="#bulk" id="toc-bulk" class="nav-link" data-scroll-target="#bulk">4c · Running the bulk tracks</a></li>
   <li><a href="#troubleshooting-quick-hits" id="toc-troubleshooting-quick-hits" class="nav-link" data-scroll-target="#troubleshooting-quick-hits">5 · Troubleshooting quick hits</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="RUN_GUIDE.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
@@ -4937,6 +5067,7 @@ display: none;
 </section>
 <section id="species-design-notes" class="level2">
 <h2 class="anchored" data-anchor-id="species-design-notes">3 · Species &amp; design notes</h2>
+<p>One page per species carries the reference, the QC thresholds the lab’s papers used, the annotation resources and the gotchas: <a href="./learn/species/pipefish.html">pipefish</a>, <a href="./learn/species/stickleback.html">stickleback</a>, <a href="./learn/species/daphnia.html"><em>Daphnia</em></a>. The notes below are the general rules.</p>
 <p><strong>Mitochondrial QC.</strong> Non-model GTFs rarely name mito genes <code>MT-...</code>. Either find the pattern your annotation uses and set <code>MITO_PATTERN</code>, or extract the gene IDs on the mitochondrial scaffold into a file and set <code>MITO_GENES_FILE</code>; <code>bash tools/find_mito_genes.sh genes.gtf [&lt;mito_scaffold&gt;]</code> does the search and prints the config lines (<a href="./guides/tools.html#mito">Tools</a>). If the assembly has no mito scaffold, leave both unset — 03 warns and QC runs on features/counts only; <code>QC_MODE=mad</code> then catches most damaged cells.</p>
 <p><strong>Annotation quality.</strong> 10x reads are 3’-biased and draft GTFs often end genes at the stop codon, losing 10–40 % of reads. After a first Cell Ranger run, <code>tools/extend_gene_ends.sbatch</code> (GeneExt) extends the 3’ ends from the data; compare median genes per cell before and after (<a href="./guides/tools.html#geneext">Tools</a>).</p>
 <p><strong>Ortholog table.</strong> Several options need a species → human ortholog table (<code>ORTHOLOG_TABLE</code>, from <code>tools/make_ortholog_table.R</code> after step 13): the cell-cycle gene list (<code>CC_GENES_TSV</code>), LIANA (15) and CIS-BP motifs (A08). Build it once per species (<a href="./guides/tools.html#orthologs">Tools</a>).</p>
@@ -4993,6 +5124,24 @@ display: none;
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="va">${SB_OPTS}</span> join_rna_atac.sbatch   <span class="co"># optional, after RNA step 06 and ATAC A06</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Two-pass QC, again.</strong> As with RNA, look at <code>${ATAC_OUT}/A03_qc/</code> after the first run, tighten the <code>ATAC_MIN_*</code>/<code>ATAC_MAX_*</code> thresholds, delete <code>A03</code>–<code>A08</code> checkpoints and rerun. Then fill <code>ATAC_CELLTYPE_MAP</code> (or use the J01 labels), delete <code>A06</code>–<code>A08</code> and rerun.</p>
 <p><strong>Outputs</strong> go to <code>${WORK}/analysis/atac/</code>: <code>data/</code> (checkpoints), <code>output/A03_qc</code> … <code>A08_motifs</code>, <code>J01_join</code>, and <code>provenance/</code>.</p>
+</section>
+<section id="bulk" class="level2">
+<h2 class="anchored" data-anchor-id="bulk">4c · Running the bulk tracks</h2>
+<p>Both bulk tracks read the same <code>config.sh</code> and <code>DE_*</code> design. See the <a href="./Steps.html#bulk">bulk RNA-seq</a> and <a href="./Steps.html#bulk-atac">bulk ATAC-seq</a> steps for the scripts, and <a href="./learn/nfcore.html">nf-core pipelines</a> for when to use those instead.</p>
+<p><strong>One-time setup</strong></p>
+<ol type="1">
+<li>Build the env: <code>conda env create --solver=libmamba -f envs/environment_bulk.yml</code> (fastp, salmon, STAR, bowtie2, Picard, MACS3, Genrich, featureCounts, MultiQC).</li>
+<li>Install the GitHub R packages your options need (MuSiC for <code>BULK_DECONV=1</code>; commands in <code>envs/environment_r.yml</code>).</li>
+<li>Fill in <code>config/samples_bulk.tsv</code> (<code>sc_sample</code> = the matching 10x <code>sample_id</code>, when there is one) or <code>config/samples_bulk_atac.tsv</code>, and the <code>BULK_*</code> / <code>BATAC_*</code> blocks of <code>config.sh</code>.</li>
+<li>Put <code>delivery_record.txt</code> in the FASTQ folder, as for every delivery (<a href="./learn/gc3f.html">GC3F</a>).</li>
+</ol>
+<p><strong>Run</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scripts</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./00_stage_check.sh</span> bulk                 <span class="co"># or: bulk_atac</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./submit_bulk.sh</span>                         <span class="co"># or: ./submit_bulk_atac.sh</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="va">SKIP_REF</span><span class="op">=</span>1 <span class="ex">./submit_bulk.sh</span>              <span class="co"># reruns, once the index exists</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>What to look at first.</strong> <code>${BULK_OUT}/B02_qc/multiqc_report.html</code> and <code>${BULK_OUT}/B04_de/pca_samples.pdf</code>; for ATAC, <code>${BATAC_OUT}/BA02_qc/qc_all_samples.tsv</code> (TSS enrichment, mito fraction, duplication) and <code>${BATAC_OUT}/BA04_da/pca_samples.pdf</code>.</p>
+<p><strong>Outputs</strong> go to <code>${WORK}/analysis/bulk/</code> and <code>${WORK}/analysis/bulk_atac/</code> (<code>data/</code> checkpoints, <code>output/B04_de</code> … <code>B07_deconv</code>, <code>BA04_da</code> … <code>BA06_compare</code>), with <code>config_used_*.sh</code> and <code>samples_*_used.tsv</code> as provenance.</p>
 </section>
 <section id="troubleshooting-quick-hits" class="level2">
 <h2 class="anchored" data-anchor-id="troubleshooting-quick-hits">5 · Troubleshooting quick hits</h2>
@@ -5461,7 +5610,7 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.9.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
 </div>   
     <div class="nav-footer-center">
        

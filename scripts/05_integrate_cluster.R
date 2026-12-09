@@ -1,5 +1,5 @@
-# 05_integrate_cluster.R — normalize, Harmony integration across samples,
-# cluster, UMAP. (Workshop Modules 05 + 02.)
+# 05_integrate_cluster.R — normalize, integrate across samples (Harmony by
+# default; Seurat CCA/RPCA anchors or none), cluster, UMAP. (Workshop Modules 05 + 02.)
 #
 # In plain words:
 #   Here the cells are organised: counts are normalised, the main axes of
@@ -12,7 +12,15 @@
 # Out: ${DATA}/05_integrated.rds, plots in ${OUT}/05_cluster/
 #
 # Options (config.sh):
-#   NORM_METHOD   lognorm (default) | sct (SCTransform v2; needs glmGamPoi)
+#   NORM_METHOD   lognorm (default) | sct (SCTransform v2; needs glmGamPoi) |
+#                 scran (pooled size factors, Lun 2016; needs scran)
+#   INTEGRATION_METHOD harmony (default) | cca | rpca (Seurat anchors, as in the
+#                 lab's papers) | none (no correction; the metric is still reported)
+#   INTEGRATION_GROUP  metadata column integrated over (default sample). A loud
+#                 warning when it equals DE_FACTOR: integrating over the factor
+#                 you test removes the effect you test.
+#   PC_SWEEP      e.g. "10,20,30,50": clusters + mixing at each number of PCs
+#                 (the papers swept 11-50 PCs)
 #   N_VARIABLE    variable genes (default 2000)
 #   CC_GENES_TSV  phase<TAB>gene for this species (tools/make_cc_genes.R) -> S/G2M
 #                 scores and a phase UMAP; CC_REGRESS=1 regresses them out
@@ -35,6 +43,16 @@ cc_tsv <- ev("CC_GENES_TSV")
 cc_reg <- evn("CC_REGRESS", 0) == 1
 sweep  <- ev("RES_SWEEP", "0.2,0.4,0.6,0.8,1.0,1.2")
 do_metric <- evn("INTEGRATION_METRIC", 1) == 1
+int_method <- tolower(ev("INTEGRATION_METHOD", "harmony"))
+int_group  <- ev("INTEGRATION_GROUP", "sample")
+pc_sweep   <- ev("PC_SWEEP")
+de_factor  <- ev("DE_FACTOR", "condition")
+if (!int_group %in% colnames(obj@meta.data)) stop("INTEGRATION_GROUP=", int_group, " is not a metadata column")
+if (int_method != "none" && int_group == de_factor) cat(
+  "\n!!!! INTEGRATION_GROUP (", int_group, ") is the same as DE_FACTOR !!!!\n",
+  "!!!! Integrating over the factor you test removes the effect you test (07/08 will see\n",
+  "!!!! a flattened difference). Integrate over `sample` (the default) unless you have\n",
+  "!!!! a reason; see learn/design#integration.\n\n")
 
 # ---- cell-cycle scores (optional; genes mapped through orthologs) ---------------
 vars_regress <- NULL
@@ -61,6 +79,20 @@ if (norm == "sct") {
   obj <- SCTransform(obj, vst.flavor = "v2", variable.features.n = n_var,
                      vars.to.regress = vars_regress, verbose = FALSE)
   obj <- RunPCA(obj, npcs = max(n_pcs, 50))
+} else if (norm == "scran") {
+  # pooled size factors (Lun 2016): robust to the zero-heavy counts of low-depth cells
+  suppressPackageStartupMessages({ library(scran); library(SingleCellExperiment) })
+  j <- JoinLayers(obj); sce <- SingleCellExperiment(list(counts = LayerData(j, layer = "counts")))
+  set.seed(1); sce <- computeSumFactors(sce, clusters = quickCluster(sce, min.size = 50))
+  sf <- sizeFactors(sce); sf[sf <= 0] <- min(sf[sf > 0])
+  obj$scran_size_factor <- sf
+  obj <- NormalizeData(obj, scale.factor = 1e4)   # placeholder layers; overwritten below
+  nd <- log1p(t(t(LayerData(j, layer = "counts")) / sf) * 1e4 / mean(1e4 / sf))
+  obj <- JoinLayers(obj); LayerData(obj, layer = "data") <- as(nd, "dgCMatrix")
+  obj <- FindVariableFeatures(obj, nfeatures = n_var)
+  obj <- ScaleData(obj, vars.to.regress = vars_regress)
+  obj <- RunPCA(obj, npcs = max(n_pcs, 50))
+  obj[["RNA"]] <- split(obj[["RNA"]], f = obj$sample)
 } else {
   obj <- NormalizeData(obj)
   obj <- FindVariableFeatures(obj, nfeatures = n_var)
@@ -81,25 +113,62 @@ mixing <- function(emb, labels, k = 30, n = 5000) {
   mean(ent) / log(nl)
 }
 
-# ---- Harmony ------------------------------------------------------------------------
-obj <- IntegrateLayers(obj, method = HarmonyIntegration,
-                       orig.reduction = "pca", new.reduction = "harmony",
-                       normalization.method = if (norm == "sct") "SCT" else "LogNormalize",
-                       theta = theta, verbose = FALSE)
+# ---- integration: Harmony (default), Seurat CCA / RPCA anchors, or none ----------------
+# The integrated reduction is always called "harmony" so every later step (06-10, J01,
+# tools) finds it; its contents depend on INTEGRATION_METHOD (recorded below).
+normm <- if (norm == "sct") "SCT" else "LogNormalize"
+if (int_group != "sample") obj[["RNA"]] <- split(JoinLayers(obj)[["RNA"]], f = obj@meta.data[[int_group]])
+if (int_method == "harmony") {
+  obj <- IntegrateLayers(obj, method = HarmonyIntegration, orig.reduction = "pca", new.reduction = "harmony",
+                         normalization.method = normm, theta = theta, verbose = FALSE)
+} else if (int_method %in% c("cca", "rpca")) {
+  # Seurat v5 anchor integration (what Healey 2024/2026 used: SCT + CCA anchors)
+  obj <- IntegrateLayers(obj, method = if (int_method == "cca") CCAIntegration else RPCAIntegration,
+                         orig.reduction = "pca", new.reduction = "harmony",
+                         normalization.method = normm, k.weight = min(100, floor(min(table(obj@meta.data[[int_group]])) / 2)), verbose = FALSE)
+} else if (int_method == "none") {
+  obj[["harmony"]] <- CreateDimReducObject(embeddings = Embeddings(obj, "pca"), key = "harmony_", assay = DefaultAssay(obj))
+  msg("INTEGRATION_METHOD=none: downstream uses PCA (reduction still named 'harmony')")
+} else stop("INTEGRATION_METHOD must be harmony, cca, rpca or none")
 if (norm != "sct") obj <- JoinLayers(obj)
+msg("integration:", int_method, "over", int_group)
+
+# before/after UMAPs (the integration guard: did it remove batch and keep biology?)
+safe_plot({
+  tmp <- RunUMAP(obj, reduction = "pca", dims = 1:n_pcs, reduction.name = "umap_pre", verbose = FALSE)
+  tmp <- RunUMAP(tmp, reduction = "harmony", dims = 1:n_pcs, reduction.name = "umap_post", verbose = FALSE)
+  p <- (DimPlot(tmp, reduction = "umap_pre", group.by = int_group) + ggtitle(paste("before integration, by", int_group))) +
+       (DimPlot(tmp, reduction = "umap_post", group.by = int_group) + ggtitle(paste("after", int_method, "by", int_group))) +
+       (DimPlot(tmp, reduction = "umap_pre", group.by = de_factor) + ggtitle(paste("before, by", de_factor))) +
+       (DimPlot(tmp, reduction = "umap_post", group.by = de_factor) + ggtitle(paste("after, by", de_factor)))
+  save_plot(p, file.path(od, "umap_before_after_integration.pdf"), w = 14, h = 11)
+})
 
 if (do_metric) safe_plot({
   pcs <- Embeddings(obj, "pca")[, 1:n_pcs]; hm <- Embeddings(obj, "harmony")[, 1:n_pcs]
-  m <- data.frame(embedding = c("pca", "harmony"),
-                  sample_mixing_entropy = c(mixing(pcs, obj$sample), mixing(hm, obj$sample)),
-                  n_samples = length(unique(obj$sample)))
+  labs <- obj@meta.data[[int_group]]
+  m <- data.frame(embedding = c("pca", int_method), group = int_group,
+                  mixing_entropy = c(mixing(pcs, labs), mixing(hm, labs)), n_groups = length(unique(labs)))
   if (suppressWarnings(requireNamespace("lisi", quietly = TRUE))) {
-    md <- data.frame(sample = obj$sample)
-    m$mean_iLISI <- c(mean(lisi::compute_lisi(pcs, md, "sample")$sample),
-                      mean(lisi::compute_lisi(hm,  md, "sample")$sample))
+    md <- data.frame(g = labs)
+    m$mean_iLISI <- c(mean(lisi::compute_lisi(pcs, md, "g")$g), mean(lisi::compute_lisi(hm, md, "g")$g))
   }
   write_tsv(m, file.path(od, "integration_metrics.tsv"))
   print(m)
+})
+
+# ---- PC sweep: how many PCs? clusters and mixing at each (optional) ------------------
+if (nzchar(pc_sweep)) safe_plot({
+  rows <- list(); labs <- obj@meta.data[[int_group]]
+  for (k in as.integer(strsplit(pc_sweep, ",")[[1]])) {
+    k <- min(k, ncol(Embeddings(obj, "harmony")))
+    t2 <- FindNeighbors(obj, reduction = "harmony", dims = 1:k, verbose = FALSE)
+    t2 <- FindClusters(t2, resolution = res, verbose = FALSE)
+    rows[[as.character(k)]] <- data.frame(n_pcs = k, n_clusters = length(unique(Idents(t2))),
+                                          mixing_entropy = mixing(Embeddings(obj, "harmony")[, 1:k], labs))
+  }
+  sw <- bind_rows(rows); write_tsv(sw, file.path(od, "pc_sweep.tsv")); print(sw)
+  msg("PC_SWEEP done; N_PCS used downstream =", n_pcs)
 })
 
 # ---- clustering sweep: which resolution gives stable clusters? -----------------------
@@ -152,9 +221,25 @@ write_tsv(tab, file.path(od, "cluster_by_sample_counts.tsv"), rownames_as = "clu
 frac_max <- apply(prop.table(as.matrix(tab), 1), 1, max)
 if (any(frac_max > 0.8)) msg("clusters dominated (>80%) by one sample:",
                              paste(rownames(tab)[frac_max > 0.8], collapse = ", "))
+# per-cluster mixing (LISI per cluster, as in the papers): which clusters are one sample / one species?
+if (do_metric) safe_plot({
+  hm <- Embeddings(obj, "harmony")[, 1:n_pcs]; labs <- obj@meta.data[[int_group]]
+  cl <- as.character(Idents(obj)); rows <- list()
+  for (c in unique(cl)) { i <- which(cl == c); if (length(i) < 30) next
+    sub <- if (length(i) > 2000) sample(i, 2000) else i
+    r <- data.frame(cluster = c, n_cells = length(i), n_groups_present = length(unique(labs[i])),
+                    mixing_entropy = mixing(hm[sub, , drop = FALSE], labs[sub], k = min(30, length(sub) - 1)))
+    if (suppressWarnings(requireNamespace("lisi", quietly = TRUE)))
+      r$mean_iLISI <- mean(lisi::compute_lisi(hm[sub, , drop = FALSE], data.frame(g = labs[sub]), "g", perplexity = min(30, floor(length(sub) / 3)))$g)
+    rows[[c]] <- r }
+  pm <- bind_rows(rows); write_tsv(pm, file.path(od, "mixing_per_cluster.tsv"))
+  low <- pm$cluster[pm$mixing_entropy < 0.3]
+  if (length(low)) msg("poorly mixed clusters (entropy < 0.3):", paste(low, collapse = ", "), "- sample- or species-specific, or a batch effect")
+})
 
 msg("clusters:", length(levels(obj)), "at resolution", res, "| normalization:", norm)
 writeLines(c(paste0("CLUSTER_RES=", res), paste0("N_PCS=", n_pcs), paste0("NORM_METHOD=", norm),
+             paste0("INTEGRATION_METHOD=", int_method), paste0("INTEGRATION_GROUP=", int_group),
              paste0("N_VARIABLE=", n_var), paste0("HARMONY_THETA=", theta),
              paste0("n_clusters=", length(levels(obj)))),
            file.path(od, "clustering_settings_used.txt"))

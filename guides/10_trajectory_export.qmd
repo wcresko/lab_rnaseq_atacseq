@@ -108,6 +108,23 @@ and [Tutorial 15]({{< var workshop >}}/Exercise_Folder/Tutorial_15_Trajectory_Ce
 If the lab adopts it, it would become a new optional step reading
 `06_annotated.rds`.
 
+## Option: CytoTRACE2 potency (`CYTOTRACE=1`) {#cytotrace}
+
+CytoTRACE [@gulati2020cytotrace] and its successor CytoTRACE2 score each cell's developmental potency from the number and pattern of expressed genes, with no reference and no trajectory. The step runs it on `CYTOTRACE_N` cells per cluster (125, the papers' number), per `CYTOTRACE_BY` level (for example per species in a cross-species object) and restricted to `CYTOTRACE_LINEAGES` when set. It writes `cytotrace_by_celltype.tsv`, a UMAP, and `cytotrace_vs_pseudotime.tsv`: the correlation between potency and slingshot pseudotime per lineage. Potency should fall along pseudotime; a positive correlation means `TRAJ_START_CLUSTER` is probably the wrong end. The package comes from GitHub (`envs/environment_r.yml`).
+
+## Alternatives for trajectories {#alternatives}
+
+Slingshot is the default because it is simple, robust and reads the clusters you already have. When it does not fit:
+
+| Situation | Tool | Why |
+|---|---|---|
+| Disconnected or cyclic topology, very large data | Monocle 3 [@cao2019monocle3] | Learns a principal graph on the UMAP; handles disjoint lineages. |
+| Whole-organism or embryo atlases with branching development | PAGA (scanpy) [@wolf2019paga] | Abstracts the graph before embedding; good for many lineages at once. |
+| Time-course samples (stages, treatment times) | Waddington-OT, moscot | Uses the sampling times rather than inferring them. |
+| Direction without pseudotime | RNA velocity ([12](12_velocity.qmd)) and CytoTRACE (above) | Independent evidence for which end is the start. |
+
+A trajectory is a hypothesis about a continuous process; it says nothing when the clusters are discrete cell types. Trajectory benchmarks: [@saelens2019comparison].
+
 ## Option: genes along pseudotime with tradeSeq (10b, `TRADESEQ=1`) {#tradeseq}
 
 ::: callout-note

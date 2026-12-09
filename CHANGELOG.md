@@ -9,6 +9,72 @@ Versioning: MAJOR.MINOR.PATCH. MINOR for new steps or changed defaults
 (results change), PATCH for documentation and bug fixes that do not change
 results. v1.0.0 is reserved for the first validated run (see Validated runs).
 
+## [0.10.0] - 2026-12-09
+
+### Added
+- **Bulk RNA-seq track** B01–B07 (`submit_bulk.sh`, `run_bulk_steps.sbatch`,
+  `envs/environment_bulk.yml`, `config/samples_bulk.tsv`): salmon decoy
+  index / STAR, fastp + MultiQC, tximport, the shared DE engine, enrichment
+  (`14_enrichment.R --bulk`), bulk-versus-summed-single-cell check (B06) and
+  MuSiC / BayesPrism deconvolution (B07).
+- **Bulk ATAC-seq track** BA01–BA06 (`submit_bulk_atac.sh`,
+  `run_bulk_atac_steps.sbatch`, `config/samples_bulk_atac.tsv`): bowtie2,
+  MAPQ / mito / duplicate filtering with TSS-enrichment QC, MACS3 consensus
+  (default) or Genrich (`ATAC_BULK_PEAKS`), featureCounts, differential
+  accessibility with nearest-gene annotation, motif enrichment in changed
+  peaks, overlap with the scATAC peaks.
+- `wf_common.R::run_de()`: one DE engine for 07, B04 and BA04 with
+  `DE_METHOD = deseq2 | edger | limma`; `read_samples(path)`.
+- `wf_ref.sh`: shared reference preparation (`MITO_FASTA` / `MITO_GTF`
+  appended, biotype filter) used by 01, 01b, A01, B01, BA01; pipefish preset
+  appends NC_065499.1.
+- `wf_slurm.sh` + `SLURM_PARTITION` / `PART_*`: per-step partition choice in
+  every submit script.
+- STARsolo alternative (`COUNTER=starsolo`; 01b, 02b) writing the Cell Ranger
+  layout; `KEEP_BAM=0` deletes BAMs after velocyto; `COUNTS_ON_SCRATCH`.
+- `tools/contamination_screen.sbatch` (`CONTAM_SCREEN=1`): FastQ Screen /
+  Kraken2 / genome mapping rate per sample.
+- Step 14: KEGG pathways through orthologs (`KEGG=1`, `KEGG_VIA`), own
+  `.gmt` sets (`GENE_SETS_GMT`), cluster-marker enrichment (`ENRICH_MARKERS`).
+- `00_stage_check.sh bulk | bulk_atac`; the lab delivery record
+  (`config/delivery_record_template.txt`: lab manager's duplicate copy and
+  barcode map required before a run) and the `/scratch` group check.
+- `LAB_SHARED` (`/projects/${PIRG}/shared`) layout for refs, orthologs,
+  markers, motifs, contamination databases and environments
+  (`config/shared_layout.md`); presets point there when it exists.
+
+- **The papers' methods as options** (Healey et al. 2025 eLife; Healey et al.
+  2026 bioRxiv): `DOUBLET_METHOD=scrublet|both`, `QC_MAX_COUNTS`,
+  dissociation-stress and sex-check scores (`STRESS_GENES_TSV`,
+  `SEX_GENES_TSV`), `NORM_METHOD=sct|scran`, `INTEGRATION_METHOD=cca|rpca|none`
+  with `INTEGRATION_GROUP` and before/after UMAPs, `PC_SWEEP`, per-cluster
+  LISI, specific-marker tables with the 60/10 rule, UCell scoring,
+  annotation suggestions, `CONSERVED_MARKERS_BY`, `CYTOTRACE=1`.
+- **Cross-species**: GENESPACE mode of `make_ortholog_table.R`,
+  `tools/rename_matrix.R`, `tools/cross_species_integrate.R` for N objects
+  (SCT + CCA, equal downsampling, PC sweep), `tools/compare_nhoods.R`
+  (miloR neighbourhood correlation), step **17** cross-species DE
+  (`CROSS_SPECIES_DE=1`).
+- **Single-cell WGCNA** (`WGCNA_MODE=cells`): bicor network, dynamic tree
+  cut, module–cluster permutation statistics, kME, hub genes, Cytoscape
+  export; **09c** hub drop-out (`WGCNA_CONNECTIVITY=1`).
+- `tools/sweep.sh` (parameter sweeps in disposable sub-runs),
+  `tools/methods_text.R` (methods draft from provenance),
+  `tools/package_results.sh` (Dryad bundle), `config/decisions_template.md`
+  (decision log, created by `new_project.sh`), `tools/power_pseudobulk.R`,
+  `tools/make_stress_genes.R`, `tools/make_atlas_markers.R`,
+  `tools/registry_add.sh` + `runs/registry.tsv`, `tools/storage_report.sh`,
+  `tools/make_shared_area.sh`.
+- Learn pages: GC3F, Talapas storage and partitions, data lifecycle,
+  species pages (pipefish, stickleback, daphnia), nf-core, run registry,
+  reviewing an analysis, the decision log, Iso-Seq annotation, conserved
+  elements, beyond the pipeline, reproducing a published analysis;
+  `references.bib` +31 entries.
+
+### Changed
+- Step 07 uses `run_de()`; its outputs are unchanged for `DE_METHOD=deseq2`.
+- QC adds `QC_MAX_COUNTS`; presets carry the papers' QC thresholds.
+
 ## [Unreleased]
 
 ### Changed (site and docs only; PATCH)

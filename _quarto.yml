@@ -12,6 +12,7 @@ project:
     - "*.qmd"
     - "guides/*.qmd"
     - "learn/*.qmd"
+    - "learn/species/*.qmd"
     - "!report.qmd"
     - "!To_parasitize/**"
     - "!guides/_template.qmd"
@@ -27,6 +28,7 @@ project:
     - "scripts/*"
     - "scripts/templates/*"
     - "tools/*"
+    - "runs/*"
     - "validate/*"
     - "validate/expected/*"
     - "containers/*"
@@ -69,6 +71,8 @@ website:
             text: "01 · Building the reference"
           - href: guides/02_cellranger_count.qmd
             text: "02 · Cell Ranger count"
+          - href: guides/02b_starsolo.qmd
+            text: "01b/02b · STARsolo alternative"
           - href: guides/run_R_steps.qmd
             text: "03–14 · run_R_steps.sbatch, the R job"
           - href: guides/03_qc_merge.qmd
@@ -99,6 +103,8 @@ website:
             text: "15 · LIANA (optional)"
           - href: guides/16_samap.qmd
             text: "16 · SAMap (optional)"
+          - href: guides/17_cross_species_de.qmd
+            text: "17 · Cross-species DE (optional)"
           - href: guides/render_report.qmd
             text: "■ The run report"
           - href: guides/tools.qmd
@@ -131,6 +137,44 @@ website:
             text: "J01 · Joining RNA and ATAC"
           - href: guides/J02_multiome_wnn.qmd
             text: "J02 · 10x Multiome (WNN)"
+          - text: "---"
+          - text: "Bulk RNA-seq"
+          - href: guides/submit_bulk.qmd
+            text: "▶ submit_bulk.sh · launching a bulk run"
+          - href: guides/B01_build_bulk_index.qmd
+            text: "B01 · salmon / STAR index"
+          - href: guides/B02_bulk_trim_qc.qmd
+            text: "B02 · fastp trimming and QC"
+          - href: guides/B03_bulk_quant.qmd
+            text: "B03 · Quantify (salmon / STAR)"
+          - href: guides/run_bulk_steps.qmd
+            text: "B04–B07 · run_bulk_steps.sbatch"
+          - href: guides/B04_bulk_de.qmd
+            text: "B04 · Bulk differential expression"
+          - href: guides/B05_bulk_enrichment.qmd
+            text: "B05 · Enrichment (14 --bulk)"
+          - href: guides/B06_bulk_vs_pseudobulk.qmd
+            text: "B06 · Bulk vs summed single-cell"
+          - href: guides/B07_bulk_deconvolution.qmd
+            text: "B07 · Deconvolution"
+          - text: "---"
+          - text: "Bulk ATAC-seq"
+          - href: guides/submit_bulk_atac.qmd
+            text: "▶ submit_bulk_atac.sh · launching a bulk ATAC run"
+          - href: guides/BA01_build_bowtie2_index.qmd
+            text: "BA01 · bowtie2 index"
+          - href: guides/BA02_bulk_atac_align.qmd
+            text: "BA02 · Align, filter, QC"
+          - href: guides/BA03_bulk_atac_peaks.qmd
+            text: "BA03 · Peaks (MACS3 / Genrich) and counts"
+          - href: guides/run_bulk_atac_steps.qmd
+            text: "BA04–BA06 · run_bulk_atac_steps.sbatch"
+          - href: guides/BA04_bulk_atac_da.qmd
+            text: "BA04 · Differential accessibility"
+          - href: guides/BA05_bulk_atac_motifs.qmd
+            text: "BA05 · Motifs in changed peaks"
+          - href: guides/BA06_bulk_vs_scatac.qmd
+            text: "BA06 · Bulk vs single-cell ATAC"
       - text: Learn
         menu:
           - text: "Getting set up"
@@ -138,6 +182,8 @@ website:
             text: "Onboarding: your first two weeks"
           - href: learn/talapas.qmd
             text: "Getting started on Talapas"
+          - href: learn/gc3f.qmd
+            text: "GC3F and the lab's data rule"
           - href: learn/conda.qmd
             text: "Conda environments"
           - href: learn/git.qmd
@@ -154,6 +200,18 @@ website:
             text: "Which analysis answers my question?"
           - href: learn/data_management.qmd
             text: "Data management"
+          - href: learn/registry.qmd
+            text: "The run registry"
+          - href: learn/nfcore.qmd
+            text: "nf-core pipelines: when to use them"
+          - text: "---"
+          - text: "Beyond the pipeline"
+          - href: learn/beyond.qmd
+            text: "What remains by hand"
+          - href: learn/annotation_isoseq.qmd
+            text: "Extending an annotation (Iso-Seq)"
+          - href: learn/conserved_elements.qmd
+            text: "Conserved regulatory elements"
           - text: "---"
           - text: "Understanding"
           - href: learn/concepts.qmd
@@ -164,6 +222,15 @@ website:
             text: "scATAC-seq: how it works"
           - href: learn/atac_alternatives.qmd
             text: "scATAC alternatives"
+          - text: "---"
+          - text: "Species"
+          - href: learn/species/pipefish.qmd
+            text: "Gulf pipefish"
+          - href: learn/species/stickleback.qmd
+            text: "Threespine stickleback"
+          - href: learn/species/daphnia.qmd
+            text: "Daphnia lumholtzi"
+          - text: "---"
           - href: learn/file_formats.qmd
             text: "File formats"
           - href: learn/glossary.qmd
@@ -178,6 +245,10 @@ website:
             text: "Writing the methods"
           - href: learn/geo.qmd
             text: "Depositing data in GEO"
+          - href: learn/decisions.qmd
+            text: "The decision log"
+          - href: learn/review.qmd
+            text: "Reviewing an analysis"
           - text: "---"
           - href: learn/cheatsheets.qmd
             text: "Cheat sheets"

@@ -1,4 +1,4 @@
-# 07_pseudobulk_de.R — pseudobulk + DESeq2 per cell type. (Module 06.)
+# 07_pseudobulk_de.R — pseudobulk + DESeq2 (or edgeR / limma-voom, DE_METHOD) per cell type. (Module 06.)
 #
 # In plain words:
 #   Which genes change between conditions within a cell type? Counts are summed
@@ -23,7 +23,7 @@ od  <- outdir("07_de")
 obj <- readRDS(file.path(DATA, "06_annotated.rds"))
 st  <- read_samples()
 min_cells <- evn("PB_MIN_CELLS", 10)
-do_shrink <- evn("LFC_SHRINK", 1) == 1 && has_pkg("apeglm")
+msg("DE engine:", ev("DE_METHOD", "deseq2"), "(DE_METHOD)")
 
 ds <- design_spec(st)
 coldata <- ds$coldata
@@ -83,37 +83,22 @@ if (!design_ok) {
     }
     m <- agg[, cols, drop = FALSE]; colnames(m) <- sm
     cd[[f]] <- droplevels(cd[[f]])
-    dds <- DESeqDataSetFromMatrix(round(m), cd, design = ds$formula)
-    dds <- dds[rowSums(counts(dds)) >= 10, ]
-    dds <- DESeq(dds, quiet = TRUE)
+    cons <- Filter(function(con) all(con %in% levels(cd[[f]])), ds$contrasts)
+    # one engine for every DE in the pipeline: DESeq2 (default), edgeR QL or limma-voom (DE_METHOD)
+    de <- run_de(m, cd, ds$formula, f, cons)
     # per-cell-type sample PCA
     safe_plot({
-      v <- assay(vst(dds, blind = TRUE)); v <- v[order(apply(v, 1, var), decreasing = TRUE)[1:min(500, nrow(v))], ]
+      v <- de$vst; v <- v[order(apply(v, 1, var), decreasing = TRUE)[1:min(500, nrow(v))], ]
       pc <- prcomp(t(v)); pd <- data.frame(pc$x[, 1:2, drop = FALSE], cd[rownames(pc$x), , drop = FALSE])
       pca_rows[[ct]] <- cbind(celltype = ct, pd)
     })
-    for (con in ds$contrasts) {
-      alt <- con[1]; ref <- con[2]
-      if (!all(c(alt, ref) %in% levels(cd[[f]]))) next
-      r <- results(dds, contrast = c(f, alt, ref))
-      if (do_shrink) safe_plot({
-        coefn <- paste0(f, "_", alt, "_vs_", ref)
-        if (coefn %in% resultsNames(dds)) {
-          sh <- lfcShrink(dds, coef = coefn, type = "apeglm", quiet = TRUE)
-          r$log2FoldChange_shrunk <- sh$log2FoldChange[match(rownames(r), rownames(sh))]
-        } else if (alt != levels(cd[[f]])[1] || ref != levels(cd[[f]])[1]) {
-          # contrast not against the reference level: relevel and refit
-          dds2 <- dds; dds2[[f]] <- relevel(dds2[[f]], ref = ref); dds2 <- nbinomWaldTest(dds2, quiet = TRUE)
-          sh <- lfcShrink(dds2, coef = paste0(f, "_", alt, "_vs_", ref), type = "apeglm", quiet = TRUE)
-          r$log2FoldChange_shrunk <- sh$log2FoldChange[match(rownames(r), rownames(sh))]
-        }
-      })
-      r <- as.data.frame(r[order(r$padj), ])
-      key <- paste0(ct, "|", alt, "_vs_", ref)
-      out <- file.path(od, paste0("de_", gsub("[^A-Za-z0-9]", "_", ct), "_", alt, "_vs_", ref, ".tsv"))
+    for (key0 in names(de$results)) {
+      r <- de$results[[key0]]
+      key <- paste0(ct, "|", key0)
+      out <- file.path(od, paste0("de_", gsub("[^A-Za-z0-9]", "_", ct), "_", key0, ".tsv"))
       write.table(cbind(gene = rownames(r), r), out, sep = "\t", quote = FALSE, row.names = FALSE)
       res_list[[key]] <- r
-      msg(ct, alt, "vs", ref, ":", sum(r$padj < 0.05, na.rm = TRUE), "genes at padj<0.05 ->", out)
+      msg(ct, key0, ":", sum(r$padj < 0.05, na.rm = TRUE), "genes at padj<0.05 ->", out)
     }
   }
   summ <- data.frame(celltype = sub("\\|.*", "", names(res_list)),
@@ -131,7 +116,7 @@ if (!design_ok) {
   })
 }
 
-saveRDS(list(dds_all = dds_all, vst_all = vst_all, per_celltype = res_list,
+saveRDS(list(dds_all = dds_all, vst_all = vst_all, per_celltype = res_list, method = ev("DE_METHOD", "deseq2"),
              coldata = coldata, design = ds[c("formula", "factor", "ref", "levels", "contrasts")]),
         file.path(DATA, "07_dds.rds"))
 msg("wrote", file.path(DATA, "07_dds.rds"))

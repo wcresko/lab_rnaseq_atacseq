@@ -4411,6 +4411,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02b_starsolo.html">
+ <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
  <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
@@ -4469,6 +4473,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/16_samap.html">
  <span class="dropdown-text">16 · SAMap (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/17_cross_species_de.html">
+ <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4532,6 +4540,78 @@ display: none;
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk RNA-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk.html">
+ <span class="dropdown-text">▶ submit_bulk.sh · launching a bulk run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B01_build_bulk_index.html">
+ <span class="dropdown-text">B01 · salmon / STAR index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B02_bulk_trim_qc.html">
+ <span class="dropdown-text">B02 · fastp trimming and QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B03_bulk_quant.html">
+ <span class="dropdown-text">B03 · Quantify (salmon / STAR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_steps.html">
+ <span class="dropdown-text">B04–B07 · run_bulk_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B04_bulk_de.html">
+ <span class="dropdown-text">B04 · Bulk differential expression</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B05_bulk_enrichment.html">
+ <span class="dropdown-text">B05 · Enrichment (14 –bulk)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B06_bulk_vs_pseudobulk.html">
+ <span class="dropdown-text">B06 · Bulk vs summed single-cell</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/B07_bulk_deconvolution.html">
+ <span class="dropdown-text">B07 · Deconvolution</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Bulk ATAC-seq</li>
+        <li>
+    <a class="dropdown-item" href="../guides/submit_bulk_atac.html">
+ <span class="dropdown-text">▶ submit_bulk_atac.sh · launching a bulk ATAC run</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA01_build_bowtie2_index.html">
+ <span class="dropdown-text">BA01 · bowtie2 index</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA02_bulk_atac_align.html">
+ <span class="dropdown-text">BA02 · Align, filter, QC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA03_bulk_atac_peaks.html">
+ <span class="dropdown-text">BA03 · Peaks (MACS3 / Genrich) and counts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/run_bulk_atac_steps.html">
+ <span class="dropdown-text">BA04–BA06 · run_bulk_atac_steps.sbatch</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA04_bulk_atac_da.html">
+ <span class="dropdown-text">BA04 · Differential accessibility</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA05_bulk_atac_motifs.html">
+ <span class="dropdown-text">BA05 · Motifs in changed peaks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/BA06_bulk_vs_scatac.html">
+ <span class="dropdown-text">BA06 · Bulk vs single-cell ATAC</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -4547,6 +4627,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/talapas.html">
  <span class="dropdown-text">Getting started on Talapas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/gc3f.html">
+ <span class="dropdown-text">GC3F and the lab’s data rule</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/conda.html">
@@ -4578,6 +4662,28 @@ display: none;
     <a class="dropdown-item" href="../learn/data_management.html">
  <span class="dropdown-text">Data management</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/registry.html">
+ <span class="dropdown-text">The run registry</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/nfcore.html">
+ <span class="dropdown-text">nf-core pipelines: when to use them</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Beyond the pipeline</li>
+        <li>
+    <a class="dropdown-item" href="../learn/beyond.html">
+ <span class="dropdown-text">What remains by hand</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/annotation_isoseq.html">
+ <span class="dropdown-text">Extending an annotation (Iso-Seq)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/conserved_elements.html">
+ <span class="dropdown-text">Conserved regulatory elements</span></a>
+  </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Understanding</li>
         <li>
@@ -4596,6 +4702,21 @@ display: none;
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Species</li>
+        <li>
+    <a class="dropdown-item" href="../learn/species/pipefish.html">
+ <span class="dropdown-text">Gulf pipefish</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/stickleback.html">
+ <span class="dropdown-text">Threespine stickleback</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/species/daphnia.html">
+ <span class="dropdown-text">Daphnia lumholtzi</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../learn/file_formats.html">
  <span class="dropdown-text">File formats</span></a>
@@ -4621,6 +4742,14 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/geo.html">
  <span class="dropdown-text">Depositing data in GEO</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/decisions.html">
+ <span class="dropdown-text">The decision log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/review.html">
+ <span class="dropdown-text">Reviewing an analysis</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
@@ -5003,6 +5132,14 @@ Cross-language package and environment managers (conda is the original; mamba is
 <dd>
 When two factors change together so their effects cannot be separated, e.g. every treated sample processed on one day and every control on another. No analysis can fix a confounded design; balance conditions across batches when planning.
 </dd>
+<dt><strong>Connectivity (WGCNA)</strong></dt>
+<dd>
+The sum of a gene’s adjacencies to all other genes in its module (intramodular connectivity, <em>kME</em> when expressed as correlation with the module eigengene). Hub genes have the highest connectivity; the drop-out test of <a href="../guides/09_wgcna.html#connectivity">09c</a> ranks hubs by how much module connectivity falls when they are removed.
+</dd>
+<dt><strong>Consensus peaks</strong></dt>
+<dd>
+The peak set shared by at least <em>n</em> samples (<code>BATAC_CONSENSUS_MIN</code>), built by merging per-sample peaks with bedtools; counting reads in consensus peaks gives every sample the same features so they can be tested. <a href="../guides/BA03_bulk_atac_peaks.html">BA03</a>.
+</dd>
 <dt><strong>Conserved markers</strong></dt>
 <dd>
 Genes that mark a cluster consistently across conditions. <code>FindConservedMarkers</code> tests each condition separately and combines the p-values, so the marker is not an artifact of a treatment effect. <a href="https://satijalab.org/seurat/">Learn more →</a>
@@ -5035,6 +5172,10 @@ The Comprehensive R Archive Network — the official repository for general-purp
 <dd>
 Comma-Separated Values — a plain-text file format where each row is a record and columns are delimited by commas. Read into R with <code>read_csv()</code> (tidyverse, returns a <em>tibble</em>) or <code>read.csv()</code> (base R). Preferred for small result tables because it is human-readable and software-agnostic. See also <em>TSV</em>. <a href="https://en.wikipedia.org/wiki/Comma-separated_values">Learn more →</a>
 </dd>
+<dt><strong>Cytoscape</strong></dt>
+<dd>
+Desktop software for drawing and analysing networks (Shannon <em>et al.</em> 2003). Cells-mode WGCNA writes <code>cytoscape_edges.tsv</code> and <code>cytoscape_nodes.tsv</code> that it imports directly; the 2026 GRN figures were drawn in it.
+</dd>
 <dt><strong>CytoTRACE</strong></dt>
 <dd>
 A computational method that scores cells by the breadth of their detected transcriptome (more genes detected ≈ less differentiated) as a proxy for differentiation state; useful for validating <em>trajectory</em> root-cell selection without requiring a kinetics model. <a href="https://cytotrace.stanford.edu/">Learn more →</a>
@@ -5047,6 +5188,14 @@ A computational method that scores cells by the breadth of their detected transc
 <dt><strong>Data frame</strong></dt>
 <dd>
 R’s primary tabular data structure — a rectangular table where each column is a <em>vector</em> of a single type and each row is an observation. Different columns may hold different types (character, numeric, factor). In Seurat, per-cell metadata (<code>seu@meta.data</code>) is a data frame with one row per cell. <a href="https://r4ds.hadley.nz/data-frames">Learn more →</a>
+</dd>
+<dt><strong>Decision log</strong></dt>
+<dd>
+The per-run table (<code>config/decisions.md</code>) of settings chosen, the evidence and what was rejected; the memory a methods section and a reviewer need. <a href="../learn/decisions.html">The decision log</a>.
+</dd>
+<dt><strong>Deconvolution (bulk)</strong></dt>
+<dd>
+Estimating cell type proportions in a bulk RNA-seq sample from a single-cell reference of the same tissue (MuSiC, BayesPrism). <a href="../guides/B07_bulk_deconvolution.html">B07</a> does it with the pipeline’s own annotated object as the reference.
 </dd>
 <dt><strong>Demultiplexing</strong></dt>
 <dd>
@@ -5276,9 +5425,17 @@ A structured, hierarchical vocabulary describing gene products by biological pro
 <dd>
 A framework that extends linear regression to non-normal response variables by linking the mean to a linear predictor through a link function; DESeq2 fits a GLM with a negative-binomial distribution and log link to model count data, where the <em>design matrix</em> encodes experimental factors and the estimated coefficients are log fold-changes. <a href="https://en.wikipedia.org/wiki/Generalized_linear_model">Learn more →</a>
 </dd>
+<dt><strong>GENESPACE</strong></dt>
+<dd>
+A synteny-aware orthology tool (Lovell <em>et al.</em> 2022): it runs OrthoFinder, then keeps only orthologs that sit in collinear blocks across genomes, which avoids paralogue swaps after the teleost genome duplication. <code>tools/make_ortholog_table.R genespace</code> turns its pangenome table into the pipeline’s ortholog table; the 2026 study used 1:1:1 orthologs from it across pipefish, stickleback and zebrafish.
+</dd>
 <dt><strong>Genotype</strong></dt>
 <dd>
 In a <em>VCF</em> file, the called alleles at a variant site for a specific sample, encoded in the <code>GT</code> field (e.g., <code>0/1</code> = heterozygous, <code>1/1</code> = homozygous alternate, <code>0/0</code> = homozygous reference); the foundation of variant-level population and single-cell genotyping analyses. <a href="https://en.wikipedia.org/wiki/Genotype">Learn more →</a>
+</dd>
+<dt><strong>Genrich</strong></dt>
+<dd>
+A peak caller written for ATAC-seq that handles replicates jointly, removes PCR duplicates and mitochondrial reads itself and centres on cut sites (<code>-j</code>). The 2026 study’s bulk ATAC caller; <code>ATAC_BULK_PEAKS=genrich</code> in <a href="../guides/BA03_bulk_atac_peaks.html">BA03</a> (MACS3 is the default).
 </dd>
 <dt><strong>GFF3 / GTF</strong></dt>
 <dd>
@@ -5399,6 +5556,10 @@ Aligning multiple samples or batches so shared cell types co-cluster while real 
 <dd>
 A live shell running on a <em>compute node</em>, obtained via <code>srun --pty bash</code> or <code>salloc</code>, in which commands are typed and output appears immediately; appropriate for testing scripts, debugging, and short exploratory runs, but the node stays reserved whether or not you are actively typing, so <code>exit</code> immediately when done — contrasted with a <em>batch job</em>. <a href="https://uoracs.github.io/talapas2-knowledge-base/">Learn more →</a>
 </dd>
+<dt><strong>Iso-Seq (single-cell)</strong></dt>
+<dd>
+PacBio long-read sequencing of full-length cDNA from a 10x library, used to build transcript models that extend a genome annotation (UTRs, missing genes, isoforms) before scRNA-seq counting. <a href="../learn/annotation_isoseq.html">Extending an annotation</a>.
+</dd>
 </dl>
 </section>
 <section id="j" class="level2">
@@ -5470,6 +5631,10 @@ Also known as sequencing library. A pool of DNA fragments with attached sequenci
 <dt><strong>liftOver</strong></dt>
 <dd>
 Converting genomic coordinates from one assembly to another (hg19 to hg38, mm10 to mm39) with a UCSC chain file, in R via <code>rtracklayer::liftOver</code>. Needed when a peak set or annotation is on a different build than your data; never remap by gene name. Some intervals map to several places or none, so check the result lengths.
+</dd>
+<dt><strong>liftOver / halLiftover</strong></dt>
+<dd>
+Mapping genomic intervals (peaks, elements) from one genome’s coordinates to another through a pairwise chain or a Cactus <code>.hal</code> alignment, so that “the same element” can be compared across species. <a href="../learn/conserved_elements.html">Conserved elements</a>.
 </dd>
 <dt><strong>Likelihood-ratio test (LRT)</strong></dt>
 <dd>
@@ -5682,6 +5847,10 @@ A functional enrichment method that tests whether genes of interest (e.g., a sig
 <dt><strong>Peak calling</strong></dt>
 <dd>
 Finding the genomic intervals where sequenced fragments pile up above background; those intervals are the <em>peaks</em> that become the features of a scATAC-seq matrix. Done by Cell Ranger ATAC on pooled nuclei, and optionally again per cluster with MACS3 in <a href="../guides/A05_atac_integrate_cluster.html">A05</a>.
+</dd>
+<dt><strong>phastCons</strong></dt>
+<dd>
+A phylogenetic hidden Markov model that scores each base of a multiple alignment for conservation and calls conserved elements (Siepel <em>et al.</em> 2005). Used on a Cactus alignment to ask whether ATAC peaks sit on old sequence. <a href="../learn/conserved_elements.html">Conserved elements</a>.
 </dd>
 <dt><strong>propeller</strong></dt>
 <dd>
@@ -6084,6 +6253,10 @@ In Git, the intermediate zone (also called the index) where files are placed by 
 <dd>
 The three standard I/O streams every Unix process inherits: <strong>stdin</strong> (stream 0) is the default input (keyboard or redirected file); <strong>stdout</strong> (stream 1) is the default output (terminal or redirected file with <code>&gt;</code>); <strong>stderr</strong> (stream 2) carries error and status messages (redirected separately with <code>2&gt;</code>). Pipes connect stdout of one command to stdin of the next. <a href="https://en.wikipedia.org/wiki/Standard_streams">Learn more →</a>
 </dd>
+<dt><strong>Sweep (parameter)</strong></dt>
+<dd>
+Running the same data with one setting changed, in disposable sub-runs, to see whether a result depends on it. <code>tools/sweep.sh</code>; the outcome goes in the decision log.
+</dd>
 <dt><strong>Symbolic link</strong></dt>
 <dd>
 <!--adjacent-->
@@ -6092,6 +6265,10 @@ A filesystem entry that points to another file or directory rather than containi
 <dt><strong>Syntax highlighting</strong></dt>
 <dd>
 The automatic coloring of different parts of source code (keywords, strings, comments, function names) in a code editor. VS Code and RStudio provide syntax highlighting for R, Bash, and Quarto documents, making code easier to read and errors easier to spot. <a href="https://en.wikipedia.org/wiki/Syntax_highlighting">Learn more →</a>
+</dd>
+<dt><strong>Synteny</strong></dt>
+<dd>
+Conserved gene order between genomes. Synteny-aware orthology (GENESPACE) uses it to tell true orthologs from paralogues that look alike in sequence alone.
 </dd>
 </dl>
 </section>
@@ -6701,7 +6878,7 @@ The block of configuration metadata at the top of a <em>Quarto</em> <code>.qmd</
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.9.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.10.0</p>
 </div>   
     <div class="nav-footer-center">
        

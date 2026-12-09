@@ -106,6 +106,14 @@ like two populations, run [tools/subcluster.R](tools.qmd#subcluster) and
 add rows for the sub-clusters. With `NORM_METHOD=sct`, markers run after
 `PrepSCTFindMarkers`.
 
+## New in 0.10: specific markers, suggestions, conserved markers, UCell {#specific}
+
+- **The 60/10 rule.** `markers_specific.tsv` keeps markers expressed in at least `MARKER_SPECIFIC_IN` % of the cluster and at most `MARKER_SPECIFIC_OUT` % of other cells (60 and 10 by default, the DotPlot rule of Healey et al. 2024); `best_marker_per_cluster.tsv` lists the top three per cluster and `dotplot_specific_markers.pdf` draws them. A cluster with no specific marker is a candidate for merging or a sub-state of its neighbour.
+- **`annotation_suggestions.tsv`.** With `MARKER_SETS_TSV`, the best-scoring marker set per cluster, z-scored across clusters, with its margin over the runner-up and a confidence (`high`, `medium`, `low`). It is prefilled into the annotation log as a starting point; the decision and the evidence are still yours.
+- **`CONSERVED_MARKERS_BY`** (`species`, `condition`, …): `FindConservedMarkers` per cluster across the levels of that column, written per cluster and as a top-50 table; the cross-species marker definition of the 2026 paper.
+- **`MARKER_SCORING=ucell`**: rank-based set scores [@andreatta2021ucell], robust to depth differences between samples and species, instead of `AddModuleScore`.
+- **Stress per cluster.** When step 03 computed a stress score, `stress_score_by_cluster.tsv` flags clusters whose cells are mostly "stressed": check them before naming them a cell type.
+
 ## Exactly what it reads, writes and checks {#details}
 
 The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.

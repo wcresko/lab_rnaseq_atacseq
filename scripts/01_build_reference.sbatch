@@ -12,7 +12,8 @@
 # -----------------------------------------------------------------------------
 # Step 01 (workshop Module 12) — build a Cell Ranger reference for a
 # NON-MODEL species from FASTA + GTF. Run ONCE per species.
-# Prereqs: GENOME_FASTA and GENOME_GTF staged where config.sh points
+# Prereqs: GENOME_FASTA and GENOME_GTF staged where config.sh points (+ MITO_FASTA/
+# MITO_GTF when the assembly lacks a mitochondrial contig, e.g. pipefish)
 # (NCBI/Ensembl download; see RUN_GUIDE "Reference" section for the Daphnia/
 # stickleback/pipefish sources and GTF sanity checks).
 #
@@ -27,26 +28,17 @@
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 
+# shared reference preparation: mito genome appended when MITO_FASTA is set,
+# biotype filter when the GTF has gene_biotype (scripts/wf_ref.sh)
+source "${SLURM_SUBMIT_DIR}/wf_ref.sh"
+prepare_reference
+GTF_USE="${REF_GTF_USE}"
 mkdir -p "$(dirname "${CR_REF}")"
 cd "$(dirname "${CR_REF}")"
 
-# Filter the GTF to biotypes Cell Ranger understands — but ONLY if the GTF
-# actually carries gene_biotype attributes: on an annotation without them the
-# filter would strip every record and mkref would fail on an empty file.
-GTF_USE="${GENOME_GTF}"
-if grep -q 'gene_biotype' "${GENOME_GTF}"; then
-  "${CELLRANGER}" mkgtf "${GENOME_GTF}" "${GENOME_GTF%.gtf}.filtered.gtf" \
-    --attribute=gene_biotype:protein_coding \
-    --attribute=gene_biotype:lncRNA
-  GTF_USE="${GENOME_GTF%.gtf}.filtered.gtf"
-  echo "mkgtf filter applied -> ${GTF_USE}"
-else
-  echo "no gene_biotype attributes in GTF - skipping mkgtf filter"
-fi
-
 "${CELLRANGER}" mkref \
   --genome="$(basename "${CR_REF}")" \
-  --fasta="${GENOME_FASTA}" \
+  --fasta="${REF_FASTA_USE}" \
   --genes="${GTF_USE}" \
   --nthreads="${SLURM_CPUS_PER_TASK}"
 

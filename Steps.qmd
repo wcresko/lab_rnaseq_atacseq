@@ -74,10 +74,12 @@ are never submitted automatically; you run them by hand once per species.
 |---|---|---|
 | <a href="config/config.sh" download>`config.sh`</a> | **Edit first.** The one file that defines a run: your PIRG, the work directory, the species FASTA and GTF, the FASTQ path, QC thresholds, and every on/off switch. | [Config Reference](Config.qmd) |
 | <a href="config/samples.tsv" download>`samples.tsv`</a> | The sample sheet: one row per sample with `sample_id`, the GC3F FASTQ prefix, condition and replicate. | [The lab sample sheet](learn/sample_sheet.qmd) |
+| <a href="config/samples_bulk.tsv" download>`samples_bulk.tsv`</a> · <a href="config/samples_bulk_atac.tsv" download>`samples_bulk_atac.tsv`</a> | Sample sheets of the bulk tracks (`sc_sample` links a bulk library to its 10x sample). | [Bulk tracks](#bulk) |
+| <a href="config/delivery_record_template.txt" download>`delivery_record_template.txt`</a> | The delivery record: GC3F job, who downloaded it, the lab manager's copy and the barcode map. Step 00 refuses to pass without it. | [GC3F and the lab's data rule](learn/gc3f.qmd) |
 | `config/presets/*.sh` | Species presets (`SPECIES_PRESET`): Daphnia, stickleback, pipefish. Values marked `VERIFY` still need checking. | [Tools: presets](guides/tools.qmd#presets) |
 | <a href="envs/environment_r.yml" download>`environment_r.yml`</a> | Conda recipe for the R environment: Seurat, DESeq2, miloR, WGCNA, slingshot, scDblFinder, SoupX, clusterProfiler, Quarto. | [Conda environments](learn/conda.qmd) |
 | <a href="envs/environment_python.yml" download>`environment_python.yml`</a> | Conda recipe for the Python environment: scanpy, scVelo, anndata, velocyto. | [Conda environments](learn/conda.qmd) |
-| <a href="envs/environment_eggnog.yml" download>`environment_eggnog.yml`</a> · <a href="envs/environment_samap.yml" download>`environment_samap.yml`</a> · <a href="envs/environment_atac.yml" download>`environment_atac.yml`</a> | Recipes for the eggNOG-mapper, SAMap and scATAC environments, each needed by one part of the pipeline only. | [Conda environments](learn/conda.qmd) |
+| <a href="envs/environment_eggnog.yml" download>`environment_eggnog.yml`</a> · <a href="envs/environment_samap.yml" download>`environment_samap.yml`</a> · <a href="envs/environment_atac.yml" download>`environment_atac.yml`</a> · <a href="envs/environment_bulk.yml" download>`environment_bulk.yml`</a> | Recipes for the eggNOG-mapper, SAMap, scATAC and bulk (fastp, salmon, STAR, bowtie2, MACS3, Genrich, MultiQC) environments, each needed by one part of the pipeline only. | [Conda environments](learn/conda.qmd) |
 | <a href="envs/make_lockfiles.sh" download>`make_lockfiles.sh`</a> | Freezes every built environment to a `*.lock.txt` file so a run can be rebuilt exactly. | [Containers](learn/containers.qmd) |
 | <a href="config/annotation_log_template.tsv" download>`annotation_log_template.tsv`</a> | The annotation log: cluster, cell type, evidence, who, when. Step 06 prefills one; the filled file becomes `CELLTYPE_MAP`. | [06 · Markers and annotation](guides/06_markers_annotate.qmd) |
 | <a href="VERSION" download>`VERSION`</a> | Pipeline version {{< var version >}}, written into every run's provenance folder. | [Changelog](learn/changelog.qmd) |
@@ -96,6 +98,7 @@ are never submitted automatically; you run them by hand once per species.
 |:--:|---|---|---|
 | 00 | **Check the delivery.** Verifies the GC3F md5 checksums, writes our own manifest, and checks that every sample in `samples.tsv` matches a FASTQ file name. Also checks `config.sh` and the environments. Seconds, on the login node. | [Step page](guides/00_stage_check.qmd) · [Workshop ch 12]({{< var workshop >}}/Resources_Folder/Chapter_12_CellRanger.html) | <a href="scripts/00_stage_check.sh" download>`00_stage_check.sh`</a> |
 | 01 | **Build the reference.** `cellranger mkref` from the species' FASTA and GTF, once per species. Non-model genomes need a clean GTF; the step checks the usual problems first. | [Step page](guides/01_build_reference.qmd) · [Workshop ch 12]({{< var workshop >}}/Resources_Folder/Chapter_12_CellRanger.html) | <a href="scripts/01_build_reference.sbatch" download>`01_build_reference.sbatch`</a> |
+| 01b/02b | **STARsolo alternative.** `COUNTER=starsolo` makes `submit_all.sh` build a STAR index and count with STARsolo instead of Cell Ranger, writing the same output layout. For draft assemblies with thousands of scaffolds. | [Step page](guides/02b_starsolo.qmd) | <a href="scripts/01b_starsolo_index.sbatch" download>`01b_starsolo_index.sbatch`</a> · <a href="scripts/02b_starsolo_count.sbatch" download>`02b_starsolo_count.sbatch`</a> |
 | 02 | **Count reads per cell.** `cellranger count` for every sample at once (one SLURM array task per row of the sample sheet). Writes the cells × genes matrix, the web summary and the BAM that velocity needs later. Skips samples already done. | [Step page](guides/02_cellranger_count.qmd) · [Workshop ch 12]({{< var workshop >}}/Resources_Folder/Chapter_12_CellRanger.html) | <a href="scripts/02_cellranger_count.sbatch" download>`02_cellranger_count.sbatch`</a> |
 
 ### Core analysis in R (03 to 08)
@@ -125,7 +128,7 @@ Steps 09 and 10 (and their optional companions) also run inside
 
 | Step | What it does | Read more | Script |
 |:--:|---|---|---|
-| 09 | **Gene co-expression modules.** WGCNA groups genes that rise and fall together across samples into modules and relates each module to condition. Exploratory with few samples. The optional hdWGCNA variant (`HDWGCNA=1`) works per cell type on metacells. | [Step page](guides/09_wgcna.qmd) · [hdWGCNA option](guides/09_wgcna.qmd#hdwgcna) · [Workshop ch 14]({{< var workshop >}}/Resources_Folder/Chapter_14_WGCNA.html) | <a href="scripts/09_wgcna.R" download>`09_wgcna.R`</a> · <a href="scripts/09b_hdwgcna.R" download>`09b_hdwgcna.R`</a> |
+| 09 | **Gene co-expression modules.** WGCNA groups genes that rise and fall together into modules: across samples (default, module versus condition) or across cells as in the lab's papers (`WGCNA_MODE=cells`: bicor network, module–cluster permutation tests, hub genes, Cytoscape export; `WGCNA_CONNECTIVITY=1` adds the 09c hub drop-out). The optional hdWGCNA variant (`HDWGCNA=1`) works per cell type on metacells. | [Step page](guides/09_wgcna.qmd) · [cells mode](guides/09_wgcna.qmd#cells) · [hdWGCNA option](guides/09_wgcna.qmd#hdwgcna) · [Workshop ch 14]({{< var workshop >}}/Resources_Folder/Chapter_14_WGCNA.html) | <a href="scripts/09_wgcna.R" download>`09_wgcna.R`</a> · <a href="scripts/09b_hdwgcna.R" download>`09b_hdwgcna.R`</a> · <a href="scripts/09c_wgcna_connectivity.R" download>`09c_wgcna_connectivity.R`</a> |
 | 10 | **Trajectories and the velocity hand-off.** Slingshot orders cells along lineages, and the step exports the analysed object as `.h5ad` for the Python steps. The optional tradeSeq variant (`TRADESEQ=1`) finds genes that change along each lineage. | [Step page](guides/10_trajectory_export.qmd) · [tradeSeq option](guides/10_trajectory_export.qmd#tradeseq) · [Workshop ch 15]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) | <a href="scripts/10_trajectory_export.R" download>`10_trajectory_export.R`</a> · <a href="scripts/10b_tradeseq.R" download>`10b_tradeseq.R`</a> |
 | 11 | **Spliced and unspliced counts.** velocyto reads each sample's Cell Ranger BAM and counts reads from mature and immature transcripts, the raw material for velocity. One array task per sample. | [Step page](guides/11_velocyto.qmd) · [Workshop ch 15]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) | <a href="scripts/11_velocyto.sbatch" download>`11_velocyto.sbatch`</a> |
 | 12 | **RNA velocity.** scVelo combines the step 10 object with the step 11 counts, estimates where each cell is heading, and draws the arrows on the UMAP. The `.sbatch` file activates the Python environment and runs the `.py`. | [Step page](guides/12_velocity.qmd) · [Workshop ch 15]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) | <a href="scripts/12_velocity.sbatch" download>`12_velocity.sbatch`</a> · <a href="scripts/12_velocity.py" download>`12_velocity.py`</a> |
@@ -143,6 +146,12 @@ Steps 09 and 10 (and their optional companions) also run inside
 |:--:|---|---|---|
 | 15 | **Cell-cell communication.** LIANA scores ligand-receptor pairs between cell types through human orthologs. `LIANA=1` makes `submit_all.sh` chain it after step 12. | [Step page](guides/15_cell_communication.qmd) · [Workshop ch 15]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) | <a href="scripts/15_cell_communication.sbatch" download>`15_cell_communication.sbatch`</a> · <a href="scripts/15_cell_communication.py" download>`15_cell_communication.py`</a> |
 | 16 | **Cross-species cell-type mapping.** SAMap matches cell types between two species (for example Daphnia and stickleback) without an ortholog table, from BLAST hits between the proteomes. Run by hand after both runs finish. | [Step page](guides/16_samap.qmd) | <a href="scripts/16_samap.sbatch" download>`16_samap.sbatch`</a> · <a href="scripts/16_samap.py" download>`16_samap.py`</a> |
+
+### Optional: cross-species (17)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| 17 | **Cross-species DE.** On a joint object from `tools/cross_species_integrate.R`, per matched cluster and species pair: equal cells per species, Wilcoxon on 1:1 orthologs, padj < 0.05 and |log2FC| > 1. `CROSS_SPECIES_DE=1`. | [Step page](guides/17_cross_species_de.qmd) | <a href="scripts/17_cross_species_de.R" download>`17_cross_species_de.R`</a> |
 
 ### The run report
 
@@ -231,6 +240,69 @@ Both are submitted by hand, after the tracks they depend on.
 Other toolkits for the same analysis (ArchR, SnapATAC2, cisTopic) and when
 to prefer them: [scATAC alternatives](learn/atac_alternatives.qmd).
 
+
+## Bulk RNA-seq track {#bulk}
+
+The bulk track is thin on purpose: it reuses `config.sh`, the `DE_*` design,
+the enrichment step and the reference of the single-cell track, so a bulk
+result and a pseudobulk result are directly comparable. Run it when the
+project has bulk libraries next to the 10x samples, or to revisit older bulk
+data with the current annotation. When to prefer nf-core/rnaseq instead:
+[nf-core pipelines](learn/nfcore.qmd).
+
+### Launching a bulk RNA-seq run
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| ▶ | **Submit the bulk chain.** B01 → B02 (array) → B03 (array) → the bulk R job, with dependencies and a config snapshot. `SKIP_REF=1` skips the index. Run `./00_stage_check.sh bulk` first. | [Step page](guides/submit_bulk.qmd) | <a href="scripts/submit_bulk.sh" download>`submit_bulk.sh`</a> · <a href="config/samples_bulk.tsv" download>`samples_bulk.tsv`</a> |
+
+### Index, trimming, quantification (B01 to B03)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| B01 | **Build the index.** salmon decoy-aware index (default) or STAR index, from the same prepared reference as step 01 (mito genome appended, biotype-filtered GTF). Once per species. | [Step page](guides/B01_build_bulk_index.qmd) | <a href="scripts/B01_build_bulk_index.sbatch" download>`B01_build_bulk_index.sbatch`</a> |
+| B02 | **Trim and QC.** fastp per sample (array): adapters, poly-G, short reads; a QC report per sample, gathered by MultiQC. | [Step page](guides/B02_bulk_trim_qc.qmd) | <a href="scripts/B02_bulk_trim_qc.sbatch" download>`B02_bulk_trim_qc.sbatch`</a> |
+| B03 | **Quantify.** salmon selective alignment with bias correction (`BULK_QUANT=salmon`) or STAR gene counts with a BAM (`star`), per sample (array). | [Step page](guides/B03_bulk_quant.qmd) | <a href="scripts/B03_bulk_quant.sbatch" download>`B03_bulk_quant.sbatch`</a> |
+
+### Bulk statistics in R (B04 to B07)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| ⟳ | **The bulk R job.** MultiQC, then B04 to B07 in order with checkpoints in `${BULK_DATA}`. | [Step page](guides/run_bulk_steps.qmd) | <a href="scripts/run_bulk_steps.sbatch" download>`run_bulk_steps.sbatch`</a> |
+| B04 | **Differential expression.** tximport to gene counts, then the same design and contrasts as step 07 through the shared engine (`DE_METHOD`: DESeq2, edgeR or limma-voom). Sample PCA and one table per contrast. | [Step page](guides/B04_bulk_de.qmd) | <a href="scripts/B04_bulk_de.R" download>`B04_bulk_de.R`</a> |
+| B05 | **Enrichment.** Step 14 run with `--bulk`: GO (and KEGG, `.gmt`) ORA and GSEA on the bulk contrasts. | [Step page](guides/B05_bulk_enrichment.qmd) | <a href="scripts/14_enrichment.R" download>`14_enrichment.R`</a> |
+| B06 | **Bulk versus summed single-cell.** Correlation and joint PCA of each bulk library with the summed cells of its matching 10x sample, plus the genes lost in dissociation. | [Step page](guides/B06_bulk_vs_pseudobulk.qmd) | <a href="scripts/B06_bulk_vs_pseudobulk.R" download>`B06_bulk_vs_pseudobulk.R`</a> |
+| B07 | **Deconvolution.** Cell-type proportions in every bulk sample from the annotated single-cell reference (MuSiC or BayesPrism), tested between conditions. `BULK_DECONV=1`. | [Step page](guides/B07_bulk_deconvolution.qmd) | <a href="scripts/B07_bulk_deconvolution.R" download>`B07_bulk_deconvolution.R`</a> |
+
+## Bulk ATAC-seq track {#bulk-atac}
+
+Bulk ATAC libraries are made in the lab (GC3F does not prepare them). The
+track follows the recipe of Healey et al. 2026 and shares the design, the
+motif settings and the reference with the other tracks.
+
+### Launching a bulk ATAC run
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| ▶ | **Submit the bulk ATAC chain.** BA01 → BA02 (array) → BA03 → the bulk ATAC R job. Run `./00_stage_check.sh bulk_atac` first. | [Step page](guides/submit_bulk_atac.qmd) | <a href="scripts/submit_bulk_atac.sh" download>`submit_bulk_atac.sh`</a> · <a href="config/samples_bulk_atac.tsv" download>`samples_bulk_atac.tsv`</a> |
+
+### Alignment, peaks and counts (BA01 to BA03)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| BA01 | **bowtie2 index.** Once per species, on the prepared reference (mito genome appended so mitochondrial reads can be removed by name). | [Step page](guides/BA01_build_bowtie2_index.qmd) | <a href="scripts/BA01_build_bowtie2_index.sbatch" download>`BA01_build_bowtie2_index.sbatch`</a> |
+| BA02 | **Align, filter, QC.** fastp, bowtie2, MAPQ and proper-pair filter, mitochondrial removal, duplicate removal (Picard), optional blacklist; fragment-size and TSS-enrichment QC per sample (array). | [Step page](guides/BA02_bulk_atac_align.qmd) | <a href="scripts/BA02_bulk_atac_align.sbatch" download>`BA02_bulk_atac_align.sbatch`</a> |
+| BA03 | **Peaks and counts.** MACS3 per sample with a consensus set (default), Genrich on all replicates, or both; featureCounts fragments per peak per sample. | [Step page](guides/BA03_bulk_atac_peaks.qmd) | <a href="scripts/BA03_bulk_atac_peaks.sbatch" download>`BA03_bulk_atac_peaks.sbatch`</a> |
+
+### Bulk ATAC statistics in R (BA04 to BA06)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| ⟳ | **The bulk ATAC R job.** MultiQC and the QC table, then BA04 to BA06 with checkpoints in `${BATAC_DATA}`. | [Step page](guides/run_bulk_atac_steps.qmd) | <a href="scripts/run_bulk_atac_steps.sbatch" download>`run_bulk_atac_steps.sbatch`</a> |
+| BA04 | **Differential accessibility.** The shared engine and design on the peaks × samples table; peaks annotated with the nearest gene and classed promoter / proximal / distal; BED files per contrast. | [Step page](guides/BA04_bulk_atac_da.qmd) | <a href="scripts/BA04_bulk_atac_da.R" download>`BA04_bulk_atac_da.R`</a> |
+| BA05 | **Motifs.** Which JASPAR or CIS-BP motifs are enriched in the peaks that opened or closed, against GC-matched background peaks. | [Step page](guides/BA05_bulk_atac_motifs.qmd) | <a href="scripts/BA05_bulk_atac_motifs.R" download>`BA05_bulk_atac_motifs.R`</a> |
+| BA06 | **Bulk versus single-cell ATAC.** Overlap of the two peak sets and, for every bulk differential peak, which cell types have it open. | [Step page](guides/BA06_bulk_vs_scatac.qmd) | <a href="scripts/BA06_bulk_vs_scatac.R" download>`BA06_bulk_vs_scatac.R`</a> |
+
 ## Tools you run by hand {#tools}
 
 Small scripts for jobs that come up once per species or once per question.
@@ -246,16 +318,28 @@ One page explains them all: **[Tools](guides/tools.qmd)**.
 | <a href="tools/extend_gene_ends.sbatch" download>`extend_gene_ends.sbatch`</a> | GeneExt: extends 3′ gene ends in the GTF using a first Cell Ranger BAM, which recovers reads in poorly annotated genomes. | [Tools](guides/tools.qmd#geneext) |
 | <a href="tools/cisbp_to_pfm.R" download>`cisbp_to_pfm.R`</a> | CIS-BP motifs for the species (`ATAC_MOTIF_SOURCE=cisbp`). | [Tools](guides/tools.qmd#cisbp) |
 | <a href="tools/samap_blast.sh" download>`samap_blast.sh`</a> | Reciprocal BLAST maps between two proteomes for SAMap. | [Tools](guides/tools.qmd#samap) |
-| <a href="tools/cross_species_integrate.R" download>`cross_species_integrate.R`</a> | Harmony merge of two runs on shared genes (same or closely related species). | [Tools](guides/tools.qmd#cross-species) |
+| <a href="tools/rename_matrix.R" download>`rename_matrix.R`</a> | Renames an object's genes to another species' symbols through 1:1 orthologs (zebrafish by default). | [Tools](guides/tools.qmd#rename) |
+| <a href="tools/cross_species_integrate.R" download>`cross_species_integrate.R`</a> | One joint object from two or more runs on shared genes (Harmony, or SCT + CCA with equal downsampling as in the papers). | [Tools](guides/tools.qmd#cross-species) |
+| <a href="tools/compare_nhoods.R" download>`compare_nhoods.R`</a> | miloR neighbourhood correlation between species on the joint object. | [Tools](guides/tools.qmd#nhoods) |
+| <a href="tools/sweep.sh" download>`sweep.sh`</a> | Runs the R steps with alternative settings in disposable sub-runs and compares them. | [Tools](guides/tools.qmd#sweep) |
 | <a href="tools/new_project.sh" download>`new_project.sh`</a> | Creates a new analysis folder from the workflow, with git history. | [Tools](guides/tools.qmd#new-project) |
+| <a href="tools/methods_text.R" download>`methods_text.R`</a> | Methods-section draft with the run's numbers and versions filled in. | [Tools](guides/tools.qmd#methods-text) |
+| <a href="tools/package_results.sh" download>`package_results.sh`</a> | One Dryad-ready bundle: objects, tables, provenance, README, checksums. | [Tools](guides/tools.qmd#package) |
 | <a href="tools/compare_runs.R" download>`compare_runs.R`</a> | Config differences and headline numbers of two runs, side by side. | [Tools](guides/tools.qmd#compare-runs) |
+| <a href="tools/make_stress_genes.R" download>`make_stress_genes.R`</a> | The species' dissociation-stress gene list through orthologs (`STRESS_GENES_TSV`). | [Tools](guides/tools.qmd#stress) |
+| <a href="tools/make_atlas_markers.R" download>`make_atlas_markers.R`</a> | A `MARKER_SETS_TSV` for this species from a model-species atlas marker table. | [Tools](guides/tools.qmd#atlas-markers) |
+| <a href="tools/power_pseudobulk.R" download>`power_pseudobulk.R`</a> | Replicates, cells per sample and saturation before sequencing, from the lab's own pilots. | [Tools](guides/tools.qmd#power) |
+| <a href="tools/make_shared_area.sh" download>`make_shared_area.sh`</a> | Creates the lab's shared area on Talapas (refs, databases, registry). | [Tools](guides/tools.qmd#shared-area) |
+| <a href="tools/registry_add.sh" download>`registry_add.sh`</a> | Adds a run to the lab's run registry or updates its status. | [Tools](guides/tools.qmd#registry) |
+| <a href="tools/storage_report.sh" download>`storage_report.sh`</a> | What is taking the space in a run and on scratch, and what can go. | [Tools](guides/tools.qmd#storage) |
+| <a href="tools/contamination_screen.sbatch" download>`contamination_screen.sbatch`</a> | Screens a subsample of each sample's reads against the genome, food algae, bacteria and human (FastQ Screen / Kraken2). `CONTAM_SCREEN=1` submits it with the chain. | [Tools](guides/tools.qmd#contamination) |
 | <a href="scripts/preflight.sh" download>`preflight.sh`</a> | Static checks of the workflow itself: syntax, config variables, rerun recipes, download links. Run before every pull request. | [Tools](guides/tools.qmd#preflight) |
 | `validate/` | Test-data download, test config and the acceptance check. | [Validated runs](learn/validated_runs.qmd) |
 | `containers/` | Apptainer definitions for the environments. | [Containers](learn/containers.qmd) |
 
 ## Checkpoints: what a rerun skips {#checkpoints}
 
-`run_R_steps.sbatch` and `run_ATAC_steps.sbatch` skip a step when its
+`run_R_steps.sbatch`, `run_ATAC_steps.sbatch`, `run_bulk_steps.sbatch` and `run_bulk_atac_steps.sbatch` skip a step when its
 checkpoint file already exists. They do **not** check whether an upstream
 file is newer, so when you redo a step you must also delete every
 checkpoint after it. The recipes are in
@@ -271,9 +355,11 @@ checkpoint after it. The recipes are in
 | [08](guides/08_diff_abundance.qmd) | `${DATA}/08_milo.rds` | 06, `samples.tsv` | `${OUT}/08_da/` |
 | [09](guides/09_wgcna.qmd) | `${DATA}/09_wgcna.rds` | 07 | `${OUT}/09_wgcna/` |
 | [09b](guides/09_wgcna.qmd#hdwgcna) | `${DATA}/09b_hdwgcna.rds` | 06 | `${OUT}/09b_hdwgcna/` |
+| [09c](guides/09_wgcna.qmd#connectivity) | `${DATA}/09c_connectivity.rds` | 09 (cells mode), 06 | `${OUT}/09c_connectivity/` |
 | [10](guides/10_trajectory_export.qmd) | `${DATA}/10_for_velocity.h5ad` | 06 | `${DATA}/10_trajectory.rds`, `${OUT}/10_trajectory/` |
 | [10b](guides/10_trajectory_export.qmd#tradeseq) | `${DATA}/10b_tradeseq.rds` | 06, `${DATA}/10_trajectory.rds` | `${OUT}/10b_tradeseq/` |
 | [14](guides/14_enrichment.qmd) | `${DATA}/14_enrichment.rds` | 07, `${OUT}/09_wgcna/gene_modules.tsv`, `EGGNOG_ANNOTATIONS` | `${OUT}/14_enrichment/` |
+| [17](guides/17_cross_species_de.qmd) | `${DATA}/17_cross_species_de.rds` | `CROSS_SPECIES_OBJECT`, `ORTHOLOG_TABLE` | `${OUT}/17_cross_species_de/` |
 | [A03](guides/A03_atac_qc_merge.qmd) | `${ATAC_DATA}/A03_merged_qc.rds` | `${COUNTS_ATAC}/<sample>/outs/` | `${ATAC_OUT}/A03_qc/` |
 | [A04](guides/A04_atac_doublets.qmd) | `${ATAC_DATA}/A04_dedoub.rds` | A03 | `${ATAC_OUT}/A04_doublets/` |
 | [A05](guides/A05_atac_integrate_cluster.qmd) | `${ATAC_DATA}/A05_integrated.rds` | A04 | `${ATAC_OUT}/A05_cluster/` |
@@ -283,17 +369,26 @@ checkpoint after it. The recipes are in
 | [A09](guides/A09_links_footprints.qmd) | `${ATAC_DATA}/A09_links.rds` | A08 (J02 when present) | `${ATAC_DATA}/A09_object.rds`, `${ATAC_OUT}/A09_links/` |
 | [J01](guides/J01_join_rna_atac.qmd) | `${ATAC_DATA}/J01_joined.rds` | RNA 06, A06 | `${ATAC_OUT}/J01_join/` |
 | [J02](guides/J02_multiome_wnn.qmd) | `${ATAC_DATA}/J02_multiome.rds` | `cellranger-arc` outs | `${ATAC_OUT}/J02_multiome/` |
+| [B04](guides/B04_bulk_de.qmd) | `${BULK_DATA}/B04_dds.rds` | `${COUNTS_BULK}/<sample>/`, `samples_bulk.tsv` | `${BULK_OUT}/B04_de/` |
+| [B05](guides/B05_bulk_enrichment.qmd) | `${BULK_DATA}/B05_enrichment.rds` | B04, `EGGNOG_ANNOTATIONS` | `${BULK_OUT}/B05_enrichment/` |
+| [B06](guides/B06_bulk_vs_pseudobulk.qmd) | `${BULK_DATA}/B06_compare.rds` | B04, RNA 06 | `${BULK_OUT}/B06_compare/` |
+| [B07](guides/B07_bulk_deconvolution.qmd) | `${BULK_DATA}/B07_deconv.rds` | B04, RNA 06 | `${BULK_OUT}/B07_deconv/` |
+| [BA04](guides/BA04_bulk_atac_da.qmd) | `${BATAC_DATA}/BA04_da.rds` | `${COUNTS_BATAC}/peaks/counts_peaks.tsv` | `${BATAC_OUT}/BA04_da/` |
+| [BA05](guides/BA05_bulk_atac_motifs.qmd) | `${BATAC_DATA}/BA05_motifs.rds` | BA04 | `${BATAC_OUT}/BA05_motifs/` |
+| [BA06](guides/BA06_bulk_vs_scatac.qmd) | `${BATAC_DATA}/BA06_compare.rds` | BA04, A05/A06 | `${BATAC_OUT}/BA06_compare/` |
 
 Outside the R jobs: step 02 skips a sample whose
 `outs/metrics_summary.csv` exists, A02 skips one whose `outs/summary.csv`
-exists, and 11 skips a sample that already has a loom. Steps 00, 01, A01,
+exists, 02b one whose `outs/metrics_summary.csv` exists, 11 skips a sample that already has a loom, B02/B03/BA02 skip a sample whose output exists, and B01/BA01/BA03 skip when their index or counts table exists. Steps 00, 01, A01,
 12, 13, 15, 16 and the report have no skip logic and run again on every
 submission (`SKIP_REF=1` leaves out 01 and A01).
 
 Paths use the variables from `config.sh`: `${DATA}` is
 `${WORK}/analysis/data`, `${OUT}` is `${WORK}/analysis/output`, `${COUNTS}`
 is `${WORK}/counts`, and the ATAC equivalents are `${ATAC_DATA}`,
-`${ATAC_OUT}` and `${COUNTS_ATAC}`.
+`${ATAC_OUT}` and `${COUNTS_ATAC}`; the bulk tracks use `${BULK_DATA}`,
+`${BULK_OUT}`, `${COUNTS_BULK}` and `${BATAC_DATA}`, `${BATAC_OUT}`,
+`${COUNTS_BATAC}`.
 
 ------------------------------------------------------------------------
 

@@ -1,0 +1,42 @@
+---
+title: "BA05 · Motifs in the changed peaks"
+subtitle: "scripts/BA05_bulk_atac_motifs.R"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/BA05_bulk_atac_motifs.R" download>`BA05_bulk_atac_motifs.R`</a>
+- **How it runs:** inside [run_bulk_atac_steps](run_bulk_atac_steps.qmd) when [`BATAC_MOTIFS=1`](../Config.qmd#cfg-bulk-atac)
+- **Input:** `BA04_da.rds`, `GENOME_FASTA`, JASPAR 2020 or the CIS-BP set ([`ATAC_MOTIF_SOURCE`](../Config.qmd#cfg-atac))
+- **Checkpoint:** `${BATAC_DATA}/BA05_motifs.rds`
+- **To rerun:** `rm -f ${BATAC_DATA}/BA05_*` and resubmit
+:::
+
+## What it does
+
+Scans every peak for the motifs of the chosen collection (motifmatchr), then
+for each contrast and direction asks which motifs are over-represented in
+the peaks that opened (or closed) compared with GC-matched background
+peaks, with a hypergeometric test and BH correction. It prints the
+equivalent HOMER command for de-novo discovery.
+
+## Why it matters
+
+Motif enrichment is how a list of changed regions becomes a hypothesis
+about which transcription factors drive the difference. GC matching keeps
+GC-rich promoter motifs from dominating every list.
+
+## What to check
+
+- `motifs_<contrast>_up.tsv`: `fold.enrichment` and `p.adjust`; motifs for related factors (families) tend to come together, which is reassuring.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does:** `matchMotifs(pfm, seqs)`; background of up to 40 000 non-significant peaks sampled with weights following the foreground GC distribution (5 % bins); `phyper`; needs ≥ 50 peaks per list.
+- **Writes:** `${BATAC_OUT}/BA05_motifs/` (`motifs_<contrast>_<up|down>.tsv`, `.pdf`); `${BATAC_DATA}/BA05_motifs.rds`.
+
+## Go deeper
+
+- motifmatchr and chromVAR [@schep2017chromvar]; JASPAR [@fornes2020jaspar]; HOMER [@heinz2010homer].
+- The same test per cluster in scATAC: [A08 · Motifs](A08_atac_motifs.qmd).

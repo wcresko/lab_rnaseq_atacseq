@@ -14,6 +14,11 @@
 #   Rscript -e 'remotes::install_github("smorabit/hdWGCNA")'          # HDWGCNA=1 (09b)
 #   Rscript -e 'remotes::install_github("immunogenomics/lisi")'      # LISI mixing metric (05)
 #   Rscript -e 'remotes::install_github("SGDDNB/ShinyCell")'         # SHINYCELL=1
+#   Rscript -e 'remotes::install_github("xuranw/MuSiC")'             # BULK_DECONV_METHOD=music (B07)
+#   Rscript -e 'remotes::install_github("Danko-Lab/BayesPrism/BayesPrism")'  # BULK_DECONV_METHOD=bayesprism
+#   Rscript -e 'remotes::install_github("digitalcytometry/cytotrace2", subdir = "cytotrace2_r")'  # CYTOTRACE=1 (10)
+#   Rscript -e 'remotes::install_github("jtlovell/GENESPACE")'       # make_ortholog_table.R genespace mode (+ MCScanX, orthofinder)
+#   # scrublet (DOUBLET_METHOD=scrublet|both) runs through reticulate from environment_python.yml
 #
 # Then freeze what you got:  bash make_lockfiles.sh   (writes *.lock.txt, commit them)
 #
@@ -49,6 +54,13 @@ dependencies:
   # pseudobulk DE + differential abundance
   - bioconductor-deseq2
   - bioconductor-apeglm          # LFC shrinkage (07, LFC_SHRINK=1)
+  - bioconductor-edger           # DE_METHOD=edger (07, B04, BA04)
+  - bioconductor-limma           # DE_METHOD=limma (voom); propeller-style proportion tests
+  - bioconductor-tximport        # B04: salmon quant -> gene counts
+  - r-jsonlite                   # B04 mapping rates from salmon meta_info.json
+  - bioconductor-scran           # NORM_METHOD=scran (05) pooled size factors
+  - bioconductor-ucell           # MARKER_SCORING=ucell (06)
+  - bioconductor-keggrest        # KEGG=1 (14) pathway sets through orthologs
   - bioconductor-milor
   - bioconductor-speckle         # propeller (08)
   # downstream

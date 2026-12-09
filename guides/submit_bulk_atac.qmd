@@ -1,0 +1,54 @@
+---
+title: "▶ submit_bulk_atac.sh · Launching a bulk ATAC-seq run"
+subtitle: "scripts/submit_bulk_atac.sh"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/submit_bulk_atac.sh" download>`submit_bulk_atac.sh`</a>
+- **How it runs:** by hand on a login node, from `scripts/`, after `./00_stage_check.sh bulk_atac` passes
+- **Submits:** [BA01 · bowtie2 index](BA01_build_bowtie2_index.qmd) → [BA02 · align and filter](BA02_bulk_atac_align.qmd) (array) → [BA03 · peaks and counts](BA03_bulk_atac_peaks.qmd) → [run_bulk_atac_steps](run_bulk_atac_steps.qmd) (BA04 to BA06)
+- **Input:** `config/samples_bulk_atac.tsv`, [`BATAC_*`](../Config.qmd#cfg-bulk-atac) in `config.sh`
+- **Settings:** `SKIP_REF=1` skips the index; [`PART_ATAC`](../Config.qmd#cfg-where) picks the partition
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+One command for the bulk ATAC chain. Bulk ATAC libraries are made in the lab
+(GC3F does not prepare them) and sequenced paired-end; the chain aligns,
+cleans, calls peaks, counts and tests them with the same design as every
+other track.
+
+## Why it matters
+
+Bulk ATAC is the lab's route to regulatory differences between populations
+or conditions when single-cell ATAC is not justified, and it is what
+Healey et al. 2026 used across pipefish, stickleback and zebrafish. Peaks
+from this chain can be compared directly with the scATAC peaks
+([BA06](BA06_bulk_vs_scatac.qmd)) and lifted across species
+([conserved elements](../learn/conserved_elements.qmd)).
+
+## What to check
+
+- Four job ids (three with `SKIP_REF=1`).
+- After the chain: `${BATAC_OUT}/BA02_qc/qc_all_samples.tsv` (TSS enrichment, mito fraction, duplication) before anything else.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| [`ATAC_BULK_PEAKS`](../Config.qmd#cfg-bulk-atac) | `macs3` | `genrich` to reproduce the 2026 paper; `both` to compare callers. |
+| [`BATAC_CONSENSUS_MIN`](../Config.qmd#cfg-bulk-atac) | `2` | `1` for a union set with few samples; higher with many replicates. |
+| [`BATAC_MOTIFS`](../Config.qmd#cfg-bulk-atac), [`BATAC_COMPARE_SC`](../Config.qmd#cfg-bulk-atac) | `1` | `0` to skip BA05 / BA06. |
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does:** the same chain logic as [submit_bulk.sh](submit_bulk.qmd) with `part_for ATAC`; BA03 is a single job over all samples (consensus and Genrich need every BAM).
+- **Writes:** `${LOGS}/submitted_bulk_atac_<timestamp>/` snapshot.
+
+## Go deeper
+
+- Next: [BA01 · bowtie2 index](BA01_build_bowtie2_index.qmd).
+- Background: [scATAC-seq: how it works](../learn/atac_concepts.qmd) covers the same biology.

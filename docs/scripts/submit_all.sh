@@ -21,6 +21,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 export SLURM_SUBMIT_DIR="$PWD"      # so config sourcing works outside sbatch
 source ../config/config.sh
+source ./wf_slurm.sh                 # part_for(): per-step partition from PART_* / SLURM_PARTITION
 echo "sbatch options: ${SB_OPTS}"   # --account from PIRG, --mail-* when SLURM_MAIL is set
 mkdir -p ../logs                    # #SBATCH --output=../logs/... needs it to exist
 
@@ -38,35 +39,45 @@ if [ "${n_samples}" -lt 2 ]; then
   echo "WARNING: fewer than 2 samples; pseudobulk DE (07) and differential abundance (08) will be skipped"
 fi
 
-dep=""
-if [ "${SKIP_REF:-0}" != "1" ]; then
-  ref=$(sbatch --parsable ${SB_OPTS} 01_build_reference.sbatch)
-  echo "01 mkref:          job ${ref}"
-  dep="--dependency=afterok:${ref}"
-else
-  echo "01 mkref:          skipped (SKIP_REF=1)"
+# COUNTER=cellranger (01/02) or starsolo (01b/02b): same outputs layout downstream
+if [ "${COUNTER:-cellranger}" = "starsolo" ]; then ref_job=01b_starsolo_index.sbatch; count_job=02b_starsolo_count.sbatch
+else ref_job=01_build_reference.sbatch; count_job=02_cellranger_count.sbatch; fi
+echo "counter: ${COUNTER:-cellranger} (${count_job})"
+
+if [ "${CONTAM_SCREEN:-0}" = "1" ]; then
+  cs=$(sbatch --parsable ${SB_OPTS} $(part_for 02) --array=1-${n_samples} ../tools/contamination_screen.sbatch)
+  echo "contamination screen (array): job ${cs}  (independent of the chain; see ${OUT}/contamination/)"
 fi
 
-count=$(sbatch --parsable ${SB_OPTS} ${dep} --array=1-${n_samples} 02_cellranger_count.sbatch)
+dep=""
+if [ "${SKIP_REF:-0}" != "1" ]; then
+  ref=$(sbatch --parsable ${SB_OPTS} $(part_for 01) ${ref_job})
+  echo "01 reference:      job ${ref}"
+  dep="--dependency=afterok:${ref}"
+else
+  echo "01 reference:      skipped (SKIP_REF=1)"
+fi
+
+count=$(sbatch --parsable ${SB_OPTS} $(part_for 02) ${dep} --array=1-${n_samples} ${count_job})
 echo "02 count (array):  job ${count}"
 
-rsteps=$(sbatch --parsable ${SB_OPTS} --dependency=afterok:${count} run_R_steps.sbatch)
+rsteps=$(sbatch --parsable ${SB_OPTS} $(part_for R) --dependency=afterok:${count} run_R_steps.sbatch)
 echo "R steps 03-10(+14): job ${rsteps}"
 
-velo=$(sbatch --parsable ${SB_OPTS} --dependency=afterok:${count} --array=1-${n_samples} 11_velocyto.sbatch)
+velo=$(sbatch --parsable ${SB_OPTS} $(part_for 11) --dependency=afterok:${count} --array=1-${n_samples} 11_velocyto.sbatch)
 echo "11 velocyto:       job ${velo}"
 
-scv=$(sbatch --parsable ${SB_OPTS} --dependency=afterok:${rsteps}:${velo} 12_velocity.sbatch)
+scv=$(sbatch --parsable ${SB_OPTS} $(part_for R) --dependency=afterok:${rsteps}:${velo} 12_velocity.sbatch)
 echo "12 scVelo:         job ${scv}"
 
 report_dep="${scv}"
 if [ "${LIANA:-0}" = "1" ]; then
-  li=$(sbatch --parsable ${SB_OPTS} --dependency=afterok:${rsteps} 15_cell_communication.sbatch)
+  li=$(sbatch --parsable ${SB_OPTS} $(part_for R) --dependency=afterok:${rsteps} 15_cell_communication.sbatch)
   echo "15 LIANA:          job ${li}"
   report_dep="${scv}:${li}"
 fi
 
-rep=$(sbatch --parsable ${SB_OPTS} --dependency=afterok:${report_dep} render_report.sbatch)
+rep=$(sbatch --parsable ${SB_OPTS} $(part_for R) --dependency=afterok:${report_dep} render_report.sbatch)
 echo "run report:         job ${rep}"
 
 echo

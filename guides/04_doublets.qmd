@@ -57,6 +57,10 @@ create fake bridges that trajectory methods happily follow.
 | Very high doublet rate in one sample | Overloaded lane, or many small fragments; compare with its `web_summary.html`. |
 | A clearly real, rare cell type disappears | Rare types made of genuinely mixed signatures can be over-called. Rerun with `DOUBLETS_REMOVE=0` and check where `dbl_class` falls. |
 
+## New in 0.10: Scrublet as an option
+
+`DOUBLET_METHOD=scrublet` runs Scrublet (the tool used in the lab's 2024 and 2026 papers) per sample through reticulate from the Python environment, with the expected rate from `EXPECT_CELLS` (0.8 % per 1 000 cells loaded). `both` runs both callers and calls a doublet when either does; `scrublet_score` and `scrublet_class` are kept next to the scDblFinder columns so the two can be compared on the UMAP. The default stays scDblFinder (faster, no Python round-trip, benchmarks slightly better on heterogeneous tissue [@xi2021benchmarking]).
+
 ## Exactly what it reads, writes and checks {#details}
 
 The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.

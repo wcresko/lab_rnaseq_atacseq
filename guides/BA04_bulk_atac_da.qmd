@@ -1,0 +1,54 @@
+---
+title: "BA04 · Bulk differential accessibility"
+subtitle: "scripts/BA04_bulk_atac_da.R"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/BA04_bulk_atac_da.R" download>`BA04_bulk_atac_da.R`</a>
+- **How it runs:** inside [run_bulk_atac_steps](run_bulk_atac_steps.qmd)
+- **Comes after:** [BA03](BA03_bulk_atac_peaks.qmd)
+- **Feeds:** [BA05](BA05_bulk_atac_motifs.qmd), [BA06](BA06_bulk_vs_scatac.qmd)
+- **Input:** `counts_peaks.tsv`, `samples_bulk_atac.tsv`, `GENOME_GTF`
+- **Settings:** [`DE_DESIGN`, `DE_FACTOR`, `DE_CONTRASTS`, `DE_METHOD`](../Config.qmd#cfg-design)
+- **Checkpoint:** `${BATAC_DATA}/BA04_da.rds`
+- **To rerun:** `rm -f ${BATAC_DATA}/BA0[4-6]_*` and resubmit
+:::
+
+## What it does
+
+Tests every peak for a difference in accessibility between conditions with
+the shared `run_de()` engine (DESeq2 by default) and the shared design.
+Peaks are annotated with the nearest gene and classed as promoter
+(≤ 1 kb from a TSS), proximal (≤ 50 kb) or distal. Per contrast it writes
+the full table, BED files of peaks more and less open for a browser, and a
+per-gene summary. It also plots the BA02 fragment-size and TSS profiles.
+
+## Why it matters
+
+The same model as the RNA tracks means an accessibility change at a gene
+and an expression change of that gene come from comparable tests. The
+promoter/distal split matters for interpretation: distal changes are the
+candidate enhancers, promoter changes usually track expression directly.
+
+## What to check
+
+- `pca_samples.pdf` (top 5000 variable peaks): replicates together.
+- `da_summary.tsv`; `da_<contrast>_by_gene.tsv` for genes with several changed peaks.
+- `fragment_sizes.pdf` and `tss_profiles.pdf`: all samples should show the same shape.
+
+## Common problems
+
+- **`DA skipped`:** fewer than two replicates per level.
+- **Everything significant:** a batch confounded with condition (check the PCA) or a sample with a very different FRiP.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does:** `read_samples(BATAC_SAMPLES_TSV)`, `design_spec()`, `check_design(min_reps = 2)`, `run_de(min_counts = 10)`; `distanceToNearest` to TSSs from the GTF; PCA on the `vst` matrix.
+- **Writes:** `${BATAC_OUT}/BA04_da/` (`da_<alt>_vs_<ref>.tsv`, `da_<contrast>_up.bed`, `_down.bed`, `da_<contrast>_by_gene.tsv`, `da_summary.tsv`, `pca_samples.pdf`, `peaks_annotated.tsv`, `fragment_sizes.pdf`, `tss_profiles.pdf`); `${BATAC_DATA}/BA04_da.rds`.
+
+## Go deeper
+
+- DESeq2 on ATAC counts: [@reske2020atacworkflow]; DiffBind and csaw are the other common frameworks [@lun2016csaw].
+- Next: [BA05 · Motifs](BA05_bulk_atac_motifs.qmd).

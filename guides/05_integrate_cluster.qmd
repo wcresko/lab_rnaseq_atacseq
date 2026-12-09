@@ -106,6 +106,15 @@ graph, not on the picture.
 - **Sample-dominated clusters**: `cluster_by_sample_counts.tsv` and a log
   warning when one sample holds over 80 % of a cluster.
 
+## New in 0.10: integration choices, the design guard, PC sweep, scran {#integration}
+
+- **`INTEGRATION_METHOD`**: `harmony` (default), `cca` or `rpca` (Seurat v5 anchor integration, what the lab's papers used with SCTransform), or `none` (no correction; everything downstream uses PCA). Whatever the method, the integrated reduction is stored as `harmony` so later steps are unchanged; `clustering_settings_used.txt` records the choice.
+- **`INTEGRATION_GROUP`** (default `sample`): the column integrated over. The step prints a loud warning when it equals `DE_FACTOR`, because integrating over the factor you test flattens the effect you test ([why](../learn/design.qmd#integration)).
+- **Before/after plot.** `umap_before_after_integration.pdf` shows the UMAP from PCA and from the integrated space, coloured by the integration group and by `DE_FACTOR`. Good integration mixes the first and keeps the second where biology differs.
+- **`PC_SWEEP`** (e.g. `10,20,30,50`): clusters and mixing at each number of PCs (`pc_sweep.tsv`), the papers' 11 to 50 sweep; `N_PCS` is still what runs downstream.
+- **Per-cluster mixing** (`mixing_per_cluster.tsv`, LISI when the package is installed): which clusters are one sample or one species. Expected for genuinely specific populations; a batch effect when it is every cluster.
+- **`NORM_METHOD=scran`**: pooled size factors [@lun2016pooling] as an alternative to log-normalisation and SCTransform, for data with many low-count cells.
+
 ## Exactly what it reads, writes and checks {#details}
 
 The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.

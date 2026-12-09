@@ -25,7 +25,17 @@ The patterns below also catch the optional checkpoints `09b_*` and `10b_*`.
 | `N_PCS`, `NORM_METHOD`, `N_VARIABLE`, `HARMONY_THETA`, `RES_SWEEP`, `CLUSTER_RES`, `CC_GENES_TSV`, `CC_REGRESS` | 05 | `rm -f ${DATA}/0[5-9]*_* ${DATA}/1[04]*_*` |
 | `CELLTYPE_MAP` (annotation log), `MARKER_SETS_TSV` | 06 | `rm -f ${DATA}/0[6-9]*_* ${DATA}/1[04]*_*` |
 | `DE_*`, `PB_MIN_CELLS`, `LFC_SHRINK`, `PROPELLER` | 07 | `rm -f ${DATA}/0[7-9]*_* ${DATA}/14_*` |
+| `WGCNA_*` (mode, genes, power, split, merge, permutations) | 09 | `rm -f ${DATA}/09*_* ${DATA}/14_*` |
 | `HDWGCNA*` | 09b | `rm -f ${DATA}/09b_* ${DATA}/14_*` |
+| `WGCNA_CONNECTIVITY`, `WGCNA_DROPOUT_N` | 09c | `rm -f ${DATA}/09c_*` |
+| `CROSS_SPECIES_*`, a new joint object | 17 | `rm -f ${DATA}/17_*` |
+| `CYTOTRACE*` | 10 | `rm -f ${DATA}/10*_*`, then rerun 12 |
+| `DOUBLET_METHOD` | 04 | `rm -f ${DATA}/0[4-9]*_* ${DATA}/1[047]*_*` |
+| `INTEGRATION_METHOD`, `INTEGRATION_GROUP`, `PC_SWEEP` | 05 | `rm -f ${DATA}/0[5-9]*_* ${DATA}/1[047]*_*` |
+| `MARKER_SCORING`, `MARKER_SPECIFIC_*`, `CONSERVED_MARKERS_BY` | 06 | `rm -f ${DATA}/0[6-9]*_* ${DATA}/1[047]*_*` |
+| `QC_MAX_COUNTS`, `STRESS_GENES_TSV`, `SEX_GENES_TSV` | 03 | `rm -f ${DATA}/0[3-9]*_* ${DATA}/1[047]*_*` |
+| `DE_METHOD` | 07 | `rm -f ${DATA}/0[7-9]*_* ${DATA}/14_*` |
+| `KEGG*`, `GENE_SETS_GMT`, `ENRICH_MARKERS` | 14 | `rm -f ${DATA}/14_*` |
 | `TRAJ_START_CLUSTER` | 10 | `rm -f ${DATA}/10*_*`, then rerun 12 |
 | `TRADESEQ*` | 10b | `rm -f ${DATA}/10b_*` |
 | `VELOCITY_MODE` | 12 | nothing to delete; rerun `12_velocity.sbatch` |
@@ -55,7 +65,29 @@ Same rule, with checkpoints in `${ATAC_DATA}` and `sbatch run_ATAC_steps.sbatch`
 | `JOIN_RNA_OBJECT` or a new RNA annotation | J01 | `rm -f ${ATAC_DATA}/J01_*`, then `sbatch ${SB_OPTS} join_rna_atac.sbatch` |
 | Multiome inputs or `samples_multiome.tsv` | J02 | `rm -f ${ATAC_DATA}/J02_*`, then `sbatch ${SB_OPTS} join_multiome.sbatch` |
 
-::: callout-tip
+::: {.callout-tip #rerun-bulk}
+### Bulk tracks
+
+The bulk R jobs (`run_bulk_steps.sbatch`, `run_bulk_atac_steps.sbatch`)
+checkpoint in `${BULK_DATA}` and `${BATAC_DATA}`. Resubmit the R job after
+deleting; resubmit the whole chain (`./submit_bulk.sh`, `SKIP_REF=1`) after
+deleting per-sample folders.
+
+| You changed | Redo from | Command |
+|---|---|---|
+| `samples_bulk.tsv`, `BULK_LIBTYPE`, `BULK_QUANT` | B03 | `rm -rf ${COUNTS_BULK}/*/salmon ${COUNTS_BULK}/*/star` and `rm -f ${BULK_DATA}/B0[4-7]_*`, then `SKIP_REF=1 ./submit_bulk.sh` |
+| `DE_*`, `DE_METHOD`, `BULK_MIN_COUNTS`, `LFC_SHRINK` | B04 | `rm -f ${BULK_DATA}/B0[4-7]_*` |
+| `EGGNOG_ANNOTATIONS`, `GSEA`, `KEGG*`, `GENE_SETS_GMT` | B05 | `rm -f ${BULK_DATA}/B05_*` |
+| `sc_sample` column, a new RNA step 06 object | B06 | `rm -f ${BULK_DATA}/B06_*` |
+| `BULK_DECONV*` | B07 | `rm -f ${BULK_DATA}/B07_*` |
+| Index (`SALMON_INDEX`, `BULK_STAR_INDEX`, reference) | B01 | `rm -rf ${SALMON_INDEX} ${COUNTS_BULK}/*` and `rm -f ${BULK_DATA}/*`, then `./submit_bulk.sh` |
+| `samples_bulk_atac.tsv`, `BATAC_MIN_MAPQ`, `BATAC_MAX_FRAG`, `BATAC_BLACKLIST`, `ATAC_NON_NUCLEAR` | BA02 | `rm -rf ${COUNTS_BATAC}/*` and `rm -f ${BATAC_DATA}/BA0[4-6]_*`, then `SKIP_REF=1 ./submit_bulk_atac.sh` |
+| `ATAC_BULK_PEAKS`, `BATAC_CONSENSUS_MIN`, `BATAC_MACS_Q`, `ATAC_GENOME_SIZE` | BA03 | `rm -rf ${COUNTS_BATAC}/peaks` and `rm -f ${BATAC_DATA}/BA0[4-6]_*`, then `SKIP_REF=1 ./submit_bulk_atac.sh` |
+| `DE_*`, `DE_METHOD` | BA04 | `rm -f ${BATAC_DATA}/BA0[4-6]_*` |
+| `ATAC_MOTIF_SOURCE`, `ATAC_JASPAR_TAXGROUP`, `ATAC_CISBP_DIR` | BA05 | `rm -f ${BATAC_DATA}/BA05_*` |
+| A new scATAC A05/A06 object | BA06 | `rm -f ${BATAC_DATA}/BA06_*` |
+| `COUNTER` (Cell Ranger ↔ STARsolo) | 01b | `rm -rf ${COUNTS}/*` and `rm -f ${DATA}/*`, then `./submit_all.sh` |
+
 ## Old output files are not cleared
 
 - Rerunning a step overwrites figures and tables in `${OUT}/<step>/` but does not delete the ones it no longer writes.
@@ -83,7 +115,7 @@ Same rule, with checkpoints in `${ATAC_DATA}` and `sbatch run_ATAC_steps.sbatch`
 
 | Where | What it tells you |
 |---|---|
-| `${WF}/logs/<job>_<jobid>.out` / `.err` | Each job's output. Array jobs (02, 11) add `_<task>`. |
+| `${WF}/logs/<job>_<jobid>.out` / `.err` | Each job's output. Array jobs (02, 11, B02, B03, BA02) add `_<task>`. |
 | `seff <jobid>` | Whether the job hit its memory or time limit. |
 | `${WORK}/logs/submitted_<timestamp>/` | The exact `config.sh` and `samples.tsv` that `submit_all.sh` launched. |
 | `${ANALYSIS}/provenance/run_history.log` | When each `run_R_steps` job completed. |

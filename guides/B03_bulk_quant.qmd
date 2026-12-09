@@ -1,0 +1,62 @@
+---
+title: "B03 · Quantify genes per sample"
+subtitle: "scripts/B03_bulk_quant.sbatch"
+---
+
+::: callout-note
+## At a glance
+
+- **Script:** <a href="../scripts/B03_bulk_quant.sbatch" download>`B03_bulk_quant.sbatch`</a>
+- **How it runs:** one array task per sample, after [B02](B02_bulk_trim_qc.qmd), submitted by [submit_bulk.sh](submit_bulk.qmd)
+- **Feeds:** [B04 · Differential expression](B04_bulk_de.qmd)
+- **Input:** trimmed reads from B02; the index from [B01](B01_build_bulk_index.qmd)
+- **Settings:** [`BULK_QUANT`](../Config.qmd#cfg-bulk), [`BULK_LIBTYPE`](../Config.qmd#cfg-bulk)
+- **Checkpoint:** `salmon/quant.sf` or `star/ReadsPerGene.out.tab` per sample
+- **To rerun:** delete that folder for the sample and resubmit
+- **Exact inputs, outputs and options:** [below](#details)
+:::
+
+## What it does
+
+Quantifies each sample. With salmon (default) reads are mapped to the
+decoy-aware transcript index with selective alignment and GC- and
+sequence-bias correction, giving transcript-level estimates that B04 sums
+to genes. With STAR, reads are aligned to the genome and counted per gene,
+and a coordinate-sorted BAM is kept.
+
+## Why it matters
+
+Salmon's mapping rate and library-type detection are the first honest
+numbers about the library: a low rate against a reference the single-cell
+track uses points at contamination or the wrong species, not at the tool.
+The `A` library type lets salmon infer strandedness, which GC3F kits vary
+in; the inferred type is recorded.
+
+## What to check
+
+- `salmon/logs/salmon_quant.log`: `Mapping rate` 70 to 90 % for a good library on a complete annotation; much lower on a draft annotation is expected and is why the decoys matter.
+- `salmon/lib_format_counts.json`: `expected_format` should be the same for every sample.
+- STAR: `star/Log.final.out`, `Uniquely mapped reads %`.
+
+## Settings you might change
+
+| Setting | Default | When to change |
+|---|---|---|
+| `BULK_QUANT` | `salmon` | `star` when a BAM is needed. |
+| `BULK_LIBTYPE` | `A` (auto) | Set `ISR` (dUTP stranded paired-end) or `IU` when auto-detection disagrees between samples. |
+
+## Common problems
+
+- **`Mapping rate` below 30 %:** check the contamination screen (`CONTAM_SCREEN=1`) and that the FASTQs are this species.
+- **STAR `EXITING because of fatal error: not enough memory`:** raise `--mem`, or use salmon.
+
+## Exactly what it reads, writes and checks {#details}
+
+- **Does (salmon):** `salmon quant -i ${SALMON_INDEX} -l ${BULK_LIBTYPE} --validateMappings --gcBias --seqBias -p N`.
+- **Does (STAR):** `STAR --quantMode GeneCounts --outSAMtype BAM SortedByCoordinate`.
+- **Writes:** `${COUNTS_BULK}/<sample_id>/salmon/` (`quant.sf`, `aux_info/`, `logs/`) or `star/` (`ReadsPerGene.out.tab`, `Aligned.sortedByCoord.out.bam`, `Log.final.out`).
+
+## Go deeper
+
+- Salmon [@patro2017salmon]; STAR [@dobin2013star].
+- Next: [run_bulk_steps](run_bulk_steps.qmd) runs B04 to B07.

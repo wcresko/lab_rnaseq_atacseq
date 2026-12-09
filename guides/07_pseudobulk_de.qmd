@@ -40,7 +40,7 @@ The flip side: **your power comes from the number of samples**, not cells.
 With two samples per condition, only large, consistent changes will be
 detected.
 
-## Design rules built into the script
+## Design rules built into the script {#design}
 
 - Per-cell-type DE runs only with **exactly two conditions** and at least
   **two replicates in each**. Otherwise it is skipped with a message (the
