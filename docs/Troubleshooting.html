@@ -4267,40 +4267,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="./RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="./guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="./Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="./guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/00_stage_check.html">
@@ -4316,7 +4308,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/03_qc_merge.html">
@@ -4344,19 +4336,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/11_velocyto.html">
@@ -4384,17 +4368,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="./guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/A01_build_reference_atac.html">
@@ -4406,7 +4390,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/A03_atac_qc_merge.html">
@@ -4499,6 +4483,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="./learn/worked_example.html">
  <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./learn/atac_alternatives.html">
@@ -4780,11 +4768,15 @@ display: none;
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Tip
+<span class="screen-reader-only">Tip</span>Old output files are not cleared
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Old figures and tables in <code>${OUT}/&lt;step&gt;/</code> are overwritten but not cleared. When cell-type names or cluster counts change, files for clusters that no longer exist (for example <code>07_de/de_C7_*.tsv</code>) stay behind. Clear the step’s folder too (<code>rm -rf ${OUT}/07_de</code>) before rerunning if you will share the outputs.</p>
+<ul>
+<li>Rerunning a step overwrites figures and tables in <code>${OUT}/&lt;step&gt;/</code> but does not delete the ones it no longer writes.</li>
+<li>When cell-type names or cluster counts change, files for clusters that no longer exist (for example <code>07_de/de_C7_*.tsv</code>) stay behind.</li>
+<li>If you will share the outputs, clear the step’s folder too (<code>rm -rf ${OUT}/07_de</code>) before rerunning.</li>
+</ul>
 </div>
 </div>
 </section>
@@ -4902,7 +4894,7 @@ Tip
 <h2 class="anchored" data-anchor-id="gotchas-in-the-scripts">Gotchas in the scripts</h2>
 <ul>
 <li><strong><code>00_stage_check.sh</code> stops on missing samples.</strong> If any <code>fastq_sample</code> prefix in <code>samples.tsv</code> matches no <code>&lt;prefix&gt;_S*_R1_*.fastq.gz</code> file, it exits with an error. Fix the sheet or <code>FASTQ_DIR</code> before submitting 02.</li>
-<li><strong>SBATCH account is hard-coded.</strong> Every <code>.sbatch</code> header says <code>--account=creskolab</code>. Another PIRG must edit the headers, not just <code>PIRG</code> in <code>config.sh</code>.</li>
+<li><strong>SBATCH account.</strong> The submit scripts pass <code>--account=${PIRG}</code> from <code>config.sh</code> (via <code>SB_OPTS</code>), which overrides the fallback <code>#SBATCH --account=nereus</code> header. A script submitted by hand without <code>${SB_OPTS}</code> uses the header’s account.</li>
 <li><strong>The 02 and 11 headers say <code>--array=1-4</code>.</strong> <code>submit_all.sh</code> overrides it with the real sample count; a hand submission must pass <code>--array</code> itself (the Run Guide shows the command).</li>
 <li><strong><code>TEST_MODE</code> subsamples inside 03.</strong> Every checkpoint from a test run is built on ~500 cells per sample. Delete all of them when you switch back.</li>
 <li><strong>SoupX failures do not stop the run.</strong> Look for <code>SoupX FAILED for</code> in the R log; that sample continues uncorrected.</li>
@@ -4923,9 +4915,9 @@ Tip
 <p><strong><code>Cannot allocate vector of size … Gb</code> in an interactive session.</strong> You ran out of memory. Load only the object you need, work on a downsampled copy (<code>subset(obj, downsample = 5000)</code>) for exploration, or request more memory in your <code>srun</code> session.</p>
 <p><strong><code>Permission denied (publickey, password)</code> when logging in.</strong> Wrong password or the account isn’t active yet; check you can log in to another UO service, then contact RACS.</p>
 <p><strong>The Duo prompt never arrives.</strong> Open the Duo app and check your phone has signal; at the prompt, type <code>2</code> for a phone call or <code>3</code> for a passcode.</p>
-<p><strong><code>Invalid account or account/partition combination</code>.</strong> Add <code>--account=creskolab</code> (interactive <code>srun</code>), or check the <code>#SBATCH --account</code> line if you’re not in <code>creskolab</code>.</p>
+<p><strong><code>Invalid account or account/partition combination</code>.</strong> Add <code>--account=${PIRG}</code> (interactive <code>srun</code>), or submit with <code>${SB_OPTS}</code> so the account from <code>config.sh</code> is used rather than the header’s fallback.</p>
 <p><strong>My job has been pending for a long time.</strong> <code>squeue -j &lt;jobid&gt; --start</code> shows the reason and an estimated start. <code>Resources</code> or <code>Priority</code> is normal queueing. <code>ReqNodeNotAvail, Reserved for maintenance</code> means your <code>--time</code> runs into a maintenance window: shorten it.</p>
-<p><strong>Files disappeared from <code>/scratch</code>.</strong> Scratch deletes files untouched for 90 days. Keep runs in <code>/projects/creskolab/</code> and back up results; RACS backs up nothing.</p>
+<p><strong>Files disappeared from <code>/scratch</code>.</strong> Scratch deletes files untouched for 90 days. Keep runs in <code>/projects/nereus/</code> and back up results; RACS backs up nothing.</p>
 <p><strong>Can I explore results in Python instead of R?</strong> Yes: <code>${DATA}/10_for_velocity.h5ad</code> and <code>${OUT}/12_velocity/adata_velocity.h5ad</code> open in scanpy. The pipeline’s R steps stay in R.</p>
 
 

@@ -5,11 +5,12 @@ Full version with examples: the site's **Learn → Contributing** page
 
 1. **Branch, don't push to main.** `git checkout -b <your-initials>/<what>`.
    Open a pull request; one other lab member reads it.
-2. **A step is a script plus a guide plus a reference entry.** New step:
-   copy `scripts/templates/step_template.R`, add it to `run_R_steps.sbatch`
-   (checkpoint map + steps list), add a row to `Steps.qmd`, `Reference.qmd`
-   (all-scripts table, checkpoint table, a `###` section), `guides/index.qmd`,
-   `_quarto.yml` nav, and write `guides/<step>.qmd` from `guides/_template.qmd`.
+2. **A step is a script plus a step page.** New step: copy
+   `scripts/templates/step_template.R`, add it to `run_R_steps.sbatch`
+   (checkpoint map + steps list), write `guides/<step>.qmd` from
+   `guides/_template.qmd` (including its *Exactly what it reads, writes and
+   checks* section), add a row to the step table and the checkpoint table in
+   `Steps.qmd`, and an entry in the Steps menu of `_quarto.yml`.
 3. **Every new config variable** goes in `config/config.sh` with a comment
    AND in `Config.qmd` (default, read by, rerun from).
 4. **Results change → bump VERSION (MINOR), `_variables.yml`, the

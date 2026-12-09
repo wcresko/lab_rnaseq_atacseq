@@ -1,6 +1,13 @@
 #!/bin/bash
 # =============================================================================
 # 00_stage_check.sh — verify the GC3F FASTQ delivery after transfer.
+#
+# In plain words:
+#   Before any computing starts, this script makes sure the sequencing files
+#   arrived intact and that the sample sheet and config describe them correctly.
+#   A bad transfer or a typo in a sample name found here costs seconds; found
+#   inside Cell Ranger it costs a day.
+#
 # Run on a login node from scripts/:   ./00_stage_check.sh        (scRNA-seq)
 #                                       ./00_stage_check.sh atac   (scATAC-seq)
 #

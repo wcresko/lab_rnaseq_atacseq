@@ -15,6 +15,11 @@
 # gene-activity scores. Needs both tracks finished. Runs in the ATAC env.
 # Submit FROM scripts/:  sbatch join_rna_atac.sbatch
 # -----------------------------------------------------------------------------
+#
+# In plain words:
+#   The SLURM wrapper that runs J01_join_rna_atac.R in the ATAC environment,
+#   once both tracks have finished.
+#
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 

@@ -4251,40 +4251,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="../guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/00_stage_check.html">
@@ -4300,7 +4292,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
@@ -4328,19 +4320,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/11_velocyto.html">
@@ -4368,17 +4352,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A01_build_reference_atac.html">
@@ -4390,7 +4374,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A03_atac_qc_merge.html">
@@ -4485,6 +4469,10 @@ display: none;
  <span class="dropdown-text">A worked example</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
@@ -4564,8 +4552,10 @@ display: none;
   <ul>
   <li><a href="#j01-or-j02" id="toc-j01-or-j02" class="nav-link active" data-scroll-target="#j01-or-j02">J01 or J02?</a></li>
   <li><a href="#what-it-does" id="toc-what-it-does" class="nav-link" data-scroll-target="#what-it-does">What it does</a></li>
+  <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it matters</a></li>
   <li><a href="#what-to-check" id="toc-what-to-check" class="nav-link" data-scroll-target="#what-to-check">What to check</a></li>
   <li><a href="#before-you-run-it" id="toc-before-you-run-it" class="nav-link" data-scroll-target="#before-you-run-it">Before you run it</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
 </nav>
@@ -4608,7 +4598,17 @@ display: none;
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Scripts:</strong> <a href="../scripts/join_multiome.sbatch" download><code>join_multiome.sbatch</code></a> → <a href="../scripts/J02_multiome_wnn.R" download><code>J02_multiome_wnn.R</code></a> · <strong>Runs:</strong> SLURM job, by hand, after <code>cellranger-arc count</code> · <strong>Reference:</strong> <a href="../Reference.html#j02">Step J02</a> · <strong>Settings:</strong> <a href="../Config.html#cfg-atac"><code>MULTIOME_DIR</code>, <code>MULTIOME_SAMPLES_TSV</code></a> · <strong>Checkpoint:</strong> <code>${ATAC_DATA}/J02_multiome.rds</code></p>
+<ul>
+<li><strong>Scripts:</strong> <a href="../scripts/join_multiome.sbatch" download><code>join_multiome.sbatch</code></a> → <a href="../scripts/J02_multiome_wnn.R" download><code>J02_multiome_wnn.R</code></a></li>
+<li><strong>How it runs:</strong> SLURM job, by hand, after <code>cellranger-arc count</code></li>
+<li><strong>Resources:</strong> 16 CPU · 128G · 12h · ATAC env</li>
+<li><strong>Comes after:</strong> <code>cellranger-arc count</code> (run by hand)</li>
+<li><strong>Feeds:</strong> <a href="../guides/A09_links_footprints.html">A09 · Links and footprints</a></li>
+<li><strong>Settings:</strong> <a href="../Config.html#cfg-atac"><code>MULTIOME_DIR</code>, <code>MULTIOME_SAMPLES_TSV</code></a></li>
+<li><strong>Checkpoint:</strong> <code>${ATAC_DATA}/J02_multiome.rds</code></li>
+<li><strong>To rerun:</strong> delete <code>${ATAC_DATA}/J02_*</code> and resubmit the sbatch file</li>
+<li><strong>Exact inputs, outputs and options:</strong> <a href="#details">below</a></li>
+</ul>
 </div>
 </div>
 <section id="j01-or-j02" class="level2">
@@ -4624,6 +4624,10 @@ display: none;
 <li>Markers from RNA (the interpretable side), gene activity for completeness.</li>
 <li>Leaves the object where <a href="../guides/A09_links_footprints.html">A09</a> finds it, so peak-gene links are computed against measured expression.</li>
 </ol>
+</section>
+<section id="why-it-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-it-matters">Why it matters</h2>
+<p>With Multiome there is no guessing which ATAC nucleus corresponds to which RNA cell: they are the same nucleus. That lets every peak be compared with measured expression (A09 uses this automatically), and the weighted graph tells you, per cluster, whether chromatin or transcription carries more of the signal, which is itself informative about how a cell type is regulated.</p>
 </section>
 <section id="what-to-check" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-check">What to check</h2>
@@ -4645,18 +4649,34 @@ display: none;
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Warning
+<span class="screen-reader-only">Warning</span>Not yet run on real data
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>J02 has not yet run on real data on Talapas. Do a <code>TEST_MODE=1</code> pass first.</p>
+<ul>
+<li>J02 has not yet run on real data on Talapas.</li>
+<li>Do a <code>TEST_MODE=1</code> pass first and report problems (<a href="../learn/help.html">Getting help</a>).</li>
+</ul>
 </div>
 </div>
+</section>
+<section id="details" class="level2">
+<h2 class="anchored" data-anchor-id="details">Exactly what it reads, writes and checks</h2>
+<p>The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.</p>
+<ul>
+<li><strong>Script:</strong> <code>join_multiome.sbatch</code> runs <code>J02_multiome_wnn.R</code> · 16 CPU · 128G · 12h · ATAC env. Submit by hand after <code>cellranger-arc count</code>.</li>
+<li><strong>Config:</strong> <a href="../Config.html#cfg-atac"><code>MULTIOME_DIR</code>, <code>MULTIOME_SAMPLES_TSV</code></a>, plus the RNA QC and ATAC QC thresholds, <code>N_PCS</code>, <code>ATAC_N_LSI</code>, <code>CLUSTER_RES</code>, <code>ATAC_CELLTYPE_MAP</code>.</li>
+<li><strong>Reads:</strong> per sample <code>filtered_feature_bc_matrix.h5</code>, <code>atac_fragments.tsv.gz</code>, <code>atac_peaks.bed</code>.</li>
+<li><strong>Does:</strong> union peaks; per-sample QC on both modalities; RNA PCA + Harmony; ATAC LSI + Harmony; <code>FindMultiModalNeighbors</code>; WNN clusters and UMAP; RNA markers; gene activity.</li>
+<li><strong>Writes:</strong> <code>J02_multiome.rds</code>; <code>${ATAC_OUT}/J02_multiome/</code> (<code>qc_summary.tsv</code>, <code>wnn_umap_*.pdf</code>, <code>wnn_rna_weight_by_cluster.pdf</code>, <code>rna_markers_top20_per_cluster.tsv</code>).</li>
+</ul>
 </section>
 <section id="go-deeper" class="level2">
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>
 <ul>
 <li>Hao et al. 2021, WNN in Seurat v4 <span class="citation" data-cites="hao2021integrated">(<a href="#ref-hao2021integrated" role="doc-biblioref"><span class="nocase">Hao et al.</span> 2021</a>)</span>; Signac multiome vignette.</li>
+<li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_13_scATAC_CellRanger.html">Chapter 13, raw scATAC-seq processing</a> (“going further”: cellranger-arc) and <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_16_ATAC.html">Chapter 16, scATAC-seq analysis</a>.</li>
+<li>Background: <a href="../learn/atac_concepts.html#interpret">scATAC-seq: how it works</a> (Multiome versus label transfer).</li>
 </ul>
 
 

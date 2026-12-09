@@ -1,6 +1,13 @@
 # 06_markers_annotate.R — per-cluster markers; optional cell-type labels.
 # (Workshop Modules 03/04. No Azimuth: reference-based annotation doesn't
 # exist for non-model species — annotation here is marker-driven and manual.)
+#
+# In plain words:
+#   This step asks which genes distinguish each cluster, so you can decide what
+#   cell type each cluster is. On the first pass it writes an annotation log for
+#   you to fill in; on the second pass it reads your names back and attaches
+#   them to the cells.
+#
 # In:  ${DATA}/05_integrated.rds (+ optional CELLTYPE_MAP tsv: cluster<TAB>celltype)
 # Out: ${DATA}/06_annotated.rds, markers tables + plots in ${OUT}/06_markers/
 #

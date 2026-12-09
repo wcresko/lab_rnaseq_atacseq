@@ -1,6 +1,13 @@
 # A08_atac_motifs.R — transcription-factor motifs: which motifs are enriched
 # in each cell type's marker peaks, and per-cell motif activity (chromVAR).
 # (Workshop Module 16.)
+#
+# In plain words:
+#   Looks inside the peaks for transcription factor binding motifs: which motifs
+#   are over-represented in each cluster's peaks, and how active each motif is
+#   in each nucleus (chromVAR). This is how an ATAC cluster becomes a hypothesis
+#   about which regulators drive it.
+#
 # Motif source (ATAC_MOTIF_SOURCE):
 #   jaspar  JASPAR 2020 CORE for ATAC_JASPAR_TAXGROUP (vertebrates for fish;
 #           insects is the closest group for Daphnia). Few crustacean entries.

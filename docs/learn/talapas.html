@@ -4232,40 +4232,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="../guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/00_stage_check.html">
@@ -4281,7 +4273,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
@@ -4309,19 +4301,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/11_velocyto.html">
@@ -4349,17 +4333,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A01_build_reference_atac.html">
@@ -4371,7 +4355,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A03_atac_qc_merge.html">
@@ -4464,6 +4448,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/worked_example.html">
  <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
@@ -4586,7 +4574,7 @@ display: none;
 <section id="get-an-account" class="level2">
 <h2 class="anchored" data-anchor-id="get-an-account">1. Get an account</h2>
 <ol type="1">
-<li><strong>Join the lab’s PIRG</strong> (Principal Investigator Research Group). Ask Bill to add you to <code>creskolab</code>.</li>
+<li><strong>Join the lab’s PIRG</strong> (Principal Investigator Research Group). Ask Bill to add you to <code>nereus</code>.</li>
 <li><strong>Request access</strong> at <a href="https://racs.uoregon.edu/request-access">racs.uoregon.edu/request-access</a>. Your username is your Duck ID and your password is your UO password.</li>
 </ol>
 </section>
@@ -4642,12 +4630,12 @@ display: none;
 <td>Scripts, config files, conda environments (default location). Not data.</td>
 </tr>
 <tr class="even">
-<td><code>/projects/creskolab/&lt;duckid&gt;</code></td>
+<td><code>/projects/nereus/&lt;duckid&gt;</code></td>
 <td>shared lab quota (2 TB per PIRG)</td>
 <td><strong>Runs of this pipeline</strong> (<code>WORK</code>), references, the shared eggNOG database.</td>
 </tr>
 <tr class="odd">
-<td><code>/scratch/creskolab</code></td>
+<td><code>/scratch/nereus</code></td>
 <td>20 TB per PIRG</td>
 <td>Temporary working data. <strong>Files untouched for 90 days are deleted.</strong></td>
 </tr>
@@ -4659,11 +4647,15 @@ display: none;
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Warning
+<span class="screen-reader-only">Warning</span>Nothing on Talapas is backed up
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Nothing on Talapas is backed up by RACS.</strong> After a milestone run, copy <code>${WORK}/analysis/</code> (and your <code>config.sh</code>) somewhere safe. Raw FASTQs should also live in the lab’s long-term storage, not only on Talapas.</p>
+<ul>
+<li>RACS does not back up project space.</li>
+<li>After a milestone run, copy <code>${WORK}/analysis/</code> and your <code>config.sh</code> somewhere safe.</li>
+<li>Raw FASTQs must also live in the lab’s long-term storage, not only on Talapas.</li>
+</ul>
 </div>
 </div>
 <p>Moving files: <code>scp</code>/<code>rsync</code> for small transfers, <strong>Globus</strong> for large ones (RACS’s recommendation), or the Open OnDemand file browser.</p>
@@ -4712,7 +4704,7 @@ Warning
 <td>Partitions and how busy they are.</td>
 </tr>
 <tr class="odd">
-<td><code>srun --account=creskolab --partition=interactive --cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash</code></td>
+<td><code>srun --account=nereus --partition=interactive --cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash</code></td>
 <td>An interactive shell on a compute node, for exploring results in R or Python.</td>
 </tr>
 </tbody>

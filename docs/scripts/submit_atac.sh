@@ -1,8 +1,11 @@
 #!/bin/bash
 # =============================================================================
 # submit_atac.sh - one-command scATAC run with SLURM dependency chaining.
-#
 #   A01 (mkref) --> A02 (count, array) --> run_ATAC_steps (A03-A09)
+#
+# In plain words:
+#   The one command that starts a whole scATAC run: reference, counting and the
+#   ATAC R job, each waiting for the one before.
 #
 # Usage, from scripts/ on a login node:
 #   ./submit_atac.sh              # full chain, including the ATAC reference

@@ -4251,40 +4251,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="../guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/00_stage_check.html">
@@ -4300,7 +4292,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
@@ -4328,19 +4320,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/11_velocyto.html">
@@ -4368,17 +4352,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A01_build_reference_atac.html">
@@ -4390,7 +4374,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A03_atac_qc_merge.html">
@@ -4485,6 +4469,10 @@ display: none;
  <span class="dropdown-text">A worked example</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
@@ -4566,6 +4554,7 @@ display: none;
   <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
   <li><a href="#the-route" id="toc-the-route" class="nav-link" data-scroll-target="#the-route">The route</a></li>
   <li><a href="#then-try-the-cluster" id="toc-then-try-the-cluster" class="nav-link" data-scroll-target="#then-try-the-cluster">Then try the cluster</a></li>
+  <li><a href="#the-scatac-seq-route" id="toc-the-scatac-seq-route" class="nav-link" data-scroll-target="#the-scatac-seq-route">The scATAC-seq route</a></li>
   <li><a href="#what-to-try-as-you-go" id="toc-what-to-try-as-you-go" class="nav-link" data-scroll-target="#what-to-try-as-you-go">What to try as you go</a></li>
   </ul>
 </nav>
@@ -4687,6 +4676,35 @@ display: none;
 <li><a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_11_Environments.html">11 · Environments</a>: build and use conda environments.</li>
 <li><a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_12_CellRanger_RawData.html">12 · Cell Ranger and raw data</a>: FASTQs to a count matrix (pipeline steps 00–02).</li>
 </ol>
+</section>
+<section id="the-scatac-seq-route" class="level2">
+<h2 class="anchored" data-anchor-id="the-scatac-seq-route">The scATAC-seq route</h2>
+<p>Two tutorials teach the ATAC track on 10x’s public human PBMC data. Read <a href="../learn/atac_concepts.html">scATAC-seq: how it works</a> first.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Tutorial</th>
+<th>Pipeline step it teaches</th>
+<th>Read alongside</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_16_scATACseq_Signac.html">16 · scATAC-seq with Signac</a> (laptop, PBMC 10k v1, hg19; about 2 GB of data)</td>
+<td>A03 QC, A05 LSI and clustering, A06 gene activity, A08 motifs</td>
+<td><a href="../guides/A03_atac_qc_merge.html">A03</a>, <a href="../guides/A05_atac_integrate_cluster.html">A05</a>, <a href="../guides/A08_atac_motifs.html">A08</a></td>
+</tr>
+<tr class="even">
+<td>2 (cluster)</td>
+<td><a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html">13 · Raw scATAC-seq with cellranger-atac</a> (Talapas, PBMC 1k)</td>
+<td>A01 reference, A02 count, a SLURM array</td>
+<td><a href="../guides/A01_build_reference_atac.html">A01</a>, <a href="../guides/A02_cellranger_atac_count.html">A02</a></td>
+</tr>
+</tbody>
+</table>
+<p>Tutorial 16 comes first because it runs on a laptop and shows every ATAC plot the pipeline makes; Tutorial 13 needs a Talapas account, the cellranger-atac download and about 30 GB of reference.</p>
 </section>
 <section id="what-to-try-as-you-go" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-try-as-you-go">What to try as you go</h2>

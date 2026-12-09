@@ -63,7 +63,7 @@ CHANGELOG as they land.
     accepted-run comment of `config/presets/daphnia_lumholtzi.sh`.
 15. **Size the heavy steps** from `sacct --format=JobName,MaxRSS,Elapsed`:
     set `--mem` and `--time` per step where 128G/24h is wrong (SCTransform,
-    MACS3, tradeSeq, hdWGCNA) and note them in `Reference.qmd`.
+    MACS3, tradeSeq, hdWGCNA) and note them on each step page (`guides/<step>.qmd`, the *Exactly what it reads, writes and checks* section).
 16. **Build the containers once** (`bash containers/build_containers.sh`),
     set `R_CONTAINER` in a test run, confirm `run_r()` works and settle the
     `RETICULATE_PYTHON` caveat in `learn/containers.qmd`.

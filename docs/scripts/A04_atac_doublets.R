@@ -1,4 +1,10 @@
 # A04_atac_doublets.R — doublet calling for scATAC, per sample.
+#
+# In plain words:
+#   Finds droplets that held two nuclei, either by simulating mixtures
+#   (scDblFinder) or by using the fact that a diploid nucleus cannot have more
+#   than two fragments at one position (AMULET).
+#
 # In:  ${ATAC_DATA}/A03_merged_qc.rds   Out: ${ATAC_DATA}/A04_dedoub.rds, ${ATAC_OUT}/A04_doublets/
 # ATAC_DOUBLET_METHOD  scdblfinder (default): simulation-based, peaks aggregated
 #                      into meta-features (scDblFinder ATAC mode)

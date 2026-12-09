@@ -1,5 +1,12 @@
 # 14_enrichment.R — GO enrichment for a NON-MODEL species, using the
 # eggNOG-mapper annotations (13) as a custom TERM2GENE universe.
+#
+# In plain words:
+#   Turns gene lists into biology: which functions (GO terms) are
+#   over-represented among the genes that changed in each comparison or that
+#   make up each module. Uses the labels from step 13 instead of a human
+#   database.
+#
 # Runs automatically from run_R_steps.sbatch when EGGNOG_ANNOTATIONS is set.
 # In:  EGGNOG_ANNOTATIONS, ${DATA}/07_dds.rds (DE lists), ${OUT}/09_wgcna/
 #      gene_modules.tsv (module lists)

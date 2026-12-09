@@ -21,6 +21,41 @@ width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
 
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+
 div.csl-bib-body { }
 div.csl-entry {
 clear: both;
@@ -4251,40 +4286,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="../guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/00_stage_check.html">
@@ -4300,7 +4327,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
@@ -4328,19 +4355,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/11_velocyto.html">
@@ -4368,17 +4387,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A01_build_reference_atac.html">
@@ -4390,7 +4409,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A03_atac_qc_merge.html">
@@ -4485,6 +4504,10 @@ display: none;
  <span class="dropdown-text">A worked example</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
@@ -4565,6 +4588,7 @@ display: none;
   <li><a href="#where-the-numbers-come-from" id="toc-where-the-numbers-come-from" class="nav-link active" data-scroll-target="#where-the-numbers-come-from">Where the numbers come from</a></li>
   <li><a href="#template" id="toc-template" class="nav-link" data-scroll-target="#template">Template</a></li>
   <li><a href="#citations-to-include" id="toc-citations-to-include" class="nav-link" data-scroll-target="#citations-to-include">Citations to include</a></li>
+  <li><a href="#cite" id="toc-cite" class="nav-link" data-scroll-target="#cite">How to cite the pipeline</a></li>
   </ul>
 </nav>
 </nav>
@@ -4670,6 +4694,18 @@ display: none;
 <h2 class="anchored" data-anchor-id="citations-to-include">Citations to include</h2>
 <p>Cell Ranger <span class="citation" data-cites="zheng2017chromium">(<a href="#ref-zheng2017chromium" role="doc-biblioref"><span class="nocase">Zheng et al.</span> 2017</a>)</span>, SoupX <span class="citation" data-cites="young2020soupx">(<a href="#ref-young2020soupx" role="doc-biblioref">Young and Behjati 2020</a>)</span>, scDblFinder <span class="citation" data-cites="germain2021scdblfinder">(<a href="#ref-germain2021scdblfinder" role="doc-biblioref">Germain et al. 2021</a>)</span>, Seurat <span class="citation" data-cites="hao2024dictionary">(<a href="#ref-hao2024dictionary" role="doc-biblioref">Hao et al. 2024</a>)</span>, Harmony <span class="citation" data-cites="korsunsky2019harmony">(<a href="#ref-korsunsky2019harmony" role="doc-biblioref">Korsunsky et al. 2019</a>)</span>, DESeq2 <span class="citation" data-cites="love2014deseq2">(<a href="#ref-love2014deseq2" role="doc-biblioref">Love et al. 2014</a>)</span>, the pseudobulk rationale <span class="citation" data-cites="squair2021confronting">(<a href="#ref-squair2021confronting" role="doc-biblioref"><span class="nocase">Squair et al.</span> 2021</a>)</span>, miloR <span class="citation" data-cites="dann2022milo">(<a href="#ref-dann2022milo" role="doc-biblioref">Dann et al. 2022</a>)</span>, WGCNA <span class="citation" data-cites="langfelder2008wgcna">(<a href="#ref-langfelder2008wgcna" role="doc-biblioref">Langfelder and Horvath 2008</a>)</span>, eggNOG-mapper <span class="citation" data-cites="cantalapiedra2021eggnog">(<a href="#ref-cantalapiedra2021eggnog" role="doc-biblioref">Cantalapiedra et al. 2021</a>)</span>, clusterProfiler <span class="citation" data-cites="wu2021clusterprofiler">(<a href="#ref-wu2021clusterprofiler" role="doc-biblioref"><span class="nocase">Wu et al.</span> 2021</a>)</span>, Slingshot <span class="citation" data-cites="street2018slingshot">(<a href="#ref-street2018slingshot" role="doc-biblioref">Street et al. 2018</a>)</span>, velocyto <span class="citation" data-cites="lamanno2018rnavelocity">(<a href="#ref-lamanno2018rnavelocity" role="doc-biblioref"><span class="nocase">La Manno et al.</span> 2018</a>)</span> and scVelo <span class="citation" data-cites="bergen2020scvelo">(<a href="#ref-bergen2020scvelo" role="doc-biblioref">Bergen et al. 2020</a>)</span>.</p>
 <p>All of these are in <code>references.bib</code> at the top of the pipeline repository; import it into Zotero or your reference manager to cite them in a manuscript. The <a href="../learn/reading.html">Reading list</a> has the benchmark papers that justify each default.</p>
+</section>
+<section id="cite" class="level2">
+<h2 class="anchored" data-anchor-id="cite">How to cite the pipeline</h2>
+<p>Cite the workflow itself as <span class="citation" data-cites="cresko2026pipeline">(<a href="#ref-cresko2026pipeline" role="doc-biblioref">Cresko 2026</a>)</span>, giving the version from your run’s <code>provenance/pipeline_version.txt</code> (and the commit from <code>pipeline_git_commit.txt</code> if the version was not a tagged release). The entry is <code>cresko2026pipeline</code> in the same <code>references.bib</code>, so a Quarto manuscript that uses that file cites it with <code>[@cresko2026pipeline]</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">@software{cresko2026pipeline,</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">  title   = {Cresko Lab scRNA-seq and scATAC-seq workflow for non-model species},</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">  author  = {Cresko, William A.},</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">  year    = {2026},</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  version = {0.9.0},</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  url     = {https://github.com/wcresko/scrnaseq_pipeline}</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Update <code>version</code> in that entry at each release (it is part of the <a href="../learn/contributing.html#versioning">version bump checklist</a>).</p>
 
 
 
@@ -4681,6 +4717,9 @@ Bergen, Volker, Marius Lange, Stefan Peidli, F. Alexander Wolf, and Fabian J. Th
 </div>
 <div id="ref-cantalapiedra2021eggnog" class="csl-entry" role="listitem">
 Cantalapiedra, Carlos P., Ana Hernández-Plaza, Ivica Letunic, Peer Bork, and Jaime Huerta-Cepas. 2021. <span>“<span class="nocase">eggNOG-mapper</span> V2: Functional Annotation, Orthology Assignments, and Domain Prediction at the Metagenomic Scale.”</span> <em>Molecular Biology and Evolution</em> 38 (12): 5825–29. <a href="https://doi.org/10.1093/molbev/msab293">https://doi.org/10.1093/molbev/msab293</a>.
+</div>
+<div id="ref-cresko2026pipeline" class="csl-entry" role="listitem">
+Cresko, William A. 2026. <em>Cresko Lab scRNA-Seq and scATAC-Seq Workflow for Non-Model Species</em>. V. 0.9.0. Released. <a href="https://github.com/wcresko/scrnaseq_pipeline">https://github.com/wcresko/scrnaseq_pipeline</a>.
 </div>
 <div id="ref-dann2022milo" class="csl-entry" role="listitem">
 Dann, Emma, Neil C. Henderson, Sarah A. Teichmann, Michael D. Morgan, and John C. Marioni. 2022. <span>“Differential Abundance Testing on Single-Cell Data Using k-Nearest Neighbor Graphs.”</span> <em>Nature Biotechnology</em> 40 (2): 245–53. <a href="https://doi.org/10.1038/s41587-021-01033-z">https://doi.org/10.1038/s41587-021-01033-z</a>.

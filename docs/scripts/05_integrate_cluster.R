@@ -1,5 +1,13 @@
 # 05_integrate_cluster.R — normalize, Harmony integration across samples,
 # cluster, UMAP. (Workshop Modules 05 + 02.)
+#
+# In plain words:
+#   Here the cells are organised: counts are normalised, the main axes of
+#   variation are found (PCA), differences between samples that are technical
+#   rather than biological are removed (Harmony), and cells are grouped into
+#   clusters and laid out on a UMAP. The clusters are the units every later step
+#   works with.
+#
 # In:  ${DATA}/04_merged_dedoub.rds (QC'd + doublet-handled)
 # Out: ${DATA}/05_integrated.rds, plots in ${OUT}/05_cluster/
 #

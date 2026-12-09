@@ -1,6 +1,12 @@
 # 10_trajectory_export.R — slingshot trajectories + export .h5ad for
 # scVelo. (Module 15, R half. CellChat is intentionally absent: its
 # ligand-receptor databases cover human/mouse/zebrafish only — see RUN_GUIDE.)
+#
+# In plain words:
+#   Orders cells along continuous paths (lineages) when the data contain a
+#   process such as differentiation, and writes the object in the format the
+#   Python velocity steps read.
+#
 # In:  ${DATA}/06_annotated.rds
 # Out: ${DATA}/10_trajectory.rds, ${DATA}/10_for_velocity.h5ad,
 #      plots/tables in ${OUT}/10_trajectory/

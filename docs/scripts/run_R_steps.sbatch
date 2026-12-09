@@ -12,7 +12,6 @@
 # -----------------------------------------------------------------------------
 # The R analysis series (workshop Modules 01-08 pattern, run as in Modules
 # 09-10, plus Modules 14-15's R halves and the non-model enrichment step):
-#
 #   03_qc_merge.R            <- Module 01   (knee plots; SoupX optional; QC; merge)
 #   04_doublets.R            <- lab addition (scDblFinder)
 #   05_integrate_cluster.R   <- Modules 05+02 (cell cycle, Harmony, metrics,
@@ -27,6 +26,12 @@
 #   10b_tradeseq.R           <- optional, TRADESEQ=1 (genes along pseudotime)
 #   14_enrichment.R          <- runs only when EGGNOG_ANNOTATIONS is set
 #                               (ORA + GSEA with GSEA=1)
+#
+# In plain words:
+#   The one SLURM job that runs the R steps 03 to 14 in order. Each step saves a
+#   checkpoint file and is skipped next time if that file exists, so a rerun
+#   only repeats what you deleted. At the end it records exactly which software
+#   and settings were used.
 #
 # Checkpointed: each step writes to ${DATA} and is SKIPPED on re-runs if its
 # output exists - delete a checkpoint (and everything downstream of it) to redo.

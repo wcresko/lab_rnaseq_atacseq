@@ -1,5 +1,11 @@
 # A06_atac_gene_activity.R — gene-activity scores, cluster markers (peaks and
 # gene activity), and cell-type labels. (Workshop Module 16.)
+#
+# In plain words:
+#   Makes ATAC clusters readable: sums fragments over each gene as a stand-in
+#   for expression (gene activity), finds the genes and peaks that mark each
+#   cluster, and attaches your cell-type names.
+#
 # In:  ${ATAC_DATA}/A05_integrated.rds (+ optional ATAC_CELLTYPE_MAP)
 # Out: ${ATAC_DATA}/A06_annotated.rds, tables + plots in ${ATAC_OUT}/A06_markers/
 

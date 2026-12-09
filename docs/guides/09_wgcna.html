@@ -4251,40 +4251,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="../guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/00_stage_check.html">
@@ -4300,7 +4292,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
@@ -4328,19 +4320,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/11_velocyto.html">
@@ -4368,17 +4352,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A01_build_reference_atac.html">
@@ -4390,7 +4374,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A03_atac_qc_merge.html">
@@ -4485,6 +4469,10 @@ display: none;
  <span class="dropdown-text">A worked example</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
@@ -4567,7 +4555,8 @@ display: none;
   <li><a href="#what-to-check" id="toc-what-to-check" class="nav-link" data-scroll-target="#what-to-check">What to check</a></li>
   <li><a href="#settings-you-might-change-all-in-the-script" id="toc-settings-you-might-change-all-in-the-script" class="nav-link" data-scroll-target="#settings-you-might-change-all-in-the-script">Settings you might change (all in the script)</a></li>
   <li><a href="#common-problems" id="toc-common-problems" class="nav-link" data-scroll-target="#common-problems">Common problems</a></li>
-  <li><a href="#new-in-0.9-hdwgcna" id="toc-new-in-0.9-hdwgcna" class="nav-link" data-scroll-target="#new-in-0.9-hdwgcna">New in 0.9: hdWGCNA</a></li>
+  <li><a href="#hdwgcna" id="toc-hdwgcna" class="nav-link" data-scroll-target="#hdwgcna">Option: hdWGCNA within cell types (09b, <code>HDWGCNA=1</code>)</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
 </nav>
@@ -4583,7 +4572,7 @@ display: none;
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">09 · Co-expression networks (WGCNA)</h1>
-<p class="subtitle lead">scripts/09_wgcna.R</p>
+<p class="subtitle lead">scripts/09_wgcna.R · option: 09b_hdwgcna.R (HDWGCNA=1)</p>
 </div>
 
 
@@ -4610,7 +4599,16 @@ display: none;
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Script:</strong> <a href="../scripts/09_wgcna.R" download><code>09_wgcna.R</code></a> · <strong>Runs:</strong> inside <a href="../guides/run_R_steps.html">run_R_steps</a> · <strong>Reference:</strong> <a href="../Reference.html#s09">Step 09</a> · <strong>Input:</strong> the sample-level pseudobulk matrix from <a href="../guides/07_pseudobulk_de.html">step 07</a> · <strong>Checkpoint:</strong> <code>${DATA}/09_wgcna.rds</code></p>
+<ul>
+<li><strong>Script:</strong> <a href="../scripts/09_wgcna.R" download><code>09_wgcna.R</code></a></li>
+<li><strong>How it runs:</strong> inside <a href="../guides/run_R_steps.html">run_R_steps</a></li>
+<li><strong>Comes after:</strong> <a href="../guides/07_pseudobulk_de.html">07 · Pseudobulk DE</a></li>
+<li><strong>Feeds:</strong> <a href="../guides/14_enrichment.html">14 · Enrichment</a></li>
+<li><strong>Input:</strong> the sample-level pseudobulk matrix from <a href="../guides/07_pseudobulk_de.html">step 07</a></li>
+<li><strong>Checkpoint:</strong> <code>${DATA}/09_wgcna.rds</code></li>
+<li><strong>To rerun:</strong> delete <code>${DATA}/09_*</code> and every later checkpoint, then resubmit <code>run_R_steps.sbatch</code> (<a href="../Troubleshooting.html#rerun-recipes">recipes</a>)</li>
+<li><strong>Exact inputs, outputs and options:</strong> <a href="#details">below</a></li>
+</ul>
 </div>
 </div>
 <section id="what-it-does" class="level2">
@@ -4704,9 +4702,84 @@ display: none;
 </tbody>
 </table>
 </section>
-<section id="new-in-0.9-hdwgcna" class="level2">
-<h2 class="anchored" data-anchor-id="new-in-0.9-hdwgcna">New in 0.9: hdWGCNA</h2>
-<p>For modules <strong>within</strong> a cell type, with hundreds of metacells instead of four samples, turn on <a href="../guides/09b_hdwgcna.html">09b hdWGCNA</a> (<code>HDWGCNA=1</code>). Step 14 enriches its modules alongside these.</p>
+<section id="hdwgcna" class="level2">
+<h2 class="anchored" data-anchor-id="hdwgcna">Option: hdWGCNA within cell types (09b, <code>HDWGCNA=1</code>)</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>At a glance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Script:</strong> <a href="../scripts/09b_hdwgcna.R" download><code>09b_hdwgcna.R</code></a></li>
+<li><strong>Runs:</strong> inside <a href="../guides/run_R_steps.html">run_R_steps</a> right after 09 when <code>HDWGCNA=1</code></li>
+<li><strong>Settings:</strong> <a href="../Config.html#cfg-optional"><code>HDWGCNA</code>, <code>HDWGCNA_MIN_CELLS</code>, <code>HDWGCNA_GROUPS</code></a></li>
+<li><strong>Input:</strong> <code>${DATA}/06_annotated.rds</code></li>
+<li><strong>Checkpoint:</strong> <code>${DATA}/09b_hdwgcna.rds</code></li>
+</ul>
+</div>
+</div>
+<p><strong>What it does.</strong> Classic WGCNA above correlates genes across <em>samples</em>, so with four samples it has four data points per gene. hdWGCNA instead builds <strong>metacells</strong>: small groups of similar cells from the same sample and cell type, pooled to tame single-cell sparsity. It then runs the WGCNA network on hundreds of metacells per cell type, which gives modules that are specific to a cell type and far more stable than the sample-level version. For each cell type with at least <code>HDWGCNA_MIN_CELLS</code> cells (default 500) it writes the module assignments, <strong>hub genes</strong> (the most connected gene of each module), module eigengenes per sample, and a dendrogram.</p>
+<p><strong>Why it matters.</strong> Modules found within one cell type (for example “the stress response program in epithelial cells”) are what you want for enrichment (<a href="../guides/14_enrichment.html">step 14</a> picks them up automatically) and for comparing conditions: the module eigengene averaged per sample becomes a pseudobulk trait you can test with the usual replicate-aware statistics.</p>
+<p><strong>What to check.</strong></p>
+<ul>
+<li><code>hub_genes_&lt;celltype&gt;.tsv</code>: hub genes should include recognisable members of a program (ribosomal, cell-cycle, immune). A module made of mitochondrial or ribosomal genes alone usually reflects QC, not biology.</li>
+<li><code>module_eigengenes_by_sample_&lt;celltype&gt;.tsv</code>: with two conditions, look for modules whose eigengene separates the groups. Treat it as a hypothesis with fewer than three replicates per group.</li>
+<li>The dendrogram: a single giant module means the soft-power was too low; the script picks it automatically but logs the chosen power.</li>
+</ul>
+<p><strong>Settings.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>When to change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>HDWGCNA_MIN_CELLS</code></td>
+<td>500</td>
+<td>Lower to 200 for rare cell types; modules get noisier.</td>
+</tr>
+<tr class="even">
+<td><code>HDWGCNA_GROUPS</code></td>
+<td>all cell types</td>
+<td>A comma-separated list to restrict to the cell types you care about (faster).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Common problems.</strong></p>
+<ul>
+<li><strong>Package not installed:</strong> hdWGCNA is a GitHub package; <code>remotes::install_github(&quot;smorabit/hdWGCNA&quot;)</code> in the R env (see <a href="../learn/conda.html">Conda environments</a>).</li>
+<li><strong>Too few metacells:</strong> the step skips a cell type and says so; lower <code>HDWGCNA_MIN_CELLS</code> or merge related labels in the annotation log.</li>
+</ul>
+<p><strong>Exactly what it reads and writes.</strong></p>
+<ul>
+<li><strong>Script:</strong> <code>09b_hdwgcna.R</code>, runs when <a href="../Config.html#cfg-optional"><code>HDWGCNA=1</code></a>. Needs the GitHub package <code>hdWGCNA</code>.</li>
+<li><strong>Does:</strong> per cell type with at least <code>HDWGCNA_MIN_CELLS</code> cells: metacells (k=25, by sample), soft-power selection, signed network, modules, hub genes, module eigengenes averaged per sample.</li>
+<li><strong>Writes:</strong> <code>${DATA}/09b_hdwgcna.rds</code>; <code>${OUT}/09b_hdwgcna/modules_&lt;celltype&gt;.tsv</code>, <code>hub_genes_&lt;celltype&gt;.tsv</code>, <code>module_eigengenes_by_sample_&lt;celltype&gt;.tsv</code>, <code>dendrogram_&lt;celltype&gt;.pdf</code>. Step 14 enriches the modules.</li>
+</ul>
+<p>Paper: Morabito et al. 2023, hdWGCNA <span class="citation" data-cites="morabito2023hdwgcna">(<a href="#ref-morabito2023hdwgcna" role="doc-biblioref">Morabito et al. 2023</a>)</span>.</p>
+</section>
+<section id="details" class="level2">
+<h2 class="anchored" data-anchor-id="details">Exactly what it reads, writes and checks</h2>
+<p>The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.</p>
+<ul>
+<li><strong>Script:</strong> <code>09_wgcna.R</code>. Input is 07’s sample-level VST, top 5000 most variable genes.</li>
+<li><strong>Does:</strong> signed network; soft-threshold power from <code>pickSoftThreshold</code>, falling back to 12 when R² never reaches 0.8; correlates module eigengenes with condition coded as 0/1.</li>
+<li><strong>Caution:</strong> with fewer than ~8 samples treat module–condition correlations as exploratory. The 0/1 coding only makes sense for two conditions.</li>
+<li><strong>Outputs to check:</strong> <code>soft_threshold.pdf</code>, <code>gene_modules.tsv</code>, <code>module_trait.tsv</code>.</li>
+</ul>
 </section>
 <section id="go-deeper" class="level2">
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>

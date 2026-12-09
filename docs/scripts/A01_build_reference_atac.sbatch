@@ -12,13 +12,18 @@
 # -----------------------------------------------------------------------------
 # Step A01 (scATAC track; workshop Module 13) — build a Cell Ranger ATAC
 # reference from the same FASTA + GTF the RNA track uses. Once per species.
-#
 # cellranger-atac is stricter than cellranger about the inputs:
 #   - contig names may not contain underscores (RefSeq "NW_..." scaffolds do);
 #   - the GTF needs gene_id, transcript_id AND gene_name attributes, and
 #     "transcript" rows.
 # This script checks both and stops with a clear message rather than letting
 # mkref or count fail later.
+#
+# In plain words:
+#   Builds the whole-genome index that cellranger-atac needs. The RNA reference
+#   will not do: ATAC reads come from anywhere in the genome, not only from
+#   genes, and the index also needs the transcription start sites used by the
+#   quality metrics.
 #
 # Submit FROM scripts/:  sbatch A01_build_reference_atac.sbatch
 # -----------------------------------------------------------------------------

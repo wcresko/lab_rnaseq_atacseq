@@ -1,6 +1,12 @@
 # A07_atac_pseudobulk_da.R — differential accessibility between conditions,
 # per cell type, on pseudobulk peak counts with DESeq2. Same design rules and
 # reasoning as RNA step 07 (samples, not cells, are the replicates).
+#
+# In plain words:
+#   Which regions of the genome open or close between conditions within a cell
+#   type? Same logic as RNA step 07 (sum per sample, DESeq2), applied to peaks
+#   instead of genes.
+#
 # Design: DE_DESIGN / DE_FACTOR / DE_REFERENCE / DE_CONTRASTS from config.sh;
 # PB_MIN_CELLS drops aggregates built from too few cells.
 # In:  ${ATAC_DATA}/A06_annotated.rds   Out: ${ATAC_DATA}/A07_da.rds, ${ATAC_OUT}/A07_da/

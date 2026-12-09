@@ -4232,40 +4232,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="../guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/00_stage_check.html">
@@ -4281,7 +4273,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
@@ -4309,19 +4301,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/11_velocyto.html">
@@ -4349,17 +4333,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A01_build_reference_atac.html">
@@ -4371,7 +4355,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A03_atac_qc_merge.html">
@@ -4466,6 +4450,10 @@ display: none;
  <span class="dropdown-text">A worked example</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
@@ -4544,9 +4532,12 @@ display: none;
    
   <ul>
   <li><a href="#what-it-does" id="toc-what-it-does" class="nav-link active" data-scroll-target="#what-it-does">What it does</a></li>
+  <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it matters</a></li>
+  <li><a href="#why-the-methods-differ-from-rna" id="toc-why-the-methods-differ-from-rna" class="nav-link" data-scroll-target="#why-the-methods-differ-from-rna">Why the methods differ from RNA</a></li>
   <li><a href="#what-to-check" id="toc-what-to-check" class="nav-link" data-scroll-target="#what-to-check">What to check</a></li>
   <li><a href="#settings-you-might-change" id="toc-settings-you-might-change" class="nav-link" data-scroll-target="#settings-you-might-change">Settings you might change</a></li>
   <li><a href="#new-in-0.9-per-cluster-macs3-peaks" id="toc-new-in-0.9-per-cluster-macs3-peaks" class="nav-link" data-scroll-target="#new-in-0.9-per-cluster-macs3-peaks">New in 0.9: per-cluster MACS3 peaks</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
 </nav>
@@ -4589,7 +4580,16 @@ display: none;
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Script:</strong> <a href="../scripts/A05_atac_integrate_cluster.R" download><code>A05_atac_integrate_cluster.R</code></a> · <strong>Runs:</strong> inside <a href="../guides/run_ATAC_steps.html">run_ATAC_steps</a> · <strong>Reference:</strong> <a href="../Reference.html#a05">Step A05</a> · <strong>Settings:</strong> <a href="../Config.html#cfg-atac"><code>ATAC_N_LSI</code>, <code>ATAC_CLUSTER_RES</code></a> · <strong>Output:</strong> <code>${ATAC_DATA}/A05_integrated.rds</code></p>
+<ul>
+<li><strong>Script:</strong> <a href="../scripts/A05_atac_integrate_cluster.R" download><code>A05_atac_integrate_cluster.R</code></a></li>
+<li><strong>How it runs:</strong> inside <a href="../guides/run_ATAC_steps.html">run_ATAC_steps</a></li>
+<li><strong>Comes after:</strong> <a href="../guides/A04_atac_doublets.html">A04 · ATAC doublets</a></li>
+<li><strong>Feeds:</strong> <a href="../guides/A06_atac_gene_activity.html">A06 · Gene activity and annotation</a></li>
+<li><strong>Settings:</strong> <a href="../Config.html#cfg-atac"><code>ATAC_N_LSI</code>, <code>ATAC_CLUSTER_RES</code></a></li>
+<li><strong>Output:</strong> <code>${ATAC_DATA}/A05_integrated.rds</code></li>
+<li><strong>To rerun:</strong> delete <code>${ATAC_DATA}/A05_*</code> and every later checkpoint, then resubmit <code>run_ATAC_steps.sbatch</code> (<a href="../Troubleshooting.html#rerun-atac">ATAC recipes</a>)</li>
+<li><strong>Exact inputs, outputs and options:</strong> <a href="#details">below</a></li>
+</ul>
 </div>
 </div>
 <section id="what-it-does" class="level2">
@@ -4603,6 +4603,14 @@ display: none;
 <li><strong>Harmony</strong> on LSI components 2..<code>ATAC_N_LSI</code>, by sample.</li>
 <li><strong>Clustering</strong> with the SLM algorithm (the Signac default) and UMAP.</li>
 </ol>
+</section>
+<section id="why-it-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-it-matters">Why it matters</h2>
+<p>This is where the ATAC data become clusters you can name and compare. Two choices made here shape every later result: dropping the depth-driven LSI component (otherwise clusters sort nuclei by sequencing depth, not biology) and the peak set (Cell Ranger’s pooled peaks lose the regulatory elements of rare cell types; per-cluster MACS3 peaks recover them). If a cluster later looks like an artefact, come back to <code>lsi_depth_correlation.pdf</code> and <code>umap_qc.pdf</code> first.</p>
+</section>
+<section id="why-the-methods-differ-from-rna" class="level2">
+<h2 class="anchored" data-anchor-id="why-the-methods-differ-from-rna">Why the methods differ from RNA</h2>
+<p>A peak matrix is almost binary (0, 1 or 2 per nucleus per site), so RNA’s log-normalisation does not fit. TF-IDF divides each nucleus by its depth and up-weights peaks that are rare across nuclei, so promoters open in every cell stop dominating and cell-type-specific peaks gain weight. SVD of that matrix gives LSI components in place of principal components. The first component tracks depth in nearly every data set, which is why it is dropped. SLM (<code>algorithm = 3</code>) is Signac’s clustering default; Leiden (<code>algorithm = 4</code>) is the RNA track’s. Both work; SLM tends to give stable partitions on large sparse graphs. More on <a href="../learn/atac_concepts.html#lsi">scATAC-seq: how it works</a>.</p>
 </section>
 <section id="what-to-check" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-check">What to check</h2>
@@ -4645,6 +4653,14 @@ display: none;
 <h2 class="anchored" data-anchor-id="new-in-0.9-per-cluster-macs3-peaks">New in 0.9: per-cluster MACS3 peaks</h2>
 <p>Cell Ranger calls peaks on all cells pooled, so a peak open only in a rare cell type is diluted below the threshold. <code>ATAC_PEAKS=macs3</code> clusters once on Cell Ranger’s peaks, calls peaks <strong>per cluster</strong> with MACS3 (<code>CallPeaks</code>, effective genome size <code>ATAC_GENOME_SIZE</code> or 0.8 × FASTA length), takes the union, recounts every cell from the fragment files into a <code>macs3</code> assay and runs LSI, Harmony and clustering again on it. Expect 20 to 50 % more peaks; <code>macs3_peaks_union.bed</code> and both depth-correlation plots (<code>_pass1</code>, <code>_macs3</code>) are written. Every later step uses the new assay automatically. Use it for the final analysis; the Cell Ranger peaks are fine for a first look.</p>
 </section>
+<section id="details" class="level2">
+<h2 class="anchored" data-anchor-id="details">Exactly what it reads, writes and checks</h2>
+<p>The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.</p>
+<ul>
+<li><strong>Does:</strong> RunTFIDF → FindTopFeatures (q5) → RunSVD → Harmony on LSI 2..<a href="../Config.html#cfg-atac"><code>ATAC_N_LSI</code></a> by sample → SLM clustering at <a href="../Config.html#cfg-atac"><code>ATAC_CLUSTER_RES</code></a> → UMAP. With <a href="../Config.html#cfg-atac"><code>ATAC_PEAKS=macs3</code></a>: <code>CallPeaks</code> per cluster (MACS3, <code>ATAC_GENOME_SIZE</code>), union, <code>FeatureMatrix</code> recount into a <code>macs3</code> assay, and the whole pass again on it.</li>
+<li><strong>Writes:</strong> <code>A05_integrated.rds</code>; <code>${ATAC_OUT}/A05_cluster/</code> (<code>lsi_depth_correlation[_pass1|_macs3].pdf</code>, UMAPs, <code>cluster_by_sample_counts.tsv</code>, <code>macs3_peaks_union.bed</code>).</li>
+</ul>
+</section>
 <section id="go-deeper" class="level2">
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>
 <ul>
@@ -4652,6 +4668,9 @@ display: none;
 <li><a href="https://doi.org/10.1038/s41592-019-0619-0">Korsunsky <em>et al.</em> 2019, <em>Nature Methods</em></a> (Harmony).</li>
 <li>Glossary: <a href="../learn/glossary.html#l">LSI</a>, <a href="../learn/glossary.html#t">TF-IDF</a>.</li>
 <li>Next: <a href="../guides/A06_atac_gene_activity.html">A06 · Gene activity and annotation</a>.</li>
+<li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_16_ATAC.html">Chapter 16, scATAC-seq analysis</a>, <a href="https://wcresko.github.io/scRNAseq_tutorial/Lecture_Folder/Lecture_16_ATACseq.html">Lecture 16</a> and <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_16_scATACseq_Signac.html">Tutorial 16</a> (steps 7 and 8: TF-IDF, SVD, <code>DepthCor</code>, UMAP and SLM clustering).</li>
+<li>Background: <a href="../learn/atac_concepts.html#lsi">scATAC-seq: how it works</a> (why TF-IDF and LSI instead of log-normalisation and PCA, and why component 1 is dropped).</li>
+<li>Background: <a href="../learn/atac_concepts.html#peaks">scATAC-seq: how it works</a> (Cell Ranger peaks versus per-cluster MACS3 peaks).</li>
 </ul>
 
 

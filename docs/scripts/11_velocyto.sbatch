@@ -14,10 +14,16 @@
 # Step 11 (workshop Module 15) — velocyto: spliced/unspliced counting from
 # each sample's Cell Ranger output. Produces counts/<sample>/velocyto/*.loom,
 # which the scVelo step (12) merges with the analyzed object.
-#
 # One array task per sample, same --array convention as 02.
 # Submit FROM scripts/ AFTER 02 completes.
 # -----------------------------------------------------------------------------
+#
+# In plain words:
+#   Counts, for every gene in every cell, how many reads came from unspliced
+#   (new) versus spliced (mature) RNA. The ratio hints at whether a gene is
+#   being switched on or off, which step 12 turns into a direction for each
+#   cell.
+#
 set -euo pipefail
 source "${SLURM_SUBMIT_DIR}/../config/config.sh"
 

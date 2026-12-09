@@ -4267,40 +4267,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="../guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/00_stage_check.html">
@@ -4316,7 +4308,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
@@ -4344,19 +4336,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/11_velocyto.html">
@@ -4384,17 +4368,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A01_build_reference_atac.html">
@@ -4406,7 +4390,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A03_atac_qc_merge.html">
@@ -4501,6 +4485,10 @@ display: none;
  <span class="dropdown-text">A worked example</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
@@ -4578,7 +4566,8 @@ display: none;
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#orthologs" id="toc-orthologs" class="nav-link active" data-scroll-target="#orthologs">Ortholog table</a></li>
+  <li><a href="#why-these-exist" id="toc-why-these-exist" class="nav-link active" data-scroll-target="#why-these-exist">Why these exist</a></li>
+  <li><a href="#orthologs" id="toc-orthologs" class="nav-link" data-scroll-target="#orthologs">Ortholog table</a></li>
   <li><a href="#cell-cycle" id="toc-cell-cycle" class="nav-link" data-scroll-target="#cell-cycle">Cell-cycle genes</a></li>
   <li><a href="#mito" id="toc-mito" class="nav-link" data-scroll-target="#mito">Mitochondrial genes</a></li>
   <li><a href="#subcluster" id="toc-subcluster" class="nav-link" data-scroll-target="#subcluster">Sub-clustering</a></li>
@@ -4705,6 +4694,10 @@ display: none;
 </tr>
 </tbody>
 </table>
+<section id="why-these-exist" class="level2">
+<h2 class="anchored" data-anchor-id="why-these-exist">Why these exist</h2>
+<p>The pipeline steps run the same way on every project. The tools below cover the things that happen once per species (ortholog tables, cell-cycle genes, mitochondrial genes, motifs, GTF repair) or once per question (sub-clustering a cell type, comparing two runs, an interactive viewer). None of them run automatically; each page section says when you need it, what it needs from you, and what it writes.</p>
+</section>
 <section id="orthologs" class="level2">
 <h2 class="anchored" data-anchor-id="orthologs">Ortholog table</h2>
 <p><a href="../tools/make_ortholog_table.R" download><code>make_ortholog_table.R</code></a> builds the one table several steps share: gene id in this species, its human ortholog, and how we know. Two modes:</p>
@@ -4762,13 +4755,13 @@ display: none;
 <section id="new-project" class="level2">
 <h2 class="anchored" data-anchor-id="new-project">Starting a new project</h2>
 <p><a href="../tools/new_project.sh" download><code>new_project.sh</code></a> copies the workflow (scripts, config, tools, envs, validate, containers, VERSION, report template) into a fresh folder, sets <code>WORK</code> in its config.sh, writes a README and <code>.gitignore</code>, and runs <code>git init</code>, so each analysis has its own history and records the pipeline version it started from:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/new_project.sh scrnaseq_pipefish_2027 /projects/creskolab/<span class="va">$USER</span>/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/new_project.sh scrnaseq_pipefish_2027 /projects/nereus/<span class="va">$USER</span>/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>See <a href="../learn/data_management.html">Data management</a> for where runs, raw data and references live.</p>
 </section>
 <section id="compare-runs" class="level2">
 <h2 class="anchored" data-anchor-id="compare-runs">Comparing two runs</h2>
 <p><a href="../tools/compare_runs.R" download><code>compare_runs.R</code></a> reads each run’s <code>analysis/provenance/</code> and summary tables and prints every config variable that differs between the two runs, then the headline numbers side by side (samples, cells after QC, doublets removed, clusters, cell types, DE genes, whether the report rendered). Base R only, so it runs on a login node without the env.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/compare_runs.R /projects/creskolab/<span class="va">$USER</span>/run1 /projects/creskolab/<span class="va">$USER</span>/run2 compare.tsv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> tools/compare_runs.R /projects/nereus/<span class="va">$USER</span>/run1 /projects/nereus/<span class="va">$USER</span>/run2 compare.tsv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Run-specific paths (<code>WORK</code>, <code>DATA</code>, …) are ignored since they always differ. The optional third argument writes the same two tables as a TSV.</p>
 </section>
 <section id="presets" class="level2">

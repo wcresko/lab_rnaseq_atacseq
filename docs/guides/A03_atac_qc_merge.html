@@ -4232,40 +4232,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="../guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/00_stage_check.html">
@@ -4281,7 +4273,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
@@ -4309,19 +4301,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/11_velocyto.html">
@@ -4349,17 +4333,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A01_build_reference_atac.html">
@@ -4371,7 +4355,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A03_atac_qc_merge.html">
@@ -4466,6 +4450,10 @@ display: none;
  <span class="dropdown-text">A worked example</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
@@ -4545,9 +4533,11 @@ display: none;
   <ul>
   <li><a href="#what-it-does" id="toc-what-it-does" class="nav-link active" data-scroll-target="#what-it-does">What it does</a></li>
   <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it matters</a></li>
+  <li><a href="#the-metrics-in-one-table" id="toc-the-metrics-in-one-table" class="nav-link" data-scroll-target="#the-metrics-in-one-table">The metrics, in one table</a></li>
   <li><a href="#what-to-check" id="toc-what-to-check" class="nav-link" data-scroll-target="#what-to-check">What to check</a></li>
   <li><a href="#settings-you-might-change" id="toc-settings-you-might-change" class="nav-link" data-scroll-target="#settings-you-might-change">Settings you might change</a></li>
   <li><a href="#common-problems" id="toc-common-problems" class="nav-link" data-scroll-target="#common-problems">Common problems</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
 </nav>
@@ -4590,7 +4580,16 @@ display: none;
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Script:</strong> <a href="../scripts/A03_atac_qc_merge.R" download><code>A03_atac_qc_merge.R</code></a> · <strong>Runs:</strong> inside <a href="../guides/run_ATAC_steps.html">run_ATAC_steps</a> · <strong>Reference:</strong> <a href="../Reference.html#a03">Step A03</a> · <strong>Settings:</strong> <a href="../Config.html#cfg-atac"><code>ATAC_MIN_FRAGS</code>, <code>ATAC_MAX_FRAGS</code>, <code>ATAC_MIN_TSS</code>, <code>ATAC_MAX_NUC</code>, <code>ATAC_MIN_FRIP</code></a> · <strong>Output:</strong> <code>${ATAC_DATA}/A03_merged_qc.rds</code></p>
+<ul>
+<li><strong>Script:</strong> <a href="../scripts/A03_atac_qc_merge.R" download><code>A03_atac_qc_merge.R</code></a></li>
+<li><strong>How it runs:</strong> inside <a href="../guides/run_ATAC_steps.html">run_ATAC_steps</a></li>
+<li><strong>Comes after:</strong> <a href="../guides/A02_cellranger_atac_count.html">A02 · cellranger-atac count</a></li>
+<li><strong>Feeds:</strong> <a href="../guides/A04_atac_doublets.html">A04 · ATAC doublets</a></li>
+<li><strong>Settings:</strong> <a href="../Config.html#cfg-atac"><code>ATAC_MIN_FRAGS</code>, <code>ATAC_MAX_FRAGS</code>, <code>ATAC_MIN_TSS</code>, <code>ATAC_MAX_NUC</code>, <code>ATAC_MIN_FRIP</code></a></li>
+<li><strong>Output:</strong> <code>${ATAC_DATA}/A03_merged_qc.rds</code></li>
+<li><strong>To rerun:</strong> delete <code>${ATAC_DATA}/A03_*</code> and every later checkpoint, then resubmit <code>run_ATAC_steps.sbatch</code> (<a href="../Troubleshooting.html#rerun-atac">ATAC recipes</a>)</li>
+<li><strong>Exact inputs, outputs and options:</strong> <a href="#details">below</a></li>
+</ul>
 </div>
 </div>
 <section id="what-it-does" class="level2">
@@ -4605,6 +4604,56 @@ display: none;
 <section id="why-it-matters" class="level2">
 <h2 class="anchored" data-anchor-id="why-it-matters">Why it matters</h2>
 <p>ATAC data are sparse (a cell has two copies of each site, so a peak is mostly 0, 1 or 2). Low-quality cells don’t just add noise; they cluster together on depth alone. TSS enrichment is the single best signal-to-noise measure: good nuclei put many cuts at promoters.</p>
+</section>
+<section id="the-metrics-in-one-table" class="level2">
+<h2 class="anchored" data-anchor-id="the-metrics-in-one-table">The metrics, in one table</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Column</th>
+<th>What it catches</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fragments per nucleus</td>
+<td><code>nCount_peaks</code></td>
+<td>Too little signal (low) or doublets and clumps (very high)</td>
+</tr>
+<tr class="even">
+<td>TSS enrichment</td>
+<td><code>TSS.enrichment</code></td>
+<td>Signal-to-noise: active promoters are open in every cell, so good nuclei pile fragments at TSSs</td>
+</tr>
+<tr class="odd">
+<td>Nucleosome signal</td>
+<td><code>nucleosome_signal</code></td>
+<td>Over-digested or damaged nuclei (too many mono-nucleosome-sized fragments)</td>
+</tr>
+<tr class="even">
+<td>Fraction in peaks (FRiP)</td>
+<td><code>pct_reads_in_peaks</code></td>
+<td>Background reads from debris, ambient DNA or the wrong reference</td>
+</tr>
+<tr class="odd">
+<td>Blacklist ratio</td>
+<td><code>blacklist_ratio</code></td>
+<td>Artefactual regions (repeats, centromeres); only for species with an ENCODE-style list</td>
+</tr>
+<tr class="even">
+<td>Fragment-length ladder</td>
+<td>per sample, plot only</td>
+<td>A failed nuclei prep (no ladder)</td>
+</tr>
+</tbody>
+</table>
+<p>The last three come straight from <code>singlecell.csv</code>; TSS enrichment and nucleosome signal are computed from the fragment file. Signac’s human thresholds (fragments 3,000 to 30,000, FRiP above 15 %, blacklist below 0.05, nucleosome signal below 4, TSS above 3) are where the defaults below start; our species shift them. The reasoning behind each metric is on <a href="../learn/atac_concepts.html#qc">scATAC-seq: how it works</a>.</p>
 </section>
 <section id="what-to-check" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-check">What to check</h2>
@@ -4685,11 +4734,21 @@ display: none;
 </tbody>
 </table>
 </section>
+<section id="details" class="level2">
+<h2 class="anchored" data-anchor-id="details">Exactly what it reads, writes and checks</h2>
+<p>The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.</p>
+<ul>
+<li><strong>Reads:</strong> each sample’s <code>peaks.bed</code>, <code>fragments.tsv.gz</code>, <code>filtered_peak_bc_matrix.h5</code>.</li>
+<li><strong>Does:</strong> union peak set (20 bp–10 kb, non-nuclear removed); counts per sample; nucleosome signal, TSS enrichment, FRiP; filters with <a href="../Config.html#cfg-atac"><code>ATAC_MIN_FRAGS</code>, <code>ATAC_MAX_FRAGS</code>, <code>ATAC_MIN_TSS</code>, <code>ATAC_MAX_NUC</code>, <code>ATAC_MIN_FRIP</code></a>; cells renamed <code>&lt;sample_id&gt;_&lt;barcode&gt;</code>; <code>TEST_MODE</code> subsamples here.</li>
+<li><strong>Writes:</strong> <code>A03_merged_qc.rds</code>; <code>${ATAC_OUT}/A03_qc/</code> (QC violins, fragments vs TSS, TSS profile, fragment-length histogram, <code>qc_summary.tsv</code>).</li>
+</ul>
+</section>
 <section id="go-deeper" class="level2">
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>
 <ul>
 <li><a href="https://stuartlab.org/signac/articles/merging">Signac: merging objects</a> (the union-peak approach used here); <a href="https://stuartlab.org/signac/articles/pbmc_vignette">Signac vignette: PBMC</a> and <a href="https://doi.org/10.1038/s41592-021-01282-5">Stuart <em>et al.</em> 2021, <em>Nature Methods</em></a> (Signac).</li>
-<li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial">Chapter 13, scATAC-seq, and Chapter 16, chromatin and motifs</a> (open the Resources section of the workshop site).</li>
+<li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_16_ATAC.html">Chapter 16, scATAC-seq analysis</a>, <a href="https://wcresko.github.io/scRNAseq_tutorial/Lecture_Folder/Lecture_16_ATACseq.html">Lecture 16</a> and <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_16_scATACseq_Signac.html">Tutorial 16</a> (steps 1 to 6: the fragment file, building the object, annotation, the QC metrics, filtering).</li>
+<li>Background: <a href="../learn/atac_concepts.html#qc">scATAC-seq: how it works</a> (the six QC metrics, what each catches, and what good and bad distributions look like).</li>
 <li>Glossary: <a href="../learn/glossary.html#t">TSS enrichment</a>, <a href="../learn/glossary.html#f">FRiP</a>, <a href="../learn/glossary.html#n">Nucleosome signal</a>, <a href="../learn/glossary.html#f">Fragment file</a>.</li>
 <li>Next: <a href="../guides/A04_atac_doublets.html">A04 · Doublets</a>.</li>
 </ul>

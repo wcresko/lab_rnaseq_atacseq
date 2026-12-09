@@ -4232,40 +4232,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="./RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="./guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="./Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="./guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/00_stage_check.html">
@@ -4281,7 +4273,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/03_qc_merge.html">
@@ -4309,19 +4301,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/11_velocyto.html">
@@ -4349,17 +4333,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="./guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/A01_build_reference_atac.html">
@@ -4371,7 +4355,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/A03_atac_qc_merge.html">
@@ -4464,6 +4448,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="./learn/worked_example.html">
  <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./learn/atac_alternatives.html">
@@ -4595,11 +4583,15 @@ display: none;
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Warning
+<span class="screen-reader-only">Warning</span>Which PIRG a job is charged to
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>#SBATCH</code> lines are read by SLURM <strong>before</strong> <code>config.sh</code> is sourced. Changing <code>PIRG</code> does not change <code>--account=creskolab</code> in the script headers; edit those too (<code>grep -l &#39;account=&#39; scripts/*.sbatch</code>).</p>
+<ul>
+<li><code>#SBATCH</code> lines are read by SLURM <strong>before</strong> <code>config.sh</code> is sourced, so every script header carries a fallback <code>--account=nereus</code>.</li>
+<li>The submit scripts override it with <code>--account=${PIRG}</code> on the command line (the <code>SB_OPTS</code> variable).</li>
+<li>When you submit a script by hand, run <code>source ../config/config.sh</code> first and add <code>${SB_OPTS}</code> to the <code>sbatch</code> call.</li>
+</ul>
 </div>
 </div>
 <section id="cfg-where" class="level2">
@@ -4617,7 +4609,7 @@ Warning
 <tbody>
 <tr class="odd">
 <td><code>PIRG</code></td>
-<td><code>creskolab</code></td>
+<td><code>nereus</code></td>
 <td>paths below</td>
 <td>Your Talapas PIRG.</td>
 <td>—</td>
@@ -4639,7 +4631,7 @@ Warning
 <tr class="even">
 <td><code>SLURM_MAIL</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#submit-all">submit_all</a>, <a href="./Reference.html#submit-atac">submit_atac</a></td>
+<td><a href="./guides/submit_all.html">submit_all</a>, <a href="./guides/submit_atac.html">submit_atac</a></td>
 <td>E-mail address for SLURM <code>--mail-type=FAIL</code> notices. Empty = no mail.</td>
 <td>—</td>
 </tr>
@@ -4669,28 +4661,28 @@ Warning
 <tr class="odd">
 <td><code>SPECIES</code></td>
 <td><code>daphnia_lumholtzi</code></td>
-<td><a href="./Reference.html#s01">01</a>, <a href="./Reference.html#s13">13</a></td>
+<td><a href="./guides/01_build_reference.html">01</a>, <a href="./guides/13_eggnog_mapper.html">13</a></td>
 <td>Used in reference and eggNOG output names.</td>
 <td>01</td>
 </tr>
 <tr class="even">
 <td><code>GENOME_FASTA</code></td>
 <td><code>${WORK}/ref/${SPECIES}.genome.fa</code></td>
-<td><a href="./Reference.html#s01">01</a></td>
+<td><a href="./guides/01_build_reference.html">01</a></td>
 <td></td>
 <td>01</td>
 </tr>
 <tr class="odd">
 <td><code>GENOME_GTF</code></td>
 <td><code>${WORK}/ref/${SPECIES}.genes.gtf</code></td>
-<td><a href="./Reference.html#s01">01</a>, <a href="./Reference.html#s11">11</a></td>
+<td><a href="./guides/01_build_reference.html">01</a>, <a href="./guides/11_velocyto.html">11</a></td>
 <td>Chromosome names must match the FASTA.</td>
 <td>01</td>
 </tr>
 <tr class="even">
 <td><code>CR_REF</code></td>
 <td><code>${WORK}/ref/cellranger_${SPECIES}</code></td>
-<td><a href="./Reference.html#s01">01</a>, <a href="./Reference.html#s02">02</a></td>
+<td><a href="./guides/01_build_reference.html">01</a>, <a href="./guides/02_cellranger_count.html">02</a></td>
 <td>Output folder of mkref.</td>
 <td>02</td>
 </tr>
@@ -4713,42 +4705,42 @@ Warning
 <tr class="odd">
 <td><code>FASTQ_DIR</code></td>
 <td><code>${WORK}/fastq</code></td>
-<td><a href="./Reference.html#s00">00</a>, <a href="./Reference.html#s02">02</a></td>
+<td><a href="./guides/00_stage_check.html">00</a>, <a href="./guides/02_cellranger_count.html">02</a></td>
 <td>The GC3F delivery folder.</td>
 <td>02</td>
 </tr>
 <tr class="even">
 <td><code>SAMPLES_TSV</code></td>
 <td><code>${WF}/config/samples.tsv</code></td>
-<td><a href="./Reference.html#s00">00</a>, <a href="./Reference.html#s02">02</a>, <a href="./Reference.html#s03">03</a>, <a href="./Reference.html#s07">07</a>, <a href="./Reference.html#s08">08</a>, <a href="./Reference.html#s11">11</a>, <a href="./Reference.html#submit-all">submit_all</a></td>
+<td><a href="./guides/00_stage_check.html">00</a>, <a href="./guides/02_cellranger_count.html">02</a>, <a href="./guides/03_qc_merge.html">03</a>, <a href="./guides/07_pseudobulk_de.html">07</a>, <a href="./guides/08_diff_abundance.html">08</a>, <a href="./guides/11_velocyto.html">11</a>, <a href="./guides/submit_all.html">submit_all</a></td>
 <td>Columns <code>sample_id</code>, <code>fastq_sample</code>, <code>condition</code>, <code>replicate</code> (header required, tab-separated; Excel CRLF line endings are tolerated).</td>
 <td>02</td>
 </tr>
 <tr class="odd">
 <td><code>EXPECT_CELLS</code></td>
 <td><code>8000</code></td>
-<td><a href="./Reference.html#s02">02</a></td>
+<td><a href="./guides/02_cellranger_count.html">02</a></td>
 <td>Per-sample loading estimate passed to Cell Ranger.</td>
 <td>02</td>
 </tr>
 <tr class="even">
 <td><code>SAMPLE_TYPE</code></td>
 <td><code>cells</code></td>
-<td><a href="./Reference.html#report">report</a></td>
+<td><a href="./guides/render_report.html">report</a></td>
 <td><code>cells</code> or <code>nuclei</code>; recorded in the run report. Nuclei need <code>CR_INCLUDE_INTRONS=true</code>.</td>
 <td>—</td>
 </tr>
 <tr class="odd">
 <td><code>CR_CHEMISTRY</code></td>
 <td><code>auto</code></td>
-<td><a href="./Reference.html#s02">02</a></td>
+<td><a href="./guides/02_cellranger_count.html">02</a></td>
 <td>Cell Ranger <code>--chemistry</code>. Set <code>SC3Pv3</code>, <code>SC3Pv4</code>, <code>SC5P-R2</code> when auto-detection fails.</td>
 <td>02</td>
 </tr>
 <tr class="even">
 <td><code>CR_INCLUDE_INTRONS</code></td>
 <td><code>true</code></td>
-<td><a href="./Reference.html#s02">02</a></td>
+<td><a href="./guides/02_cellranger_count.html">02</a></td>
 <td>Cell Ranger <code>--include-introns</code>; <code>false</code> counts exons only. The flags used are written to <code>outs/cellranger_flags_used.txt</code>.</td>
 <td>02</td>
 </tr>
@@ -4776,60 +4768,60 @@ Warning
 <tr class="even">
 <td><code>R_ENV</code></td>
 <td><code>scrnaseq-wf-r-20261207</code></td>
-<td><a href="./Reference.html#run-r-steps">run_R_steps</a>, <a href="./Reference.html#report">report</a></td>
+<td><a href="./guides/run_R_steps.html">run_R_steps</a>, <a href="./guides/render_report.html">report</a></td>
 <td>Must match the <code>name:</code> in <code>envs/environment_r.yml</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>PY_ENV</code></td>
 <td><code>scrnaseq-wf-py-20261207</code></td>
-<td><a href="./Reference.html#s11">11</a>, <a href="./Reference.html#s12">12</a></td>
+<td><a href="./guides/11_velocyto.html">11</a>, <a href="./guides/12_velocity.html">12</a></td>
 <td>Must match <code>envs/environment_python.yml</code>.</td>
 </tr>
 <tr class="even">
 <td><code>PY_ENV_PATH</code></td>
 <td><code>${HOME}/.conda/envs/${PY_ENV}</code></td>
-<td><a href="./Reference.html#run-r-steps">run_R_steps</a> (<a href="./Reference.html#s10">10</a>)</td>
+<td><a href="./guides/run_R_steps.html">run_R_steps</a> (<a href="./guides/10_trajectory_export.html">10</a>)</td>
 <td>Sets <code>RETICULATE_PYTHON</code> for the <code>.h5ad</code> export. Change it if the env was built with <code>--prefix</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>CELLRANGER</code></td>
 <td><code>/projects/${PIRG}/${USER}/software/cellranger-9.0.0/cellranger</code></td>
-<td><a href="./Reference.html#s01">01</a>, <a href="./Reference.html#s02">02</a></td>
+<td><a href="./guides/01_build_reference.html">01</a>, <a href="./guides/02_cellranger_count.html">02</a></td>
 <td>Full path to the binary, not the module.</td>
 </tr>
 <tr class="even">
 <td><code>EGGNOG_ENV</code></td>
 <td><code>scrnaseq-wf-eggnog</code></td>
-<td><a href="./Reference.html#s13">13</a></td>
+<td><a href="./guides/13_eggnog_mapper.html">13</a></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td><code>SAMAP_ENV</code></td>
 <td><code>scrnaseq-wf-samap-20261208</code></td>
-<td><a href="./Reference.html#s16">16</a></td>
+<td><a href="./guides/16_samap.html">16</a></td>
 <td>Built from <code>envs/environment_samap.yml</code>.</td>
 </tr>
 <tr class="even">
 <td><code>R_CONTAINER</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#run-r-steps">run_R_steps</a></td>
+<td><a href="./guides/run_R_steps.html">run_R_steps</a></td>
 <td>Path to an Apptainer <code>.sif</code>; when set and present, R steps run inside it instead of <code>R_ENV</code>. See <a href="./learn/containers.html">Containers</a>.</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_CONTAINER</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#run-atac-steps">run_ATAC_steps</a>, <a href="./Reference.html#j02">J02</a></td>
+<td><a href="./guides/run_ATAC_steps.html">run_ATAC_steps</a>, <a href="./guides/J02_multiome_wnn.html">J02</a></td>
 <td>Same for the ATAC track.</td>
 </tr>
 <tr class="even">
 <td><code>PY_CONTAINER</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#s12">12</a>, <a href="./Reference.html#s15">15</a></td>
+<td><a href="./guides/12_velocity.html">12</a>, <a href="./guides/15_cell_communication.html">15</a></td>
 <td>Same for the Python steps.</td>
 </tr>
 </tbody>
 </table>
-<p>The <code>#SBATCH --account=creskolab</code> line in every script header is only a fallback: the submit scripts pass <code>--account=${PIRG}</code> (and the mail options when <code>SLURM_MAIL</code> is set) on the command line through the derived variable <code>SB_OPTS</code>, which overrides the header. To submit a script by hand with the same options: <code>source ../config/config.sh &amp;&amp; sbatch ${SB_OPTS} join_rna_atac.sbatch</code>.</p>
+<p>The <code>#SBATCH --account=nereus</code> line in every script header is only a fallback: the submit scripts pass <code>--account=${PIRG}</code> (and the mail options when <code>SLURM_MAIL</code> is set) on the command line through the derived variable <code>SB_OPTS</code>, which overrides the header. To submit a script by hand with the same options: <code>source ../config/config.sh &amp;&amp; sbatch ${SB_OPTS} join_rna_atac.sbatch</code>.</p>
 </section>
 <section id="cfg-qc" class="level2">
 <h2 class="anchored" data-anchor-id="cfg-qc">QC</h2>
@@ -4847,77 +4839,77 @@ Warning
 <tr class="odd">
 <td><code>QC_MIN_FEATURES</code></td>
 <td><code>300</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td>Minimum genes per cell.</td>
 <td>03</td>
 </tr>
 <tr class="even">
 <td><code>QC_MAX_FEATURES</code></td>
 <td><code>0</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td>Maximum genes per cell; <code>0</code> means no cap.</td>
 <td>03</td>
 </tr>
 <tr class="odd">
 <td><code>QC_MAX_MT</code></td>
 <td><code>0</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td>Maximum percent mito; <code>0</code> skips the mito filter.</td>
 <td>03</td>
 </tr>
 <tr class="even">
 <td><code>MITO_PATTERN</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td>Regex on gene names, e.g. <code>^MT-</code>. Wins over <code>MITO_GENES_FILE</code> when both are set.</td>
 <td>03</td>
 </tr>
 <tr class="odd">
 <td><code>MITO_GENES_FILE</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td>One gene ID per line; <a href="./guides/tools.html#mito">tools/find_mito_genes.sh</a> builds one.</td>
 <td>03</td>
 </tr>
 <tr class="even">
 <td><code>RIBO_PATTERN</code></td>
 <td><code>^RP[SL]\\d</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td>Ribosomal-protein regex for <code>percent.ribo</code> (reported, not filtered). <code>&quot;&quot;</code> skips it.</td>
 <td>03</td>
 </tr>
 <tr class="odd">
 <td><code>QC_MODE</code></td>
 <td><code>fixed</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td><code>fixed</code> uses the thresholds above; <code>mad</code> uses per-sample adaptive thresholds (median ± <code>QC_MADS</code> MADs on log counts, genes and mito); <code>both</code> requires passing both. Thresholds used are written to <code>qc_thresholds.tsv</code>.</td>
 <td>03</td>
 </tr>
 <tr class="even">
 <td><code>QC_MADS</code></td>
 <td><code>3</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td>Number of MADs for <code>QC_MODE=mad</code>/<code>both</code>.</td>
 <td>03</td>
 </tr>
 <tr class="odd">
 <td><code>CELL_CALLING</code></td>
 <td><code>cellranger</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td><code>emptydrops</code> re-calls cells from the raw matrix with <code>DropletUtils::emptyDrops</code> instead of trusting Cell Ranger’s filtered matrix. Knee plots are written either way.</td>
 <td>03</td>
 </tr>
 <tr class="even">
 <td><code>EMPTYDROPS_FDR</code></td>
 <td><code>0.01</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td>FDR for <code>emptyDrops</code>.</td>
 <td>03</td>
 </tr>
 <tr class="odd">
 <td><code>EMPTYDROPS_LOWER</code></td>
 <td><code>100</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td>Barcodes with at most this many UMIs define the ambient profile.</td>
 <td>03</td>
 </tr>
@@ -4940,28 +4932,28 @@ Warning
 <tr class="odd">
 <td><code>SOUPX</code></td>
 <td><code>0</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td><code>1</code> turns on SoupX correction. Needs <code>raw_feature_bc_matrix</code> and Cell Ranger’s graphclust clusters.</td>
 <td>03</td>
 </tr>
 <tr class="even">
 <td><code>SOUPX_CONTAMINATION</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td>A fixed contamination fraction (e.g. <code>0.1</code>) used when SoupX’s automatic estimate fails, or always when <code>SOUPX_FORCE_MANUAL=1</code>.</td>
 <td>03</td>
 </tr>
 <tr class="odd">
 <td><code>SOUPX_FORCE_MANUAL</code></td>
 <td><code>0</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td><code>1</code> skips the automatic estimate.</td>
 <td>03</td>
 </tr>
 <tr class="even">
 <td><code>DOUBLETS_REMOVE</code></td>
 <td><code>1</code></td>
-<td><a href="./Reference.html#s04">04</a></td>
+<td><a href="./guides/04_doublets.html">04</a></td>
 <td><code>1</code> drops doublets, <code>0</code> only annotates them.</td>
 <td>04</td>
 </tr>
@@ -4984,91 +4976,91 @@ Warning
 <tr class="odd">
 <td><code>N_PCS</code></td>
 <td><code>30</code></td>
-<td><a href="./Reference.html#s05">05</a>, <a href="./Reference.html#s08">08</a>, <a href="./Reference.html#s10">10</a></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a>, <a href="./guides/08_diff_abundance.html">08</a>, <a href="./guides/10_trajectory_export.html">10</a></td>
 <td>Harmony dims for neighbours, UMAP, miloR. Step 12 uses a fixed 30.</td>
 <td>05</td>
 </tr>
 <tr class="even">
 <td><code>NORM_METHOD</code></td>
 <td><code>lognorm</code></td>
-<td><a href="./Reference.html#s05">05</a>, <a href="./Reference.html#s06">06</a></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a>, <a href="./guides/06_markers_annotate.html">06</a></td>
 <td><code>sct</code> uses SCTransform v2 (glmGamPoi) instead of LogNormalize; 06 then calls <code>PrepSCTFindMarkers</code>.</td>
 <td>05</td>
 </tr>
 <tr class="odd">
 <td><code>N_VARIABLE</code></td>
 <td><code>2000</code></td>
-<td><a href="./Reference.html#s05">05</a></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a></td>
 <td>Variable features.</td>
 <td>05</td>
 </tr>
 <tr class="even">
 <td><code>HARMONY_THETA</code></td>
 <td><code>2</code></td>
-<td><a href="./Reference.html#s05">05</a></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a></td>
 <td>Harmony diversity penalty; higher mixes samples harder (risk of erasing real condition differences).</td>
 <td>05</td>
 </tr>
 <tr class="odd">
 <td><code>INTEGRATION_METRIC</code></td>
 <td><code>1</code></td>
-<td><a href="./Reference.html#s05">05</a></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a></td>
 <td>Writes <code>integration_metrics.tsv</code> (kNN sample-mixing entropy; LISI when the <code>lisi</code> package is installed).</td>
 <td>05</td>
 </tr>
 <tr class="even">
 <td><code>RES_SWEEP</code></td>
 <td><code>0.2,0.4,0.6,0.8,1.0,1.2</code></td>
-<td><a href="./Reference.html#s05">05</a></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a></td>
 <td>Resolutions tried for <code>resolution_sweep.tsv</code> (clusters, silhouette) and the clustree plot. <code>&quot;&quot;</code> skips the sweep.</td>
 <td>05</td>
 </tr>
 <tr class="odd">
 <td><code>CLUSTER_RES</code></td>
 <td><code>0.5</code></td>
-<td><a href="./Reference.html#s05">05</a></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a></td>
 <td>The resolution used. Pick it from the sweep.</td>
 <td>05</td>
 </tr>
 <tr class="even">
 <td><code>CC_GENES_TSV</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#s05">05</a></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a></td>
 <td><code>phase&lt;TAB&gt;gene</code> for this species (made by <a href="./guides/tools.html#cell-cycle">tools/make_cc_genes.R</a>). When set, S/G2M scores and <code>phase</code> are added.</td>
 <td>05</td>
 </tr>
 <tr class="odd">
 <td><code>CC_REGRESS</code></td>
 <td><code>0</code></td>
-<td><a href="./Reference.html#s05">05</a></td>
+<td><a href="./guides/05_integrate_cluster.html">05</a></td>
 <td><code>1</code> regresses the cell-cycle difference score out before PCA.</td>
 <td>05</td>
 </tr>
 <tr class="even">
 <td><code>ORTHOLOG_TABLE</code></td>
 <td><code>&quot;&quot;</code></td>
-<td>tools, <a href="./Reference.html#s15">15</a>, <a href="./Reference.html#a08">A08</a></td>
+<td>tools, <a href="./guides/15_cell_communication.html">15</a>, <a href="./guides/A08_atac_motifs.html">A08</a></td>
 <td><code>gene</code>, <code>human</code>, … from <a href="./guides/tools.html#orthologs">tools/make_ortholog_table.R</a>.</td>
 <td>—</td>
 </tr>
 <tr class="odd">
 <td><code>CELLTYPE_MAP</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#s06">06</a></td>
+<td><a href="./guides/06_markers_annotate.html">06</a></td>
 <td>TSV with header; the first two columns are cluster and cell type, so a filled <strong>annotation log</strong> (<code>config/annotation_log_template.tsv</code>, prefilled by 06 as <code>annotation_log_prefilled.tsv</code>) can be used directly.</td>
 <td>06</td>
 </tr>
 <tr class="even">
 <td><code>MARKER_SETS_TSV</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#s06">06</a></td>
+<td><a href="./guides/06_markers_annotate.html">06</a></td>
 <td>TSV with header: cell type, gene (one gene per row).</td>
 <td>06</td>
 </tr>
 <tr class="odd">
 <td><code>TRAJ_START_CLUSTER</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#s10">10</a></td>
+<td><a href="./guides/10_trajectory_export.html">10</a></td>
 <td>A <code>celltype</code> value (e.g. <code>C3</code>).</td>
 <td>10, then 12</td>
 </tr>
@@ -5077,7 +5069,7 @@ Warning
 </section>
 <section id="cfg-design" class="level2">
 <h2 class="anchored" data-anchor-id="cfg-design">Design and statistics</h2>
-<p>Used by <a href="./Reference.html#s07">07</a>, <a href="./Reference.html#s08">08</a> and <a href="./Reference.html#a07">A07</a> through <code>design_spec()</code> in <code>wf_common.R</code>. With the defaults the behaviour is the original: <code>~ condition</code>, every level against the alphabetically first.</p>
+<p>Used by <a href="./guides/07_pseudobulk_de.html">07</a>, <a href="./guides/08_diff_abundance.html">08</a> and <a href="./guides/A07_atac_pseudobulk_da.html">A07</a> through <code>design_spec()</code> in <code>wf_common.R</code>. With the defaults the behaviour is the original: <code>~ condition</code>, every level against the alphabetically first.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -5165,7 +5157,7 @@ Warning
 <tr class="odd">
 <td><code>HDWGCNA</code></td>
 <td><code>0</code></td>
-<td><a href="./Reference.html#run-r-steps">run_R_steps</a>, <a href="./Reference.html#s09b">09b</a></td>
+<td><a href="./guides/run_R_steps.html">run_R_steps</a>, <a href="./guides/09_wgcna.html#hdwgcna">09b</a></td>
 <td><code>1</code> runs hdWGCNA metacell co-expression per cell type (GitHub package).</td>
 <td>09b</td>
 </tr>
@@ -5186,7 +5178,7 @@ Warning
 <tr class="even">
 <td><code>TRADESEQ</code></td>
 <td><code>0</code></td>
-<td>run_R_steps, <a href="./Reference.html#s10b">10b</a></td>
+<td>run_R_steps, <a href="./guides/10_trajectory_export.html#tradeseq">10b</a></td>
 <td><code>1</code> fits tradeSeq GAMs along slingshot lineages.</td>
 <td>10b</td>
 </tr>
@@ -5207,14 +5199,14 @@ Warning
 <tr class="odd">
 <td><code>VELOCITY_MODE</code></td>
 <td><code>stochastic</code></td>
-<td><a href="./Reference.html#s12">12</a></td>
+<td><a href="./guides/12_velocity.html">12</a></td>
 <td><code>dynamical</code> fits the full kinetics (latent time; several times slower).</td>
 <td>12</td>
 </tr>
 <tr class="even">
 <td><code>LIANA</code></td>
 <td><code>0</code></td>
-<td><a href="./Reference.html#submit-all">submit_all</a>, <a href="./Reference.html#s15">15</a></td>
+<td><a href="./guides/submit_all.html">submit_all</a>, <a href="./guides/15_cell_communication.html">15</a></td>
 <td><code>1</code> runs LIANA cell-cell communication (needs <code>ORTHOLOG_TABLE</code> with a <code>human</code> column).</td>
 <td>15</td>
 </tr>
@@ -5228,7 +5220,7 @@ Warning
 <tr class="even">
 <td><code>SAMAP_H5AD_A</code>, <code>SAMAP_H5AD_B</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#s16">16</a></td>
+<td><a href="./guides/16_samap.html">16</a></td>
 <td>The two runs’ <code>10_for_velocity.h5ad</code>.</td>
 <td>16</td>
 </tr>
@@ -5249,7 +5241,7 @@ Warning
 <tr class="odd">
 <td><code>GSEA</code></td>
 <td><code>1</code></td>
-<td><a href="./Reference.html#s14">14</a></td>
+<td><a href="./guides/14_enrichment.html">14</a></td>
 <td>fgsea on each contrast’s ranked Wald statistics, next to ORA.</td>
 <td>14</td>
 </tr>
@@ -5279,21 +5271,21 @@ Warning
 <tr class="odd">
 <td><code>PROTEIN_FASTA</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#s13">13</a></td>
+<td><a href="./guides/13_eggnog_mapper.html">13</a></td>
 <td>Species proteome. 13 exits if unset.</td>
 <td>13</td>
 </tr>
 <tr class="even">
 <td><code>EGGNOG_DATA</code></td>
 <td><code>/projects/${PIRG}/shared/eggnog_data</code></td>
-<td><a href="./Reference.html#s13">13</a></td>
+<td><a href="./guides/13_eggnog_mapper.html">13</a></td>
 <td>~50 GB shared database, downloaded once for the lab.</td>
 <td>—</td>
 </tr>
 <tr class="odd">
 <td><code>EGGNOG_ANNOTATIONS</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#run-r-steps">run_R_steps</a>, <a href="./Reference.html#s14">14</a></td>
+<td><a href="./guides/run_R_steps.html">run_R_steps</a>, <a href="./guides/14_enrichment.html">14</a></td>
 <td>Path to <code>&lt;SPECIES&gt;.emapper.annotations</code>. When set and non-empty, 14 runs.</td>
 <td>14</td>
 </tr>
@@ -5316,7 +5308,7 @@ Warning
 <tr class="odd">
 <td><code>REPEATS_GTF</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#s11">11</a></td>
+<td><a href="./guides/11_velocyto.html">11</a></td>
 <td>Optional repeat mask for velocyto; worth it for stickleback.</td>
 <td>11, then 12</td>
 </tr>
@@ -5339,14 +5331,14 @@ Warning
 <tr class="odd">
 <td><code>TEST_MODE</code></td>
 <td><code>0</code></td>
-<td><a href="./Reference.html#s03">03</a>, <a href="./Reference.html#run-r-steps">run_R_steps</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a>, <a href="./guides/run_R_steps.html">run_R_steps</a></td>
 <td><code>1</code> subsamples each sample to <code>TEST_CELLS</code> after QC to wire-check the chain. Turning it off means redoing everything from 03.</td>
 <td>03</td>
 </tr>
 <tr class="even">
 <td><code>TEST_CELLS</code></td>
 <td><code>500</code></td>
-<td><a href="./Reference.html#s03">03</a></td>
+<td><a href="./guides/03_qc_merge.html">03</a></td>
 <td></td>
 <td>03</td>
 </tr>
@@ -5370,7 +5362,7 @@ Warning
 <tr class="odd">
 <td><code>ATAC_FASTQ_DIR</code></td>
 <td><code>${WORK}/fastq_atac</code></td>
-<td><a href="./Reference.html#a02">A02</a>, 00 (<code>atac</code>)</td>
+<td><a href="./guides/A02_cellranger_atac_count.html">A02</a>, 00 (<code>atac</code>)</td>
 <td>scATAC FASTQs (I1, R1, R2, R3).</td>
 <td>A02</td>
 </tr>
@@ -5384,168 +5376,168 @@ Warning
 <tr class="odd">
 <td><code>CELLRANGER_ATAC</code></td>
 <td><code>…/cellranger-atac-2.2.0/cellranger-atac</code></td>
-<td><a href="./Reference.html#a01">A01</a>, <a href="./Reference.html#a02">A02</a></td>
+<td><a href="./guides/A01_build_reference_atac.html">A01</a>, <a href="./guides/A02_cellranger_atac_count.html">A02</a></td>
 <td>Path to the binary.</td>
 <td>A01</td>
 </tr>
 <tr class="even">
 <td><code>CR_ATAC_REF</code></td>
 <td><code>${WORK}/ref/cellranger_atac_${SPECIES}</code></td>
-<td><a href="./Reference.html#a01">A01</a>, <a href="./Reference.html#a02">A02</a></td>
+<td><a href="./guides/A01_build_reference_atac.html">A01</a>, <a href="./guides/A02_cellranger_atac_count.html">A02</a></td>
 <td></td>
 <td>A01</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_NON_NUCLEAR</code></td>
 <td>empty</td>
-<td><a href="./Reference.html#a01">A01</a>, <a href="./Reference.html#a03">A03</a></td>
+<td><a href="./guides/A01_build_reference_atac.html">A01</a>, <a href="./guides/A03_atac_qc_merge.html">A03</a></td>
 <td>Mito contig name(s), comma-separated, exactly as in the FASTA.</td>
 <td>A01</td>
 </tr>
 <tr class="even">
 <td><code>ATAC_ENV</code></td>
 <td><code>scrnaseq-wf-atac-20261207</code></td>
-<td><a href="./Reference.html#run-atac-steps">run_ATAC_steps</a>, <a href="./Reference.html#j01">J01</a></td>
+<td><a href="./guides/run_ATAC_steps.html">run_ATAC_steps</a>, <a href="./guides/J01_join_rna_atac.html">J01</a></td>
 <td>Built from <code>envs/environment_atac.yml</code>.</td>
 <td>—</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_MIN_FRAGS</code></td>
 <td><code>1000</code></td>
-<td><a href="./Reference.html#a03">A03</a></td>
+<td><a href="./guides/A03_atac_qc_merge.html">A03</a></td>
 <td>Min fragments in peaks per cell.</td>
 <td>A03</td>
 </tr>
 <tr class="even">
 <td><code>ATAC_MAX_FRAGS</code></td>
 <td><code>0</code> (off)</td>
-<td><a href="./Reference.html#a03">A03</a></td>
+<td><a href="./guides/A03_atac_qc_merge.html">A03</a></td>
 <td>Max fragments in peaks per cell.</td>
 <td>A03</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_MIN_TSS</code></td>
 <td><code>2</code></td>
-<td><a href="./Reference.html#a03">A03</a></td>
+<td><a href="./guides/A03_atac_qc_merge.html">A03</a></td>
 <td>Min TSS enrichment.</td>
 <td>A03</td>
 </tr>
 <tr class="even">
 <td><code>ATAC_MAX_NUC</code></td>
 <td><code>4</code></td>
-<td><a href="./Reference.html#a03">A03</a></td>
+<td><a href="./guides/A03_atac_qc_merge.html">A03</a></td>
 <td>Max nucleosome signal.</td>
 <td>A03</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_MIN_FRIP</code></td>
 <td><code>0.15</code></td>
-<td><a href="./Reference.html#a03">A03</a></td>
+<td><a href="./guides/A03_atac_qc_merge.html">A03</a></td>
 <td>Min fraction of fragments in peaks.</td>
 <td>A03</td>
 </tr>
 <tr class="even">
 <td><code>ATAC_DOUBLETS_REMOVE</code></td>
 <td><code>1</code></td>
-<td><a href="./Reference.html#a04">A04</a></td>
+<td><a href="./guides/A04_atac_doublets.html">A04</a></td>
 <td><code>1</code> drop, <code>0</code> label only.</td>
 <td>A04</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_DOUBLET_METHOD</code></td>
 <td><code>scdblfinder</code></td>
-<td><a href="./Reference.html#a04">A04</a></td>
+<td><a href="./guides/A04_atac_doublets.html">A04</a></td>
 <td><code>scdblfinder</code>, <code>amulet</code> (read-count multiplets from the fragment files) or <code>both</code> (doublet if either calls it).</td>
 <td>A04</td>
 </tr>
 <tr class="even">
 <td><code>ATAC_N_LSI</code></td>
 <td><code>30</code></td>
-<td><a href="./Reference.html#a05">A05</a>, <a href="./Reference.html#j01">J01</a></td>
+<td><a href="./guides/A05_atac_integrate_cluster.html">A05</a>, <a href="./guides/J01_join_rna_atac.html">J01</a></td>
 <td>Component 1 is always dropped.</td>
 <td>A05</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_CLUSTER_RES</code></td>
 <td><code>0.5</code></td>
-<td><a href="./Reference.html#a05">A05</a></td>
+<td><a href="./guides/A05_atac_integrate_cluster.html">A05</a></td>
 <td></td>
 <td>A05</td>
 </tr>
 <tr class="even">
 <td><code>ATAC_PEAKS</code></td>
 <td><code>cellranger</code></td>
-<td><a href="./Reference.html#a05">A05</a></td>
+<td><a href="./guides/A05_atac_integrate_cluster.html">A05</a></td>
 <td><code>macs3</code> re-calls peaks per cluster with MACS3 after a first clustering, rebuilds the counts on the union (<code>macs3</code> assay) and clusters again. Downstream steps use the new assay.</td>
 <td>A05</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_GENOME_SIZE</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#a05">A05</a></td>
+<td><a href="./guides/A05_atac_integrate_cluster.html">A05</a></td>
 <td>Effective genome size for MACS3; empty means 0.8 × the FASTA length.</td>
 <td>A05</td>
 </tr>
 <tr class="even">
 <td><code>ATAC_CELLTYPE_MAP</code></td>
 <td>empty</td>
-<td><a href="./Reference.html#a06">A06</a></td>
+<td><a href="./guides/A06_atac_gene_activity.html">A06</a></td>
 <td>Optional TSV <code>cluster&lt;TAB&gt;celltype</code>.</td>
 <td>A06</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_MOTIF_SOURCE</code></td>
 <td><code>jaspar</code></td>
-<td><a href="./Reference.html#a08">A08</a></td>
+<td><a href="./guides/A08_atac_motifs.html">A08</a></td>
 <td><code>cisbp</code> loads <code>${ATAC_CISBP_DIR}/cisbp_${SPECIES}.rds</code> built by <a href="./guides/tools.html#cisbp">tools/cisbp_to_pfm.R</a> instead of JASPAR.</td>
 <td>A08</td>
 </tr>
 <tr class="even">
 <td><code>ATAC_JASPAR_TAXGROUP</code></td>
 <td><code>vertebrates</code></td>
-<td><a href="./Reference.html#a08">A08</a></td>
+<td><a href="./guides/A08_atac_motifs.html">A08</a></td>
 <td><code>vertebrates</code> for fish; try <code>insects</code> for <em>Daphnia</em>.</td>
 <td>A08</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_CISBP_DIR</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#a08">A08</a></td>
+<td><a href="./guides/A08_atac_motifs.html">A08</a></td>
 <td>Folder with the CIS-BP download and the converted <code>.rds</code>.</td>
 <td>A08</td>
 </tr>
 <tr class="even">
 <td><code>ATAC_LINKS</code></td>
 <td><code>1</code></td>
-<td><a href="./Reference.html#run-atac-steps">run_ATAC_steps</a>, <a href="./Reference.html#a09">A09</a></td>
+<td><a href="./guides/run_ATAC_steps.html">run_ATAC_steps</a>, <a href="./guides/A09_links_footprints.html">A09</a></td>
 <td><code>0</code> skips peak-gene links and footprints.</td>
 <td>A09</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_FOOTPRINT_N</code></td>
 <td><code>6</code></td>
-<td><a href="./Reference.html#a09">A09</a></td>
+<td><a href="./guides/A09_links_footprints.html">A09</a></td>
 <td>Top enriched motifs per cluster to footprint.</td>
 <td>A09</td>
 </tr>
 <tr class="even">
 <td><code>MULTIOME_DIR</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="./Reference.html#j02">J02</a></td>
+<td><a href="./guides/J02_multiome_wnn.html">J02</a></td>
 <td>Folder with one <code>cellranger-arc</code> <code>&lt;sample_id&gt;/outs/</code> per sample.</td>
 <td>J02</td>
 </tr>
 <tr class="odd">
 <td><code>MULTIOME_SAMPLES_TSV</code></td>
 <td><code>config/samples_multiome.tsv</code></td>
-<td><a href="./Reference.html#j02">J02</a></td>
+<td><a href="./guides/J02_multiome_wnn.html">J02</a></td>
 <td>Same four columns.</td>
 <td>J02</td>
 </tr>
 <tr class="even">
 <td><code>JOIN_RNA_OBJECT</code></td>
 <td><code>${DATA}/06_annotated.rds</code></td>
-<td><a href="./Reference.html#j01">J01</a></td>
+<td><a href="./guides/J01_join_rna_atac.html">J01</a></td>
 <td>Annotated RNA object to take labels from.</td>
 <td>J01</td>
 </tr>

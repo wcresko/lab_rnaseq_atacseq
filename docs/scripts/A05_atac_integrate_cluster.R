@@ -1,5 +1,13 @@
 # A05_atac_integrate_cluster.R — TF-IDF normalization, LSI, Harmony across
 # samples, clustering, UMAP. (Workshop Module 16.)
+#
+# In plain words:
+#   The ATAC version of normalise, reduce, integrate and cluster. The methods
+#   differ from RNA because the data are almost binary: TF-IDF weighting instead
+#   of log-normalisation, LSI instead of PCA (with the depth-driven first
+#   component dropped), then Harmony, clustering and UMAP. Optionally re-calls
+#   peaks per cluster so rare cell types keep theirs.
+#
 # In:  ${ATAC_DATA}/A04_dedoub.rds   Out: ${ATAC_DATA}/A05_integrated.rds, ${ATAC_OUT}/A05_cluster/
 #
 # ATAC_PEAKS=macs3: after a first clustering, peaks are re-called PER CLUSTER

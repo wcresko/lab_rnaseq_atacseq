@@ -1,6 +1,11 @@
 #!/usr/bin/env python
 """16_samap.py - cross-species cell-type mapping with SAMap.
 
+In plain words:
+  Matches cell types between two species without needing a one-to-one gene
+  table, by aligning the two data sets through all the BLAST similarities
+  between their proteins. The answer is a score for every pair of cell types.
+
 Maps cell types between two species' analysed data sets (for example Daphnia
 and stickleback, or two Daphnia species) WITHOUT a 1:1 ortholog table: SAMap
 uses reciprocal BLAST hits between the two proteomes as an evolving gene-gene

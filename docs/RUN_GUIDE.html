@@ -4268,40 +4268,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="./RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="./guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="./Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="./guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/00_stage_check.html">
@@ -4317,7 +4309,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/03_qc_merge.html">
@@ -4345,19 +4337,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/11_velocyto.html">
@@ -4385,17 +4369,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="./guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/A01_build_reference_atac.html">
@@ -4407,7 +4391,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/A03_atac_qc_merge.html">
@@ -4500,6 +4484,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="./learn/worked_example.html">
  <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./learn/atac_alternatives.html">
@@ -4655,133 +4643,133 @@ display: none;
 <td><a href="./Config.html">config</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#s00"><code>00_stage_check.sh</code></a></td>
+<td><a href="./guides/00_stage_check.html"><code>00_stage_check.sh</code></a></td>
 <td>—</td>
 <td>Verify GC3F FASTQ checksums + samples.tsv prefixes</td>
 <td><a href="./guides/00_stage_check.html">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#s01"><code>01_build_reference.sbatch</code></a></td>
+<td><a href="./guides/01_build_reference.html"><code>01_build_reference.sbatch</code></a></td>
 <td>12</td>
 <td><code>cellranger mkref</code> from FASTA + GTF (non-model species)</td>
 <td><a href="./guides/01_build_reference.html">guide</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#s02"><code>02_cellranger_count.sbatch</code></a></td>
+<td><a href="./guides/02_cellranger_count.html"><code>02_cellranger_count.sbatch</code></a></td>
 <td>12</td>
 <td>FASTQs → counts matrix, one array task per sample</td>
 <td><a href="./guides/02_cellranger_count.html">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#run-r-steps"><code>run_R_steps.sbatch</code></a></td>
+<td><a href="./guides/run_R_steps.html"><code>run_R_steps.sbatch</code></a></td>
 <td>09–10</td>
 <td>Runs 03–10 (+09b, 10b, 14 when enabled) in one job, with checkpoints and provenance</td>
 <td><a href="./guides/run_R_steps.html">guide</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#wf-common"><code>wf_common.R</code></a></td>
+<td><a href="./guides/run_R_steps.html#wf-common"><code>wf_common.R</code></a></td>
 <td>—</td>
 <td>Shared paths and helpers sourced by every R step</td>
 <td><a href="./guides/run_R_steps.html">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#s03"><code>03_qc_merge.R</code></a></td>
+<td><a href="./guides/03_qc_merge.html"><code>03_qc_merge.R</code></a></td>
 <td>01</td>
 <td>QC per sample, optional SoupX ambient-RNA correction, merge</td>
 <td><a href="./guides/03_qc_merge.html">guide</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#s04"><code>04_doublets.R</code></a></td>
+<td><a href="./guides/04_doublets.html"><code>04_doublets.R</code></a></td>
 <td>— (lab addition)</td>
 <td>scDblFinder doublet calling</td>
 <td><a href="./guides/04_doublets.html">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#s05"><code>05_integrate_cluster.R</code></a></td>
+<td><a href="./guides/05_integrate_cluster.html"><code>05_integrate_cluster.R</code></a></td>
 <td>05 + 02</td>
 <td>Harmony integration, PCA/UMAP, clustering</td>
 <td><a href="./guides/05_integrate_cluster.html">guide</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#s06"><code>06_markers_annotate.R</code></a></td>
+<td><a href="./guides/06_markers_annotate.html"><code>06_markers_annotate.R</code></a></td>
 <td>03/04</td>
 <td>Markers, marker-set scores, cell-type labels</td>
 <td><a href="./guides/06_markers_annotate.html">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#s07"><code>07_pseudobulk_de.R</code></a></td>
+<td><a href="./guides/07_pseudobulk_de.html"><code>07_pseudobulk_de.R</code></a></td>
 <td>06</td>
 <td>Pseudobulk DESeq2 per cell type</td>
 <td><a href="./guides/07_pseudobulk_de.html">guide</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#s08"><code>08_diff_abundance.R</code></a></td>
+<td><a href="./guides/08_diff_abundance.html"><code>08_diff_abundance.R</code></a></td>
 <td>08</td>
 <td>miloR differential abundance</td>
 <td><a href="./guides/08_diff_abundance.html">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#s09"><code>09_wgcna.R</code></a></td>
+<td><a href="./guides/09_wgcna.html"><code>09_wgcna.R</code></a></td>
 <td>14</td>
 <td>Co-expression networks on pseudobulk</td>
 <td><a href="./guides/09_wgcna.html">guide</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#s09b"><code>09b_hdwgcna.R</code></a></td>
+<td><a href="./guides/09_wgcna.html#hdwgcna"><code>09b_hdwgcna.R</code></a></td>
 <td>14</td>
 <td>Optional (<code>HDWGCNA=1</code>): metacell co-expression per cell type</td>
-<td><a href="./guides/09b_hdwgcna.html">guide</a></td>
+<td><a href="./guides/09_wgcna.html#hdwgcna">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#s10"><code>10_trajectory_export.R</code></a></td>
+<td><a href="./guides/10_trajectory_export.html"><code>10_trajectory_export.R</code></a></td>
 <td>15</td>
 <td>Slingshot trajectories + <code>.h5ad</code> export</td>
 <td><a href="./guides/10_trajectory_export.html">guide</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#s10b"><code>10b_tradeseq.R</code></a></td>
+<td><a href="./guides/10_trajectory_export.html#tradeseq"><code>10b_tradeseq.R</code></a></td>
 <td>15</td>
 <td>Optional (<code>TRADESEQ=1</code>): genes along pseudotime</td>
-<td><a href="./guides/10b_tradeseq.html">guide</a></td>
+<td><a href="./guides/10_trajectory_export.html#tradeseq">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#s11"><code>11_velocyto.sbatch</code></a></td>
+<td><a href="./guides/11_velocyto.html"><code>11_velocyto.sbatch</code></a></td>
 <td>15</td>
 <td>Spliced/unspliced looms from Cell Ranger BAMs</td>
 <td><a href="./guides/11_velocyto.html">guide</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#s12"><code>12_velocity.sbatch</code></a></td>
+<td><a href="./guides/12_velocity.html"><code>12_velocity.sbatch</code></a></td>
 <td>15</td>
 <td>SLURM wrapper that runs <code>12_velocity.py</code></td>
 <td><a href="./guides/12_velocity.html">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#s12"><code>12_velocity.py</code></a></td>
+<td><a href="./guides/12_velocity.html"><code>12_velocity.py</code></a></td>
 <td>15</td>
 <td>scVelo RNA velocity</td>
 <td><a href="./guides/12_velocity.html">guide</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#s13"><code>13_eggnog_mapper.sbatch</code></a></td>
+<td><a href="./guides/13_eggnog_mapper.html"><code>13_eggnog_mapper.sbatch</code></a></td>
 <td>—</td>
 <td>eggNOG-mapper GO annotation of the proteome (once per species)</td>
 <td><a href="./guides/13_eggnog_mapper.html">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#s14"><code>14_enrichment.R</code></a></td>
+<td><a href="./guides/14_enrichment.html"><code>14_enrichment.R</code></a></td>
 <td>07 (non-model remake)</td>
 <td><code>enricher()</code> GO enrichment + fgsea on DE lists and (hd)WGCNA modules</td>
 <td><a href="./guides/14_enrichment.html">guide</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#s15"><code>15_cell_communication.py</code></a></td>
+<td><a href="./guides/15_cell_communication.html"><code>15_cell_communication.py</code></a></td>
 <td>—</td>
 <td>Optional (<code>LIANA=1</code>): ligand–receptor communication via human orthologs</td>
 <td><a href="./guides/15_cell_communication.html">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#s16"><code>16_samap.py</code></a></td>
+<td><a href="./guides/16_samap.html"><code>16_samap.py</code></a></td>
 <td>—</td>
 <td>Optional, by hand: SAMap cross-species cell-type mapping</td>
 <td><a href="./guides/16_samap.html">guide</a></td>
@@ -4793,19 +4781,19 @@ display: none;
 <td><a href="./guides/tools.html">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#submit-all"><code>submit_all.sh</code></a></td>
+<td><a href="./guides/submit_all.html"><code>submit_all.sh</code></a></td>
 <td>—</td>
 <td>One-command run: the whole chain, dependency-ordered</td>
 <td><a href="./guides/submit_all.html">guide</a></td>
 </tr>
 <tr class="odd">
-<td><a href="./Reference.html#report"><code>render_report.sbatch</code></a></td>
+<td><a href="./guides/render_report.html"><code>render_report.sbatch</code></a></td>
 <td>—</td>
 <td>Renders the run report on Talapas</td>
 <td><a href="./guides/render_report.html">guide</a></td>
 </tr>
 <tr class="even">
-<td><a href="./Reference.html#report"><code>report.qmd</code></a></td>
+<td><a href="./guides/render_report.html"><code>report.qmd</code></a></td>
 <td>—</td>
 <td>The run report template: one self-contained HTML per run</td>
 <td><a href="./guides/render_report.html">guide</a></td>
@@ -4962,7 +4950,7 @@ display: none;
 <li>zebrafish marker sets via Ensembl orthology → <code>MARKER_SETS_TSV</code> (cheap, built in); (2) <strong>SAMap</strong> cross-species mapping against a zebrafish atlas or between our own species (<a href="./guides/16_samap.html">step 16</a>, the proper tool for cross-species cell-type transfer); (3) ligand–receptor communication through human orthologs with <strong>LIANA</strong> (<a href="./guides/15_cell_communication.html">step 15</a>), defensible for fish, to be read as families of pathways for <em>Daphnia</em>.</li>
 </ol></li>
 </ul>
-<p><strong>WGCNA power.</strong> With one lane (≈4 samples) module-trait correlations are exploratory sketches. The modules themselves are still useful for marker discovery; treat the condition correlations seriously only when the design reaches ~8+ samples. For modules within a cell type use <a href="./guides/09b_hdwgcna.html">09b hdWGCNA</a> (<code>HDWGCNA=1</code>).</p>
+<p><strong>WGCNA power.</strong> With one lane (≈4 samples) module-trait correlations are exploratory sketches. The modules themselves are still useful for marker discovery; treat the condition correlations seriously only when the design reaches ~8+ samples. For modules within a cell type use <a href="./guides/09_wgcna.html#hdwgcna">09b hdWGCNA</a> (<code>HDWGCNA=1</code>).</p>
 <p><strong>Design.</strong> <code>DE_DESIGN</code>, <code>DE_FACTOR</code>, <code>DE_REFERENCE</code> and <code>DE_CONTRASTS</code> (<a href="./Config.html#cfg-design">Config</a>) handle batches, covariates and more than two conditions in 07, 08 and A07. Every level needs at least two replicates (three for anything you would publish): <a href="./learn/design.html">Designing an experiment</a>.</p>
 <p><strong>Velocity for non-model species</strong> works unchanged — velocyto needs only the GTF — but interpretation leans on the annotation quality: a sparse GTF means fewer genes with usable intron signal.</p>
 </section>

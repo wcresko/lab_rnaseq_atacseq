@@ -1,4 +1,10 @@
 # A09_links_footprints.R — peak-gene links and TF footprints.
+#
+# In plain words:
+#   Connects peaks to the genes they may regulate (peaks whose accessibility
+#   tracks a gene's activity across nuclei) and looks for footprints, the small
+#   dip in Tn5 cuts where a bound transcription factor protected the DNA.
+#
 # Runs from run_ATAC_steps.sbatch when ATAC_LINKS=1 (default).
 # In:  ${ATAC_DATA}/A08_motifs.rds (+ ${ATAC_DATA}/J02_multiome.rds if present,
 #      for links against measured RNA instead of gene activity)

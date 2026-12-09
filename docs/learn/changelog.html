@@ -4232,40 +4232,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="../guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/00_stage_check.html">
@@ -4281,7 +4273,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
@@ -4309,19 +4301,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/11_velocyto.html">
@@ -4349,17 +4333,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A01_build_reference_atac.html">
@@ -4371,7 +4355,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A03_atac_qc_merge.html">
@@ -4466,6 +4450,10 @@ display: none;
  <span class="dropdown-text">A worked example</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
@@ -4545,10 +4533,14 @@ display: none;
   <ul>
   <li><a href="#changelog" id="toc-changelog" class="nav-link active" data-scroll-target="#changelog">Changelog</a>
   <ul class="collapse">
-  <li><a href="#unreleased" id="toc-unreleased" class="nav-link" data-scroll-target="#unreleased">[Unreleased]</a></li>
+  <li><a href="#unreleased" id="toc-unreleased" class="nav-link" data-scroll-target="#unreleased">[Unreleased]</a>
+  <ul class="collapse">
+  <li><a href="#changed-site-and-docs-only-patch" id="toc-changed-site-and-docs-only-patch" class="nav-link" data-scroll-target="#changed-site-and-docs-only-patch">Changed (site and docs only; PATCH)</a></li>
+  <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
+  </ul></li>
   <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">[0.9.0] - 2026-12-08</a>
   <ul class="collapse">
-  <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
+  <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
   <li><a href="#fixed" id="toc-fixed" class="nav-link" data-scroll-target="#fixed">Fixed</a></li>
   </ul></li>
   <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">[0.1.0] - 2026-12-05</a></li>
@@ -4591,11 +4583,27 @@ display: none;
 <p>Versioning: MAJOR.MINOR.PATCH. MINOR for new steps or changed defaults (results change), PATCH for documentation and bug fixes that do not change results. v1.0.0 is reserved for the first validated run (see Validated runs).</p>
 <section id="unreleased" class="level2">
 <h2 class="anchored" data-anchor-id="unreleased">[Unreleased]</h2>
+<section id="changed-site-and-docs-only-patch" class="level3">
+<h3 class="anchored" data-anchor-id="changed-site-and-docs-only-patch">Changed (site and docs only; PATCH)</h3>
+<ul>
+<li>Site restructured around one <strong>Steps</strong> page: every step in order with a plain-language line, its step page, the workshop chapter and the script download; data-flow diagrams and the checkpoint table moved there. <code>Reference.qmd</code> and <code>guides/index.qmd</code> removed (their URLs redirect). Menus: Home · Run · Steps · Learn.</li>
+<li>Every step page has the same shape; the former Step Reference entries are the “Exactly what it reads, writes and checks” section of each page. 09b and 10b are sections of 09 and 10.</li>
+<li>All note and warning boxes rewritten as titled bullet lists.</li>
+<li>Plain-language “Why it matters” context added to the thinner step pages, and an “In plain words” paragraph at the top of every script (shown by <code>--help</code>).</li>
+<li>Citations through <code>references.bib</code> only; <code>CITATION.cff</code> removed (<code>learn/methods.qmd#cite</code>). Default PIRG is <code>nereus</code>.</li>
+</ul>
+</section>
+<section id="added" class="level3">
+<h3 class="anchored" data-anchor-id="added">Added</h3>
+<ul>
+<li><code>learn/atac_concepts.qmd</code> (scATAC-seq: how it works) from the workshop’s chromatin chapters, lectures and tutorials; A-track pages enriched (output files, QC metrics table, TF-IDF/LSI rationale, HOMER alternative, Multiome via cellranger-arc); glossary (+16 chromatin terms), reading list, practice route and file-formats page extended for ATAC.</li>
+</ul>
+</section>
 </section>
 <section id="section" class="level2">
 <h2 class="anchored" data-anchor-id="section">[0.9.0] - 2026-12-08</h2>
-<section id="added" class="level3">
-<h3 class="anchored" data-anchor-id="added">Added</h3>
+<section id="added-1" class="level3">
+<h3 class="anchored" data-anchor-id="added-1">Added</h3>
 <ul>
 <li>Per-script guides (RNA 00–16, ATAC A01–A09, J01, J02, tools), Learn pages, glossary, GEO page; Run / Guides / Learn navigation.</li>
 <li>scATAC-seq track (A01–A09, J01, J02), <code>submit_atac.sh</code>, <code>run_ATAC_steps.sbatch</code>, <code>envs/environment_atac.yml</code>.</li>
@@ -4614,8 +4622,9 @@ display: none;
 <li>ATAC: per-cluster MACS3 peak calling (<code>ATAC_PEAKS=macs3</code>), AMULET doublets, CIS-BP motif option.</li>
 <li>Tools: ortholog table, cell-cycle gene mapping, mito gene finder, gene-end extension (GeneExt), ShinyCell export, <code>new_project.sh</code>.</li>
 <li>Validation scaffold (<code>validate/</code>), Apptainer definitions (<code>containers/</code>), <code>VERSION</code>, this changelog.</li>
-<li><code>LICENSE</code> (MIT), <code>CITATION.cff</code>, pull-request and issue templates, <code>TODO_v1.0.md</code>.</li>
+<li><code>LICENSE</code> (MIT), a <code>cresko2026pipeline</code> BibTeX entry and “How to cite” section, pull-request and issue templates, <code>TODO_v1.0.md</code>.</li>
 <li><code>SLURM_MAIL</code> failure e-mails and <code>--account=${PIRG}</code> passed by the submit scripts (<code>SB_OPTS</code>); <code>SPECIES_PRESET</code> with <code>config/presets/</code> for Daphnia, stickleback and pipefish; <code>00_stage_check.sh</code> now checks config paths, the DE design against the sample sheet, and the conda envs.</li>
+<li>Guides: 09b and 10b folded into the 09 and 10 guides as option sections (old URLs redirect); runner guides numbered by the steps they run.</li>
 <li><code>scripts/preflight.sh</code> static checks; <code>--help</code> on every R and Python step; <code>tools/compare_runs.R</code>.</li>
 <li>Glossary entries for the 0.9 methods; reading list extended (tradeSeq, LIANA, SAMap, ATAC, species preparation).</li>
 <li>Cell Ranger flags made explicit: <code>CR_CHEMISTRY</code>, <code>CR_INCLUDE_INTRONS</code>, <code>SAMPLE_TYPE</code>.</li>

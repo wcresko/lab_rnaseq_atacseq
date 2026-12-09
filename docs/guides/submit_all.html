@@ -4267,40 +4267,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="../guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/00_stage_check.html">
@@ -4316,7 +4308,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
@@ -4344,19 +4336,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/11_velocyto.html">
@@ -4384,17 +4368,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A01_build_reference_atac.html">
@@ -4406,7 +4390,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A03_atac_qc_merge.html">
@@ -4501,6 +4485,10 @@ display: none;
  <span class="dropdown-text">A worked example</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
  <span class="dropdown-text">scATAC alternatives</span></a>
   </li>  
@@ -4579,11 +4567,13 @@ display: none;
    
   <ul>
   <li><a href="#what-it-does" id="toc-what-it-does" class="nav-link active" data-scroll-target="#what-it-does">What it does</a></li>
+  <li><a href="#why-it-matters" id="toc-why-it-matters" class="nav-link" data-scroll-target="#why-it-matters">Why it matters</a></li>
   <li><a href="#how-to-use-it" id="toc-how-to-use-it" class="nav-link" data-scroll-target="#how-to-use-it">How to use it</a></li>
   <li><a href="#what-to-check" id="toc-what-to-check" class="nav-link" data-scroll-target="#what-to-check">What to check</a></li>
   <li><a href="#when-something-fails" id="toc-when-something-fails" class="nav-link" data-scroll-target="#when-something-fails">When something fails</a></li>
   <li><a href="#common-problems" id="toc-common-problems" class="nav-link" data-scroll-target="#common-problems">Common problems</a></li>
   <li><a href="#new-in-0.9" id="toc-new-in-0.9" class="nav-link" data-scroll-target="#new-in-0.9">New in 0.9</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
 </nav>
@@ -4626,7 +4616,13 @@ display: none;
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Script:</strong> <a href="../scripts/submit_all.sh" download><code>submit_all.sh</code></a> · <strong>Runs:</strong> by hand on a login node, from <code>scripts/</code>; it submits the jobs and exits · <strong>Reference:</strong> <a href="../Reference.html#submit-all">submit_all.sh</a> · <strong>Settings:</strong> the whole <a href="../Config.html"><code>config.sh</code></a>; <code>SKIP_REF=1</code> on the command line</p>
+<ul>
+<li><strong>Script:</strong> <a href="../scripts/submit_all.sh" download><code>submit_all.sh</code></a></li>
+<li><strong>How it runs:</strong> by hand on a login node, from <code>scripts/</code>; it submits the jobs and exits</li>
+<li><strong>Settings:</strong> the whole <a href="../Config.html"><code>config.sh</code></a>; <code>SKIP_REF=1</code> on the command line</li>
+<li><strong>To rerun:</strong> runs again on every submission (no checkpoint)</li>
+<li><strong>Exact inputs, outputs and options:</strong> <a href="#details">below</a></li>
+</ul>
 </div>
 </div>
 <section id="what-it-does" class="level2">
@@ -4636,6 +4632,10 @@ display: none;
                               └─► 11 velocyto (array) ─────┴─► 12 scVelo ─► report</code></pre>
 <p>Every <code>sbatch</code> call gets <code>--account=${PIRG}</code> and, when <code>SLURM_MAIL</code> is set, <code>--mail-type=FAIL --mail-user=…</code> (the <code>SB_OPTS</code> variable from <code>config.sh</code>), so a job that fails e-mails you instead of being discovered days later.</p>
 <p>Before submitting, it copies <code>config.sh</code> and <code>samples.tsv</code> into <code>${WORK}/logs/submitted_&lt;date_time&gt;/</code>, so you always know exactly which settings a run used, and it makes sure the <code>logs/</code> folder for job output exists. The array sizes for 02 and 11 are set from the number of rows in <code>samples.tsv</code>.</p>
+</section>
+<section id="why-it-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-it-matters">Why it matters</h2>
+<p>Submitting eight jobs by hand in the right order, with the right dependencies, is error-prone and the errors are silent (a job that starts before its input exists just fails). This script makes a run one command, makes it reproducible (the settings snapshot) and makes a failure reportable (which job, which log).</p>
 </section>
 <section id="how-to-use-it" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-use-it">How to use it</h2>
@@ -4669,7 +4669,7 @@ display: none;
 <tbody>
 <tr class="odd">
 <td><code>sbatch: error: Batch job submission failed: Invalid account</code></td>
-<td>The <code>#SBATCH --account=creskolab</code> lines are fixed in each script; another PIRG must edit them.</td>
+<td>The <code>#SBATCH --account=nereus</code> lines are fixed in each script; another PIRG must edit them.</td>
 </tr>
 <tr class="even">
 <td>Jobs fail instantly with no log</td>
@@ -4685,6 +4685,15 @@ display: none;
 <section id="new-in-0.9" class="level2">
 <h2 class="anchored" data-anchor-id="new-in-0.9">New in 0.9</h2>
 <p>The submission snapshot records the pipeline <code>VERSION</code> and git commit; a sample sheet with fewer than two samples prints a warning (DE and DA will be skipped); with <code>LIANA=1</code> the <a href="../guides/15_cell_communication.html">15 LIANA</a> job is chained after the R steps and the report waits for it.</p>
+</section>
+<section id="details" class="level2">
+<h2 class="anchored" data-anchor-id="details">Exactly what it reads, writes and checks</h2>
+<p>The precise inputs, outputs, config variables and behaviour of the script, for when you need to know which file is which.</p>
+<ul>
+<li><strong>Script:</strong> <code>scripts/submit_all.sh</code>, run by hand on a login node from <code>scripts/</code>. Not a SLURM job itself.</li>
+<li><strong>Does:</strong> snapshots <code>config.sh</code> and <code>samples.tsv</code> into <code>${WORK}/logs/submitted_&lt;timestamp&gt;/</code>, creates <code>../logs/</code>, then submits <a href="../guides/01_build_reference.html">01</a> → <a href="../guides/02_cellranger_count.html">02</a> → (<a href="../guides/run_R_steps.html">run_R_steps</a> and <a href="../guides/11_velocyto.html">11</a> in parallel) → <a href="../guides/12_velocity.html">12</a> → <a href="../guides/render_report.html">report</a> with <code>--dependency=afterok</code>. Array sizes for 02 and 11 come from the number of rows in <code>samples.tsv</code>.</li>
+<li><strong>Options:</strong> <code>SKIP_REF=1 ./submit_all.sh</code> leaves out 01. Step 13 is never submitted. Every <code>sbatch</code> gets <code>${SB_OPTS}</code> (<code>--account=${PIRG}</code>, plus <code>--mail-type=FAIL --mail-user=${SLURM_MAIL}</code> when set).</li>
+</ul>
 </section>
 <section id="go-deeper" class="level2">
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>

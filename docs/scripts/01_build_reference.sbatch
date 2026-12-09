@@ -12,10 +12,15 @@
 # -----------------------------------------------------------------------------
 # Step 01 (workshop Module 12) — build a Cell Ranger reference for a
 # NON-MODEL species from FASTA + GTF. Run ONCE per species.
-#
 # Prereqs: GENOME_FASTA and GENOME_GTF staged where config.sh points
 # (NCBI/Ensembl download; see RUN_GUIDE "Reference" section for the Daphnia/
 # stickleback/pipefish sources and GTF sanity checks).
+#
+# In plain words:
+#   Cell Ranger cannot align reads to a bare genome; it needs an index built
+#   from the genome sequence (FASTA) and the gene annotation (GTF). This job
+#   builds that index once per species. Every later alignment, and every gene
+#   name you will see, comes from it.
 #
 # Submit FROM the workflow scripts/ directory:  sbatch 01_build_reference.sbatch
 # -----------------------------------------------------------------------------

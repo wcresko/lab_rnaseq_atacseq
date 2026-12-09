@@ -4371,40 +4371,32 @@ display: none;
     <ul class="dropdown-menu" aria-labelledby="nav-menu-run">    
         <li>
     <a class="dropdown-item" href="../RUN_GUIDE.html">
- <span class="dropdown-text">Run Guide</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps &amp; Scripts</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Reference.html">
- <span class="dropdown-text">Step Reference</span></a>
+ <span class="dropdown-text">Run Guide: the procedure</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Config.html">
- <span class="dropdown-text">Config Reference</span></a>
+ <span class="dropdown-text">Config Reference: every setting</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Troubleshooting.html">
- <span class="dropdown-text">Troubleshooting &amp; Reruns</span></a>
+ <span class="dropdown-text">Troubleshooting &amp; reruns</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Guides</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-guides">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
         <li>
-    <a class="dropdown-item" href="../guides/index.html">
- <span class="dropdown-text">All guides</span></a>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">All steps on one page</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_all.html">
- <span class="dropdown-text">submit_all.sh · launching a run</span></a>
+ <span class="dropdown-text">▶ submit_all.sh · launching a run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/00_stage_check.html">
@@ -4420,7 +4412,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_R_steps.html">
- <span class="dropdown-text">run_R_steps · the R job</span></a>
+ <span class="dropdown-text">03–14 · run_R_steps.sbatch, the R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
@@ -4448,19 +4440,11 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/09_wgcna.html">
- <span class="dropdown-text">09 · WGCNA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/09b_hdwgcna.html">
- <span class="dropdown-text">09b · hdWGCNA (optional)</span></a>
+ <span class="dropdown-text">09 · WGCNA (+ hdWGCNA option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/10_trajectory_export.html">
- <span class="dropdown-text">10 · Trajectories</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../guides/10b_tradeseq.html">
- <span class="dropdown-text">10b · tradeSeq (optional)</span></a>
+ <span class="dropdown-text">10 · Trajectories (+ tradeSeq option)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/11_velocyto.html">
@@ -4488,17 +4472,17 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
- <span class="dropdown-text">The run report</span></a>
+ <span class="dropdown-text">■ The run report</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/tools.html">
- <span class="dropdown-text">Tools you run by hand</span></a>
+ <span class="dropdown-text">⚙ Tools you run by hand</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scATAC-seq</li>
         <li>
     <a class="dropdown-item" href="../guides/submit_atac.html">
- <span class="dropdown-text">submit_atac.sh · launching an scATAC run</span></a>
+ <span class="dropdown-text">▶ submit_atac.sh · launching an scATAC run</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A01_build_reference_atac.html">
@@ -4510,7 +4494,7 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/run_ATAC_steps.html">
- <span class="dropdown-text">run_ATAC_steps · the ATAC R job</span></a>
+ <span class="dropdown-text">A03–A09 · run_ATAC_steps.sbatch, the ATAC R job</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/A03_atac_qc_merge.html">
@@ -4603,6 +4587,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../learn/worked_example.html">
  <span class="dropdown-text">A worked example</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/atac_concepts.html">
+ <span class="dropdown-text">scATAC-seq: how it works</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/atac_alternatives.html">
@@ -4785,6 +4773,10 @@ Adding labels to raw data to provide context and make it interpretable. Gene ann
 <dd>
 The HPC-safe successor to Singularity that runs OCI/Docker <em>container images</em> on shared clusters without requiring root; on Talapas it is loaded with <code>module load apptainer</code> and used to <code>apptainer pull</code> an image from Docker Hub and then <code>apptainer exec &lt;image.sif&gt; Rscript ...</code> inside a batch job, giving stronger environment isolation than <em>renv</em> alone. <a href="https://apptainer.org/">Learn more →</a>
 </dd>
+<dt><strong>ArchR</strong></dt>
+<dd>
+An R toolkit for scATAC-seq analysis (Granja <em>et al.</em> 2021), the main alternative to Signac. Works from fragment files with tiled genome bins instead of peaks for the first clustering, is fast and memory-light on large data, and includes peak calling, motif analysis, trajectory and RNA integration. The pipeline uses Signac; see <a href="../learn/atac_alternatives.html#archr">scATAC alternatives</a>.
+</dd>
 <dt><strong>Argument</strong></dt>
 <dd>
 A value passed to a <em>function</em> or a shell <em>command</em> that tells it what to act on or how to behave. In R, arguments can be positional (order-matters) or named (e.g., <code>log(x, base = 10)</code>); named arguments are preferred in scRNA-seq code because function signatures are long. In the shell, arguments follow the command name after any <em>flags</em>, e.g., <code>grep &quot;ACGT&quot; sequences.txt</code>. <a href="https://en.wikipedia.org/wiki/Parameter_(computer_programming)">Learn more →</a>
@@ -4858,6 +4850,10 @@ A channel for the conda/mamba package manager that provides pre-built bioinforma
 <dd>
 An open-source repository and ecosystem of R packages for the analysis and comprehension of high-throughput genomic data, hosted at <a href="https://www.bioconductor.org/">bioconductor.org</a>. Packages are installed with <code>BiocManager::install()</code> rather than <code>install.packages()</code>. Key workshop packages from Bioconductor include <em>DESeq2</em>, <em>clusterProfiler</em>, <em>celldex</em>, and <em>SingleR</em>.
 </dd>
+<dt><strong>Blacklist (ENCODE blacklist)</strong></dt>
+<dd>
+A curated list of genomic regions that give artefactually high signal in any experiment (repeats, centromeres, mappability artefacts). Fragments falling there are technical noise; the per-nucleus <em>blacklist ratio</em> is one of the ATAC QC metrics. Lists exist for human, mouse, fly, worm and zebrafish; for other species the metric is skipped.
+</dd>
 <dt><strong>Bonferroni correction</strong></dt>
 <dd>
 The most conservative multiple-testing correction, dividing the significance threshold α by the total number of tests performed so that the family-wise error rate (probability of <em>any</em> false positive) is controlled; typically too stringent for the tens of thousands of genes tested in DE analysis, where <em>Benjamini–Hochberg</em> FDR control is preferred. <a href="https://en.wikipedia.org/wiki/Bonferroni_correction">Learn more →</a>
@@ -4865,6 +4861,10 @@ The most conservative multiple-testing correction, dividing the significance thr
 <dt><strong>Branch</strong></dt>
 <dd>
 In Git, an independent line of development diverging from a common commit history; branches let collaborators add features or test ideas without affecting the <code>main</code> branch, and are later <em>merged</em> back when ready. <a href="https://en.wikipedia.org/wiki/Branching_(version_control)">Learn more →</a>
+</dd>
+<dt><strong>Bulk ATAC-seq</strong></dt>
+<dd>
+ATAC-seq on a whole tissue or cell population without cell barcodes. Same chemistry as the single-cell assay; the analysis is the classic peak pipeline (align, deduplicate, shift for the Tn5 offset, call peaks with MACS, consensus peaks, count, test with DESeq2 or edgeR) and uses the same QC vocabulary (TSS enrichment, FRiP, fragment-length ladder).
 </dd>
 <dt><strong>Bulk RNA sequencing</strong></dt>
 <dd>
@@ -4894,6 +4894,10 @@ The 16-nucleotide sequence on each 10x gel bead (read 1) that tags every molecul
 <dt><strong>Cell Ranger</strong></dt>
 <dd>
 10x Genomics’ pipeline that turns raw sequencing reads (FASTQ) into a cell-by-gene count matrix, performing alignment, barcode/UMI correction, and cell calling. <a href="https://www.10xgenomics.com/support/software/cell-ranger/latest">Learn more →</a>
+</dd>
+<dt><strong>Cell Ranger ARC (cellranger-arc)</strong></dt>
+<dd>
+The 10x pipeline for Multiome libraries (RNA and ATAC from the same nucleus). Produces a gene count matrix and a fragments file pre-paired by barcode. Its <code>refdata-cellranger-arc-…</code> references also serve <code>cellranger-atac</code>. The pipeline’s <a href="../guides/J02_multiome_wnn.html">J02</a> consumes its output.
 </dd>
 <dt><strong>Cell Ranger ATAC (cellranger-atac)</strong></dt>
 <dd>
@@ -4943,6 +4947,10 @@ A method that scores each cell for each <em>motif</em>: how much more (or less) 
 <dd>
 The Catalog of Inferred Sequence Binding Preferences: a database of transcription-factor motifs that, unlike <em>JASPAR</em>, includes motifs <strong>inferred</strong> for species without direct binding data from the TF’s DNA-binding domain similarity. The pipeline converts a CIS-BP bulk download with <code>tools/cisbp_to_pfm.R</code> for <a href="../guides/A08_atac_motifs.html">A08</a> (<code>ATAC_MOTIF_SOURCE=cisbp</code>), the better choice for a crustacean or fish than JASPAR’s vertebrate set. <a href="http://cisbp.ccbr.utoronto.ca/">Learn more →</a>
 </dd>
+<dt><strong>cisTopic / pycisTopic</strong></dt>
+<dd>
+A scATAC-seq method that models each nucleus as a mixture of “topics” (sets of co-accessible regions) with latent Dirichlet allocation, giving regulatory programmes directly; the basis of the SCENIC+ workflow. See <a href="../learn/atac_alternatives.html#cistopic">scATAC alternatives</a>.
+</dd>
 <dt><strong>Clock speed</strong></dt>
 <dd>
 The rate at which a CPU executes its basic fetch-decode-execute cycle, measured in gigahertz (GHz). A higher clock speed means each individual operation completes faster, but for parallel single-cell workloads the number of <em>cores</em> is usually the more important spec. <a href="https://en.wikipedia.org/wiki/Clock_rate">Learn more →</a>
@@ -4962,6 +4970,10 @@ An R/Bioconductor package for functional enrichment analysis — GO/KEGG over-re
 <dt><strong>Clustree</strong></dt>
 <dd>
 A plot that shows how clusters split and merge as the clustering <em>resolution</em> increases: one row per resolution, arrows showing where each cluster’s cells go at the next resolution. Stable, tree-like structure suggests real groups; clusters that keep swapping cells are over-split. Step 05 draws it for every value in <code>RES_SWEEP</code>. <a href="https://lazappi.github.io/clustree/">Learn more →</a>
+</dd>
+<dt><strong>Co-accessibility</strong></dt>
+<dd>
+Two peaks whose accessibility rises and falls together across nuclei, taken as evidence that they belong to the same regulatory unit (an enhancer and its promoter, for example). The pipeline’s <a href="../guides/A09_links_footprints.html">A09</a> uses the related idea of <em>peak-gene links</em>, correlating a peak with a gene’s activity or expression.
 </dd>
 <dt><strong>Codon</strong></dt>
 <dd>
@@ -5136,6 +5148,10 @@ A droplet that contained no cell but still captured some free (ambient) RNA, so 
 <dt><strong>emptyDrops</strong></dt>
 <dd>
 A cell-calling method (DropletUtils) that tests each droplet’s expression profile against the <em>ambient RNA</em> profile estimated from near-empty droplets, so low-RNA cells that a UMI-count knee would discard are kept when their profile differs from the soup. <code>CELL_CALLING=emptydrops</code> in step 03 replaces Cell Ranger’s own cell calls. Compare <em>knee plot</em>.
+</dd>
+<dt><strong>Enhancer</strong></dt>
+<dd>
+A regulatory DNA element, often tens of kilobases from the gene it controls, that increases transcription when bound by transcription factors. In ATAC-seq, enhancers appear as peaks outside promoters; peak-gene links and footprints are how the pipeline proposes which gene an enhancer regulates and which factor binds it.
 </dd>
 <dt><strong>Enrichment analysis</strong></dt>
 <dd>
@@ -5328,7 +5344,7 @@ Hierarchical Data Format version 5 — a binary file format that organizes data 
 </dd>
 <dt><strong>hdWGCNA</strong></dt>
 <dd>
-The single-cell adaptation of <em>WGCNA</em>: cells are first pooled into <em>metacells</em> (small groups of similar cells within a cell type and sample) so the gene–gene correlations are not dominated by dropout, then co-expression modules and hub genes are found per cell type. Optional step <a href="../guides/09b_hdwgcna.html">09b</a> (<code>HDWGCNA=1</code>), run after the sample-level WGCNA of step 09.
+The single-cell adaptation of <em>WGCNA</em>: cells are first pooled into <em>metacells</em> (small groups of similar cells within a cell type and sample) so the gene–gene correlations are not dominated by dropout, then co-expression modules and hub genes are found per cell type. Optional step <a href="../guides/09_wgcna.html#hdwgcna">09b</a> (<code>HDWGCNA=1</code>), run after the sample-level WGCNA of step 09.
 </dd>
 <dt><strong>Highly variable genes (HVG)</strong></dt>
 <dd>
@@ -5337,6 +5353,10 @@ The subset of genes with the most cell-to-cell variation beyond technical noise.
 <dt><strong>Home directory</strong></dt>
 <dd>
 The personal directory assigned to each user on a Unix system, typically <code>/home/username</code> on Linux or <code>/Users/username</code> on macOS. Abbreviated <code>~</code> in shell paths. Your shell starts here by default; configuration files such as <code>.bashrc</code> live here. <a href="https://en.wikipedia.org/wiki/Home_directory">Learn more →</a>
+</dd>
+<dt><strong>HOMER</strong></dt>
+<dd>
+A command-line suite for motif discovery and enrichment (<code>findMotifsGenome.pl</code>, <code>annotatePeaks.pl</code>). The classic alternative to Signac’s <code>FindMotifs</code> and chromVAR; takes a BED file of peaks and a genome and returns known and de novo motifs with p-values. See <a href="../guides/A08_atac_motifs.html#alternative-homer">A08</a>.
 </dd>
 <dt><strong>HPC (high-performance computing)</strong></dt>
 <dd>
@@ -5447,6 +5467,10 @@ A consensus framework for cell–cell communication inference that runs multiple
 <dd>
 Also known as sequencing library. A pool of DNA fragments with attached sequencing adapters. <a href="https://en.wikipedia.org/wiki/Library_preparation_(sequencing)">Learn more →</a>
 </dd>
+<dt><strong>liftOver</strong></dt>
+<dd>
+Converting genomic coordinates from one assembly to another (hg19 to hg38, mm10 to mm39) with a UCSC chain file, in R via <code>rtracklayer::liftOver</code>. Needed when a peak set or annotation is on a different build than your data; never remap by gene name. Some intervals map to several places or none, so check the result lengths.
+</dd>
 <dt><strong>Likelihood-ratio test (LRT)</strong></dt>
 <dd>
 A statistical test that compares the fit of a full model to a reduced model by computing twice the difference in their log-likelihoods; in DESeq2 it tests whether any level of a multi-level factor contributes significantly to expression, making it suitable for testing a condition with more than two groups where the <em>Wald test</em> tests only a single coefficient. <a href="https://en.wikipedia.org/wiki/Likelihood-ratio_test">Learn more →</a>
@@ -5504,6 +5528,10 @@ A modularity-optimizing graph-clustering algorithm; Seurat’s default in <code>
 <section id="m" class="level2">
 <h2 class="anchored" data-anchor-id="m">M</h2>
 <dl>
+<dt><strong>MACS (MACS2, MACS3)</strong></dt>
+<dd>
+Model-based Analysis of ChIP-Seq, the standard peak caller for ChIP-seq and ATAC-seq. Finds regions where fragments pile up above a local background. Cell Ranger ATAC uses a MACS-style caller on all nuclei pooled; the pipeline’s <code>ATAC_PEAKS=macs3</code> option re-calls peaks per cluster with MACS3 through Signac’s <code>CallPeaks</code>.
+</dd>
 <dt><strong>MAD (median absolute deviation)</strong></dt>
 <dd>
 A robust spread measure: the median of each value’s distance from the median. <code>QC_MODE=mad</code> sets per-sample QC thresholds at the median ± <code>QC_MADS</code> MADs of each metric (scuttle <code>isOutlier</code>), which adapts to samples with different depth instead of one fixed cut-off for all.
@@ -5617,11 +5645,19 @@ In <em>GSEA</em>, the raw enrichment score rescaled by the mean of the null dist
 <dd>
 Signac’s per-cell ratio of mono-nucleosome-length fragments (147–294 bp) to nucleosome-free fragments (&lt;147 bp). High values mean poor nuclei or over-digestion. Filtered with <code>ATAC_MAX_NUC</code> in step A03.
 </dd>
+<dt><strong>Nucleosome-free region (NFR)</strong></dt>
+<dd>
+A stretch of DNA not wrapped around a nucleosome, and so reachable by Tn5 and by transcription factors. ATAC fragments shorter than about 147 bp come from such regions; the fraction of fragments that are nucleosome-free is a library-quality metric.
+</dd>
 </dl>
 </section>
 <section id="o" class="level2">
 <h2 class="anchored" data-anchor-id="o">O</h2>
 <dl>
+<dt><strong>Open chromatin</strong></dt>
+<dd>
+Chromatin that is not packed into nucleosomes and is therefore accessible to the transcription machinery; about two percent of the genome in a given cell. It holds the active promoters, enhancers and insulators. ATAC-seq measures it directly by letting Tn5 cut wherever it can reach.
+</dd>
 <dt><strong>Open OnDemand</strong></dt>
 <dd>
 A web portal (<code>ondemand.talapas.uoregon.edu</code>) provided by RACS that gives browser-based access to the Talapas HPC cluster, including a file browser and interactive application sessions (RStudio, JupyterLab, full desktop via VNC) without requiring an SSH client or X server. <a href="https://openondemand.org/">Learn more →</a>
@@ -5643,6 +5679,10 @@ A functional enrichment method that tests whether genes of interest (e.g., a sig
 <section id="p" class="level2">
 <h2 class="anchored" data-anchor-id="p">P</h2>
 <dl>
+<dt><strong>Peak calling</strong></dt>
+<dd>
+Finding the genomic intervals where sequenced fragments pile up above background; those intervals are the <em>peaks</em> that become the features of a scATAC-seq matrix. Done by Cell Ranger ATAC on pooled nuclei, and optionally again per cluster with MACS3 in <a href="../guides/A05_atac_integrate_cluster.html">A05</a>.
+</dd>
 <dt><strong>propeller</strong></dt>
 <dd>
 A test for differences in cell-type <strong>proportions</strong> between conditions (speckle package): per-sample proportions are arcsin- or logit-transformed and compared with a moderated t-test, so replicates, not cells, are the unit. Step 08 runs it beside <em>miloR</em> when <code>PROPELLER=1</code>; the two answer different questions (whole cell types vs local neighbourhoods). <a href="https://bioconductor.org/packages/speckle/">Learn more →</a>
@@ -5968,6 +6008,10 @@ A per-sample (or per-cell) scaling constant that accounts for differences in tot
 <dd>
 A trajectory-inference method that fits smooth lineage curves through clusters in a reduced-dimension space and assigns each cell a pseudotime along its lineage. <a href="https://bioconductor.org/packages/slingshot">Learn more →</a>
 </dd>
+<dt><strong>SLM (smart local moving) algorithm</strong></dt>
+<dd>
+A graph-clustering algorithm related to Louvain that also moves nodes between clusters and re-optimises within them; <code>algorithm = 3</code> in Seurat’s <code>FindClusters</code> and the default in Signac’s vignettes. Leiden (<code>algorithm = 4</code>) is the newer alternative used for RNA; both are fine for ATAC.
+</dd>
 <dt><strong>SLURM</strong></dt>
 <dd>
 The Simple Linux Utility for Resource Management — the <em>scheduler</em> and resource manager used on Talapas and most academic HPC clusters; it accepts job submissions (<code>sbatch</code>, <code>srun</code>), places jobs on appropriate <em>compute nodes</em>, enforces resource limits (<code>--mem</code>, <code>--time</code>), and provides accounting (<code>sacct</code>, <code>seff</code>). <a href="https://slurm.schedmd.com/">Learn more →</a>
@@ -5975,6 +6019,10 @@ The Simple Linux Utility for Resource Management — the <em>scheduler</em> and 
 <dt><strong>Snakemake</strong></dt>
 <dd>
 A Python-based workflow manager that represents a pipeline as an explicit file-level dependency graph (rules with <code>input:</code> and <code>output:</code> files), automatically re-running only rules whose inputs have changed and parallelizing independent rules; a natural upgrade from shell wrappers for pipelines that must process many samples or restart robustly after partial failures. <a href="https://snakemake.readthedocs.io/">Learn more →</a>
+</dd>
+<dt><strong>SnapATAC2</strong></dt>
+<dd>
+A Python scATAC-seq toolkit (Zhang <em>et al.</em> 2024) built for very large data sets; uses genome bins and a spectral embedding instead of peaks and LSI. See <a href="../learn/atac_alternatives.html#snapatac2">scATAC alternatives</a>.
 </dd>
 <dt><strong>Soft-thresholding power (β)</strong></dt>
 <dd>
@@ -6050,9 +6098,13 @@ The automatic coloring of different parts of source code (keywords, strings, com
 <section id="t" class="level2">
 <h2 class="anchored" data-anchor-id="t">T</h2>
 <dl>
+<dt><strong>Tagmentation</strong></dt>
+<dd>
+The reaction in which a transposase (Tn5) cuts DNA and inserts sequencing adapters in one step. In ATAC-seq the hyperactive Tn5 only reaches open chromatin, so the fragments it makes map the accessible genome.
+</dd>
 <dt><strong>tradeSeq</strong></dt>
 <dd>
-Fits a negative-binomial GAM of each gene’s expression against <em>pseudotime</em> along the <em>Slingshot</em> lineages and tests for genes that change along, or differ between, lineages (association, start-vs-end, pattern tests). Optional step <a href="../guides/10b_tradeseq.html">10b</a> (<code>TRADESEQ=1</code>) on the top <code>TRADESEQ_GENES</code> variable genes (Van den Berge <em>et al.</em> 2020).
+Fits a negative-binomial GAM of each gene’s expression against <em>pseudotime</em> along the <em>Slingshot</em> lineages and tests for genes that change along, or differ between, lineages (association, start-vs-end, pattern tests). Optional step <a href="../guides/10_trajectory_export.html#tradeseq">10b</a> (<code>TRADESEQ=1</code>) on the top <code>TRADESEQ_GENES</code> variable genes (Van den Berge <em>et al.</em> 2020).
 </dd>
 <dt><strong>t-SNE</strong></dt>
 <dd>
@@ -6102,6 +6154,10 @@ In WGCNA, a similarity measure between genes that also accounts for shared netwo
 <dt><strong>Trajectory inference</strong></dt>
 <dd>
 Also known as pseudotemporal ordering. The computational recovery of dynamic processes by ordering cells by similarity or other measures. <a href="https://en.wikipedia.org/wiki/Pseudotime">Learn more →</a>
+</dd>
+<dt><strong>Transcription factor (TF)</strong></dt>
+<dd>
+A protein that binds specific short DNA sequences (motifs) in promoters and enhancers and turns transcription up or down. In scATAC-seq, motif enrichment and chromVAR scores suggest which factors are active in a cell type, and footprints show where they were bound.
 </dd>
 <dt><strong>TSS enrichment</strong></dt>
 <dd>
