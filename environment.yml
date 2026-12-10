@@ -1,0 +1,10 @@
+name: rnaseq_2000
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - samtools
+  - matplotlib
+  - python=3.12
+  - pandas
+prefix: /Users/wcresko/miniforge3/envs/rnaseq_2000
