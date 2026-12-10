@@ -21,7 +21,7 @@ subtitle: "scripts/04_doublets.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Cells per sample and depth (doublet rate)](../learn/design.qmd#cells-depth) · [QC plots](../learn/reading_figures.qmd#qc) · **Config:** [Ambient RNA and doublets](../Config.qmd#cfg-ambient) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Cells per sample and depth (doublet rate)](../learn/design.qmd#cells-depth) · [QC plots](../learn/reading_figures.qmd#qc) · **Config:** [Ambient RNA and doublets](../Config.qmd#cfg-ambient) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

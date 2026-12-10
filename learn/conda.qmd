@@ -34,20 +34,43 @@ recipe and you get the same stack, which is what makes a run reproducible.
 **The recipe is the artifact**: keep it in git, and change the recipe rather
 than installing things by hand.
 
-## Build them (once, on a login node)
+## Build them (once, on a login node) {#build}
+
+One command builds whichever environments you name, with the GitHub-only R
+packages installed afterwards and the lock files refreshed:
+
+```bash
+cd envs
+
+bash build_envs.sh all             # or: r py atac bulk eggnog samap cellbender grn
+
+bash build_envs.sh r py --lock     # the two most people need, then freeze them
+```
+
+`--prefix DIR` puts them under a directory instead of `~/.conda/envs`;
+`--shared` puts them under the lab's shared area (next section). The
+script is a wrapper around the commands below, which still work by hand:
 
 ```bash
 module load miniconda3/20260319
+
 conda config --set channel_priority strict        # first time only
+
 cd ${WF}/envs
+
 conda env create --solver=libmamba -f environment_r.yml        # ~15–25 min; use tmux
+
 conda env create --solver=libmamba -f environment_python.yml   # ~5 min
+
 conda env create --solver=libmamba -f environment_eggnog.yml   # only if you'll run step 13
+
 conda env create --solver=libmamba -f environment_atac.yml     # only for the scATAC track
 
 # two R packages only on GitHub:
 conda activate scrnaseq-wf-r-20261207
+
 Rscript -e 'remotes::install_github("cellgeni/sceasy")'
+
 Rscript -e 'remotes::install_github("immunogenomics/presto")'
 ```
 
@@ -64,9 +87,13 @@ starts on a fresh machine with nothing loaded:
 
 ```bash
 module purge
+
 module load "${CONDA_MODULE}"
+
 eval "$(conda shell.bash hook)"
+
 conda activate "${R_ENV}"
+
 export R_LIBS_USER=""        # stop a personal ~/R library shadowing the env
 ```
 
@@ -74,7 +101,9 @@ export R_LIBS_USER=""        # stop a personal ~/R library shadowing the env
 
 ```bash
 which R                     # should be inside .../envs/<R_ENV>/bin/
+
 Rscript -e '.libPaths()'    # should list ONLY the env's library
+
 Rscript -e 'library(Seurat); sessionInfo()'
 ```
 
@@ -88,6 +117,38 @@ than expected. These three lines settle it.
 | `/home/<duckid>` | Default. Fine for a few; a big R stack is 8–10 GB. |
 | `/projects/nereus/…` | Good for a **shared lab environment** (build once, everyone activates by path). Counts against the lab's quota. |
 | `/scratch/…` | **Never**: the 90-day purge silently deletes pieces of the env. |
+
+### A shared lab environment {#shared}
+
+Built once by whoever maintains the pipeline, used by everyone, and the
+pipeline's version pins mean everyone gets the same numbers:
+
+```bash
+umask 002                                   # group-writable from now on
+
+bash envs/build_envs.sh all --shared        # = --prefix /projects/nereus/shared/envs
+
+chmod -R g+s /projects/nereus/shared/envs   # new files inherit the group
+```
+
+Then in every user's `config.sh`, one line:
+`ENV_PREFIX_DIR=/projects/nereus/shared/envs`, and the `R_ENV`, `PY_ENV`
+and the rest resolve to paths under it (the "env prefix" block at the end
+of `config.sh` does this). Two more things make it smooth:
+
+- `conda config --add envs_dirs /projects/nereus/shared/envs` lets
+  `conda activate <name>` find them by name, and
+  `export CONDA_PKGS_DIRS=/projects/nereus/shared/conda_pkgs` keeps one
+  package cache for the lab instead of one per home directory.
+- A module tree: `module use /projects/nereus/shared/modulefiles` and a
+  small Lmod file per environment that sets `PATH`, so that
+  `module load scrnaseq-wf-r` works without conda at all. RACS will set
+  up a lab Lmod tree on request (a ticket; see [Getting help](help.qmd)).
+
+Rebuild the shared set when the pipeline's yml files change (the
+[release checklist](contributing.qmd#release) says when); users who need
+their own variant build it under `~/.conda/envs` and leave
+`ENV_PREFIX_DIR` empty.
 
 ## Updating
 
@@ -132,6 +193,7 @@ instead, binding `${WORK}` and `${WF}`.
 
 ```bash
 cd containers
+
 bash build_containers.sh /projects/nereus/shared/containers
 ```
 
@@ -146,8 +208,11 @@ same checksum, so a run is tied to an exact image.
 ```bash
 # config.sh
 export R_CONTAINER=/projects/nereus/shared/containers/scrnaseq-r.sif
+
 export ATAC_CONTAINER=/projects/nereus/shared/containers/scrnaseq-atac.sif
+
 export PY_CONTAINER=/projects/nereus/shared/containers/scrnaseq-py.sif
+
 export BULK_CONTAINER=/projects/nereus/shared/containers/scrnaseq-bulk.sif
 ```
 

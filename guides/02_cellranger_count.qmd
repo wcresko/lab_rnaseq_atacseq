@@ -21,7 +21,7 @@ subtitle: "scripts/02_cellranger_count.sbatch"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Count matrices: what Cell Ranger writes](../learn/file_formats.qmd#counts) · **Config:** [Software](../Config.qmd#cfg-software) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Count matrices: what Cell Ranger writes](../learn/file_formats.qmd#counts) · **Config:** [Software](../Config.qmd#cfg-software) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

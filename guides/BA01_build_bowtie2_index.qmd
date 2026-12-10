@@ -20,7 +20,7 @@ subtitle: "scripts/BA01_build_bowtie2_index.sbatch"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [What a bulk ATAC-seq library measures](../learn/bulk_concepts.qmd#atac) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [What a bulk ATAC-seq library measures](../learn/bulk_concepts.qmd#atac) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

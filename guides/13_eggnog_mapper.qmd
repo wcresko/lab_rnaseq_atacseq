@@ -21,7 +21,7 @@ subtitle: "scripts/13_eggnog_mapper.sbatch"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Tables and annotation (eggNOG output)](../learn/file_formats.qmd#annotation) · **Config:** [Functional annotation](../Config.qmd#cfg-function) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Tables and annotation (eggNOG output)](../learn/file_formats.qmd#annotation) · **Config:** [Functional annotation](../Config.qmd#cfg-function) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -50,6 +50,7 @@ Without this step, a list of differentially expressed genes for *Daphnia* is a l
 
 ```bash
 cd ${WF}/scripts
+
 sbatch 13_eggnog_mapper.sbatch
 ```
 

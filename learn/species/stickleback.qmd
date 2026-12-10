@@ -24,6 +24,14 @@ annotation); step 03 infers each sample's sex and compares it with the
 (genes on `chrXIX` / `NC_053230`) and the lab's knowledge of which are X-
 specific; keep it in the shared area with a `SOURCES.md` line.
 
+For bulk RNA-seq the check is simpler: `SEX_CHROM=groupXIX` (the
+chromosome's name in the GTF you use; `chrXIX` or `NC_053230.1` in other
+assemblies) makes B04 cluster samples on the genes of that chromosome and
+compare the result with the sheet's `sex` column (`sex_check.tsv`, a
+`SEX WARNING` line in the log), and write `sex_biased_<B>_vs_<A>.tsv`
+when `sex` is in the design. This is the check Small et al. 2017
+[@small2017gut] ran on the gut samples.
+
 ## QC thresholds the lab used {#qc}
 
 | Setting | 2026 study | Preset |

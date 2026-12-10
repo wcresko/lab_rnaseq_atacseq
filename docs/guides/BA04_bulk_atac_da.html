@@ -4064,6 +4064,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="BA04 · Bulk differential accessibility – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="scripts/BA04_bulk_atac_da.R">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4250,13 +4253,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4277,6 +4284,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4287,6 +4298,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4343,6 +4358,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4405,6 +4424,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4513,11 +4547,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4694,7 +4732,7 @@ display: none;
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/guides/BA04_bulk_atac_da.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4716,6 +4754,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4758,7 +4802,7 @@ display: none;
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Learn:</strong> <a href="../learn/bulk_concepts.html#model">The statistics are the same as pseudobulk</a> · <a href="../learn/reading_figures.html#de">DE and DA plots</a> · <strong>Config:</strong> <a href="../Config.html#cfg-design">Design and statistics</a> · <strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a> · <a href="../Steps.html#crosswalk">every step lined up</a></p>
+<p><strong>Learn:</strong> <a href="../learn/bulk_concepts.html#model">The statistics are the same as pseudobulk</a> · <a href="../learn/reading_figures.html#de">DE and DA plots</a> · <strong>Config:</strong> <a href="../Config.html#cfg-design">Design and statistics</a> · <strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a> · <a href="../bulk_steps.html#crosswalk">every step lined up</a></p>
 </div>
 </div>
 <!-- crosswalk:end -->
@@ -4776,6 +4820,8 @@ display: none;
 <li><code>pca_samples.pdf</code> (top 5000 variable peaks): replicates together.</li>
 <li><code>da_summary.tsv</code>; <code>da_&lt;contrast&gt;_by_gene.tsv</code> for genes with several changed peaks.</li>
 <li><code>fragment_sizes.pdf</code> and <code>tss_profiles.pdf</code>: all samples should show the same shape.</li>
+<li><code>BA02_qc/qc_all_samples.tsv</code>: every ENCODE number per sample (TSS, mito, duplicates, NRF, PBC1, PBC2, FRiP) and a <code>flags</code> column naming the thresholds a sample missed (<a href="../learn/bulk_concepts.html#atac">thresholds</a>). A flagged sample is kept; decide whether to drop it and rerun.</li>
+<li>The engine’s extras, as in <a href="../guides/07_pseudobulk_de.html#advanced">07</a> with the <code>da_</code> prefix: <code>da_interaction_*.tsv</code>, <code>variance_partition.tsv</code> when <code>DE_PERMANOVA=1</code>.</li>
 </ul>
 </section>
 <section id="common-problems" class="level2">
@@ -4897,7 +4943,7 @@ Reske, Jake J., Mike R. Wilson, and Ronald L. Chandler. 2020. <span>“<span cla
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5228,11 +5274,11 @@ Reske, Jake J., Mike R. Wilson, and Ronald L. Chandler. 2020. <span>“<span cla
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/guides/BA04_bulk_atac_da.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

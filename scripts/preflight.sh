@@ -20,10 +20,15 @@
 # 6. every tool / script linked from the site exists
 # 7. the Config Reference tables are current (tools/config_doc.py --check)
 # 8. the Steps/Learn/Reference crosswalk is current (tools/crosswalk.py --check)
+# 9. bash blocks on the site have a blank line between commands (tools/format_code_blocks.py --check)
+# 10. shellcheck (warning level, .shellcheckrc) on every shell file, when shellcheck is installed
+# 11. the unit tests in tests/testthat (design helpers, DE engine pieces), when testthat is installed
+# 12. VERSION, _variables.yml, references.bib and CHANGELOG.md agree on the version; env lock files
+#     are not older than their yml (a warning, not a failure)
 # Exit 1 on any failure. This is the check CONTRIBUTING.md item 5 asks for.
 # =============================================================================
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 fail=0
 ok()  { echo "  ok    $1"; }
 bad() { echo "  FAIL  $1"; fail=1; }
@@ -42,7 +47,7 @@ if command -v Rscript >/dev/null 2>&1; then
 else echo "  (Rscript not on PATH: R parse skipped)"; fi
 if command -v python3 >/dev/null 2>&1; then
   for f in scripts/*.py; do
-    python3 -I -m py_compile "$f" 2>/dev/null && ok "$f" || bad "$f (py_compile)"
+    PYTHONDONTWRITEBYTECODE=1 python3 -I -B -m py_compile "$f" 2>/dev/null && ok "$f" || bad "$f (py_compile)"
   done
 else echo "  (python3 not on PATH: py_compile skipped)"; fi
 
@@ -80,7 +85,8 @@ accts=$(grep -h '^#SBATCH --account=' scripts/*.sbatch tools/*.sbatch 2>/dev/nul
 [ "$accts" -le 1 ] && ok "one fallback account in all headers" || bad "headers disagree on --account: $(grep -h '^#SBATCH --account=' scripts/*.sbatch | sort -u | tr '\n' ' ')"
 
 echo "== 6. files linked for download from the site exist"
-for f in $(grep -ohE 'href="(\.\./)?(scripts|tools|validate|containers|config|envs)/[^"]+" download' *.qmd $(ls guides/*.qmd | grep -v _template) learn/*.qmd | sed -E 's/href="(\.\.\/)?//;s/" download//' | sort -u); do
+# shellcheck disable=SC2046
+for f in $(grep -ohE 'href="(\.\./)?(scripts|tools|validate|containers|config|envs)/[^"]+" download' *.qmd $(find guides -name '*.qmd' ! -name '_template.qmd') learn/*.qmd | sed -E 's/href="(\.\.\/)?//;s/" download//' | sort -u); do
   [ -e "$f" ] && ok "$f" || bad "linked but missing: $f"
 done
 
@@ -94,5 +100,33 @@ echo "== 8. Steps / Learn / Reference crosswalk is current"
 if command -v python3 >/dev/null 2>&1; then
   if python3 tools/crosswalk.py --check >/tmp/crosswalk_check.txt 2>&1; then ok "every step page has a row in config/crosswalk.tsv and its Connections box is current"; else cat /tmp/crosswalk_check.txt | sed 's/^/  /'; bad "run: python3 tools/crosswalk.py (and add a row for any new step page)"; fi
 fi
+
+echo "== 9. bash code blocks on the site are formatted (one blank line between commands)"
+if command -v python3 >/dev/null 2>&1; then
+  if python3 tools/format_code_blocks.py --check >/tmp/codeblocks_check.txt 2>&1; then ok "every bash block has a blank line between commands"; else cat /tmp/codeblocks_check.txt | sed 's/^/  /'; bad "run: python3 tools/format_code_blocks.py"; fi
+fi
+
+echo "== 10. shellcheck"
+if command -v shellcheck >/dev/null 2>&1; then
+  if shellcheck -S warning scripts/*.sh scripts/*.sbatch tools/*.sh tools/*.sbatch validate/*.sh envs/*.sh containers/*.sh config/config.sh config/presets/*.sh >/tmp/shellcheck_out.txt 2>&1; then ok "no warnings (.shellcheckrc)"; else head -40 /tmp/shellcheck_out.txt | sed 's/^/  /'; bad "shellcheck warnings (fix, or justify with a '# shellcheck disable=' line)"; fi
+else echo "  (shellcheck not on PATH: skipped; conda install -c conda-forge shellcheck)"; fi
+
+echo "== 11. unit tests (tests/testthat)"
+if command -v Rscript >/dev/null 2>&1 && Rscript -e 'quit(status = !requireNamespace("testthat", quietly = TRUE))' 2>/dev/null; then
+  if Rscript tests/run_tests.R >/tmp/tests_out.txt 2>&1; then ok "$(grep -cE '^\[ ?(PASS|OK)' /tmp/tests_out.txt 2>/dev/null || echo '') tests/testthat passed"; else tail -30 /tmp/tests_out.txt | sed 's/^/  /'; bad "tests/testthat failed (Rscript tests/run_tests.R)"; fi
+else echo "  (testthat not installed: skipped)"; fi
+
+echo "== 12. version agreement and lock freshness"
+v=$(tr -d '[:space:]' < VERSION)
+vy=$(grep -E '^version:' _variables.yml | sed -E 's/.*"([^"]+)".*/\1/')
+vb=$(grep -A8 'cresko2026pipeline' references.bib | grep -oE 'version=\{[^}]+\}' | sed -E 's/version=\{([^}]+)\}/\1/')
+[ "$v" = "$vy" ] && ok "_variables.yml version $vy" || bad "_variables.yml version '$vy' != VERSION '$v'"
+[ "$v" = "$vb" ] && ok "references.bib version $vb" || bad "references.bib cresko2026pipeline version '$vb' != VERSION '$v'"
+grep -qE "^## \[$v\]" CHANGELOG.md && ok "CHANGELOG.md has a [$v] entry" || bad "CHANGELOG.md has no '## [$v]' entry (learn/contributing#release)"
+for y in envs/environment_*.yml; do
+  l="${y%.yml}.lock.txt"
+  if [ -e "$l" ]; then [ "$y" -nt "$l" ] && echo "  WARN  $y is newer than $l: rebuild the env and run envs/make_lockfiles.sh" || ok "$l current"
+  else echo "  WARN  $l missing (envs/make_lockfiles.sh after building the env)"; fi
+done
 
 [ $fail -eq 0 ] && echo "PREFLIGHT OK" || { echo "PREFLIGHT FAILED (see FAIL lines)"; exit 1; }

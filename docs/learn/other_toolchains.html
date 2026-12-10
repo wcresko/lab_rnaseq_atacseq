@@ -4099,6 +4099,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Other toolchains: nf-core, ArchR, SnapATAC2 and when to use them – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="What exists outside this workflow for the same data, what it costs to switch, and how to bring results back">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4285,13 +4288,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4312,6 +4319,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4322,6 +4333,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4378,6 +4393,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4440,6 +4459,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4548,11 +4582,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4741,7 +4779,7 @@ display: none;
   </ul></li>
   <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/other_toolchains.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4763,6 +4801,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4832,10 +4876,11 @@ display: none;
 <h3 class="anchored" data-anchor-id="running-nf-core-on-talapas">Running nf-core on Talapas</h3>
 <p>Nextflow is available as a module (<code>module load nextflow</code>); pipelines run with Apptainer. The pattern is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load nextflow apptainer</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run nf-core/rnaseq <span class="at">-r</span> 3.18.0 <span class="at">-profile</span> singularity <span class="dt">\</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--input</span> samplesheet.csv <span class="at">--outdir</span> results <span class="dt">\</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--fasta</span> <span class="va">${GENOME_FASTA}</span> <span class="at">--gtf</span> <span class="va">${GENOME_GTF}</span> <span class="dt">\</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-c</span> talapas.config          <span class="co"># process.executor = &#39;slurm&#39;, clusterOptions = &quot;--account=${PIRG}&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run nf-core/rnaseq <span class="at">-r</span> 3.18.0 <span class="at">-profile</span> singularity <span class="dt">\</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--input</span> samplesheet.csv <span class="at">--outdir</span> results <span class="dt">\</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--fasta</span> <span class="va">${GENOME_FASTA}</span> <span class="at">--gtf</span> <span class="va">${GENOME_GTF}</span> <span class="dt">\</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-c</span> talapas.config          <span class="co"># process.executor = &#39;slurm&#39;, clusterOptions = &quot;--account=${PIRG}&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Pin <code>-r</code> to a release and record it in the methods. Use the same FASTA and GTF as this workflow (<code>REFERENCE_USED.md</code> in <code>REF_DIR</code> says which) so the gene ids match if you later compare with the single-cell tables.</p>
 </section>
 <section id="bringing-nf-core-results-back-into-this-workflow" class="level3">
@@ -4844,12 +4889,12 @@ display: none;
 <li>rnaseq writes <code>salmon.merged.gene_counts.tsv</code> (genes × samples). Save it as <code>BULK_DECONV_EXTRA</code> to deconvolve it (B07), or place each sample’s <code>quant.sf</code> under <code>${COUNTS_BULK}/&lt;sample_id&gt;/salmon/</code> and run <code>run_bulk_steps.sbatch</code> with <code>SKIP</code> for B02/B03 to get the shared DE and enrichment.</li>
 <li>atacseq writes a consensus peak set and counts; copy them to <code>${COUNTS_BATAC}/peaks/counts_peaks.tsv</code> (header: <code>peak</code> then sample ids; peak ids as <code>chr:start-end</code>) and run <code>run_bulk_atac_steps.sbatch</code>.</li>
 </ul>
-<p>References: nf-core <span class="citation" data-cites="ewels2020nfcore">(<a href="#ref-ewels2020nfcore" role="doc-biblioref">Ewels et al. 2020</a>)</span>; Nextflow <span class="citation" data-cites="ditommaso2017nextflow">(<a href="#ref-ditommaso2017nextflow" role="doc-biblioref">Di Tommaso et al. 2017</a>)</span>. The bulk tracks: <a href="../Steps.html#bulk">Steps</a>.</p>
+<p>References: nf-core <span class="citation" data-cites="ewels2020nfcore">(<a href="#ref-ewels2020nfcore" role="doc-biblioref">Ewels et al. 2020</a>)</span>; Nextflow <span class="citation" data-cites="ditommaso2017nextflow">(<a href="#ref-ditommaso2017nextflow" role="doc-biblioref">Di Tommaso et al. 2017</a>)</span>. The bulk tracks: <a href="../bulk_steps.html#bulk">Steps</a>.</p>
 </section>
 </section>
 <section id="scatac" class="level2">
 <h2 class="anchored" data-anchor-id="scatac">scATAC-seq: alternatives to the Signac track</h2>
-<p>The ATAC track (<a href="../Steps.html#atac">A01 to A09</a>) uses <strong>Signac</strong> because it shares the Seurat object with the RNA track, which keeps one set of helpers, one join step and one annotation workflow. It is not the fastest or the only option. This page says what else exists and when it is worth leaving the track.</p>
+<p>The ATAC track (<a href="../sc_steps.html#atac">A01 to A09</a>) uses <strong>Signac</strong> because it shares the Seurat object with the RNA track, which keeps one set of helpers, one join step and one annotation workflow. It is not the fastest or the only option. This page says what else exists and when it is worth leaving the track.</p>
 <section id="archr" class="level3">
 <h3 class="anchored" data-anchor-id="archr">ArchR</h3>
 <p><a href="https://www.archrproject.com">ArchR</a> <span class="citation" data-cites="granja2021archr">(<a href="#ref-granja2021archr" role="doc-biblioref">Granja et al. 2021</a>)</span> stores fragments in on-disk Arrow files, so it handles hundreds of thousands of cells on a laptop, and it ships iterative LSI, per-cluster MACS2 peak calling, gene scores, trajectories, peak-gene links and co-accessibility in one package.</p>
@@ -4864,6 +4909,7 @@ display: none;
 <ul>
 <li><strong>Use it when</strong> the analysis will be in Python anyway (scVelo, LIANA, SAMap) or at very large scale.</li>
 <li><strong>Cost:</strong> a separate environment, and gene activity needs a GTF in the format it expects (standard GTFs work). Export to Seurat via <code>.h5ad</code> and <code>sceasy</code>, as step 10 does in reverse.</li>
+<li><strong>Peaks:</strong> SnapATAC2 and ArchR both call peaks per cluster after a first clustering on bins or tiles. The pipeline’s default is one step: Cell Ranger’s peaks (<code>ATAC_PEAKS=cellranger</code>) carry A03 to A05, and <code>ATAC_PEAKS=macs3</code> re-calls them per cluster in A06, which is the same two-pass idea with one more job. For most of the lab’s projects the one-step default is enough; switch when clusters are many and small or when a rare type’s peaks are missing from the Cell Ranger set.</li>
 </ul>
 </section>
 <section id="cistopic" class="level3">
@@ -5043,7 +5089,7 @@ Zhang, Kai, Nathan R Zemke, Ethan J Armand, and Bing Ren. 2024. <span>“A Fast,
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5374,11 +5420,11 @@ Zhang, Kai, Nathan R Zemke, Ethan J Armand, and Bing Ren. 2024. <span>“A Fast,
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/other_toolchains.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

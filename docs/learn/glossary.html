@@ -20,7 +20,26 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
-</style>
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
 
 
 <script>const headroomChanged = new CustomEvent("quarto-hrChanged", {
@@ -4184,6 +4203,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Glossary – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="Terms used across the pipeline, the guides and the workshop">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4370,13 +4392,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4397,6 +4423,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4407,6 +4437,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4463,6 +4497,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4525,6 +4563,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4633,11 +4686,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4832,7 +4889,7 @@ display: none;
   <li><a href="#w" id="toc-w" class="nav-link" data-scroll-target="#w">W</a></li>
   <li><a href="#y" id="toc-y" class="nav-link" data-scroll-target="#y">Y</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/glossary.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4854,6 +4911,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -5032,6 +5095,14 @@ The fundamental unit of life, consisting of cytoplasm enclosed within a membrane
 <dd>
 The 16-nucleotide sequence on each 10x gel bead (read 1) that tags every molecule captured in that droplet, so reads can be assigned to cells. Cell Ranger corrects single-base errors against the 10x whitelist. See also <em>Barcode</em>, <em>UMI</em>.
 </dd>
+<dt><strong>CellBender</strong></dt>
+<dd>
+A tool that removes ambient RNA (and calls cells) by fitting a neural model of the background to the empty droplets, on a GPU. The pipeline’s <code>AMBIENT=cellbender</code> route (<a href="../guides/03a_cellbender.html">03a</a>); SoupX is the lighter alternative inside 03.
+</dd>
+<dt><strong>CellChat</strong></dt>
+<dd>
+An R package for inferring cell–cell communication from scRNA-seq data by testing whether ligand–receptor pairs are co-expressed between cell types, grouping interactions into biologically coherent signaling pathways, and modelling multi-subunit receptor complexes. <a href="https://bioconductor.org/packages/CellChat">Learn more →</a>
+</dd>
 <dt><strong>Cell Ranger</strong></dt>
 <dd>
 10x Genomics’ pipeline that turns raw sequencing reads (FASTQ) into a cell-by-gene count matrix, performing alignment, barcode/UMI correction, and cell calling. <a href="https://www.10xgenomics.com/support/software/cell-ranger/latest">Learn more →</a>
@@ -5044,6 +5115,10 @@ The 10x pipeline for Multiome libraries (RNA and ATAC from the same nucleus). Pr
 <dd>
 10x Genomics’ pipeline for scATAC-seq: <code>mkref</code> builds an ATAC reference (contig names may not contain underscores), and <code>count</code> aligns reads, calls cells and peaks, and writes the <em>fragment file</em>. Pipeline steps A01 and A02. <a href="https://www.10xgenomics.com/support/software/cell-ranger-atac/latest">Learn more →</a>
 </dd>
+<dt><strong>CellRank</strong></dt>
+<dd>
+A Python framework (version 2 in the pipeline) that combines RNA velocity, pseudotime or similarity into a Markov chain over cells and reads off macrostates, fate probabilities and driver genes. <code>TRAJECTORY_METHOD=cellrank</code> in <a href="../guides/12_velocity.html">12</a>.
+</dd>
 <dt><strong>Cell state</strong></dt>
 <dd>
 Cells can be annotated according to cell type or other states defined by the cell cycle, perturbational state, or other features. <a href="https://en.wikipedia.org/wiki/Cell_type">Learn more →</a>
@@ -5055,10 +5130,6 @@ Cells that share common morphological or phenotypic features. <a href="https://e
 <dt><strong>Cell type annotation</strong></dt>
 <dd>
 The process of labeling groups of clusters of cells by cell type. Commonly done based on cell type-specific markers, automatically with classifiers, or by mapping against a reference. <a href="https://en.wikipedia.org/wiki/Single-cell_transcriptomics">Learn more →</a>
-</dd>
-<dt><strong>CellChat</strong></dt>
-<dd>
-An R package for inferring cell–cell communication from scRNA-seq data by testing whether ligand–receptor pairs are co-expressed between cell types, grouping interactions into biologically coherent signaling pathways, and modelling multi-subunit receptor complexes. <a href="https://bioconductor.org/packages/CellChat">Learn more →</a>
 </dd>
 <dt><strong>CELLxGENE</strong></dt>
 <dd>
@@ -5461,6 +5532,10 @@ A structured, hierarchical vocabulary describing gene products by biological pro
 <dd>
 A framework that extends linear regression to non-normal response variables by linking the mean to a linear predictor through a link function; DESeq2 fits a GLM with a negative-binomial distribution and log link to model count data, where the <em>design matrix</em> encodes experimental factors and the estimated coefficients are log fold-changes. <a href="https://en.wikipedia.org/wiki/Generalized_linear_model">Learn more →</a>
 </dd>
+<dt><strong>Gene regulatory network (GRN)</strong></dt>
+<dd>
+A graph of which transcription factors regulate which genes, inferred from expression (SCENIC), from paired expression and accessibility (Pando, FigR) or from both plus a prior graph (GLUE). Step <a href="../guides/18_grn.html">18</a> writes a TF × cell-type activity table; the lab’s craniofacial work draws such networks in Cytoscape.
+</dd>
 <dt><strong>GENESPACE</strong></dt>
 <dd>
 A synteny-aware orthology tool (Lovell <em>et al.</em> 2022): it runs OrthoFinder, then keeps only orthologs that sit in collinear blocks across genomes, which avoids paralogue swaps after the teleost genome duplication. <code>tools/make_ortholog_table.R genespace</code> turns its pangenome table into the pipeline’s ortholog table; the 2026 study used 1:1:1 orthologs from it across pipefish, stickleback and zebrafish.
@@ -5527,6 +5602,10 @@ A measure of the number of positions at which two strings of equal length differ
 <dd>
 A fast integration method that corrects batch effects directly in PCA space by iteratively clustering and adjusting cell embeddings, producing a corrected reduction for downstream clustering and UMAP. <a href="https://portals.broadinstitute.org/harmony/">Learn more →</a>
 </dd>
+<dt><strong>Hashtag (HTO)</strong></dt>
+<dd>
+A barcoded antibody (TotalSeq) bound to every cell of one sample before samples are pooled on a 10x well, so that the tag reads say which sample each cell came from. <code>MULTIPLEX=hto</code> in <a href="../guides/02m_cellranger_multi.html">02m</a>; CellPlex and on-chip multiplexing are 10x’s own versions.
+</dd>
 <dt><strong>HDD (Hard Disk Drive)</strong></dt>
 <dd>
 A mechanical spinning-platter storage device with high capacity and low cost per gigabyte but relatively high access latency (~10 ms) compared to an <em>SSD</em>. Common for archival storage and large network-attached storage (NAS) on servers. <a href="https://en.wikipedia.org/wiki/Hard_disk_drive">Learn more →</a>
@@ -5551,13 +5630,13 @@ The personal directory assigned to each user on a Unix system, typically <code>/
 <dd>
 A command-line suite for motif discovery and enrichment (<code>findMotifsGenome.pl</code>, <code>annotatePeaks.pl</code>). The classic alternative to Signac’s <code>FindMotifs</code> and chromVAR; takes a BED file of peaks and a genome and returns known and de novo motifs with p-values. See <a href="../guides/A08_atac_motifs.html#alternative-homer">A08</a>.
 </dd>
-<dt><strong>HPC (high-performance computing)</strong></dt>
-<dd>
-The use of clusters of powerful, networked computers — with many CPU cores, large RAM, and sometimes GPUs — to run analyses that exceed a single laptop’s capacity in memory or time; the University of Oregon’s HPC cluster is <em>Talapas</em>, managed by Research Advanced Computing Services (RACS). <a href="https://en.wikipedia.org/wiki/High-performance_computing">Learn more →</a>
-</dd>
 <dt><strong>HPC cluster</strong></dt>
 <dd>
 A network of individual machines (<em>nodes</em>) sharing a <em>parallel filesystem</em> and managed as a single system by a <em>scheduler</em> such as <em>SLURM</em>; users submit jobs that are routed to available <em>compute nodes</em>, while all navigation, editing, and job submission happen on <em>login nodes</em>. <a href="https://uoracs.github.io/talapas2-knowledge-base/">Learn more →</a>
+</dd>
+<dt><strong>HPC (high-performance computing)</strong></dt>
+<dd>
+The use of clusters of powerful, networked computers — with many CPU cores, large RAM, and sometimes GPUs — to run analyses that exceed a single laptop’s capacity in memory or time; the University of Oregon’s HPC cluster is <em>Talapas</em>, managed by Research Advanced Computing Services (RACS). <a href="https://en.wikipedia.org/wiki/High-performance_computing">Learn more →</a>
 </dd>
 <dt><strong>Hypergeometric test</strong></dt>
 <dd>
@@ -5571,6 +5650,10 @@ The statistical test underlying over-representation analysis (ORA): given a univ
 <dt><strong>IDE (Integrated Development Environment)</strong></dt>
 <dd>
 A software application that bundles a code editor, terminal, debugger, and version-control interface into one window. <em>RStudio</em> and <em>VS Code</em> are the two IDEs used in this workshop; both provide syntax highlighting, code completion, and an integrated terminal for running R and shell commands. <a href="https://en.wikipedia.org/wiki/Integrated_development_environment">Learn more →</a>
+</dd>
+<dt><strong>IDR (irreproducible discovery rate)</strong></dt>
+<dd>
+A statistic for how well two replicates’ ranked peak lists agree; peaks that pass IDR 0.05 are reproducible, the rest are noise in one replicate. ENCODE’s replicate standard; <code>BATAC_IDR=1</code> in <a href="../guides/BA03_bulk_atac_peaks.html">BA03</a>.
 </dd>
 <dt><strong>Imputation</strong></dt>
 <dd>
@@ -5830,6 +5913,10 @@ Gathers the reports of fastp, salmon, STAR, bowtie2, Picard and featureCounts fo
 <section id="n" class="level2">
 <h2 class="anchored" data-anchor-id="n">N</h2>
 <dl>
+<dt><strong>narrowPeak</strong></dt>
+<dd>
+BED-like peak format written by MACS and Genrich: chromosome, start, end, name, score, strand, signal, p, q, summit offset. BA03 writes one per sample and one for Genrich.
+</dd>
 <dt><strong>Negative binomial distribution</strong></dt>
 <dd>
 A discrete probability distribution that models the number of successes in a sequence of independent, identically distributed Bernoulli trials before a specified number of failures. Widely used to model overdispersed RNA-seq counts. <a href="https://en.wikipedia.org/wiki/Negative_binomial_distribution">Learn more →</a>
@@ -5854,30 +5941,34 @@ Adjusting raw counts to remove technical differences in sequencing depth and com
 <dd>
 In <em>GSEA</em>, the raw enrichment score rescaled by the mean of the null distribution derived from permutations, allowing comparison of enrichment scores across gene sets of different sizes; a positive NES indicates enrichment among up-regulated genes, a negative NES among down-regulated genes. <a href="https://en.wikipedia.org/wiki/Gene_set_enrichment_analysis">Learn more →</a>
 </dd>
-<dt><strong>Nucleosome signal</strong></dt>
+<dt><strong>NRF (non-redundant fraction)</strong></dt>
 <dd>
-Signac’s per-cell ratio of mono-nucleosome-length fragments (147–294 bp) to nucleosome-free fragments (&lt;147 bp). High values mean poor nuclei or over-digestion. Filtered with <code>ATAC_MAX_NUC</code> in step A03.
+Distinct fragment positions divided by all fragments: 1 means every fragment is unique, below 0.7 a library that was over-amplified or started from too little DNA. One of the ENCODE library-complexity metrics, with PBC1 and PBC2 (<a href="../guides/BA02_bulk_atac_align.html">BA02</a>).
 </dd>
 <dt><strong>Nucleosome-free region (NFR)</strong></dt>
 <dd>
 A stretch of DNA not wrapped around a nucleosome, and so reachable by Tn5 and by transcription factors. ATAC fragments shorter than about 147 bp come from such regions; the fraction of fragments that are nucleosome-free is a library-quality metric.
 </dd>
-<dt><strong>narrowPeak</strong></dt>
+<dt><strong>Nucleosome signal</strong></dt>
 <dd>
-BED-like peak format written by MACS and Genrich: chromosome, start, end, name, score, strand, signal, p, q, summit offset. BA03 writes one per sample and one for Genrich.
+Signac’s per-cell ratio of mono-nucleosome-length fragments (147–294 bp) to nucleosome-free fragments (&lt;147 bp). High values mean poor nuclei or over-digestion. Filtered with <code>ATAC_MAX_NUC</code> in step A03.
 </dd>
 </dl>
 </section>
 <section id="o" class="level2">
 <h2 class="anchored" data-anchor-id="o">O</h2>
 <dl>
+<dt><strong>On-chip multiplexing (OCM)</strong></dt>
+<dd>
+10x’s GEM-X chemistry on the Chromium X in which up to four samples are barcoded during the droplet step itself, with no antibody or lipid tag. <code>MULTIPLEX=ocm</code>, tags <code>OB1</code> to <code>OB4</code> (<a href="../guides/02m_cellranger_multi.html">02m</a>).
+</dd>
 <dt><strong>Open chromatin</strong></dt>
 <dd>
 Chromatin that is not packed into nucleosomes and is therefore accessible to the transcription machinery; about two percent of the genome in a given cell. It holds the active promoters, enhancers and insulators. ATAC-seq measures it directly by letting Tn5 cut wherever it can reach.
 </dd>
 <dt><strong>Open OnDemand</strong></dt>
 <dd>
-A web portal (<code>ondemand.talapas.uoregon.edu</code>) provided by RACS that gives browser-based access to the Talapas HPC cluster, including a file browser and interactive application sessions (RStudio, JupyterLab, full desktop via VNC) without requiring an SSH client or X server. <a href="https://openondemand.org/">Learn more →</a>
+A web portal (<code>ondemand.talapas.uoregon.edu</code>) provided by RACS that gives browser-based access to the Talapas HPC cluster, including a file browser and interactive application sessions (Jupyter Lab, a full Linux desktop via VNC with RStudio inside) without requiring an SSH client or X server. <a href="https://openondemand.org/">Learn more →</a>
 </dd>
 <dt><strong>Operating system (OS)</strong></dt>
 <dd>
@@ -5896,22 +5987,6 @@ A functional enrichment method that tests whether genes of interest (e.g., a sig
 <section id="p" class="level2">
 <h2 class="anchored" data-anchor-id="p">P</h2>
 <dl>
-<dt><strong>Peak calling</strong></dt>
-<dd>
-Finding the genomic intervals where sequenced fragments pile up above background; those intervals are the <em>peaks</em> that become the features of a scATAC-seq matrix. Done by Cell Ranger ATAC on pooled nuclei, and optionally again per cluster with MACS3 in <a href="../guides/A05_atac_integrate_cluster.html">A05</a>.
-</dd>
-<dt><strong>phastCons</strong></dt>
-<dd>
-A phylogenetic hidden Markov model that scores each base of a multiple alignment for conservation and calls conserved elements (Siepel <em>et al.</em> 2005). Used on a Cactus alignment to ask whether ATAC peaks sit on old sequence. <a href="../learn/conserved_elements.html">Conserved elements</a>.
-</dd>
-<dt><strong>propeller</strong></dt>
-<dd>
-A test for differences in cell-type <strong>proportions</strong> between conditions (speckle package): per-sample proportions are arcsin- or logit-transformed and compared with a moderated t-test, so replicates, not cells, are the unit. Step 08 runs it beside <em>miloR</em> when <code>PROPELLER=1</code>; the two answer different questions (whole cell types vs local neighbourhoods). <a href="https://bioconductor.org/packages/speckle/">Learn more →</a>
-</dd>
-<dt><strong>p-value</strong></dt>
-<dd>
-The probability of observing a result at least as extreme as the data if the null hypothesis were true; in scRNA-seq DE analysis, raw p-values are never used directly — they are always adjusted for multiple testing (e.g., by <em>Benjamini–Hochberg</em>) to control the <em>false discovery rate</em>. <a href="https://en.wikipedia.org/wiki/P-value">Learn more →</a>
-</dd>
 <dt><strong>Package</strong></dt>
 <dd>
 A bundled collection of R <em>functions</em>, data, and documentation that extends base R. Installed once from <em>CRAN</em> (<code>install.packages()</code>) or <em>Bioconductor</em> (<code>BiocManager::install()</code>), then loaded each session with <code>library()</code>. The workshop relies on packages such as Seurat, <em>DESeq2</em>, and the <em>tidyverse</em>. <a href="https://r4ds.hadley.nz/workflow-scripts.html">Learn more →</a>
@@ -5928,6 +6003,10 @@ A SLURM concept grouping nodes by hardware class and maximum wall-clock time; ev
 <dd>
 An <em>environment variable</em> containing a colon-separated list of directories the shell searches when you type a command name. When you type <code>R</code>, the shell walks the directories in <code>PATH</code> until it finds an executable named <code>R</code>. Misconfigured <code>PATH</code> is a common source of “command not found” errors. <a href="https://en.wikipedia.org/wiki/PATH_(variable)">Learn more →</a>
 </dd>
+<dt><strong>PBC1 and PBC2 (PCR bottlenecking coefficients)</strong></dt>
+<dd>
+PBC1 is the fraction of genomic positions covered by exactly one fragment among those covered at all; PBC2 is positions covered once over positions covered twice. Both fall when a library was bottlenecked by PCR. ENCODE asks for PBC1 above 0.7 and PBC2 above 1 (<a href="../learn/bulk_concepts.html#atac">thresholds</a>).
+</dd>
 <dt><strong>PCR</strong></dt>
 <dd>
 Polymerase chain reaction. A method to amplify sequences to create billions of copies. PCR uses primers — short synthetic DNA fragments — to select the genome segments to be amplified and then multiple rounds of DNA synthesis. <a href="https://en.wikipedia.org/wiki/Polymerase_chain_reaction">Learn more →</a>
@@ -5935,6 +6014,26 @@ Polymerase chain reaction. A method to amplify sequences to create billions of c
 <dt><strong>Peak</strong></dt>
 <dd>
 In ATAC-seq, a genomic region with more fragments than background: an accessible site. Peaks are the features (the rows) of a scATAC count matrix. The pipeline merges each sample’s peaks into one union set in step A03.
+</dd>
+<dt><strong>Peak calling</strong></dt>
+<dd>
+Finding the genomic intervals where sequenced fragments pile up above background; those intervals are the <em>peaks</em> that become the features of a scATAC-seq matrix. Done by Cell Ranger ATAC on pooled nuclei, and optionally again per cluster with MACS3 in <a href="../guides/A05_atac_integrate_cluster.html">A05</a>.
+</dd>
+<dt><strong>perMANOVA</strong></dt>
+<dd>
+Permutational multivariate analysis of variance (vegan’s <code>adonis2</code>): partitions the distances between samples’ whole expression or accessibility profiles among the design terms and tests each by permutation. <code>DE_PERMANOVA=1</code> adds it, with a dispersion test (<code>betadisper</code>) that says whether a significant term is a shift or a spread, as in <span class="citation" data-cites="small2017gut">(<a href="#ref-small2017gut" role="doc-biblioref">Small et al. 2017</a>)</span>.
+</dd>
+<dt><strong>phastCons</strong></dt>
+<dd>
+A phylogenetic hidden Markov model that scores each base of a multiple alignment for conservation and calls conserved elements (Siepel <em>et al.</em> 2005). Used on a Cactus alignment to ask whether ATAC peaks sit on old sequence. <a href="../learn/conserved_elements.html">Conserved elements</a>.
+</dd>
+<dt><strong>Picard</strong></dt>
+<dd>
+Java toolkit for BAM files; the bulk ATAC track uses <code>MarkDuplicates</code> (BA02). Needs Java memory proportional to library size. <a href="https://broadinstitute.github.io/picard/">Learn more →</a>
+</dd>
+<dt><strong>Pipeline</strong></dt>
+<dd>
+Also called a workflow. A pre-specified selection of steps that are commonly executed in order. <a href="https://en.wikipedia.org/wiki/Pipeline_(computing)">Learn more →</a>
 </dd>
 <dt><strong>Pipe (R <code>|&gt;</code>)</strong></dt>
 <dd>
@@ -5944,10 +6043,6 @@ The native R pipe operator (introduced in R 4.1; the older <code>magrittr</code>
 <dd>
 The Unix mechanism for connecting the <em>stdout</em> of one command to the <em>stdin</em> of the next, all in memory with no temporary file written to disk. Enables powerful one-line workflows by chaining simple, focused tools — e.g., <code>grep &quot;^&gt;&quot; seqs.fasta | sort | uniq | wc -l</code>. Fundamental to the Unix philosophy. <a href="https://en.wikipedia.org/wiki/Pipeline_(Unix)">Learn more →</a>
 </dd>
-<dt><strong>Pipeline</strong></dt>
-<dd>
-Also called a workflow. A pre-specified selection of steps that are commonly executed in order. <a href="https://en.wikipedia.org/wiki/Pipeline_(computing)">Learn more →</a>
-</dd>
 <dt><strong>PIRG (Principal Investigator Research Group)</strong></dt>
 <dd>
 The administrative account unit on Talapas representing a research group; required in every SLURM job submission as <code>--account=&lt;PIRG&gt;</code> for usage tracking and fair-share accounting; PI requests an account for the lab, and members add it to their shell profile (<code>export SLURM_ACCOUNT=&lt;PIRG&gt;</code>) to avoid repeating the flag. <a href="https://uoracs.github.io/talapas2-knowledge-base/">Learn more →</a>
@@ -5955,6 +6050,10 @@ The administrative account unit on Talapas representing a research group; requir
 <dt><strong>Poisson distribution</strong></dt>
 <dd>
 A discrete probability distribution describing the probability of a specified number of events occurring in a fixed interval of time or space, with events occurring independently at a known constant mean rate. <a href="https://en.wikipedia.org/wiki/Poisson_distribution">Learn more →</a>
+</dd>
+<dt><strong>Positron</strong></dt>
+<dd>
+Posit’s open-source data-science IDE, the successor to <em>RStudio</em>, built on the VS Code core with R and Python as equal first-class languages. The lab’s editor since 2026: through its Remote SSH mode the window runs on your own computer while the files, terminal and R or Python sessions run on Talapas (<a href="../learn/interactive.html">Positron and Jupyter</a>). <a href="https://positron.posit.co/">Learn more →</a>
 </dd>
 <dt><strong>presto</strong></dt>
 <dd>
@@ -5979,6 +6078,10 @@ The <code>/projects/&lt;PIRG&gt;/</code> filesystem on Talapas, providing shared
 <dt><strong>Promoter</strong></dt>
 <dd>
 A DNA sequence to which proteins bind (e.g., RNA polymerase and transcription factors) to initiate and control transcription. <a href="https://en.wikipedia.org/wiki/Promoter_(genetics)">Learn more →</a>
+</dd>
+<dt><strong>propeller</strong></dt>
+<dd>
+A test for differences in cell-type <strong>proportions</strong> between conditions (speckle package): per-sample proportions are arcsin- or logit-transformed and compared with a moderated t-test, so replicates, not cells, are the unit. Step 08 runs it beside <em>miloR</em> when <code>PROPELLER=1</code>; the two answer different questions (whole cell types vs local neighbourhoods). <a href="https://bioconductor.org/packages/speckle/">Learn more →</a>
 </dd>
 <dt><strong>Provenance</strong></dt>
 <dd>
@@ -6008,9 +6111,9 @@ A GitHub feature that formally proposes <em>merging</em> one <em>branch</em> int
 <dd>
 The Git operation (<code>git push</code>) that uploads local commits to a <em>remote</em> repository, making them available to collaborators and backing up the work to the cloud. <a href="https://en.wikipedia.org/wiki/Git">Learn more →</a>
 </dd>
-<dt><strong>Picard</strong></dt>
+<dt><strong>p-value</strong></dt>
 <dd>
-Java toolkit for BAM files; the bulk ATAC track uses <code>MarkDuplicates</code> (BA02). Needs Java memory proportional to library size. <a href="https://broadinstitute.github.io/picard/">Learn more →</a>
+The probability of observing a result at least as extreme as the data if the null hypothesis were true; in scRNA-seq DE analysis, raw p-values are never used directly — they are always adjusted for multiple testing (e.g., by <em>Benjamini–Hochberg</em>) to control the <em>false discovery rate</em>. <a href="https://en.wikipedia.org/wiki/P-value">Learn more →</a>
 </dd>
 </dl>
 </section>
@@ -6050,17 +6153,21 @@ Fast, volatile working memory that holds the data and code the <em>CPU</em> is a
 <dd>
 R Data Serialization — R’s native binary format for saving a single R object (e.g., a Seurat object) to disk with <code>saveRDS()</code> and reloading it with <code>readRDS()</code>. RDS files preserve all object attributes (slots, metadata, assays) exactly and are the standard hand-off format between workshop modules. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/readRDS.html">Learn more →</a>
 </dd>
-<dt><strong>Reference genome</strong></dt>
-<dd>
-The assembled DNA sequence (FASTA) of a species, plus a gene annotation (GTF), against which reads are aligned. Its quality, especially the completeness of genes’ 3′ ends, limits what 10x data can count in non-model species.
-</dd>
 <dt><strong>Reference-based annotation</strong></dt>
 <dd>
 Labelling cells by comparison to an annotated reference — either by correlation (<em>SingleR</em>) or by anchor mapping/classification (<em>Azimuth</em>) — rather than by manual marker inspection. <a href="https://bioconductor.org/packages/SingleR">Learn more →</a>
 </dd>
+<dt><strong>Reference genome</strong></dt>
+<dd>
+The assembled DNA sequence (FASTA) of a species, plus a gene annotation (GTF), against which reads are aligned. Its quality, especially the completeness of genes’ 3′ ends, limits what 10x data can count in non-model species.
+</dd>
 <dt><strong>Regular expression (regex)</strong></dt>
 <dd>
 A pattern language for matching text — using metacharacters such as <code>.</code> (any character), <code>*</code> (zero or more), <code>^</code> (start of line), and <code>$</code> (end of line) — understood by tools like <em>grep</em>, <code>sed</code>, and R’s <code>grepl()</code> / <code>stringr</code> functions. Indispensable for filtering bioinformatics file headers, finding motifs, and validating data. <a href="https://en.wikipedia.org/wiki/Regular_expression">Learn more →</a>
+</dd>
+<dt><strong>Regulon</strong></dt>
+<dd>
+A transcription factor together with the target genes it is inferred to regulate (SCENIC: co-expressed targets whose promoters carry the TF’s motif). Scored per cell with AUCell; averaged per cell type in step 18’s <code>regulon_activity_by_celltype.tsv</code>.
 </dd>
 <dt><strong>Relative path</strong></dt>
 <dd>
@@ -6113,7 +6220,7 @@ A measure of the rate of change in gene expression, computed by comparing the ra
 </dd>
 <dt><strong>RStudio</strong></dt>
 <dd>
-An <em>IDE</em> purpose-built for R, providing a Source pane (script editor), Console pane (live R session), Environment/History pane, and Files/Plots/Help pane. The default local environment for R in this workshop. Writing code in the Source pane (rather than the Console) ensures it is saved and reproducible. <a href="https://posit.co/products/open-source/rstudio/">Learn more →</a>
+An <em>IDE</em> purpose-built for R, providing a Source pane (script editor), Console pane (live R session), Environment/History pane, and Files/Plots/Help pane. The workshop was written for it; the lab moved to <em>Positron</em> in 2026, and the R itself is unchanged. <a href="https://posit.co/products/open-source/rstudio/">Learn more →</a>
 </dd>
 </dl>
 </section>
@@ -6123,6 +6230,14 @@ An <em>IDE</em> purpose-built for R, providing a Source pane (script editor), Co
 <dt><strong><code>sacct</code></strong></dt>
 <dd>
 A SLURM command that queries the accounting database for detailed job statistics after completion (e.g., <code>sacct -j 123456 --format=JobID,ReqMem,MaxRSS,Elapsed,State,ExitCode</code>); useful for extracting <code>MaxRSS</code> (peak memory) and <code>Elapsed</code> (wall time) to right-size future submissions. <a href="https://slurm.schedmd.com/sacct.html">Learn more →</a>
+</dd>
+<dt><strong>SAF</strong></dt>
+<dd>
+Simplified annotation format for featureCounts: <code>GeneID</code>, <code>Chr</code>, <code>Start</code>, <code>End</code>, <code>Strand</code>. BA03 writes the consensus peaks as <code>peaks.saf</code> to count fragments per peak.
+</dd>
+<dt><strong>salmon</strong></dt>
+<dd>
+Transcript quantifier that matches reads to transcript sequences (“selective alignment”) without writing a BAM, with bias correction and decoys. The default <code>BULK_QUANT</code>; B03 writes <code>quant.sf</code> per sample. <a href="https://salmon.readthedocs.io/">Learn more →</a>
 </dd>
 <dt><strong>SAM</strong></dt>
 <dd>
@@ -6185,6 +6300,10 @@ A consortium for fundamental single-cell tools in the life sciences that maintai
 <dd>
 A SLURM utility (not part of core SLURM but installed on most clusters) that prints a friendly summary of a completed job’s resource usage — CPU efficiency, memory efficiency, peak memory, and wall time — as <code>seff &lt;jobid&gt;</code>; the primary tool for <em>right-sizing</em> future submissions. <a href="https://slurm.schedmd.com/documentation.html">Learn more →</a>
 </dd>
+<dt><strong>Selective alignment (pseudoalignment)</strong></dt>
+<dd>
+Deciding which transcript a read comes from by matching k-mers and scoring candidate placements, instead of aligning base by base to the genome. Ten times faster than STAR for gene-level counts; no coverage tracks.
+</dd>
 <dt><strong>Sequence Read Archive (SRA)</strong></dt>
 <dd>
 NCBI’s repository for raw sequencing reads (FASTQ / BAM), linked to <em>GEO</em> processed data via BioProject and BioSample accessions; the source for re-aligning a published dataset with a newer reference or pipeline, accessed via <code>sra-tools</code> (<code>prefetch</code> + <code>fasterq-dump</code>) or the EBI mirror (ENA). <a href="https://www.ncbi.nlm.nih.gov/sra">Learn more →</a>
@@ -6228,6 +6347,10 @@ A reference-based annotation method that assigns each cell the label of the refe
 <dt><strong>Size factor</strong></dt>
 <dd>
 A per-sample (or per-cell) scaling constant that accounts for differences in total library depth; DESeq2’s “median of ratios” estimator computes a robust size factor from all genes so that dividing raw counts by the size factor makes expression comparable across samples without being distorted by highly expressed outlier genes. <a href="https://en.wikipedia.org/wiki/Normalization_(statistics)">Learn more →</a>
+</dd>
+<dt><strong>Sketch (Seurat v5)</strong></dt>
+<dd>
+A subsample of cells chosen by leverage score so that rare types are kept, on which integration and clustering run, after which the result is projected onto all cells. <code>SKETCH_N</code> in <a href="../guides/05_integrate_cluster.html">05</a>; the way to keep a 500k-cell object inside one node’s memory.
 </dd>
 <dt><strong>Slingshot</strong></dt>
 <dd>
@@ -6289,13 +6412,13 @@ The SLURM command to launch a job step or start an <em>interactive session</em> 
 <dd>
 A storage device that uses NAND flash memory with no moving parts, offering much lower access latency (~0.1 ms) and higher throughput than an <em>HDD</em>. Keeping scRNA-seq input files on an SSD significantly speeds up the initial data-loading step. <a href="https://en.wikipedia.org/wiki/Solid-state_drive">Learn more →</a>
 </dd>
-<dt><strong>SSH (Secure Shell)</strong></dt>
-<dd>
-A cryptographic network protocol for authenticated, encrypted remote login; on Talapas, <code>ssh &lt;duckid&gt;@login.talapas.uoregon.edu</code> opens a shell on a <em>login node</em>, and <em>VS Code Remote-SSH</em> uses the same protocol to connect the editor’s file browser and integrated terminal to the cluster. <a href="https://en.wikipedia.org/wiki/Secure_Shell">Learn more →</a>
-</dd>
 <dt><strong>SSH key</strong></dt>
 <dd>
 A cryptographic key pair (public + private) that authenticates SSH connections without a password; on Talapas, an ED25519 key pair can be generated with <code>ssh-keygen -t ed25519</code> and the public key added to <code>~/.ssh/authorized_keys</code> on the cluster to skip password entry (Duo two-factor authentication is still required by policy). <a href="https://en.wikipedia.org/wiki/Public-key_cryptography">Learn more →</a>
+</dd>
+<dt><strong>SSH (Secure Shell)</strong></dt>
+<dd>
+A cryptographic network protocol for authenticated, encrypted remote login; on Talapas, <code>ssh &lt;duckid&gt;@login.talapas.uoregon.edu</code> opens a shell on a <em>login node</em>, and <em>VS Code Remote-SSH</em> uses the same protocol to connect the editor’s file browser and integrated terminal to the cluster. <a href="https://en.wikipedia.org/wiki/Secure_Shell">Learn more →</a>
 </dd>
 <dt><strong>SSH tunneling</strong></dt>
 <dd>
@@ -6305,9 +6428,17 @@ Forwarding a network port from a remote server through an encrypted SSH connecti
 <dd>
 In Git, the intermediate zone (also called the index) where files are placed by <code>git add</code> before being permanently recorded in a <em>commit</em>; allows selective packaging of changes into logically coherent commits rather than committing all modified files at once. <a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">Learn more →</a>
 </dd>
+<dt><strong>STAR</strong></dt>
+<dd>
+Splice-aware genome aligner. Cell Ranger uses it inside; <code>COUNTER=starsolo</code> (02b) and <code>BULK_QUANT=star</code> (B03) use it directly, with <code>ReadsPerGene.out.tab</code> as the count table. <a href="https://github.com/alexdobin/STAR">Learn more →</a>
+</dd>
 <dt><strong>stdin / stdout / stderr</strong></dt>
 <dd>
 The three standard I/O streams every Unix process inherits: <strong>stdin</strong> (stream 0) is the default input (keyboard or redirected file); <strong>stdout</strong> (stream 1) is the default output (terminal or redirected file with <code>&gt;</code>); <strong>stderr</strong> (stream 2) carries error and status messages (redirected separately with <code>2&gt;</code>). Pipes connect stdout of one command to stdin of the next. <a href="https://en.wikipedia.org/wiki/Standard_streams">Learn more →</a>
+</dd>
+<dt><strong>Surrogate variable</strong></dt>
+<dd>
+A latent covariate estimated from the data (sva, <code>svaseq</code>) that captures unknown nuisance structure such as an unrecorded batch, added to the DE design. <code>DE_SVA=k</code> fits <code>k</code> of them; the pipeline refuses one whose correlation with the factor exceeds <code>DE_SVA_MAX_R2</code>, because then it is the effect, not a nuisance.
 </dd>
 <dt><strong>Sweep (parameter)</strong></dt>
 <dd>
@@ -6325,22 +6456,6 @@ The automatic coloring of different parts of source code (keywords, strings, com
 <dt><strong>Synteny</strong></dt>
 <dd>
 Conserved gene order between genomes. Synteny-aware orthology (GENESPACE) uses it to tell true orthologs from paralogues that look alike in sequence alone.
-</dd>
-<dt><strong>SAF</strong></dt>
-<dd>
-Simplified annotation format for featureCounts: <code>GeneID</code>, <code>Chr</code>, <code>Start</code>, <code>End</code>, <code>Strand</code>. BA03 writes the consensus peaks as <code>peaks.saf</code> to count fragments per peak.
-</dd>
-<dt><strong>salmon</strong></dt>
-<dd>
-Transcript quantifier that matches reads to transcript sequences (“selective alignment”) without writing a BAM, with bias correction and decoys. The default <code>BULK_QUANT</code>; B03 writes <code>quant.sf</code> per sample. <a href="https://salmon.readthedocs.io/">Learn more →</a>
-</dd>
-<dt><strong>Selective alignment (pseudoalignment)</strong></dt>
-<dd>
-Deciding which transcript a read comes from by matching k-mers and scoring candidate placements, instead of aligning base by base to the genome. Ten times faster than STAR for gene-level counts; no coverage tracks.
-</dd>
-<dt><strong>STAR</strong></dt>
-<dd>
-Splice-aware genome aligner. Cell Ranger uses it inside; <code>COUNTER=starsolo</code> (02b) and <code>BULK_QUANT=star</code> (B03) use it directly, with <code>ReadsPerGene.out.tab</code> as the count table. <a href="https://github.com/alexdobin/STAR">Learn more →</a>
 </dd>
 </dl>
 </section>
@@ -6538,9 +6653,14 @@ The block of configuration metadata at the top of a <em>Quarto</em> <code>.qmd</
 <p>Definitions adapted, with modifications, from the <a href="https://www.sc-best-practices.org/glossary.html">Single-cell best practices</a> glossary (Heumos et al.), licensed under the terms of that project.</p>
 
 
+
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-small2017gut" class="csl-entry" role="listitem">
+Small, Clayton M., Kathryn Milligan-Myhre, Susan Bassham, Karen Guillemin, and William A. Cresko. 2017. <span>“Host Genotype and Microbiota Contribute Asymmetrically to Transcriptional Variation in the Threespine Stickleback Gut.”</span> <em>Genome Biology and Evolution</em> 9 (3): 504–20. <a href="https://doi.org/10.1093/gbe/evx014">https://doi.org/10.1093/gbe/evx014</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -6627,7 +6747,7 @@ The block of configuration metadata at the top of a <em>Quarto</em> <code>.qmd</
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -6958,11 +7078,11 @@ The block of configuration metadata at the top of a <em>Quarto</em> <code>.qmd</
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/glossary.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

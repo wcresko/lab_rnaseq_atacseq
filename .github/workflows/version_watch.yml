@@ -1,0 +1,35 @@
+# .github/workflows/version_watch.yml - once a month, are our pinned tools behind?
+#
+# In plain words: tools/check_software.sh --latest asks GitHub for the newest
+# release of STAR, salmon, bowtie2, MACS3, Genrich and the rest and prints them
+# beside the versions config/software_inventory.tsv pins. The table lands in the
+# Action's log and as an issue when something is behind. Updating is a decision
+# (learn/contributing#release), never automatic.
+name: version-watch
+on:
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: compare pinned versions with the latest releases
+        run: |
+          tools/check_software.sh --latest | tee versions.tsv
+          awk -F'\t' 'NR>1 && $4!="?" && $3!="" {split($3,p," "); if (p[1]!=$4) print "- " $1 ": pinned " p[1] ", latest " $4}' versions.tsv > behind.txt || true
+          cat behind.txt
+      - name: open an issue when something is behind
+        if: hashFiles('behind.txt') != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs'); const body = fs.readFileSync('behind.txt', 'utf8').trim();
+            if (!body) return;
+            await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo,
+              title: `version watch ${new Date().toISOString().slice(0,7)}: pinned tools behind the latest release`,
+              body: `From tools/check_software.sh --latest (config/software_inventory.tsv):\n\n${body}\n\nUpdate only with a CHANGELOG entry and a validation run (learn/contributing#release).`, labels: ['maintenance'] });

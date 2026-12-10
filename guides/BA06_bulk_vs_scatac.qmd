@@ -18,7 +18,7 @@ subtitle: "scripts/BA06_bulk_vs_scatac.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Where bulk meets single-cell](../learn/bulk_concepts.qmd#links) · [Bulk plots](../learn/reading_figures.qmd#bulk) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Where bulk meets single-cell](../learn/bulk_concepts.qmd#links) · [Bulk plots](../learn/reading_figures.qmd#bulk) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

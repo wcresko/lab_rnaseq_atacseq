@@ -60,7 +60,8 @@ if [ "${SLURM_ARRAY_TASK_ID}" = "${SLURM_ARRAY_TASK_MAX:-$SLURM_ARRAY_TASK_ID}" 
   { printf "sample_id\tgenome_alignment_rate\tfastq_screen\tkraken2_top\n"
     for d in "${OUT}/contamination"/*/; do s=$(basename "$d")
       g=$(grep -o '^[0-9.]*%' "$d/genome_bowtie2.log" 2>/dev/null | tail -1)
-      fs=$( [ -f "$d"/*_screen.txt ] && awk 'NR>2 && NF>=4 && $1!="%Hit_no_genomes:"{printf "%s=%.1f%% ", $1, 100-$4}' "$d"/*_screen.txt 2>/dev/null)
+      scr=$(find "$d" -maxdepth 1 -name '*_screen.txt' | head -1)
+      fs=$( [ -n "${scr}" ] && awk 'NR>2 && NF>=4 && $1!="%Hit_no_genomes:"{printf "%s=%.1f%% ", $1, 100-$4}' "${scr}" 2>/dev/null)
       kr=$( [ -f "$d/kraken2.report" ] && sort -k1,1nr "$d/kraken2.report" | awk '$4=="S"||$4=="G"{printf "%s(%s%%) ", $6, $1; if(++n>=3) exit}' )
       printf "%s\t%s\t%s\t%s\n" "$s" "${g:-NA}" "${fs:-NA}" "${kr:-NA}"; done; } > "${OUT}/contamination/summary.tsv"
   multiqc -q -f -o "${OUT}/contamination/multiqc" "${OUT}/contamination" || true

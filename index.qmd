@@ -18,6 +18,19 @@ report.
 
 ![](images/hero_cells.svg){fig-alt="Clusters of cells coloured by type above a chromatin accessibility track" .hero-img}
 
+## Which track? {#chooser}
+
+| You have | Track | Start |
+|---|---|---|
+| 10x single-cell or single-nucleus RNA libraries (one well per sample, or tagged samples on one well) | **scRNA-seq**, steps 00 to 17 | [SC Steps](sc_steps.qmd#rna) |
+| 10x single-cell ATAC libraries | **scATAC-seq**, steps A01 to A09 | [SC Steps: ATAC](sc_steps.qmd#atac) |
+| 10x Multiome (RNA and ATAC from the same nuclei) | both single-cell tracks, then **J02** | [J02](guides/J02_multiome_wnn.qmd) |
+| scRNA and scATAC from separate cells of the same tissue | both single-cell tracks, then **J01** | [J01](guides/J01_join_rna_atac.qmd) |
+| Bulk RNA libraries (whole tissue, several replicates per condition) | **bulk RNA-seq**, steps B01 to B07 | [Bulk Steps](bulk_steps.qmd#bulk) |
+| Bulk ATAC libraries | **bulk ATAC-seq**, steps BA01 to BA06 | [Bulk Steps](bulk_steps.qmd#bulk-atac) |
+| Bulk and single-cell RNA of the same tissue | bulk track, then **B06** (bulk versus pseudobulk) and **B07** (deconvolution) | [B06](guides/B06_bulk_vs_pseudobulk.qmd) |
+| Not sure what the question needs | | [Which analysis?](learn/which_analysis.qmd) |
+
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6}
@@ -32,7 +45,7 @@ trajectories, RNA velocity, GO enrichment; cross-species options.
 cd scripts && ./00_stage_check.sh && ./submit_all.sh
 ```
 
-[Steps 00 to 17](Steps.qmd#rna) · [Launching a run](guides/submit_all.qmd) · [Core concepts](learn/concepts.qmd)
+[Steps 00 to 17](sc_steps.qmd#rna) · [Launching a run](guides/submit_all.qmd) · [Core concepts](learn/concepts.qmd)
 :::
 :::
 
@@ -48,7 +61,7 @@ footprints; joins with RNA and 10x Multiome.
 cd scripts && ./00_stage_check.sh atac && ./submit_atac.sh
 ```
 
-[Steps A01 to A09](Steps.qmd#atac) · [Launching an ATAC run](guides/submit_atac.qmd) · [How scATAC works](learn/atac_concepts.qmd)
+[Steps A01 to A09](sc_steps.qmd#atac) · [Launching an ATAC run](guides/submit_atac.qmd) · [How scATAC works](learn/atac_concepts.qmd)
 :::
 :::
 
@@ -63,7 +76,7 @@ enrichment, bulk versus summed single cells, deconvolution.
 cd scripts && ./00_stage_check.sh bulk && ./submit_bulk.sh
 ```
 
-[Steps B01 to B07](Steps.qmd#bulk) · [Launching a bulk run](guides/submit_bulk.qmd) · [How bulk works](learn/bulk_concepts.qmd)
+[Steps B01 to B07](bulk_steps.qmd#bulk) · [Launching a bulk run](guides/submit_bulk.qmd) · [How bulk works](learn/bulk_concepts.qmd)
 :::
 :::
 
@@ -78,7 +91,7 @@ accessibility, motifs in changed peaks, overlap with the scATAC peaks.
 cd scripts && ./00_stage_check.sh bulk_atac && ./submit_bulk_atac.sh
 ```
 
-[Steps BA01 to BA06](Steps.qmd#bulk-atac) · [Launching a bulk ATAC run](guides/submit_bulk_atac.qmd) · [How bulk works](learn/bulk_concepts.qmd#atac)
+[Steps BA01 to BA06](bulk_steps.qmd#bulk-atac) · [Launching a bulk ATAC run](guides/submit_bulk_atac.qmd) · [How bulk works](learn/bulk_concepts.qmd#atac)
 :::
 :::
 
@@ -99,23 +112,25 @@ before the first real run.
 :::
 
 ::: {.g-col-12 .g-col-md-6}
-**Ready to run?** [Steps](Steps.qmd) is the hub: one-time setup, the
-three commands of every track, what each step does, what comes out, and
-what each job asks of the cluster. The [Config Reference](Config.qmd)
+**Ready to run?** [Setting up and running](Steps.qmd) has the one-time
+setup, the three commands of every track, what comes out and what each job
+asks of the cluster. [SC Steps](sc_steps.qmd) and [Bulk Steps](bulk_steps.qmd)
+list every step with its own page. The [Config Reference](Config.qmd)
 starts with the dozen settings that matter; [Troubleshooting](Troubleshooting.qmd)
 starts with a table of error messages.
 
-[Open Steps](Steps.qmd){.btn .btn-primary}
+[SC Steps](sc_steps.qmd){.btn .btn-primary} [Bulk Steps](bulk_steps.qmd){.btn .btn-primary}
 :::
 
 :::
 
-The site has three menus beyond Home. **Steps** holds the hub page and one
-page per step, all with the same shape. **Reference** holds the Config
-Reference, Troubleshooting, file formats, the glossary, the reading list,
-cheat sheets and the changelog. **Learn** holds the background, in order:
-start here, plan, understand, publish, beyond the pipeline, and the project
-itself. Every run ends with a provenance folder and a citable version
+The site has four menus beyond Home. **SC Steps** and **Bulk Steps** each
+hold a hub page and one page per step, all with the same shape; both open
+with [Setting up and running](Steps.qmd), which every track shares.
+**Learn** holds the background, in order: start here, plan, understand,
+publish, beyond the pipeline, and the project itself. **Reference** holds
+the Config Reference, Troubleshooting, file formats, the glossary, the
+reading list, cheat sheets and the changelog. Every run ends with a provenance folder and a citable version
 ([How to cite](learn/methods.qmd#cite)); the design principles behind the
 pipeline are in [Contributing](learn/contributing.qmd#principles).
 

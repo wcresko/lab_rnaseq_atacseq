@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Working interactively – Cresko Lab bulk and single cell analysis</title>
+<title>Positron and Jupyter – Cresko Lab bulk and single cell analysis</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -4080,6 +4080,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Positron and Jupyter – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="Working interactively on a run’s checkpoints, with R and Python on a compute node, without breaking the run">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4266,13 +4269,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4293,6 +4300,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4303,6 +4314,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4359,6 +4374,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4421,6 +4440,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4529,11 +4563,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4703,13 +4741,14 @@ display: none;
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#ondemand" id="toc-ondemand" class="nav-link active" data-scroll-target="#ondemand">RStudio through Open OnDemand</a></li>
-  <li><a href="#jupyter" id="toc-jupyter" class="nav-link" data-scroll-target="#jupyter">Jupyter for the Python objects</a></li>
+  <li><a href="#positron" id="toc-positron" class="nav-link active" data-scroll-target="#positron">Positron: the editor on your Mac, R and Python on Talapas</a></li>
+  <li><a href="#jupyter" id="toc-jupyter" class="nav-link" data-scroll-target="#jupyter">Jupyter Lab through Open OnDemand</a></li>
   <li><a href="#srun" id="toc-srun" class="nav-link" data-scroll-target="#srun">A terminal session instead</a></li>
+  <li><a href="#rstudio" id="toc-rstudio" class="nav-link" data-scroll-target="#rstudio">RStudio</a></li>
   <li><a href="#common-questions" id="toc-common-questions" class="nav-link" data-scroll-target="#common-questions">Common questions</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/interactive.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4721,8 +4760,8 @@ display: none;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Working interactively</h1>
-<p class="subtitle lead">RStudio and Jupyter through Open OnDemand, or a terminal session, on a run’s checkpoints without breaking the run</p>
+<h1 class="title">Positron and Jupyter</h1>
+<p class="subtitle lead">Working interactively on a run’s checkpoints, with R and Python on a compute node, without breaking the run</p>
 </div>
 
 
@@ -4731,6 +4770,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4739,7 +4784,7 @@ display: none;
 </header>
 
 
-<p>The pipeline makes the figures and tables; the questions that come after them (“what is in cluster 7?”, “show me this gene on the UMAP”, “why did these two samples separate?”) are answered by hand, in a session that loads a checkpoint and pokes at it. This page is how to do that on Talapas without touching the run itself.</p>
+<p>The pipeline makes the figures and tables; the questions that come after them (“what is in cluster 7?”, “show me this gene on the UMAP”, “why did these two samples separate?”) are answered by hand, in a session that loads a checkpoint and pokes at it. This page is how to do that on Talapas without touching the run itself. The lab uses <a href="https://positron.posit.co/">Positron</a> (Posit’s successor to RStudio, built on VS Code, with R and Python as equals) on your own computer, connected to Talapas; Jupyter Lab through Open OnDemand is the alternative for Python-heavy work and for a borrowed laptop.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -4757,55 +4802,30 @@ display: none;
 </ul>
 </div>
 </div>
-<section id="ondemand" class="level2">
-<h2 class="anchored" data-anchor-id="ondemand">RStudio through Open OnDemand</h2>
-<p><a href="https://ondemand.talapas.uoregon.edu">Open OnDemand</a> is Talapas’s web portal: a browser, a UO login and Duo, no SSH. Under <em>Interactive Apps</em> choose <strong>RStudio Server</strong>, then:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Field</th>
-<th>What to enter</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Account</td>
-<td>your PIRG (<code>nereus</code>)</td>
-</tr>
-<tr class="even">
-<td>Partition</td>
-<td><code>interactive</code> (up to 12 h) or <code>compute</code> for longer</td>
-</tr>
-<tr class="odd">
-<td>Cores / Memory</td>
-<td>4 cores and 32 GB opens any object from a lane; 64 GB for several objects or a 200k-cell run</td>
-</tr>
-<tr class="even">
-<td>Hours</td>
-<td>what you will use; the session is killed at the limit</td>
-</tr>
-<tr class="odd">
-<td>R / environment</td>
-<td>the pipeline’s R conda env (<code>R_ENV</code> in <code>config.sh</code>); the form lists conda envs it can find, or set the path to <code>~/.conda/envs/&lt;R_ENV&gt;/bin/R</code> where asked</td>
-</tr>
-</tbody>
-</table>
-<p>When the session starts, in the R console:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">&quot;/projects/nereus/&lt;duckid&gt;/&lt;run&gt;/workflow/scripts&quot;</span>)   <span class="co"># the run&#39;s scripts/ folder</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>load_config <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">cfg =</span> <span class="st">&quot;../config/config.sh&quot;</span>) {       <span class="co"># read config.sh into the session</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  kv <span class="ot">&lt;-</span> <span class="fu">system</span>(<span class="fu">paste0</span>(<span class="st">&quot;bash -c &#39;set -a; source &quot;</span>, cfg, <span class="st">&quot; &gt;/dev/null 2&gt;&amp;1; env&#39;&quot;</span>), <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  kv <span class="ot">&lt;-</span> kv[<span class="fu">grepl</span>(<span class="st">&quot;^[A-Z_0-9]+=&quot;</span>, kv)]</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  vals <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;^[^=]+=&quot;</span>, <span class="st">&quot;&quot;</span>, kv); <span class="fu">names</span>(vals) <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;=.*$&quot;</span>, <span class="st">&quot;&quot;</span>, kv)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(Sys.setenv, <span class="fu">as.list</span>(vals)); <span class="fu">invisible</span>(vals)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">load_config</span>(); <span class="fu">source</span>(<span class="st">&quot;wf_common.R&quot;</span>)       <span class="co"># now DATA, OUT, ev(), save_plot() exist</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">file.path</span>(DATA, <span class="st">&quot;06_annotated.rds&quot;</span>))</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>obj</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>From there the workshop’s tutorials apply unchanged. The objects you will open most:</p>
+<section id="positron" class="level2">
+<h2 class="anchored" data-anchor-id="positron">Positron: the editor on your Mac, R and Python on Talapas</h2>
+<p>Positron’s Remote SSH splits the editor in two: the window runs on your computer, and the file explorer, the terminal and every R or Python session run on the machine you connected to. Connect to Talapas once (<a href="../learn/onboarding.html#positron">Onboarding: connect Positron to Talapas</a>) and the Explorer pane shows your Talapas folders, which is where you edit <code>config.sh</code> and sample sheets. That connection lands on a <strong>login node</strong>, which is fine for editing, <code>git</code> and <code>sbatch</code>, and not for R: anything longer than a few seconds does not belong there (<a href="../learn/talapas.html#slurm">Talapas</a>). For a session that loads an object, connect Positron to a compute node you hold:</p>
+<ol type="1">
+<li><p><strong>Hold a compute node.</strong> In a Positron terminal on <code>talapas</code> (or any SSH shell on a login node):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">salloc</span> <span class="at">--account</span><span class="op">=</span>nereus <span class="at">--partition</span><span class="op">=</span>interactive <span class="at">--cpus-per-task</span><span class="op">=</span>4 <span class="at">--mem</span><span class="op">=</span>32G <span class="at">--time</span><span class="op">=</span>4:00:00</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>salloc</code> prints the node it gave you (<code>n0123</code>) and keeps the allocation while that terminal is open. 32 GB opens any object from one lane; ask for 64 GB for several objects or a run above 100k cells. The <code>interactive</code> partition allows up to 12 hours.</p></li>
+<li><p><strong>Connect Positron to that node.</strong> Command Palette (<code>Cmd+Shift+P</code>), <em>Remote-SSH: Connect to Host</em>, choose <code>talapas-node</code>. That host entry, written by <code>tools/positron_setup.sh</code> during onboarding, asks the login node which node your job is on and tunnels there, so you never type a node name. Open the run’s folder: <em>File, Open Folder</em>, <code>/projects/nereus/&lt;duckid&gt;/&lt;run&gt;/workflow</code>.</p></li>
+<li><p><strong>Pick the lab environment as the interpreter.</strong> The interpreter chooser at the top right lists what Positron found; if the lab R environment is not there, choose <em>Select Interpreter</em>, <em>Enter path</em>, and give <code>~/.conda/envs/scrnaseq-wf-r-20261207/bin/R</code> (the <code>R_ENV</code> in <code>config.sh</code>; for a shared environment, its path under <code>/projects/nereus/shared/envs/</code>). Do the same once for Python with the <code>PY_ENV</code> environment’s <code>bin/python</code>. Positron remembers both.</p></li>
+<li><p><strong>Load the run.</strong> In the R console:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">&quot;/projects/nereus/&lt;duckid&gt;/&lt;run&gt;/workflow/scripts&quot;</span>)   <span class="co"># the run&#39;s scripts/ folder</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>load_config <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">cfg =</span> <span class="st">&quot;../config/config.sh&quot;</span>) {       <span class="co"># read config.sh into the session</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  kv <span class="ot">&lt;-</span> <span class="fu">system</span>(<span class="fu">paste0</span>(<span class="st">&quot;bash -c &#39;set -a; source &quot;</span>, cfg, <span class="st">&quot; &gt;/dev/null 2&gt;&amp;1; env&#39;&quot;</span>), <span class="at">intern =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  kv <span class="ot">&lt;-</span> kv[<span class="fu">grepl</span>(<span class="st">&quot;^[A-Z_0-9]+=&quot;</span>, kv)]</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  vals <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;^[^=]+=&quot;</span>, <span class="st">&quot;&quot;</span>, kv); <span class="fu">names</span>(vals) <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;=.*$&quot;</span>, <span class="st">&quot;&quot;</span>, kv)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(Sys.setenv, <span class="fu">as.list</span>(vals)); <span class="fu">invisible</span>(vals)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">load_config</span>(); <span class="fu">source</span>(<span class="st">&quot;wf_common.R&quot;</span>)       <span class="co"># now DATA, OUT, ev(), save_plot() exist</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>obj <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">file.path</span>(DATA, <span class="st">&quot;06_annotated.rds&quot;</span>))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>obj</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>From there the workshop’s tutorials apply unchanged. Plots open in Positron’s Plots pane; the Variables pane shows the object. When the allocation’s time runs out the session dies, so save figures as you go.</p></li>
+</ol>
+<p>Two settings worth adding to Positron’s <code>settings.json</code> (<em>Preferences, Open User Settings (JSON)</em>): <code>&quot;kernelSupervisor.shutdownTimeout&quot;: &quot;indefinitely&quot;</code> keeps an R session alive on the node when your laptop sleeps or the Wi-Fi drops, so you reconnect to the same objects; and <code>&quot;remoteSSH.transport&quot;: &quot;native&quot;</code>, which lets Positron use your <code>~/.ssh/config</code> with its <code>ProxyCommand</code> entry for the compute node.</p>
+<p>The objects you will open most:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -4865,24 +4885,78 @@ display: none;
 <p>Save figures with the pipeline’s own helper so they match the report: <code>save_plot(p, file.path(OUT, &quot;interactive&quot;, &quot;cluster7_markers&quot;))</code> writes PDF and PNG.</p>
 </section>
 <section id="jupyter" class="level2">
-<h2 class="anchored" data-anchor-id="jupyter">Jupyter for the Python objects</h2>
-<p>The same portal has a <strong>Jupyter</strong> app. Pick the Python env (<code>PY_ENV</code>), then open <code>${DATA}/10_for_velocity.h5ad</code> or <code>${OUT}/12_velocity/adata_velocity.h5ad</code> with <code>scanpy.read_h5ad()</code>; scVelo’s plotting functions work on the second directly. The AnnData object carries the clusters, labels and UMAP from the R side.</p>
+<h2 class="anchored" data-anchor-id="jupyter">Jupyter Lab through Open OnDemand</h2>
+<p><a href="https://ondemand.talapas.uoregon.edu">Open OnDemand</a> is Talapas’s web portal: a browser, a UO login and Duo, no SSH and nothing to install, so it is the route from a borrowed laptop and the natural home of the Python objects. Under <em>Interactive Apps</em> choose <strong>Jupyter Lab</strong>, then:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Account</td>
+<td>your PIRG (<code>nereus</code>)</td>
+</tr>
+<tr class="even">
+<td>Partition</td>
+<td><code>interactive</code> (up to 12 h) or <code>compute</code> for longer</td>
+</tr>
+<tr class="odd">
+<td>Cores / Memory</td>
+<td>4 cores and 32 GB opens any object from a lane; 64 GB for several objects or a 200k-cell run</td>
+</tr>
+<tr class="even">
+<td>Hours</td>
+<td>what you will use; the session is killed at the limit</td>
+</tr>
+</tbody>
+</table>
+<p>Jupyter sees the lab environments only once each is registered as a kernel. Do this once, from any Talapas shell:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load miniconda3/20260319</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate scrnaseq-wf-py-20261207</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> ipykernel install <span class="at">--user</span> <span class="at">--name</span> scrna-py <span class="at">--display-name</span> <span class="st">&quot;Lab Python (scrnaseq-wf-py)&quot;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate scrnaseq-wf-r-20261207</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;IRkernel::installspec(name = &quot;scrna-r&quot;, displayname = &quot;Lab R (scrnaseq-wf-r)&quot;)&#39;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The two kernels then appear in the Jupyter launcher. In the Python kernel, <code>scanpy.read_h5ad()</code> opens <code>${DATA}/10_for_velocity.h5ad</code> or <code>${OUT}/12_velocity/adata_velocity.h5ad</code>; scVelo’s plotting functions work on the second directly, and the AnnData object carries the clusters, labels and UMAP from the R side. In the R kernel the <code>load_config()</code> snippet above works unchanged. Positron also opens <code>.ipynb</code> notebooks on Talapas with the same kernels, if you prefer one tool.</p>
 </section>
 <section id="srun" class="level2">
 <h2 class="anchored" data-anchor-id="srun">A terminal session instead</h2>
-<p>For scripts, or when the portal is busy:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">srun</span> <span class="at">--account</span><span class="op">=</span>nereus <span class="at">--partition</span><span class="op">=</span>interactive <span class="at">--cpus-per-task</span><span class="op">=</span>8 <span class="at">--mem</span><span class="op">=</span>64G <span class="at">--time</span><span class="op">=</span>4:00:00 <span class="at">--pty</span> bash</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load miniconda3/20260319<span class="kw">;</span> <span class="ex">conda</span> activate scrnaseq-wf-r-20261207</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /projects/nereus/<span class="op">&lt;</span>duckid<span class="op">&gt;</span>/<span class="op">&lt;</span>run<span class="op">&gt;</span>/workflow/scripts</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ../config/config.sh</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">R</span>     <span class="co"># or: Rscript 06_markers_annotate.R --help</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This is also how you debug a failing step: load the last good checkpoint and run the failing script’s lines one by one (<a href="../Troubleshooting.html#debug-slurm">Troubleshooting</a>). VS Code with Remote-SSH works the same way and is what the workshop teaches (<a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_09_SLURM_Basics.html">Chapter 9</a>).</p>
+<p>For scripts, or to debug a failing step, a plain shell on a compute node is enough (Positron’s terminal on <code>talapas-node</code> is one):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">srun</span> <span class="at">--account</span><span class="op">=</span>nereus <span class="at">--partition</span><span class="op">=</span>interactive <span class="at">--cpus-per-task</span><span class="op">=</span>8 <span class="at">--mem</span><span class="op">=</span>64G <span class="at">--time</span><span class="op">=</span>4:00:00 <span class="at">--pty</span> bash</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load miniconda3/20260319</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate scrnaseq-wf-r-20261207</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /projects/nereus/<span class="op">&lt;</span>duckid<span class="op">&gt;</span>/<span class="op">&lt;</span>run<span class="op">&gt;</span>/workflow/scripts</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ../config/config.sh</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="ex">R</span>     <span class="co"># or: Rscript 06_markers_annotate.R --help</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This is also how you debug a failing step: load the last good checkpoint and run the failing script’s lines one by one (<a href="../Troubleshooting.html#debug-slurm">Troubleshooting</a>).</p>
+</section>
+<section id="rstudio" class="level2">
+<h2 class="anchored" data-anchor-id="rstudio">RStudio</h2>
+<p>The lab moved from RStudio to Positron in 2026, and the workshop’s RStudio instructions still apply to the R itself. If you want RStudio, Open OnDemand’s <strong>Desktop</strong> app (a full Linux desktop in the browser, on a compute node) has it under <em>Applications, Education</em>; point it at the lab R environment’s <code>bin/R</code> with <code>RSTUDIO_WHICH_R</code>. Turn off <em>Restore .RData into workspace at startup</em> so stale objects never come back.</p>
 </section>
 <section id="common-questions" class="level2">
 <h2 class="anchored" data-anchor-id="common-questions">Common questions</h2>
 <ul>
 <li><strong>The object is too big for my session.</strong> Request more memory, or work on a subset: <code>small &lt;- subset(obj, downsample = 5000)</code> keeps the structure for exploration.</li>
 <li><strong><code>wf_common.R</code> complains about <code>WORK</code>.</strong> <code>load_config()</code> did not run, or <code>setwd()</code> is not the run’s <code>scripts/</code> folder.</li>
+<li><strong>Positron says the server version does not match.</strong> The Mac app and the server it installs on Talapas must be the same version; update Positron on the Mac and reconnect, it reinstalls <code>~/.positron-server</code>.</li>
+<li><strong>No R interpreter is listed.</strong> The remote shell did not load the conda module. Give the path by hand (step 3 above) or add <code>module load miniconda3/20260319</code> to <code>~/.bash_profile</code> on Talapas.</li>
+<li><strong>The session vanished when my laptop slept.</strong> Set <code>kernelSupervisor.shutdownTimeout</code> as above; the allocation itself still ends at its time limit.</li>
 <li><strong>Can I change the labels here and have the pipeline use them?</strong> Write them to the annotation log (<code>cluster&lt;TAB&gt;celltype</code>, header row), point <code>CELLTYPE_MAP</code> at it, delete 06 onwards and resubmit. Never <code>saveRDS()</code> over the checkpoint.</li>
 <li><strong>Sharing an object with someone without Talapas.</strong> <code>tools/export_shinycell.R</code> makes a browser app from the annotated object (<a href="../guides/tools.html#shinycell">Tools</a>); or copy the <code>.rds</code> and a laptop with the R env opens it.</li>
 </ul>
@@ -4890,7 +4964,8 @@ display: none;
 <section id="go-deeper" class="level2">
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>
 <ul>
-<li><a href="../learn/talapas.html">Getting started on Talapas</a> for accounts, partitions and the portal; <a href="../learn/conda.html">Conda environments</a> for the envs the apps use.</li>
+<li><a href="../learn/onboarding.html#positron">Onboarding: connect Positron to Talapas</a> for the one-time setup; <a href="../learn/talapas.html">Getting started on Talapas</a> for accounts, partitions and the portal; <a href="../learn/conda.html">Conda environments</a> for the environments the sessions use.</li>
+<li><a href="https://positron.posit.co/remote-ssh.html">Positron Remote SSH documentation</a> and <a href="https://rnabioco.github.io/remote-ssh-positron/">Positron on an HPC cluster</a> (the compute-node pattern <code>talapas-node</code> copies).</li>
 <li><a href="../learn/reading_figures.html">Reading the figures</a> for what to look at once the object is open.</li>
 <li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_02_DimReduction_Clustering.html">Tutorial 02</a> and <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_03_Markers_Annotation.html">Tutorial 03</a> are interactive sessions on a Seurat object.</li>
 </ul>
@@ -4985,7 +5060,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5316,11 +5391,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/interactive.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

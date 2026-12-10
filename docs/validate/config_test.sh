@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # validate/config_test.sh - overrides for the validated test run. Source this
 # AFTER config/config.sh (the validate_run.sh script does) or copy the lines in.
 # The PBMC 1k set is listed twice as two "samples" so merge/integration/DE

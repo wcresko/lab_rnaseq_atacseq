@@ -4099,6 +4099,11 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="01 · Building the Cell Ranger reference – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="scripts/01_build_reference.sbatch">
+<meta property="og:image" content="https://wcresko.github.io/scrnaseq_pipeline/images/diagrams/lec00_hope_3utr_alignment.svg">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
+<meta property="og:image:alt" content="10x reads pile up at the 3′ end of transcripts, so genes whose 3′ UTRs are missing or truncated in the GTF lose their reads. This matters most for non-model genomes like ours.">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4285,13 +4290,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4312,6 +4321,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4322,6 +4335,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4378,6 +4395,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4440,6 +4461,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4548,11 +4584,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4731,7 +4771,7 @@ display: none;
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/guides/01_build_reference.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4753,6 +4793,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4795,7 +4841,7 @@ display: none;
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Learn:</strong> <a href="../learn/file_formats.html#reference">Reference inputs (FASTA, GTF)</a> · <strong>Config:</strong> <a href="../Config.html#cfg-reference">Species and reference</a> · <strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a> · <a href="../Steps.html#crosswalk">every step lined up</a></p>
+<p><strong>Learn:</strong> <a href="../learn/file_formats.html#reference">Reference inputs (FASTA, GTF)</a> · <strong>Config:</strong> <a href="../Config.html#cfg-reference">Species and reference</a> · <strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a> · <a href="../sc_steps.html#crosswalk">every step lined up</a></p>
 </div>
 </div>
 <!-- crosswalk:end -->
@@ -4822,8 +4868,9 @@ display: none;
 <h2 class="anchored" data-anchor-id="before-you-submit">Before you submit</h2>
 <p>Two checks that save hours:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">$&#39;</span><span class="dt">\t</span><span class="st">gene</span><span class="dt">\t</span><span class="st">&#39;</span> <span class="va">${GENOME_GTF}</span>        <span class="co"># must be &gt; 0</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">diff</span> <span class="op">&lt;(</span><span class="fu">grep</span> <span class="st">&#39;&gt;&#39;</span> <span class="va">${GENOME_FASTA}</span> <span class="kw">|</span> <span class="fu">sed</span> <span class="st">&#39;s/&gt;//; s/ .*//&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span><span class="op">)</span> <span class="dt">\</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>     <span class="op">&lt;(</span><span class="fu">cut</span> <span class="at">-f1</span> <span class="va">${GENOME_GTF}</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-v</span> <span class="st">&#39;^#&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span><span class="op">)</span> <span class="kw">|</span> <span class="fu">head</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">diff</span> <span class="op">&lt;(</span><span class="fu">grep</span> <span class="st">&#39;&gt;&#39;</span> <span class="va">${GENOME_FASTA}</span> <span class="kw">|</span> <span class="fu">sed</span> <span class="st">&#39;s/&gt;//; s/ .*//&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span><span class="op">)</span> <span class="dt">\</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>     <span class="op">&lt;(</span><span class="fu">cut</span> <span class="at">-f1</span> <span class="va">${GENOME_GTF}</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-v</span> <span class="st">&#39;^#&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span><span class="op">)</span> <span class="kw">|</span> <span class="fu">head</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The second command should show only scaffolds that have no genes (lines starting with <code>&lt;</code>). Lines starting with <code>&gt;</code> are chromosome names in the GTF that do not exist in the FASTA, which will break <code>mkref</code>.</p>
 </section>
 <section id="what-to-check" class="level2">
@@ -4909,7 +4956,7 @@ display: none;
 <li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_12_CellRanger.html">Chapter 12 §12.5, the reference genome</a> and <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_12_CellRanger_RawData.html">Tutorial 12</a>; <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Appendix_F_Bioinformatics_File_Formats.html">Appendix F</a> explains FASTA and GTF line by line.</li>
 <li>10x docs: <a href="https://www.10xgenomics.com/support/software/cell-ranger/latest/tutorials/cr-tutorial-mr">Creating a reference for a non-model organism</a>.</li>
 <li>Glossary: <a href="../learn/glossary.html#g">GTF</a>, <a href="../learn/glossary.html#r">Reference genome</a>, <a href="../learn/glossary.html#m">mkref</a>.</li>
-<li>Species sources: <a href="../Steps.html#species-design-notes">Steps: species and design notes</a>.</li>
+<li>Species sources: <a href="../sc_steps.html#species-design-notes">Steps: species and design notes</a>.</li>
 <li>Next step: <a href="../guides/02_cellranger_count.html">02 · Counting reads</a>.</li>
 <li>Key papers: <span class="citation" data-cites="zheng2017chromium">(<a href="#ref-zheng2017chromium" role="doc-biblioref"><span class="nocase">Zheng et al.</span> 2017</a>)</span>.</li>
 </ul>
@@ -5009,7 +5056,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5340,11 +5387,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/guides/01_build_reference.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

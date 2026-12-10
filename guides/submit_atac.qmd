@@ -20,7 +20,7 @@ aliases:
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [scATAC-seq: the short version](../learn/atac_concepts.qmd#short) · **Config:** [scATAC-seq track](../Config.qmd#cfg-atac) · **Troubleshooting:** [Debugging a SLURM job](../Troubleshooting.qmd#debug-slurm) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [scATAC-seq: the short version](../learn/atac_concepts.qmd#short) · **Config:** [scATAC-seq track](../Config.qmd#cfg-atac) · **Troubleshooting:** [Debugging a SLURM job](../Troubleshooting.qmd#debug-slurm) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -56,10 +56,15 @@ you say later exactly what a run used.
 
 ```bash
 cd scripts
+
 ./00_stage_check.sh atac                 # check the scATAC FASTQs
+
 ./submit_atac.sh                         # first time, with TEST_MODE=1 in config.sh
+
 rm -f ${ATAC_DATA}/A0[3-9]_*.rds         # clear test checkpoints, then set TEST_MODE=0
+
 SKIP_REF=1 ./submit_atac.sh              # the real run
+
 sbatch ${SB_OPTS} join_rna_atac.sbatch   # optional, after RNA step 06 and ATAC A06
 ```
 
@@ -91,6 +96,7 @@ To redo clustering after changing `ATAC_CLUSTER_RES`, for example:
 
 ```bash
 rm -f ${ATAC_DATA}/A0[5-9]_*.rds
+
 sbatch ${SB_OPTS} run_ATAC_steps.sbatch
 ```
 

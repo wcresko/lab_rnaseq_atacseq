@@ -21,7 +21,7 @@ subtitle: "scripts/11_velocyto.sbatch"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Count matrices: spliced and unspliced (loom)](../learn/file_formats.qmd#counts) · **Config:** [Velocity](../Config.qmd#cfg-velocity) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Count matrices: spliced and unspliced (loom)](../learn/file_formats.qmd#counts) · **Config:** [Velocity](../Config.qmd#cfg-velocity) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

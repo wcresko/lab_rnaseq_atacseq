@@ -22,6 +22,11 @@
 #   PC_SWEEP      e.g. "10,20,30,50": clusters + mixing at each number of PCs
 #                 (the papers swept 11-50 PCs)
 #   N_VARIABLE    variable genes (default 2000)
+#   HVG_METHOD    vst (Seurat default) | deviance (scry binomial deviance, Townes 2019;
+#                 best for sparse non-model data) | pearson (sctransform residual variance)
+#   SKETCH_N      > 0: Seurat v5 sketching. SKETCH_N representative cells (leverage score)
+#                 carry the PCA, integration and clustering; every cell is projected back
+#                 (ProjectIntegration/ProjectData). For atlases that do not fit in memory.
 #   CC_GENES_TSV  phase<TAB>gene for this species (tools/make_cc_genes.R) -> S/G2M
 #                 scores and a phase UMAP; CC_REGRESS=1 regresses them out
 #   HARMONY_THETA Harmony diversity penalty (default 2)
@@ -46,6 +51,29 @@ do_metric <- evn("INTEGRATION_METRIC", 1) == 1
 int_method <- tolower(ev("INTEGRATION_METHOD", "harmony"))
 int_group  <- ev("INTEGRATION_GROUP", "sample")
 pc_sweep   <- ev("PC_SWEEP")
+hvg_method <- tolower(ev("HVG_METHOD", "vst"))
+sketch_n   <- evn("SKETCH_N", 0)
+sketched   <- sketch_n > 0 && ncol(obj) > sketch_n && norm == "lognorm"
+if (sketch_n > 0 && !sketched) msg("SKETCH_N=", sketch_n, "ignored (", ncol(obj), "cells, NORM_METHOD=", norm, ")")
+
+# variable genes by HVG_METHOD; deviance and pearson fall back to vst when their package is missing
+select_hvg <- function(obj, n = n_var, method = hvg_method) {
+  if (method == "deviance" && has_pkg("scry")) {
+    cnt <- LayerData(JoinLayers(obj), layer = "counts")
+    dev <- scry::devianceFeatureSelection(cnt)
+    VariableFeatures(obj) <- names(sort(dev, decreasing = TRUE))[seq_len(min(n, length(dev)))]
+    msg("HVG_METHOD=deviance:", length(VariableFeatures(obj)), "genes by binomial deviance")
+  } else if (method == "pearson" && has_pkg("sctransform")) {
+    cnt <- LayerData(JoinLayers(obj), layer = "counts")
+    ga <- sctransform::vst(cnt, vst.flavor = "v2", verbosity = 0)$gene_attr
+    VariableFeatures(obj) <- rownames(ga)[order(ga$residual_variance, decreasing = TRUE)][seq_len(min(n, nrow(ga)))]
+    msg("HVG_METHOD=pearson:", length(VariableFeatures(obj)), "genes by Pearson residual variance")
+  } else {
+    if (method != "vst") msg("HVG_METHOD=", method, "not available - using vst")
+    obj <- FindVariableFeatures(obj, nfeatures = n)
+  }
+  obj
+}
 de_factor  <- ev("DE_FACTOR", "condition")
 if (!int_group %in% colnames(obj@meta.data)) stop("INTEGRATION_GROUP=", int_group, " is not a metadata column")
 if (int_method != "none" && int_group == de_factor) cat(
@@ -83,19 +111,27 @@ if (norm == "sct") {
   # pooled size factors (Lun 2016): robust to the zero-heavy counts of low-depth cells
   suppressPackageStartupMessages({ library(scran); library(SingleCellExperiment) })
   j <- JoinLayers(obj); sce <- SingleCellExperiment(list(counts = LayerData(j, layer = "counts")))
-  set.seed(1); sce <- computeSumFactors(sce, clusters = quickCluster(sce, min.size = 50))
+  set.seed(SEED); sce <- computeSumFactors(sce, clusters = quickCluster(sce, min.size = 50))
   sf <- sizeFactors(sce); sf[sf <= 0] <- min(sf[sf > 0])
   obj$scran_size_factor <- sf
   obj <- NormalizeData(obj, scale.factor = 1e4)   # placeholder layers; overwritten below
   nd <- log1p(t(t(LayerData(j, layer = "counts")) / sf) * 1e4 / mean(1e4 / sf))
   obj <- JoinLayers(obj); LayerData(obj, layer = "data") <- as(nd, "dgCMatrix")
-  obj <- FindVariableFeatures(obj, nfeatures = n_var)
+  obj <- select_hvg(obj)
   obj <- ScaleData(obj, vars.to.regress = vars_regress)
   obj <- RunPCA(obj, npcs = max(n_pcs, 50))
   obj[["RNA"]] <- split(obj[["RNA"]], f = obj$sample)
 } else {
   obj <- NormalizeData(obj)
-  obj <- FindVariableFeatures(obj, nfeatures = n_var)
+  obj <- select_hvg(obj)
+  if (sketched) {
+    # Seurat v5 sketch: SKETCH_N cells chosen by leverage score stand in for the atlas
+    # until the end of this script, when clusters and embeddings are projected to every cell
+    obj <- SketchData(obj, ncells = sketch_n, method = "LeverageScore", sketched.assay = "sketch")
+    DefaultAssay(obj) <- "sketch"
+    obj <- select_hvg(obj)
+    msg("SKETCH_N=", sketch_n, ": PCA, integration and clustering on", sketch_n, "of", ncol(obj), "cells")
+  }
   obj <- ScaleData(obj, vars.to.regress = vars_regress)
   obj <- RunPCA(obj, npcs = max(n_pcs, 50))
 }
@@ -106,7 +142,7 @@ save_plot(ElbowPlot(obj, ndims = 50), file.path(od, "pca_elbow.pdf"), w = 7, h =
 # fraction of the maximum (1 = perfectly mixed). Compared before (PCA) and after
 # (Harmony). LISI (Korsunsky 2019) is added when the lisi package is installed.
 mixing <- function(emb, labels, k = 30, n = 5000) {
-  set.seed(1); idx <- if (nrow(emb) > n) sample(nrow(emb), n) else seq_len(nrow(emb))
+  set.seed(SEED); idx <- if (nrow(emb) > n) sample(nrow(emb), n) else seq_len(nrow(emb))
   nn <- RANN::nn2(emb, emb[idx, , drop = FALSE], k = k + 1)$nn.idx[, -1, drop = FALSE]
   nl <- length(unique(labels))
   ent <- apply(nn, 1, function(r) { p <- table(labels[r]) / k; -sum(p * log(p)) })
@@ -177,7 +213,7 @@ if (nzchar(sweep)) safe_plot({
   rs <- as.numeric(strsplit(sweep, ",")[[1]])
   pre <- paste0(DefaultAssay(obj), "_snn_res.")
   sil_rows <- list()
-  set.seed(1)
+  set.seed(SEED)
   sub <- if (ncol(obj) > 5000) sample(ncol(obj), 5000) else seq_len(ncol(obj))
   hm <- Embeddings(obj, "harmony")[sub, 1:n_pcs]
   d  <- dist(hm)
@@ -200,7 +236,22 @@ if (nzchar(sweep)) safe_plot({
 
 # ---- final clustering at CLUSTER_RES ------------------------------------------------------
 obj <- FindClusters(obj, resolution = res)
-obj <- RunUMAP(obj, reduction = "harmony", dims = 1:n_pcs)
+obj <- RunUMAP(obj, reduction = "harmony", dims = 1:n_pcs, return.model = sketched)
+
+if (sketched) {
+  # project the sketch's integration, clusters and UMAP onto every cell, then carry on with
+  # the full object so every later step sees all cells (reduction names kept: harmony, umap)
+  obj <- ProjectIntegration(obj, sketched.assay = "sketch", assay = "RNA", reduction = "harmony", reduction.name = "harmony.full")
+  obj <- ProjectData(obj, assay = "RNA", sketched.assay = "sketch", sketched.reduction = "harmony", full.reduction = "harmony.full",
+                     dims = 1:n_pcs, refdata = list(cluster_full = "seurat_clusters"), umap.model = "umap")
+  DefaultAssay(obj) <- "RNA"
+  obj[["harmony"]] <- CreateDimReducObject(embeddings = Embeddings(obj, "harmony.full"), key = "harmony_", assay = "RNA")
+  if ("full.umap" %in% Reductions(obj)) obj[["umap"]] <- CreateDimReducObject(embeddings = Embeddings(obj, "full.umap"), key = "UMAP_", assay = "RNA")
+  else obj <- RunUMAP(obj, reduction = "harmony", dims = 1:n_pcs)
+  obj$seurat_clusters <- factor(obj$cluster_full); Idents(obj) <- obj$seurat_clusters
+  obj[["sketch"]] <- NULL; obj[["harmony.full"]] <- NULL
+  msg("sketch projected to all", ncol(obj), "cells;", length(levels(obj)), "clusters")
+}
 
 save_plot(DimPlot(obj, label = TRUE) + NoLegend(),
           file.path(od, "umap_clusters.pdf"))
@@ -240,7 +291,7 @@ if (do_metric) safe_plot({
 msg("clusters:", length(levels(obj)), "at resolution", res, "| normalization:", norm)
 writeLines(c(paste0("CLUSTER_RES=", res), paste0("N_PCS=", n_pcs), paste0("NORM_METHOD=", norm),
              paste0("INTEGRATION_METHOD=", int_method), paste0("INTEGRATION_GROUP=", int_group),
-             paste0("N_VARIABLE=", n_var), paste0("HARMONY_THETA=", theta),
+             paste0("N_VARIABLE=", n_var), paste0("HVG_METHOD=", hvg_method), paste0("SKETCH_N=", if (sketched) sketch_n else 0), paste0("HARMONY_THETA=", theta),
              paste0("n_clusters=", length(levels(obj)))),
            file.path(od, "clustering_settings_used.txt"))
 saveRDS(obj, file.path(DATA, "05_integrated.rds"))

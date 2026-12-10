@@ -39,6 +39,29 @@ Every version gets a `CHANGELOG.md` entry and a git tag. The version is
 written into every run's provenance folder, so a methods section can say
 "Cresko Lab bulk and single cell analysis workflow v{{< var version >}} (commit abc1234)".
 
+## Cutting a release {#release}
+
+A release is a version that a run's provenance can cite. The order matters because
+the preflight checks the agreement at step 5.
+
+1. Finish the changes on a branch; every result-changing one has a `CHANGELOG.md` line under `[Unreleased]`.
+2. Decide the bump (PATCH, MINOR or MAJOR, above). Run the [validation set](validated_runs.qmd) for a MINOR or MAJOR.
+3. Rename `[Unreleased]` to `[x.y.z] - YYYY-MM-DD` in `CHANGELOG.md` and open a fresh `[Unreleased]` above it.
+4. Set the number in `VERSION`, in `_variables.yml` (`version:`) and in the `cresko2026pipeline` entry of `references.bib`.
+5. `bash scripts/preflight.sh` (step 12 checks the four agree and that the env lock files are not older than their yml) and `quarto render`.
+6. Merge to `main`, then from `main`:
+
+```bash
+git tag -a vx.y.z -m "x.y.z: one line from the changelog"
+
+git push --tags
+```
+
+7. If a tool was updated in `envs/`, rebuild the env, run `envs/make_lockfiles.sh`, and commit the lock files with the release.
+8. Post the changelog entry to the lab channel; a run started after this date records the new version in its `provenance/`.
+
+The monthly [version watch](https://github.com/wcresko/scrnaseq_pipeline/actions) opens an issue when a pinned tool in `config/software_inventory.tsv` is behind its latest release; updating is a release decision, never automatic.
+
 ## Adding a step {#new-step}
 
 1. Copy `scripts/templates/step_template.R` to `scripts/NN_name.R`. Use
@@ -52,19 +75,23 @@ written into every run's provenance folder, so a methods section can say
    (preflight fails while a variable has no row).
 4. Docs: a step page from `guides/_template.qmd` (its *Exactly what it
    reads, writes and checks* section replaces the old Step Reference), a row
-   in the step table and the checkpoint table of `Steps.qmd`, an entry
-   in the Steps menu of `_quarto.yml`, and one row in `config/crosswalk.tsv`
-   naming its Learn section, Config section and Troubleshooting section;
+   in the step table of its hub (`sc_steps.qmd` or `bulk_steps.qmd`) and
+   the checkpoint table of `Troubleshooting.qmd`, an entry in the SC Steps
+   or Bulk Steps menu of `_quarto.yml`, and one row in `config/crosswalk.tsv`
+   naming its track, Learn section, Config section and Troubleshooting section;
    then `python3 tools/crosswalk.py` writes the page's "Connections" box
    (preflight fails while a step page has no row).
 5. Report: a section in `report.qmd` if the step has a summary table.
+   Any page with a `bash` block: `python3 tools/format_code_blocks.py`
+   (preflight step 9 checks the blank line between commands).
 6. Bump `VERSION`, add the changelog entry.
 
 ## Testing a change {#testing}
 
 | Change | Minimum test |
 |---|---|
-| Anything | `bash scripts/preflight.sh` ([what it checks](../guides/tools.qmd#preflight)) |
+| Anything | `bash scripts/preflight.sh` ([what it checks](../guides/tools.qmd#preflight)); GitHub runs the same on every pull request (`.github/workflows/checks.yml`) |
+| `wf_common.R` helpers (design, filters, engine) | `Rscript tests/run_tests.R` (testthat; preflight step 11 runs it when testthat is installed) |
 | Shell or sbatch | `bash -n file`; a `TEST_MODE=1` submission |
 | R | `Rscript -e 'invisible(parse("file.R"))'`; a `TEST_MODE=1` run of that step |
 | Python | `python -m py_compile file.py`; a run |
@@ -94,7 +121,7 @@ from `references.bib`.
 
 - [ ] Runs in `TEST_MODE=1` on Talapas, log attached or linked.
 - [ ] Config variable documented in config.sh and Config.qmd.
-- [ ] Step page, Steps tables, Steps menu updated.
+- [ ] Step page, hub table (SC Steps or Bulk Steps), menu updated.
 - [ ] `quarto render` clean.
 - [ ] VERSION and CHANGELOG.
 - [ ] No data files, logs or `.DS_Store` in the diff.

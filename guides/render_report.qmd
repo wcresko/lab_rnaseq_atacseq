@@ -18,7 +18,7 @@ subtitle: "scripts/render_report.sbatch · report.qmd"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Reviewing an analysis: the run itself](../learn/review.qmd#run) · **Config:** [Publishing](../Config.qmd#cfg-publishing) · **Troubleshooting:** [FAQ](../Troubleshooting.qmd#faq) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Reviewing an analysis: the run itself](../learn/review.qmd#run) · **Config:** [Publishing](../Config.qmd#cfg-publishing) · **Troubleshooting:** [FAQ](../Troubleshooting.qmd#faq) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

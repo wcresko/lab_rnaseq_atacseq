@@ -20,7 +20,7 @@ subtitle: "scripts/B07_bulk_deconvolution.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Where bulk meets single-cell](../learn/bulk_concepts.qmd#links) · [Bulk plots](../learn/reading_figures.qmd#bulk) · **Config:** [Bulk RNA-seq track](../Config.qmd#cfg-bulk) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Where bulk meets single-cell](../learn/bulk_concepts.qmd#links) · [Bulk plots](../learn/reading_figures.qmd#bulk) · **Config:** [Bulk RNA-seq track](../Config.qmd#cfg-bulk) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

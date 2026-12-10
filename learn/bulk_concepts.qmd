@@ -159,6 +159,26 @@ BA05 asks which transcription-factor motifs are enriched in the peaks that
 changed, against GC-matched background peaks, which is the first hint at
 the regulators behind the difference.
 
+The lab's thresholds for a bulk ATAC library follow the ENCODE standards
+[@encode2020atac]; BA02 and BA03 compute every number and BA04 flags a
+sample in `qc_all_samples.tsv` (`flags` column) when it falls short. A
+flagged sample is not dropped; decide after looking at it.
+
+| Metric | What it measures | ENCODE "acceptable" | ENCODE "ideal" | Setting |
+|---|---|---|---|---|
+| TSS enrichment | signal at transcription start sites over flanks | > 5 (hg19 scale; use the annotation's TSSs) | > 10 | `BATAC_MIN_TSS` |
+| Mitochondrial fraction | reads on the mito contig before filtering | < 30 % | < 10 % | `BATAC_MAX_MITO` |
+| Duplicate fraction | PCR duplicates (Picard) | < 30 % | < 10 % | `BATAC_MAX_DUP` |
+| NRF (non-redundant fraction) | distinct fragment positions / all fragments | > 0.7 | > 0.9 | `BATAC_MIN_NRF` |
+| PBC1 | positions seen once / positions seen | > 0.7 | > 0.9 | `BATAC_MIN_PBC1` |
+| PBC2 | positions seen once / positions seen twice | > 1 | > 3 | `BATAC_MIN_PBC2` |
+| FRiP (fraction of reads in peaks) | fragments inside the consensus peaks | > 0.2 | > 0.3 | `BATAC_MIN_FRIP` |
+| Replicate agreement | IDR between replicate peak sets | > 0.1 of peaks reproducible | most | `BATAC_IDR=1` |
+
+Fragment-length ladder and TSS profile plots are judged by eye
+(`fragment_sizes.pdf`, `tss_profiles.pdf` from BA04). Two replicates
+per condition is the minimum the track accepts (`BATAC_MIN_REPLICATES`).
+
 ## What you need {#plan}
 
 | | Bulk RNA-seq | Bulk ATAC-seq |
@@ -172,7 +192,7 @@ the regulators behind the difference.
 
 ## Go deeper
 
-- Steps: [bulk RNA-seq](../Steps.qmd#bulk), [bulk ATAC-seq](../Steps.qmd#bulk-atac); step pages [B04](../guides/B04_bulk_de.qmd), [BA02](../guides/BA02_bulk_atac_align.qmd), [BA03](../guides/BA03_bulk_atac_peaks.qmd).
+- Steps: [bulk RNA-seq](../bulk_steps.qmd#bulk), [bulk ATAC-seq](../bulk_steps.qmd#bulk-atac); step pages [B04](../guides/B04_bulk_de.qmd), [BA02](../guides/BA02_bulk_atac_align.qmd), [BA03](../guides/BA03_bulk_atac_peaks.qmd).
 - [Reading the figures](reading_figures.qmd) for the plots these tracks make; [File formats](file_formats.qmd#bulk) for `quant.sf`, `narrowPeak` and SAF.
 - Reading: salmon [@patro2017salmon], tximport [@soneson2015tximport], DESeq2 [@love2014deseq2], ATAC-seq [@buenrostro2013atacseq], MACS [@zhang2008macs], the lab's bulk ATAC across three fishes [@healey2026cnc]; [Other toolchains](other_toolchains.qmd#nfcore) for nf-core/rnaseq and atacseq.
 

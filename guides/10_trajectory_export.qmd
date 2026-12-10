@@ -23,7 +23,7 @@ aliases:
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Questions about processes](../learn/which_analysis.qmd#processes) · [Trajectory and velocity plots](../learn/reading_figures.qmd#trajectory) · **Config:** [Analysis](../Config.qmd#cfg-analysis) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Questions about processes](../learn/which_analysis.qmd#processes) · [Trajectory and velocity plots](../learn/reading_figures.qmd#trajectory) · **Config:** [Analysis](../Config.qmd#cfg-analysis) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

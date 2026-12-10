@@ -35,6 +35,8 @@ dependencies:
   - bioconductor-edger            # BA04 with DE_METHOD=edger (shared DE engine)
   - bioconductor-limma            # BA04 with DE_METHOD=limma
   - bioconductor-apeglm
+  - r-vegan                       # DE_PERMANOVA=1 (BA04)
+  - bioconductor-sva              # DE_SVA>0 (BA04)
   - bioconductor-chromvar         # A08 motif activity
   - bioconductor-motifmatchr
   - bioconductor-tfbstools
@@ -42,6 +44,7 @@ dependencies:
   - bioconductor-universalmotif   # tools/cisbp_to_pfm.R (ATAC_MOTIF_SOURCE=cisbp)
   - r-ggseqlogo
   - macs3                         # ATAC_PEAKS=macs3 per-cluster peak calling (A05)
+  - idr                           # BATAC_IDR=1: replicate reproducibility of MACS3 peaks (BA03)
   - samtools
   - r-remotes
   - c-compiler

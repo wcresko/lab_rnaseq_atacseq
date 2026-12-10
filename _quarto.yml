@@ -39,6 +39,11 @@ project:
 website:
   title: "Cresko Lab bulk and single cell analysis"
   description: "Single-cell RNA-seq, single-cell ATAC-seq, bulk RNA-seq and bulk ATAC-seq on Talapas2, for non-model species: Daphnia, stickleback and pipefish"
+  site-url: https://wcresko.github.io/scrnaseq_pipeline
+  repo-url: https://github.com/wcresko/scrnaseq_pipeline
+  repo-branch: main
+  repo-actions: [edit, issue]
+  open-graph: true
   search:
     location: navbar
     type: overlay
@@ -49,10 +54,12 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - text: Steps
+      - text: SC Steps
         menu:
+          - href: sc_steps.qmd
+            text: "SC Steps: scRNA-seq, scATAC-seq, joining them"
           - href: Steps.qmd
-            text: "Steps: setup, how to run, every step, outputs"
+            text: "Setting up and running (all tracks)"
           - text: "---"
           - text: "scRNA-seq"
           - href: guides/submit_all.qmd
@@ -63,12 +70,16 @@ website:
             text: "01 · Building the reference"
           - href: guides/02_cellranger_count.qmd
             text: "02 · Cell Ranger count"
+          - href: guides/02m_cellranger_multi.qmd
+            text: "02m · Multiplexed samples"
           - href: guides/02b_starsolo.qmd
             text: "01b/02b · STARsolo alternative"
           - href: guides/submit_all.qmd#r-job
             text: "03–14 · run_R_steps.sbatch, the R job"
           - href: guides/03_qc_merge.qmd
             text: "03 · QC and merging"
+          - href: guides/03a_cellbender.qmd
+            text: "03a · CellBender ambient RNA"
           - href: guides/04_doublets.qmd
             text: "04 · Doublets"
           - href: guides/05_integrate_cluster.qmd
@@ -97,6 +108,8 @@ website:
             text: "16 · SAMap (optional)"
           - href: guides/17_cross_species_de.qmd
             text: "17 · Cross-species DE (optional)"
+          - href: guides/18_grn.qmd
+            text: "18 · Gene regulatory networks"
           - href: guides/render_report.qmd
             text: "■ The run report"
           - href: guides/tools.qmd
@@ -129,6 +142,12 @@ website:
             text: "J01 · Joining RNA and ATAC"
           - href: guides/J02_multiome_wnn.qmd
             text: "J02 · 10x Multiome (WNN)"
+      - text: Bulk Steps
+        menu:
+          - href: bulk_steps.qmd
+            text: "Bulk Steps: bulk RNA-seq, bulk ATAC-seq"
+          - href: Steps.qmd
+            text: "Setting up and running (all tracks)"
           - text: "---"
           - text: "Bulk RNA-seq"
           - href: guides/submit_bulk.qmd
@@ -184,9 +203,11 @@ website:
           - href: learn/practice.qmd
             text: "Practice on a small dataset"
           - href: learn/interactive.qmd
-            text: "Working interactively (RStudio, Jupyter)"
+            text: "Positron and Jupyter: working interactively"
           - href: learn/lab_rules.qmd
             text: "Lab rules"
+          - href: learn/offboarding.qmd
+            text: "Offboarding: leaving a project in order"
           - text: "---"
           - text: "Plan"
           - href: learn/design.qmd
@@ -268,7 +289,7 @@ website:
         href: https://github.com/wcresko/scrnaseq_pipeline
         aria-label: GitHub
   page-footer:
-    left: "© Cresko Laboratory · University of Oregon · pipeline v{{< var version >}}"
+    left: "© Cresko Laboratory · University of Oregon · pipeline v{{< var version >}} · code [MIT](https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE), text [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
     right: "Built with [Quarto](https://quarto.org)"
 
 # Citations: every page can cite workshop/pipeline papers with [@key].
@@ -277,6 +298,7 @@ link-citations: true
 
 format:
   html:
+    date-modified: last-modified
     citations-hover: true
     theme:
       light: [cerulean, custom.scss]

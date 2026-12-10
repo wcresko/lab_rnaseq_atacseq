@@ -20,7 +20,7 @@ subtitle: "scripts/12_velocity.sbatch · scripts/12_velocity.py"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Questions about processes](../learn/which_analysis.qmd#processes) · [Trajectory and velocity plots](../learn/reading_figures.qmd#trajectory) · **Config:** [Velocity](../Config.qmd#cfg-velocity) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Questions about processes](../learn/which_analysis.qmd#processes) · [Trajectory and velocity plots](../learn/reading_figures.qmd#trajectory) · **Config:** [Velocity](../Config.qmd#cfg-velocity) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -66,6 +66,7 @@ evidence for (markers, known biology), not as the sole evidence.
 
 | Setting | Our default | When to change |
 |---|---|---|
+| `TRAJECTORY_METHOD` | `slingshot` | `cellrank` adds CellRank 2 [@weiler2024cellrank2] here: a velocity kernel combined with a connectivity kernel, macrostates (`CELLRANK_N_STATES`, 0 = automatic), fate probabilities per cell and driver genes per terminal state (`cellrank_*` outputs). Slingshot in 10 stays. [dynguidelines](https://dynverse.org/dynguidelines/) [@saelens2019comparison] says which method fits which topology |
 | Velocity model | `stochastic` | The workshop recommends `dynamical` (run `scv.tl.recover_dynamics(adata)` first) for final analyses: more accurate, much slower. |
 | `n_pcs`, `n_neighbors` | 30, 30 | Fixed here, not tied to `N_PCS`; align them if you change `N_PCS` substantially. |
 | `n_top_genes` | 2000 | Fewer if many genes have weak intron signal. |

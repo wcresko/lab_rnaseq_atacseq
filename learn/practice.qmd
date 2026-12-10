@@ -25,6 +25,7 @@ stickleback contrast will be subtler.
 ## Setup
 
 Follow [Tutorial 00]({{< var workshop >}}/Exercise_Folder/Tutorial_00_Setup_RStudio_Packages.html)
+(written for RStudio; the lab now uses [Positron](interactive.qmd), and the R side is the same)
 to install packages, or use the pipeline's R environment on Talapas
 ([Conda environments](conda.qmd)) in an interactive session
 ([Getting started on Talapas](talapas.qmd)). If the data package won't
@@ -76,6 +77,25 @@ Tutorial 16 comes first because it runs on a laptop and shows every ATAC
 plot the pipeline makes; Tutorial 13 needs a Talapas account, the
 cellranger-atac download and about 30 GB of reference.
 
+## The bulk route {#bulk}
+
+The bulk tracks come with their own small test sets, the yeast data that
+nf-core uses for its own tests (a few thousand reads per sample, minutes
+per step). From the repo:
+
+```bash
+cd validate
+
+bash validate_run.sh bulk          # B01 to B05 on 6 yeast RNA-seq samples
+
+bash validate_run.sh bulk_atac     # BA01 to BA05 on 4 yeast ATAC samples
+```
+
+`validate/config_test_bulk.sh` is the config; `validate/ranges_bulk.tsv`
+says what each number should be. Read the B04 outputs the way the
+[Small et al. 2017](#expected-bulk) row below describes, then try the
+same settings on one of the lab's real bulk projects.
+
 ## What to expect {#expected}
 
 Rough numbers for `ifnb`, so you know whether a tutorial step went right.
@@ -92,6 +112,20 @@ the digits.
 | Abundance (Tutorial 08) | Little change in composition (the stimulation changes state, not proportions); miloR finds few significant neighbourhoods. |
 | Enrichment (Tutorial 07) | "response to type I interferon", "defense response to virus" at the top. |
 | WGCNA (Tutorial 14) | A handful of modules; one interferon module that correlates with condition in every cell type. |
+
+[]{#expected-bulk}
+
+For the bulk RNA track, the lab's own reference point is the stickleback
+gut study [@small2017gut] (germ-free versus conventionalised fish of two
+populations, flasks as blocks). Rerun with the settings on
+[Reproducing a published analysis](methods.qmd#reproduce) and expect, give
+or take the annotation version: about 13,000 genes kept after the CPM
+filter, a few hundred genes differentially expressed by microbiota at FDR
+0.1, more by population, an interaction set of tens of genes with the
+outer-tail residual screen, perMANOVA with population explaining more
+variance than treatment, and KEGG immune and metabolic pathways at the top
+of the GAGE table. `tools/compare_published.R` scores the overlap with the
+paper's lists.
 
 ## What to try as you go
 

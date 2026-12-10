@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # config/presets/daphnia_lumholtzi.sh - Daphnia lumholtzi (the first species run)
 # Sourced at the end of config/config.sh when SPECIES_PRESET=daphnia_lumholtzi.
 # These repeat the config.sh defaults so the preset is a complete record.

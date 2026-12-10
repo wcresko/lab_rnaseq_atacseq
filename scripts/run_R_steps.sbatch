@@ -90,10 +90,10 @@ steps=(03_qc_merge.R 04_doublets.R 05_integrate_cluster.R
 [ "${WGCNA_CONNECTIVITY:-0}" = "1" ] && [ "${WGCNA_MODE:-samples}" = "cells" ] && steps+=(09c_wgcna_connectivity.R)
 steps+=(10_trajectory_export.R)
 [ "${TRADESEQ:-0}" = "1" ] && steps+=(10b_tradeseq.R)
-if [ -n "${EGGNOG_ANNOTATIONS:-}" ] && [ -s "${EGGNOG_ANNOTATIONS}" ]; then
+if { [ -n "${EGGNOG_ANNOTATIONS:-}" ] && [ -s "${EGGNOG_ANNOTATIONS}" ]; } || [ "${GO_SOURCE:-eggnog}" = "ensembl" ]; then
   steps+=(14_enrichment.R)
 else
-  echo "==== 14 enrichment skipped (EGGNOG_ANNOTATIONS not set - see 13) ===="
+  echo "==== 14 enrichment skipped (EGGNOG_ANNOTATIONS not set - see 13; or set GO_SOURCE=ensembl) ===="
 fi
 if [ "${CROSS_SPECIES_DE:-0}" = "1" ]; then
   if [ -s "${CROSS_SPECIES_OBJECT:-${DATA}/cross/cross_integrated.rds}" ]; then steps+=(17_cross_species_de.R)

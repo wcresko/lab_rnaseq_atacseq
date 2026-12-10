@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -4045,6 +4080,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Onboarding: your first two weeks – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="A path through this site for a new lab member, in order">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4231,13 +4269,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4258,6 +4300,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4268,6 +4314,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4324,6 +4374,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4386,6 +4440,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4494,11 +4563,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4670,10 +4743,11 @@ display: none;
   <ul>
   <li><a href="#week-1-access-concepts-a-first-run" id="toc-week-1-access-concepts-a-first-run" class="nav-link active" data-scroll-target="#week-1-access-concepts-a-first-run">Week 1: access, concepts, a first run</a></li>
   <li><a href="#week-2-our-species-our-questions" id="toc-week-2-our-species-our-questions" class="nav-link" data-scroll-target="#week-2-our-species-our-questions">Week 2: our species, our questions</a></li>
+  <li><a href="#positron" id="toc-positron" class="nav-link" data-scroll-target="#positron">Connect Positron to Talapas</a></li>
   <li><a href="#roles" id="toc-roles" class="nav-link" data-scroll-target="#roles">Paths by role</a></li>
   <li><a href="#then" id="toc-then" class="nav-link" data-scroll-target="#then">Then</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/onboarding.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4695,6 +4769,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4707,7 +4787,7 @@ display: none;
 <section id="week-1-access-concepts-a-first-run" class="level2">
 <h2 class="anchored" data-anchor-id="week-1-access-concepts-a-first-run">Week 1: access, concepts, a first run</h2>
 <ol type="1">
-<li><strong>Accounts.</strong> Talapas account under the <code>nereus</code> PIRG, GitHub access to the pipeline repo, the lab Slack. <a href="../learn/talapas.html">Getting started on Talapas</a>.</li>
+<li><strong>Accounts.</strong> Talapas account under the <code>nereus</code> PIRG, GitHub access to the pipeline repo, the lab Slack. <a href="../learn/talapas.html">Getting started on Talapas</a>. Then <a href="#positron">connect Positron to Talapas</a> (below) so you edit files on Talapas from your own computer.</li>
 <li><strong>Read the overview.</strong> <a href="../index.html">Home</a> and <a href="../Steps.html">Steps</a> once, without trying to remember details.</li>
 <li><strong>The biology and statistics you need.</strong> <a href="../learn/concepts.html">Core concepts</a>, with the <a href="../learn/glossary.html">Glossary</a> open. Skim the <a href="../learn/reading.html">Reading list</a> and pick the two review papers.</li>
 <li><strong>Build the environments.</strong> <a href="../learn/conda.html">Conda environments</a>; building the R env takes an hour of waiting.</li>
@@ -4720,21 +4800,42 @@ display: none;
 <ol start="7" type="1">
 <li><strong>How we design experiments.</strong> <a href="../learn/design.html">Designing an experiment</a>.</li>
 <li><strong>How we name and record samples.</strong> <a href="../learn/sample_sheet.html">The lab sample sheet</a> and <a href="../learn/data_management.html">Data management</a>.</li>
-<li><strong>The species specifics.</strong> The species notes in the <a href="../Steps.html#species-design-notes">Steps</a>; mito genes, ortholog tables and GeneExt in <a href="../guides/tools.html">Tools</a>.</li>
+<li><strong>The species specifics.</strong> The species notes in the <a href="../sc_steps.html#species-design-notes">Steps</a>; mito genes, ortholog tables and GeneExt in <a href="../guides/tools.html">Tools</a>.</li>
 <li><strong>Annotation.</strong> Fill an annotation log for the practice run (<a href="../guides/06_markers_annotate.html">Markers and annotation</a>) and have it reviewed.</li>
 <li><strong>Which analysis for which question.</strong> <a href="../learn/which_analysis.html">Which analysis</a>.</li>
 <li><strong>Git.</strong> <a href="../learn/git.html">Git for the lab pipeline</a> and <a href="../learn/contributing.html">Contributing</a>; make one small documentation pull request.</li>
 </ol>
 </section>
+<section id="positron" class="level2">
+<h2 class="anchored" data-anchor-id="positron">Connect Positron to Talapas</h2>
+<p>The lab edits and explores on Talapas through <a href="https://positron.posit.co/">Positron</a> on your own computer. Done once, this gives you a Positron window whose Explorer pane lists your Talapas folders, whose editor saves straight to them, and whose terminal is a Talapas shell. About twenty minutes.</p>
+<ol type="1">
+<li><p><strong>Install Positron</strong> on your Mac from <a href="https://positron.posit.co/download.html">positron.posit.co</a>. Install nothing on Talapas by hand; Positron does that itself.</p></li>
+<li><p><strong>Make an SSH key and give it to Talapas.</strong> In the Mac’s Terminal (RACS recommends an ed25519 key; off campus, connect to the UO VPN first):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-t</span> ed25519</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ssh-copy-id</span> <span class="op">&lt;</span>duckid<span class="op">&gt;</span>@login.talapas.uoregon.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>ssh-copy-id</code> asks for your DuckID password and Duo once. From then on the key logs you in. <a href="https://uoracs.github.io/talapas2-knowledge-base/docs/how-to_articles/how-to_login_to_talapas">RACS: logging in to Talapas</a>.</p></li>
+<li><p><strong>Write the two host entries</strong> into <code>~/.ssh/config</code> on the Mac. The helper in the repository prints them filled in with your DuckID and appends them when asked:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/positron_setup.sh <span class="op">&lt;</span>duckid<span class="op">&gt;</span>            <span class="co"># show the entries</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/positron_setup.sh <span class="op">&lt;</span>duckid<span class="op">&gt;</span> --write    <span class="co"># append them to ~/.ssh/config</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>talapas</code> is a login node, for editing and submitting. <code>talapas-node</code> reaches a compute node you hold with <code>salloc</code>, for R and Python sessions (<a href="../learn/interactive.html#positron">Positron and Jupyter</a>). The entries also keep the connection alive (<code>ServerAliveInterval</code>) and reuse one Duo approval for every window (<code>ControlMaster</code>).</p></li>
+<li><p><strong>Connect.</strong> In Positron, Command Palette (<code>Cmd+Shift+P</code>), <em>Remote-SSH: Connect to Host</em>, choose <code>talapas</code>. The first connection installs Positron’s server into <code>~/.positron-server</code> on Talapas (about 300 MB, from your 250 GB home quota) and takes a minute; later ones take seconds.</p></li>
+<li><p><strong>Open your folder.</strong> <em>File, Open Folder</em>, type <code>/projects/nereus/&lt;duckid&gt;/</code> and press Enter. The Explorer pane on the left now shows that folder on Talapas; open a file, edit, save. <em>Terminal, New Terminal</em> opens a shell on the login node in that folder, where <code>squeue</code>, <code>sbatch</code> and <code>git</code> work as usual. Positron reopens the same folder next time.</p></li>
+<li><p><strong>Pick the lab R and Python</strong> the first time you start a session (interpreter chooser, top right, <em>Enter path</em>), and only ever start a session on <code>talapas-node</code>, never on the login node: <a href="../learn/interactive.html#positron">Positron and Jupyter</a>.</p></li>
+</ol>
+<p>What it looks like when it worked: the bottom-left corner of the window says <code>SSH: talapas</code>, the Explorer lists <code>/projects/nereus/&lt;duckid&gt;</code>, and <code>hostname</code> in the terminal prints a <code>login</code> node. Three things that go wrong: the Mac app and the Talapas server disagree on version (update Positron on the Mac and reconnect); Duo times out while the server installs (connect once in a plain terminal first, then in Positron); or the home quota is full (<code>du -sh ~/.conda ~/.positron-server</code>, and move environments to <code>/projects</code>, <a href="../learn/conda.html">Conda environments</a>).</p>
+</section>
 <section id="roles" class="level2">
 <h2 class="anchored" data-anchor-id="roles">Paths by role</h2>
 <p>Not everyone needs the whole two weeks. Pick the list that fits and come back for the rest when you need it.</p>
 <ul>
-<li><strong>Rotation student (three weeks, one question).</strong> <a href="../learn/concepts.html">Core concepts</a> · <a href="../learn/practice.html">Practice on a small dataset</a> through step 06 · <a href="../learn/reading_figures.html">Reading the figures</a> · <a href="../learn/interactive.html">Working interactively</a> on an existing run’s <code>06_annotated.rds</code> · one filled annotation log, reviewed. Skip the environment build: use an existing run.</li>
+<li><strong>Rotation student (three weeks, one question).</strong> <a href="../learn/concepts.html">Core concepts</a> · <a href="../learn/practice.html">Practice on a small dataset</a> through step 06 · <a href="../learn/reading_figures.html">Reading the figures</a> · <a href="../learn/interactive.html">Positron and Jupyter</a> on an existing run’s <code>06_annotated.rds</code> · one filled annotation log, reviewed. Skip the environment build: use an existing run.</li>
 <li><strong>Graduate student or postdoc who will run the pipeline.</strong> All of weeks 1 and 2, then <a href="../learn/lab_rules.html">Lab rules</a>, <a href="../learn/design.html">Designing an experiment</a> before the first delivery, <a href="../Steps.html#one-time-setup">Steps: setting up</a> on your own <code>WORK</code>, and <a href="../learn/contributing.html">Contributing</a> for the first fix you make.</li>
 <li><strong>Collaborator reading our results.</strong> <a href="../learn/reading_figures.html">Reading the figures</a> · <a href="../Steps.html#outputs">What comes out</a> · <a href="../learn/methods.html">Writing the methods</a> · the <a href="../learn/glossary.html">glossary</a>. The run report is self-contained; the tables are TSV.</li>
 <li><strong>Reviewer or PI checking a run.</strong> <a href="../learn/review.html">Reviewing an analysis</a> with the run report open · <a href="../learn/review.html#decisions">the decision log</a> · <a href="../learn/validated_runs.html">Validated runs</a> for what the pipeline has been shown to do · <a href="../learn/lab_rules.html">Lab rules</a> for what was expected.</li>
-<li><strong>Bulk data only.</strong> <a href="../learn/bulk_concepts.html">Bulk RNA-seq and ATAC-seq</a> · <a href="../Steps.html#bulk">Steps: bulk</a> · <a href="../learn/design.html">Designing an experiment</a> · <a href="../learn/reading_figures.html#bulk">Reading the figures</a>. The single-cell steps can wait.</li>
+<li><strong>Bulk data only.</strong> <a href="../learn/bulk_concepts.html">Bulk RNA-seq and ATAC-seq</a> · <a href="../bulk_steps.html#bulk">Steps: bulk</a> · <a href="../learn/design.html">Designing an experiment</a> · <a href="../learn/reading_figures.html#bulk">Reading the figures</a>. The single-cell steps can wait.</li>
 </ul>
 </section>
 <section id="then" class="level2">
@@ -4836,7 +4937,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5167,11 +5268,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/onboarding.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

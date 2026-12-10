@@ -25,8 +25,8 @@ way in this lab. This page is that procedure. Contact: `genomics@uoregon.edu`.
 | **Parse Evercode** | Split-pool combinatorial barcoding on fixed cells; no chip, samples can be fixed on collection day and processed together | Many samples, field collections, time courses | Different FASTQ structure and counting software (`split-pipe`); the pipeline starts at step 03 from its count matrices (ask before planning around it). |
 | **ddSEQ** | Bio-Rad droplet platform, ≤ ~7 000 cells per sample | Small pilot runs | Rarely the right choice when Chromium is available. |
 | **Flex (fixed RNA profiling)** | Probe-based, human/mouse/rat only | Not usable for our species | |
-| **Bulk RNA-seq** | Library prep (poly-A or ribo-depletion) and sequencing | [Bulk track](../Steps.qmd#bulk) | Ask for stranded libraries (dUTP); `BULK_LIBTYPE=ISR`. |
-| **Bulk ATAC-seq** | GC3F sequences but does not prepare ATAC libraries | [Bulk ATAC track](../Steps.qmd#bulk-atac) | Library prep in the lab (Omni-ATAC protocol); hand GC3F the finished libraries. |
+| **Bulk RNA-seq** | Library prep (poly-A or ribo-depletion) and sequencing | [Bulk track](../bulk_steps.qmd#bulk) | Ask for stranded libraries (dUTP); `BULK_LIBTYPE=ISR`. |
+| **Bulk ATAC-seq** | GC3F sequences but does not prepare ATAC libraries | [Bulk ATAC track](../bulk_steps.qmd#bulk-atac) | Library prep in the lab (Omni-ATAC protocol); hand GC3F the finished libraries. |
 
 Sequencers: NovaSeq X for production runs (one lane serves several 10x
 samples), NextSeq for shallow test runs. GC3F's current list and prices:

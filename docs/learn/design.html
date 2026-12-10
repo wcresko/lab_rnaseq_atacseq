@@ -4064,6 +4064,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Designing a single-cell experiment – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="Replicates, cells per sample, sequencing depth, and the decisions that cannot be fixed later">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4250,13 +4253,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4277,6 +4284,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4287,6 +4298,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4343,6 +4358,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4405,6 +4424,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4513,11 +4547,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4697,7 +4735,7 @@ display: none;
   <li><a href="#a-design-checklist" id="toc-a-design-checklist" class="nav-link" data-scroll-target="#a-design-checklist">A design checklist</a></li>
   <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/design.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4719,6 +4757,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4774,6 +4818,7 @@ display: none;
 <section id="batch" class="level2">
 <h2 class="anchored" data-anchor-id="batch">Batch and confounding</h2>
 <p>Process conditions <strong>together</strong>: same day, same dissociation, same chip. Two conditions on two days are confounded and no integration method can rescue that. If samples must be split across chips or days, spread each condition across both. Record it in the sample sheet (a <code>batch</code> column works with <code>DE_DESIGN=&quot;~ batch + condition&quot;</code>).</p>
+<p>A <strong>stratified scheme</strong> is the simple rule: every batch (dissociation day, chip, library-prep day, sequencing lane) holds every level of the factor you will test, in the same proportions. With two conditions and two days that is two of each per day, not four of one and then four of the other. Write <code>prep_batch</code> and <code>seq_batch</code> in the sample sheet as you go; step 00 reads them and warns when a batch holds only one level (<code>!! batch confounding</code>), and B04 draws a PCA coloured by each batch column so you can see whether the batch, not the treatment, separates the samples. When a batch has to be in the model, <code>DE_BLOCK=prep_batch</code> fits it as a random effect (limma) or a fixed one (DESeq2, edgeR); when the nuisance is unknown, <code>DE_SVA=2</code> estimates surrogate variables and refuses to use one that tracks the factor. The lab’s gut studies used the rearing flask as the block <span class="citation" data-cites="small2017gut">(<a href="#ref-small2017gut" role="doc-biblioref">Small et al. 2017</a>)</span>.</p>
 </section>
 <section id="integration" class="level2">
 <h2 class="anchored" data-anchor-id="integration">Integration can erase your effect</h2>
@@ -4786,6 +4831,8 @@ display: none;
 <section id="pilot" class="level2">
 <h2 class="anchored" data-anchor-id="pilot">Pilot first</h2>
 <p>For a new species, one sample through the whole pipeline (<code>TEST_MODE=0</code>, one lane shared with another project) answers the questions that decide the real design: does the reference work, what fraction of reads map, how many cells and genes per cell, is there a mitochondrial contig, does the dissociation produce damaged cells (the MAD QC in <a href="../guides/03_qc_merge.html">step 03</a> shows it).</p>
+<p><span id="power"></span></p>
+<p><strong>How many samples.</strong> <code>tools/power_pseudobulk.R</code> answers it two ways: from a pilot run of your own (<code>--from-run</code>), or from a published atlas of the same tissue (<code>--from-atlas</code>, with the dispersions and library sizes the atlas implies). Both give the number of replicates per group needed to see a given fold change in the cell types you care about (<a href="../guides/tools.html#power">Tools: power</a>).</p>
 </section>
 <section id="a-design-checklist" class="level2">
 <h2 class="anchored" data-anchor-id="a-design-checklist">A design checklist</h2>
@@ -4829,6 +4876,9 @@ Luecken, Malte D., and Fabian J. Theis. 2019. <span>“Current Best Practices in
 </div>
 <div id="ref-phipson2022propeller" class="csl-entry" role="listitem">
 Phipson, Belinda, Choon Boon Sim, Enzo R. Porrello, Alex W. Hewitt, Joseph Powell, and Alicia Oshlack. 2022. <span>“Propeller: Testing for Differences in Cell Type Proportions in Single Cell Data.”</span> <em>Bioinformatics</em> 38 (20): 4720–26. <a href="https://doi.org/10.1093/bioinformatics/btac582">https://doi.org/10.1093/bioinformatics/btac582</a>.
+</div>
+<div id="ref-small2017gut" class="csl-entry" role="listitem">
+Small, Clayton M., Kathryn Milligan-Myhre, Susan Bassham, Karen Guillemin, and William A. Cresko. 2017. <span>“Host Genotype and Microbiota Contribute Asymmetrically to Transcriptional Variation in the Threespine Stickleback Gut.”</span> <em>Genome Biology and Evolution</em> 9 (3): 504–20. <a href="https://doi.org/10.1093/gbe/evx014">https://doi.org/10.1093/gbe/evx014</a>.
 </div>
 <div id="ref-squair2021confronting" class="csl-entry" role="listitem">
 <span class="nocase">Squair, Jordan W., Matthieu Gautier, Claudia Kathe, et al.</span> 2021. <span>“Confronting False Discoveries in Single-Cell Differential Expression.”</span> <em>Nature Communications</em> 12: 5692. <a href="https://doi.org/10.1038/s41467-021-25960-2">https://doi.org/10.1038/s41467-021-25960-2</a>.
@@ -4923,7 +4973,7 @@ Zimmerman, Kip D., Mark A. Espeland, and Carl D. Langefeld. 2021. <span>“A Pra
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5254,11 +5304,11 @@ Zimmerman, Kip D., Mark A. Espeland, and Carl D. Langefeld. 2021. <span>“A Pra
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/design.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

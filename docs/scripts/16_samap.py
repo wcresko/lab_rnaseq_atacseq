@@ -26,6 +26,8 @@ if any(x in ("--help", "-h") for x in sys.argv[1:]):
     print("\n".join(_hdr)); print("\nConfig: config/config.sh  |  Docs: Config.qmd, Reference.qmd, guides/"); sys.exit(0)
 import os, sys
 import pandas as pd
+import random, numpy as np
+SEED = int(os.environ.get("SEED", "20260101")); random.seed(SEED); np.random.seed(SEED)   # config.sh SEED
 
 def ev(k, d=""): return os.environ.get(k, d) or d
 OUT = ev("OUT"); od = os.path.join(OUT, "16_samap"); os.makedirs(od, exist_ok=True)

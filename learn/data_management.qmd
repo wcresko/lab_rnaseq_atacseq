@@ -99,6 +99,16 @@ provenance folder is what lets anyone, including you in three years, rerun
 the analysis: the exact config, sample sheet, software versions and the
 pipeline commit.
 
+[]{#archive}
+
+**One command.** From `scripts/`, `../tools/package_results.sh --archive`
+builds the Dryad-style bundle, then writes `<run>_<version>.tar` with a
+`.sha256` next to it into `${ARCHIVE_DIR}` (set it in `config.sh`, by
+default a folder under `/projects/nereus/`). The tar is what goes to UO's
+long-term research storage (LSRS, through a RACS ticket; about $35 per
+TB per year) and what the run registry's `archive` column points at.
+Verify the copy after the transfer with `sha256sum -c`.
+
 ## Sharing results with collaborators {#sharing}
 
 The run report HTML is self-contained: send it. For interactive browsing,
@@ -138,6 +148,7 @@ archived.
 
 ```bash
 bash tools/registry_add.sh                      # interactive: asks for each field, appends a row
+
 bash tools/registry_add.sh --status analysed    # update the status of this run (WORK from config.sh)
 ```
 

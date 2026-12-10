@@ -22,7 +22,7 @@ subtitle: "scripts/A01_build_reference_atac.sbatch"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [The reference is different](../learn/atac_concepts.qmd#reference) · **Config:** [scATAC-seq track](../Config.qmd#cfg-atac) · **Troubleshooting:** [Rerun recipes: scATAC-seq](../Troubleshooting.qmd#rerun-atac) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [The reference is different](../learn/atac_concepts.qmd#reference) · **Config:** [scATAC-seq track](../Config.qmd#cfg-atac) · **Troubleshooting:** [Rerun recipes: scATAC-seq](../Troubleshooting.qmd#rerun-atac) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

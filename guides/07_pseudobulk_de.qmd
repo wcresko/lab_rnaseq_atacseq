@@ -21,7 +21,7 @@ subtitle: "scripts/07_pseudobulk_de.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Cells are not replicates](../learn/concepts.qmd#replicates) · [DE and DA plots](../learn/reading_figures.qmd#de) · **Config:** [Design and statistics](../Config.qmd#cfg-design) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Cells are not replicates](../learn/concepts.qmd#replicates) · [DE and DA plots](../learn/reading_figures.qmd#de) · **Config:** [Design and statistics](../Config.qmd#cfg-design) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -78,6 +78,13 @@ In `${OUT}/07_de/`:
 
 | Setting | Our default | When to change |
 |---|---|---|
+| `DE_ALPHA` | 0.05 | the FDR every summary table counts at (`alpha`, `n_sig` columns); 0.1 for an exploratory screen, as in [@small2017gut] |
+| `DE_FILTER`, `DE_MIN_CPM`, `DE_MIN_SAMPLES` | `cpm`, 2, 0 | which genes enter the test: `cpm` keeps genes above `DE_MIN_CPM` in at least the smallest group (or `DE_MIN_SAMPLES`), `filterbyexpr` uses edgeR's rule, `total` a raw count. `gene_filter.tsv` says what was kept |
+| `DE_BLOCK` | `""` | a column fitted as a random effect (limma `duplicateCorrelation`) or a fixed effect (DESeq2, edgeR): the flask, the family, the prep batch |
+| `DE_INTERACTIONS`, `DE_INTERACTION_RESIDUALS`, `DE_INTERACTION_TAIL` | `""`, 0, 0.0125 | `colA:colB` pairs to test as interaction terms (`de_interaction_*.tsv`); with the residual screen on, genes whose A-effect residual in the other factor's levels falls in the outer tail are listed in `de_residuals_*.tsv` |
+| `DE_PERMANOVA` | 0 | 1 adds a Bray-Curtis nMDS, a perMANOVA by design term and a dispersion test on the pseudobulk profiles (`variance_partition.tsv`, `dispersion_tests.tsv`, `nmds.pdf`) |
+| `DE_SVA`, `DE_SVA_MAX_R2` | 0, 0.5 | `k` surrogate variables (svaseq) added to the design; a variable whose R² with the factor exceeds the cap is refused with a message |
+| `SEX_CHROM` | `""` | the sex chromosome's name in the GTF: clusters samples on its genes and checks them against the `sex` column (`sex_check.tsv`) |
 | Design formula (in the script) | `~ condition` | If samples are paired (e.g. the same clone or family in both conditions) or processed in batches, a blocking term (`~ batch + condition`) adds power. Add the column to `samples.tsv` and edit the script. |
 | Minimum cells per pseudobulk sample | none | The workshop recommends dropping pseudobulk samples built from fewer than ~10 cells, which are mostly noise. Worth adding for rare cell types. |
 | Log fold change shrinkage | not applied | For ranking genes or plotting, run `lfcShrink(type = "apeglm")` on the saved object; it tames noisy fold changes of low-count genes. |
@@ -90,6 +97,26 @@ In `${OUT}/07_de/`:
 | `skip <celltype> - not enough samples per condition` | That cell type is missing or very rare in some samples. |
 | Very few significant genes anywhere | Expected with few replicates; look at effect sizes and consistency, and plan more replicates. |
 | Thousands of significant genes in one cell type | Check that samples don't separate by a batch that is confounded with condition. |
+
+## Blocks, interactions, perMANOVA and surrogate variables {#advanced}
+
+These options came from the lab's bulk gut studies [@small2017gut] and
+apply unchanged to pseudobulk: the same `run_de()` serves 07, A07, B04
+and BA04. A **block** (`DE_BLOCK`) is a grouping that is not of interest
+but shares noise, such as the rearing flask or the family; limma fits it
+as a random effect, DESeq2 and edgeR as a fixed one, and the script
+refuses a block that is nested inside the factor. An **interaction**
+(`DE_INTERACTIONS=treatment:population`) asks whether the treatment effect
+differs between populations; the paper's **residual screen**
+(`DE_INTERACTION_RESIDUALS=1`) is the less formal view, listing the genes
+whose treatment effect in one population falls in the outer tails of what
+the other predicts. **perMANOVA** (`DE_PERMANOVA=1`) asks the whole-profile
+question, how much of the distance between samples each design term
+explains, before any gene is tested, and the dispersion test says whether
+a significant term is a shift or just a spread. **Surrogate variables**
+(`DE_SVA=k`) mop up unknown nuisance structure; the cap on their
+correlation with the factor keeps them from eating the effect. The
+[Config Reference](../Config.qmd#cfg-design) lists each setting.
 
 ## Flexible designs, pseudobulk QC and shrinkage
 

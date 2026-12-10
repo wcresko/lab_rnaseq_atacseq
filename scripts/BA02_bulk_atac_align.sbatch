@@ -65,6 +65,12 @@ samtools view -@ "${T}" -b -q "${BATAC_MIN_MAPQ}" -f 0x2 -F 0x904 aligned.bam ${
 samtools index nuclear.bam
 
 echo "==== duplicates ===="
+# ENCODE library complexity on the filtered, not yet deduplicated pairs: distinct fragment
+# positions / total (NRF), fragments seen once / distinct (PBC1), seen once / seen twice (PBC2)
+read -r nrf pbc1 pbc2 < <(samtools view -f 0x42 nuclear.bam | awk '{print $3"\t"$4"\t"$9}' | sort -S 2G | uniq -c \
+  | awk '{m0++; mt+=$1; if($1==1)m1++; if($1==2)m2++} END{printf "%.3f %.3f %.3f\n", (mt>0)?m0/mt:0, (m0>0)?m1/m0:0, (m2>0)?m1/m2:0}')
+echo "NRF=${nrf} PBC1=${pbc1} PBC2=${pbc2} (ENCODE: NRF > 0.9, PBC1 > 0.9, PBC2 > 3 ideal; < 0.7, < 0.7, < 1 severe bottlenecking)"
+
 if command -v picard >/dev/null 2>&1; then
   picard -Xmx32g MarkDuplicates I=nuclear.bam O=dedup.bam M=picard_dup_metrics.txt REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=LENIENT QUIET=true
   dup_rate=$(awk 'f&&$0!=""&&$1!~/^#/{print $9; exit} /^LIBRARY/{f=1}' picard_dup_metrics.txt)
@@ -90,6 +96,6 @@ bedtools intersect -a "${tss_bed}" -b cuts.bed -wa -wb | awk '{d=$5-$2; if(d>=0&
 tss=$(awk 'NR<=10||NR>190{f+=$2;nf++} NR>=96&&NR<=104{c+=$2;nc++} END{if(f>0&&nf>0) printf "%.2f", (c/nc)/(f/nf); else print "NA"}' tss_profile.txt)
 rm -f cuts.bed aligned.bam aligned.bam.bai nuclear.bam nuclear.bam.bai
 [ "${KEEP_BAM:-1}" = "1" ] || echo "note: filtered.bam kept (BA03 needs it); delete after peaks if space is short"
-printf "sample_id\ttotal_mapped\tmito_reads\tfrac_mito\tdup_rate\tfinal_reads\ttss_enrichment\n%s\t%s\t%s\t%.4f\t%s\t%s\t%s\n" \
-  "${sample_id}" "${total}" "${mito_reads}" "$(awk -v a="${mito_reads}" -v b="${total}" 'BEGIN{print (b>0)?a/b:0}')" "${dup_rate}" "${final}" "${tss}" > qc.tsv
+printf "sample_id\ttotal_mapped\tmito_reads\tfrac_mito\tdup_rate\tfinal_reads\ttss_enrichment\tNRF\tPBC1\tPBC2\n%s\t%s\t%s\t%.4f\t%s\t%s\t%s\t%s\t%s\t%s\n" \
+  "${sample_id}" "${total}" "${mito_reads}" "$(awk -v a="${mito_reads}" -v b="${total}" 'BEGIN{print (b>0)?a/b:0}')" "${dup_rate}" "${final}" "${tss}" "${nrf}" "${pbc1}" "${pbc2}" > qc.tsv
 cat qc.tsv

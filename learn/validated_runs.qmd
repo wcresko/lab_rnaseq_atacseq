@@ -32,11 +32,17 @@ it, which exercises the same code paths our own species use.
 
 ```bash
 bash validate/fetch_test_data.sh /projects/nereus/$USER/scrnaseq_validate/testdata
+
 cp validate/config_test.sh config/config_validate.sh   # review, then:
+
 cat validate/config_test.sh >> config/config.sh         # overrides at the end
+
 cp validate/samples_test.tsv config/samples.tsv
+
 bash scripts/00_stage_check.sh
+
 cd scripts && SKIP_REF=1 ./submit_all.sh
+
 # when the chain finishes:
 bash validate/validate_run.sh rna
 ```

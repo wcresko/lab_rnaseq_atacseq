@@ -21,7 +21,7 @@ subtitle: "scripts/06_markers_annotate.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Cell type is something you infer](../learn/concepts.qmd#celltype) · [Marker plots](../learn/reading_figures.qmd#markers) · **Config:** [Analysis](../Config.qmd#cfg-analysis) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Cell type is something you infer](../learn/concepts.qmd#celltype) · [Marker plots](../learn/reading_figures.qmd#markers) · **Config:** [Analysis](../Config.qmd#cfg-analysis) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -88,6 +88,8 @@ fewer than 3 genes present in the data are dropped.
 
 | Setting | Our default | When to change |
 |---|---|---|
+| `ANNOTATION_METHOD` | `markers` | `transfer`: Seurat label transfer from a reference object (`ANNOTATION_REFERENCE`, `ANNOTATION_REFERENCE_COL`); `celltypist`: a CellTypist model (`CELLTYPIST_MODEL`, needs the matrix in that species' symbols). Both write `reference_mapping_by_cluster.tsv`, a per-cell table and a UMAP, and fill `reference_label` in the prefilled log; a cluster takes the label when at least `ANNOTATION_MIN_FRACTION` of its cells agree |
+| `MARKER_LIST_TSV` | preset | `config/markers_zebrafish_core.tsv` is a starting set of about 150 zebrafish markers by tissue and cell type (verify each before trusting it); the `tools/make_atlas_markers.R` route builds one from an atlas through orthologs |
 | `CELLTYPE_MAP` | unset | After the first pass, once you've reviewed markers. |
 | `MARKER_SETS_TSV` | unset | Whenever you have candidate markers (fish: zebrafish orthologs). |
 | `min.pct`, `logfc.threshold` (in the script) | 0.25, 0.25 | Lower `min.pct` (0.1) to find markers of small clusters, at the cost of more noise. |
@@ -136,7 +138,7 @@ The precise inputs, outputs, config variables and behaviour of the script, for w
 ## Go deeper
 
 - Workshop: [Chapter 3, markers and annotation]({{< var workshop >}}/Resources_Folder/Chapter_03_Markers_Annotation.html) (§3.4 the five marker plots, §3.6 the decision loop, §3.8 risks) and [Tutorial 03]({{< var workshop >}}/Exercise_Folder/Tutorial_03_Markers_Annotation.html). [Chapter 4]({{< var workshop >}}/Resources_Folder/Chapter_04_Reference_Annotation.html) explains reference-based annotation, which becomes possible for the fish via orthologs.
-- Species strategies: [Steps: cell-type annotation notes](../Steps.qmd#species-design-notes).
+- Species strategies: [Steps: cell-type annotation notes](../sc_steps.qmd#species-design-notes).
 - Papers: [Clarke *et al.* 2021, *Nature Protocols*](https://doi.org/10.1038/s41596-021-00534-0) (annotation guidelines); [Tarashansky *et al.* 2021, *eLife*](https://doi.org/10.7554/eLife.66747) (SAMap, cross-species mapping).
 - Glossary: [Marker gene](../learn/glossary.qmd#m), [Module score](../learn/glossary.qmd#m), [Ortholog](../learn/glossary.qmd#o).
 - Next: [07 · Pseudobulk DE](07_pseudobulk_de.qmd), [08 · Differential abundance](08_diff_abundance.qmd), [10 · Trajectories](10_trajectory_export.qmd).

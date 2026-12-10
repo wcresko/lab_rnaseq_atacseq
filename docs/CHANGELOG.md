@@ -9,6 +9,120 @@ Versioning: MAJOR.MINOR.PATCH. MINOR for new steps or changed defaults
 (results change), PATCH for documentation and bug fixes that do not change
 results. v1.0.0 is reserved for the first validated run (see Validated runs).
 
+## [Unreleased]
+
+Nothing yet.
+
+## [0.12.0] - 2026-12-10
+
+Deep audit 5: statistics the lab's bulk papers used, ENCODE QC for bulk
+ATAC, multiplexed and GPU-corrected single-cell inputs, regulatory
+networks, a shared-environment story for Talapas, tests and continuous
+checks, and the site split into SC and Bulk steps. Every new behaviour is
+off by default; a run with an unchanged `config.sh` gives the same
+numbers as 0.11 except that every step is now seeded by `SEED`.
+
+### Added
+- **DE engine** (`wf_common.R`, shared by 07, A07, B04, BA04): `DE_ALPHA`
+  (every summary now has `alpha` and `n_sig` columns), `DE_FILTER`
+  cpm/filterbyexpr/total with `gene_filter.tsv`, `DE_BLOCK` (random
+  effect in limma, fixed otherwise, nested blocks refused),
+  `DE_INTERACTIONS` with `DE_INTERACTION_RESIDUALS` outer-tail screen
+  (`DE_INTERACTION_TAIL`), `DE_PERMANOVA` (vegan nMDS, adonis2 by term,
+  betadisper), `DE_SVA` with `DE_SVA_MAX_R2` guard, `SEX_CHROM` sex check
+  and `sex_biased_*.tsv`, within-level contrasts `alt_vs_ref@col=level`,
+  `check_batches()` warnings, batch-coloured PCAs in B04.
+- **One seed**: `SEED` in `config.sh` reaches every R and Python step.
+- **Bulk ATAC QC to ENCODE standards**: NRF, PBC1, PBC2 (BA02), FRiP
+  (BA03), `BATAC_MIN_*`/`BATAC_MAX_*` thresholds and a `flags` column in
+  `qc_all_samples.tsv` (BA04), `BATAC_IDR=1` replicate IDR,
+  `BATAC_MIN_REPLICATES` in `submit_bulk_atac.sh`.
+- **Bulk RNA strandedness**: `strandedness.tsv` from salmon's
+  `lib_format_counts.json` or RSeQC `infer_experiment` (STAR,
+  `BULK_GENES_BED12`), B04 stops on disagreement (`BULK_STRAND_CHECK`,
+  `BULK_MIN_COMPATIBLE`).
+- **scATAC**: `ATAC_DEPTHCOR_MAX` drops depth-correlated LSI components
+  (`lsi_depth_correlation.tsv`).
+- **Stage check as a job**: the checksum part of `00_stage_check.sh` is
+  `00_stage_check.sbatch` on `PART_TOOLS`; the submit scripts wait on it
+  (`stage_dep`, `dep_join` in `wf_slurm.sh`); batch-confounding, multiplex
+  column and environment path checks.
+- **New steps**: `02m_cellranger_multi.sbatch` (`MULTIPLEX` cellplex/ocm/hto,
+  `HTO_FEATURE_REF`, `config/multi_template.csv`), `03a_cellbender.sbatch`
+  (`AMBIENT=cellbender`, `envs/environment_cellbender.yml`),
+  `18_grn.sbatch` with `18_grn.py` (pySCENIC) and `18_grn.R` (Pando)
+  (`GRN_*`, `envs/environment_grn.yml`).
+- **Method options**: `HVG_METHOD` vst/deviance/pearson and `SKETCH_N`
+  (05); `ANNOTATION_METHOD` markers/transfer/celltypist with
+  `reference_mapping_*.tsv` (06); `TRAJECTORY_METHOD=cellrank` with
+  CellRank 2 outputs (12); `KEGG_METHOD=gage`, `PATHVIEW`,
+  `GO_SOURCE=ensembl` via biomaRt with a shared cache (14);
+  `config/markers_zebrafish_core.tsv`; `tools/power_pseudobulk.R
+  --from-atlas`; `tools/compare_published.R`.
+- **Talapas**: `envs/build_envs.sh` (`--prefix`, `--shared`, `--lock`,
+  `--with-optional`), `ENV_PREFIX_DIR` resolved at the end of `config.sh`,
+  `tools/run_tool.sh` on `PART_TOOLS`, `CONTAINER_DIR`,
+  `tools/storage_report.scrontab`, `tools/package_results.sh --archive`
+  into `ARCHIVE_DIR` with sha256, `config/software_inventory.tsv` and
+  `tools/check_software.sh --latest`, `software_versions.tsv` in every
+  run's provenance.
+- **Process**: `.shellcheckrc` and shellcheck-clean scripts; testthat
+  tests (`tests/run_tests.R`, design and engine); preflight steps 10 to
+  12 (shellcheck, tests, version agreement and lock freshness);
+  `.github/workflows/checks.yml` (preflight with R, render, link check)
+  and `version_watch.yml` (monthly); issue forms; `tools/check_links.py`;
+  CC BY 4.0 for the documentation text; release checklist
+  (`learn/contributing.qmd#release`).
+- **Site**: pages for 02m, 03a, 18 and `learn/offboarding.qmd`; site-url,
+  repo-url, edit/issue links and last-modified dates; a track chooser on
+  the home page; Reference gains the software inventory table
+  (`_software_inventory.md` from `tools/config_doc.py`); ENCODE
+  thresholds on Bulk concepts; RACS and GC3F contacts on Getting help;
+  the bulk practice route and Small et al. 2017 expected numbers;
+  stratified batch scheme and power pointer on Design; shared-environment
+  and build sections on Conda; `run_tool.sh` table on Talapas; archive
+  section on Data management; FigR and GLUE on Beyond; `#universe` on 14;
+  blocks/interactions/perMANOVA/SVA explained on 07; new glossary, file
+  format, reading, sample-sheet (`prep_batch`, `seq_batch`, gnotobiotic
+  and multiplex columns) and Troubleshooting entries; the Small et al.
+  2017 reproduce row and `small2017gut`, `weiler2024cellrank2`,
+  `aibar2017scenic`, `fleck2023pando` in `references.bib`.
+- `tools/methods_text.R` describes every new option.
+
+### Changed
+- Summary tables: `n_sig_padj05` is now `n_sig` with an `alpha` column
+  (readers accept both).
+- `scripts/run_bulk_steps.sbatch` runs B05 when `GO_SOURCE=ensembl` even
+  without eggNOG annotations.
+- `report.qmd` gains a scATAC section and reads J01's
+  `atac_cluster_vs_rna_label.tsv`.
+- `library(Seurat)` in `wf_common.R` is skipped when `WF_NO_SEURAT=1`
+  (tests).
+### Changed
+- **SC Steps and Bulk Steps.** The Steps menu is split in two: `sc_steps.qmd`
+  (scRNA-seq, scATAC-seq, joining, species notes, tools) and
+  `bulk_steps.qmd` (bulk RNA-seq, bulk ATAC-seq, bulk design notes), each
+  with its half of the crosswalk (`_crosswalk_sc.md`, `_crosswalk_bulk.md`;
+  `config/crosswalk.tsv` gains a `track` column). `Steps.qmd` keeps what every
+  track shares: one-time setup, how to run, the two-pass loop, outputs,
+  resources and checkpoints. Navbar: Home · SC Steps · Bulk Steps · Learn ·
+  Reference.
+- **Positron and Jupyter** replaces "Working interactively": Positron Remote
+  SSH to a compute node held with `salloc` (`talapas-node` host), the lab
+  environments as interpreters, Jupyter Lab on Open OnDemand with the lab
+  environments registered as kernels (`r-irkernel` added to the R env).
+  RStudio mentions updated across Talapas, Troubleshooting, practice and
+  glossary pages.
+- Every `bash` block on the site has one blank line between commands
+  (`tools/format_code_blocks.py`; preflight step 9).
+
+### Added
+- `learn/onboarding.qmd#positron`: connect Positron to Talapas step by step
+  (key, `~/.ssh/config`, first connection, opening a folder, compute node).
+- `tools/positron_setup.sh`: prints or appends the `talapas` and
+  `talapas-node` SSH host entries.
+- `tools/format_code_blocks.py`.
+
 ## [0.11.0] - 2026-12-09
 
 Deep audit #4: code fixes, bulk validation and container, and a simpler site.

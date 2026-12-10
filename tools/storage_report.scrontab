@@ -1,0 +1,14 @@
+# tools/storage_report.scrontab - a monthly storage report as a scheduled SLURM job
+#
+# In plain words: Talapas has no cron for users, but SLURM's scrontab runs a job on a
+# schedule under your account. Paste these lines into `scrontab -e` (edit the paths),
+# and on the 1st of every month at 08:00 a report lands in ${WORK}/logs/ and, when
+# SLURM_MAIL is set in config.sh, in your mailbox. Remove the lines with `scrontab -e`.
+#
+#SCRON --account=nereus
+#SCRON --partition=compute
+#SCRON --time=00:30:00
+#SCRON --mem=2G
+#SCRON --job-name=storage_report
+#SCRON --output=/projects/nereus/%u/lab_scRNAseq_workflow/logs/storage_report_%j.out
+0 8 1 * * bash /projects/nereus/$USER/lab_scRNAseq_workflow/tools/storage_report.sh --log --mail

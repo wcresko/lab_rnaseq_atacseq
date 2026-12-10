@@ -4099,6 +4099,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Conda environments and containers on Talapas – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="Building, checking and fixing the pipeline’s software environments, and freezing them as Apptainer images">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4285,13 +4288,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4312,6 +4319,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4322,6 +4333,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4378,6 +4393,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4440,6 +4459,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4548,11 +4582,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4723,10 +4761,13 @@ display: none;
    
   <ul>
   <li><a href="#why-environments" id="toc-why-environments" class="nav-link active" data-scroll-target="#why-environments">Why environments</a></li>
-  <li><a href="#build-them-once-on-a-login-node" id="toc-build-them-once-on-a-login-node" class="nav-link" data-scroll-target="#build-them-once-on-a-login-node">Build them (once, on a login node)</a></li>
+  <li><a href="#build" id="toc-build" class="nav-link" data-scroll-target="#build">Build them (once, on a login node)</a></li>
   <li><a href="#how-the-scripts-use-them" id="toc-how-the-scripts-use-them" class="nav-link" data-scroll-target="#how-the-scripts-use-them">How the scripts use them</a></li>
   <li><a href="#check-youre-using-the-env-you-think" id="toc-check-youre-using-the-env-you-think" class="nav-link" data-scroll-target="#check-youre-using-the-env-you-think">Check you’re using the env you think</a></li>
-  <li><a href="#where-to-keep-them" id="toc-where-to-keep-them" class="nav-link" data-scroll-target="#where-to-keep-them">Where to keep them</a></li>
+  <li><a href="#where-to-keep-them" id="toc-where-to-keep-them" class="nav-link" data-scroll-target="#where-to-keep-them">Where to keep them</a>
+  <ul class="collapse">
+  <li><a href="#shared" id="toc-shared" class="nav-link" data-scroll-target="#shared">A shared lab environment</a></li>
+  </ul></li>
   <li><a href="#updating" id="toc-updating" class="nav-link" data-scroll-target="#updating">Updating</a></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
   <li><a href="#containers" id="toc-containers" class="nav-link" data-scroll-target="#containers">Containers (Apptainer)</a>
@@ -4738,7 +4779,7 @@ display: none;
   </ul></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/conda.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4760,6 +4801,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4815,37 +4862,58 @@ display: none;
 <h2 class="anchored" data-anchor-id="why-environments">Why environments</h2>
 <p>A Talapas module gives you R, but not R <em>plus</em> Seurat, DESeq2, miloR and WGCNA at versions that work together. An environment is a folder you own holding one interpreter and an exact set of packages. Build it from the same recipe and you get the same stack, which is what makes a run reproducible. <strong>The recipe is the artifact</strong>: keep it in git, and change the recipe rather than installing things by hand.</p>
 </section>
-<section id="build-them-once-on-a-login-node" class="level2">
-<h2 class="anchored" data-anchor-id="build-them-once-on-a-login-node">Build them (once, on a login node)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load miniconda3/20260319</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> config <span class="at">--set</span> channel_priority strict        <span class="co"># first time only</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="va">${WF}</span>/envs</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">--solver</span><span class="op">=</span>libmamba <span class="at">-f</span> environment_r.yml        <span class="co"># ~15–25 min; use tmux</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">--solver</span><span class="op">=</span>libmamba <span class="at">-f</span> environment_python.yml   <span class="co"># ~5 min</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">--solver</span><span class="op">=</span>libmamba <span class="at">-f</span> environment_eggnog.yml   <span class="co"># only if you&#39;ll run step 13</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">--solver</span><span class="op">=</span>libmamba <span class="at">-f</span> environment_atac.yml     <span class="co"># only for the scATAC track</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># two R packages only on GitHub:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate scrnaseq-wf-r-20261207</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;remotes::install_github(&quot;cellgeni/sceasy&quot;)&#39;</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;remotes::install_github(&quot;immunogenomics/presto&quot;)&#39;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="build" class="level2">
+<h2 class="anchored" data-anchor-id="build">Build them (once, on a login node)</h2>
+<p>One command builds whichever environments you name, with the GitHub-only R packages installed afterwards and the lock files refreshed:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> envs</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> build_envs.sh all             <span class="co"># or: r py atac bulk eggnog samap cellbender grn</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> build_envs.sh r py <span class="at">--lock</span>     <span class="co"># the two most people need, then freeze them</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>--prefix DIR</code> puts them under a directory instead of <code>~/.conda/envs</code>; <code>--shared</code> puts them under the lab’s shared area (next section). The script is a wrapper around the commands below, which still work by hand:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load miniconda3/20260319</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> config <span class="at">--set</span> channel_priority strict        <span class="co"># first time only</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="va">${WF}</span>/envs</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">--solver</span><span class="op">=</span>libmamba <span class="at">-f</span> environment_r.yml        <span class="co"># ~15–25 min; use tmux</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">--solver</span><span class="op">=</span>libmamba <span class="at">-f</span> environment_python.yml   <span class="co"># ~5 min</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">--solver</span><span class="op">=</span>libmamba <span class="at">-f</span> environment_eggnog.yml   <span class="co"># only if you&#39;ll run step 13</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">--solver</span><span class="op">=</span>libmamba <span class="at">-f</span> environment_atac.yml     <span class="co"># only for the scATAC track</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># two R packages only on GitHub:</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate scrnaseq-wf-r-20261207</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;remotes::install_github(&quot;cellgeni/sceasy&quot;)&#39;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;remotes::install_github(&quot;immunogenomics/presto&quot;)&#39;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Then check that the names in <code>config.sh</code> (<code>R_ENV</code>, <code>PY_ENV</code>, <code>EGGNOG_ENV</code>, <code>ATAC_ENV</code>) match the <code>name:</code> lines in the recipes, and that <code>PY_ENV_PATH</code> points at the Python env’s folder (<code>~/.conda/envs/&lt;name&gt;</code> unless you built with <code>--prefix</code>).</p>
 <p>Never install conda yourself on Talapas; always use the RACS module.</p>
 </section>
 <section id="how-the-scripts-use-them" class="level2">
 <h2 class="anchored" data-anchor-id="how-the-scripts-use-them">How the scripts use them</h2>
 <p>Each batch script rebuilds its environment from scratch, because a job starts on a fresh machine with nothing loaded:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> purge</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load <span class="st">&quot;</span><span class="va">${CONDA_MODULE}</span><span class="st">&quot;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">eval</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">conda</span> shell.bash hook<span class="va">)</span><span class="st">&quot;</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate <span class="st">&quot;</span><span class="va">${R_ENV}</span><span class="st">&quot;</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">R_LIBS_USER</span><span class="op">=</span><span class="st">&quot;&quot;</span>        <span class="co"># stop a personal ~/R library shadowing the env</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> purge</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load <span class="st">&quot;</span><span class="va">${CONDA_MODULE}</span><span class="st">&quot;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">eval</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">conda</span> shell.bash hook<span class="va">)</span><span class="st">&quot;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate <span class="st">&quot;</span><span class="va">${R_ENV}</span><span class="st">&quot;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">R_LIBS_USER</span><span class="op">=</span><span class="st">&quot;&quot;</span>        <span class="co"># stop a personal ~/R library shadowing the env</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="check-youre-using-the-env-you-think" class="level2">
 <h2 class="anchored" data-anchor-id="check-youre-using-the-env-you-think">Check you’re using the env you think</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span> R                     <span class="co"># should be inside .../envs/&lt;R_ENV&gt;/bin/</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;.libPaths()&#39;</span>    <span class="co"># should list ONLY the env&#39;s library</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;library(Seurat); sessionInfo()&#39;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span> R                     <span class="co"># should be inside .../envs/&lt;R_ENV&gt;/bin/</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;.libPaths()&#39;</span>    <span class="co"># should list ONLY the env&#39;s library</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;library(Seurat); sessionInfo()&#39;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Half of “the environment is broken” problems are a different R running than expected. These three lines settle it.</p>
 </section>
 <section id="where-to-keep-them" class="level2">
@@ -4876,6 +4944,21 @@ display: none;
 </tr>
 </tbody>
 </table>
+<section id="shared" class="level3">
+<h3 class="anchored" data-anchor-id="shared">A shared lab environment</h3>
+<p>Built once by whoever maintains the pipeline, used by everyone, and the pipeline’s version pins mean everyone gets the same numbers:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">umask</span> 002                                   <span class="co"># group-writable from now on</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> envs/build_envs.sh all <span class="at">--shared</span>        <span class="co"># = --prefix /projects/nereus/shared/envs</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> <span class="at">-R</span> g+s /projects/nereus/shared/envs   <span class="co"># new files inherit the group</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then in every user’s <code>config.sh</code>, one line: <code>ENV_PREFIX_DIR=/projects/nereus/shared/envs</code>, and the <code>R_ENV</code>, <code>PY_ENV</code> and the rest resolve to paths under it (the “env prefix” block at the end of <code>config.sh</code> does this). Two more things make it smooth:</p>
+<ul>
+<li><code>conda config --add envs_dirs /projects/nereus/shared/envs</code> lets <code>conda activate &lt;name&gt;</code> find them by name, and <code>export CONDA_PKGS_DIRS=/projects/nereus/shared/conda_pkgs</code> keeps one package cache for the lab instead of one per home directory.</li>
+<li>A module tree: <code>module use /projects/nereus/shared/modulefiles</code> and a small Lmod file per environment that sets <code>PATH</code>, so that <code>module load scrnaseq-wf-r</code> works without conda at all. RACS will set up a lab Lmod tree on request (a ticket; see <a href="../learn/help.html">Getting help</a>).</li>
+</ul>
+<p>Rebuild the shared set when the pipeline’s yml files change (the <a href="../learn/contributing.html#release">release checklist</a> says when); users who need their own variant build it under <code>~/.conda/envs</code> and leave <code>ENV_PREFIX_DIR</code> empty.</p>
+</section>
 </section>
 <section id="updating" class="level2">
 <h2 class="anchored" data-anchor-id="updating">Updating</h2>
@@ -4930,17 +5013,21 @@ display: none;
 <section id="containers-build" class="level3">
 <h3 class="anchored" data-anchor-id="containers-build">Building the images</h3>
 <p><code>containers/</code> holds one Apptainer definition per environment (<code>r.def</code>, <code>atac.def</code>, <code>python.def</code>, <code>bulk.def</code>), each built from the matching <code>envs/environment_*.yml</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> containers</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> build_containers.sh /projects/nereus/shared/containers</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> containers</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> build_containers.sh /projects/nereus/shared/containers</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Building needs <code>--fakeroot</code> (ask RACS to enable it for your account) or a machine where you have root (a laptop with Apptainer, or Docker then <code>apptainer build x.sif docker-daemon://x:latest</code>). Each image is 2 to 4 GB. <code>CHECKSUMS</code> records the sha256 of each image; the run provenance writes the same checksum, so a run is tied to an exact image.</p>
 </section>
 <section id="containers-use" class="level3">
 <h3 class="anchored" data-anchor-id="containers-use">Using them</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># config.sh</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">R_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-r.sif</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">ATAC_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-atac.sif</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PY_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-py.sif</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">BULK_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-bulk.sif</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># config.sh</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">R_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-r.sif</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">ATAC_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-atac.sif</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PY_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-py.sif</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">BULK_CONTAINER</span><span class="op">=</span>/projects/nereus/shared/containers/scrnaseq-bulk.sif</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nothing else changes. The bulk command-line jobs (B01 to B03, BA01 to BA03, 02b, the contamination screen) re-run themselves inside <code>BULK_CONTAINER</code> through <code>scripts/wf_env.sh</code>. Cell Ranger, velocyto’s <code>samtools</code> and eggNOG-mapper are not containerised (Cell Ranger is a single binary; eggNOG needs the 50 GB database folder, which is bound anyway).</p>
 </section>
 <section id="lockfiles" class="level3">
@@ -5060,7 +5147,7 @@ Kurtzer, Gregory M., Vanessa Sochat, and Michael W. Bauer. 2017. <span>“Singul
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5391,11 +5478,11 @@ Kurtzer, Gregory M., Vanessa Sochat, and Michael W. Bauer. 2017. <span>“Singul
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/conda.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

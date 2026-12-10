@@ -20,7 +20,7 @@ subtitle: "scripts/BA03_bulk_atac_peaks.sbatch"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Peaks: callers and consensus](../learn/atac_concepts.qmd#peaks) · [Bulk plots](../learn/reading_figures.qmd#bulk) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Peaks: callers and consensus](../learn/atac_concepts.qmd#peaks) · [Bulk plots](../learn/reading_figures.qmd#bulk) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -52,6 +52,9 @@ reproduced and a new one can use the lab's current default.
 
 | Setting | Default | When to change |
 |---|---|---|
+| `BATAC_MIN_FRIP` | 0.2 | FRiP per sample from the featureCounts summary (`frip.tsv`); below this a sample is flagged in BA04 |
+| `BATAC_IDR` | 0 | 1 runs IDR on each pair of replicates within a condition (`idr/idr_summary.tsv`: peaks passing IDR 0.05); the consensus set is unchanged, the summary tells you whether the replicates agree |
+| `BATAC_MIN_REPLICATES` | 2 | `submit_bulk_atac.sh` refuses a design with fewer replicates per level |
 | `ATAC_BULK_PEAKS` | `macs3` | `genrich` or `both`. |
 | `BATAC_CONSENSUS_MIN` | `2` | Number of samples a MACS3 peak must appear in. |
 | `BATAC_MACS_Q` | `0.01` | Looser (`0.05`) for weak libraries. |

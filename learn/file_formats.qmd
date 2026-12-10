@@ -40,6 +40,7 @@ proteome FASTA one per protein. Count the records and check the names:
 
 ```bash
 grep -c '^>' ${GENOME_FASTA}
+
 grep '^>' ${GENOME_FASTA} | head
 ```
 
@@ -52,6 +53,7 @@ no `exon` lines. Check both:
 
 ```bash
 cut -f1 ${GENOME_GTF} | grep -v '^#' | sort -u | head
+
 cut -f3 ${GENOME_GTF} | sort | uniq -c
 ```
 
@@ -84,6 +86,7 @@ it is the largest file in a run. To peek:
 
 ```bash
 module load samtools
+
 samtools view ${COUNTS}/<sample>/outs/possorted_genome_bam.bam | head -3
 ```
 
@@ -113,6 +116,23 @@ non-zero counts are stored.
 | `A0N_*.rds` | The ATAC track's checkpoints: a Seurat object whose main assay is a `ChromatinAssay` (peaks), plus `ACTIVITY` (gene activity) from A06 and `chromvar` from A08. | Same rules as the RNA checkpoints. |
 
 Background: [scATAC-seq: how it works](atac_concepts.qmd#files).
+
+**CellBender h5** (`${COUNTS}/<sample>/cellbender/cellbender_filtered_seurat.h5`,
+[03a](../guides/03a_cellbender.qmd)): the corrected counts in the 10x h5
+layout, rewritten by `ptrepack` so that `Read10X_h5()` reads it; the
+original `cellbender.h5` carries extra groups (latent cell probability,
+the ambient profile) that Seurat ignores.
+
+**`multi_config.csv`** ([02m](../guides/02m_cellranger_multi.qmd)): the
+`cellranger multi` config, sections `[gene-expression]`, `[libraries]`
+(one row per FASTQ set with its feature type) and `[samples]` (sample id
+and tag id). Written by the script from `samples.tsv` and
+`config/multi_template.csv`.
+
+**`.h5mu`** (MuData): the Python counterpart of a Seurat object with
+several assays, one AnnData per modality under one file; what SnapATAC2
+and the Python Multiome tools write. `mudata` reads it; `sceasy` does not,
+so convert modality by modality through `.h5ad`.
 
 ## Analysis objects
 
@@ -157,6 +177,11 @@ is a TSV of transcript, length, effective length, TPM and estimated reads.
 detected (`ISR` for dUTP stranded kits); `meta_info.json` the mapping rate.
 B04 sums transcripts to genes with `${SALMON_INDEX}/tx2gene.tsv`
 (transcript, gene), which B01 builds from the GTF.
+
+**`strandedness.tsv`** (B04) has one row per sample: the library type
+salmon detected (`lib_format_counts.json`: `expected_format`,
+`compatible_fragment_ratio`) or RSeQC's `infer_experiment` fractions for
+STAR, next to `BULK_LIBTYPE`.
 
 **`ReadsPerGene.out.tab`** (STAR) has four columns: gene, unstranded
 count, count for reads on the gene's strand, count for the opposite

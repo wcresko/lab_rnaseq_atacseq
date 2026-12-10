@@ -30,7 +30,7 @@ rows <- list(); summ <- list()
 for (cl in levels(obj)) {
   cells_by <- split(colnames(obj)[Idents(obj) == cl], obj@meta.data[[col]][Idents(obj) == cl])
   if (any(!sp %in% names(cells_by)) || any(lengths(cells_by[sp]) < 20)) { msg("skip", cl, "- fewer than 20 cells in some species"); next }
-  set.seed(1); pick <- lapply(cells_by[sp], function(x) if (length(x) > n_per) sample(x, n_per) else x)
+  set.seed(SEED); pick <- lapply(cells_by[sp], function(x) if (length(x) > n_per) sample(x, n_per) else x)
   for (i in seq_along(sp)) for (j in seq_along(sp)) if (i < j) {
     r <- FindMarkers(obj, ident.1 = pick[[sp[i]]], ident.2 = pick[[sp[j]]], test.use = "wilcox", logfc.threshold = 0, min.pct = 0.1, verbose = FALSE)
     r <- cbind(gene = rownames(r), r); sig <- r[r$p_val_adj < 0.05 & abs(r$avg_log2FC) > 1, ]

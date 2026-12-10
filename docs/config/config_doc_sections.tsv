@@ -19,3 +19,4 @@ scATAC-seq track (scripts	cfg-atac	scATAC-seq track	These live in their own bloc
 Bulk RNA-seq track (B01	cfg-bulk	Bulk RNA-seq track	Own block in `config.sh`. Shares `SPECIES`, `REF_DIR`, `MITO_FASTA`, the `DE_*` design, `EGGNOG_ANNOTATIONS`, `KEGG*`, `GENE_SETS_GMT` and `CONDA_MODULE` with the single-cell track.
 Bulk ATAC-seq track (BA01	cfg-bulk-atac	Bulk ATAC-seq track	Shares `GENOME_FASTA`, `ATAC_NON_NUCLEAR`, `ATAC_GENOME_SIZE`, the motif settings (`ATAC_MOTIF_SOURCE`, `ATAC_JASPAR_TAXGROUP`, `ATAC_CISBP_DIR`), the `DE_*` design and `ATAC_ENV` with the scATAC track, `BULK_ENV` with the bulk RNA track.
 ---- publishing	cfg-publishing	Publishing	
+---- env prefix	cfg-derived	Derived paths (do not edit)	

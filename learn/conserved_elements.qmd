@@ -33,7 +33,9 @@ the MAF and writes per-base scores and conserved elements:
 
 ```bash
 hal2maf fishes.hal ref.maf --refGenome stickleback --noAncestors
+
 phyloFit --tree "(zebrafish,(pipefish,stickleback))" --msa-format MAF --out-root neutral ref.maf
+
 phastCons --target-coverage 0.25 --expected-length 12 --most-conserved conserved.bed ref.maf neutral.mod > scores.wig
 ```
 
@@ -47,7 +49,9 @@ alignment, which is what makes "the same element" testable:
 
 ```bash
 halLiftover fishes.hal pipefish ${BATAC_OUT}/BA04_da/da_peaks_up.bed stickleback da_up_in_stickleback.bed
+
 bedtools intersect -u -a da_up_in_stickleback.bed -b conserved.bed | wc -l      # DA peaks on conserved elements
+
 bedtools intersect -v -a ${BATAC_OUT}/BA03_peaks/consensus_peaks.bed -b <(halLiftover fishes.hal stickleback stickleback_peaks.bed pipefish /dev/stdout)   # pipefish peaks with no stickleback counterpart
 ```
 

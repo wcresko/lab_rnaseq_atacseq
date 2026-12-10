@@ -44,7 +44,8 @@ calling  <- tolower(ev("CELL_CALLING", "cellranger"))
 ed_fdr   <- evn("EMPTYDROPS_FDR", 0.01)
 ed_lower <- evn("EMPTYDROPS_LOWER", 100)
 
-use_soupx <- evn("SOUPX", 0) == 1
+ambient   <- tolower(ev("AMBIENT", if (evn("SOUPX", 0) == 1) "soupx" else "none"))   # soupx | cellbender | none
+use_soupx <- ambient == "soupx"
 soupx_rho <- ev("SOUPX_CONTAMINATION")
 soupx_force_manual <- evn("SOUPX_FORCE_MANUAL", 0) == 1
 if (use_soupx) suppressPackageStartupMessages(library(SoupX))
@@ -71,6 +72,20 @@ for (i in seq_len(nrow(st))) {
   msg("loading", sid)
   outs <- file.path(COUNTS, sid, "outs")
   mtx  <- Read10X(file.path(outs, "filtered_feature_bc_matrix"))
+  if (ambient == "cellbender") {
+    # counts with ambient removed by CellBender (03a_cellbender.sbatch, GPU); its own cell
+    # calls, restricted to the droplets Cell Ranger also called so the knee logic still holds
+    cb <- file.path(COUNTS, sid, "cellbender", "cellbender_filtered_seurat.h5")
+    if (file.exists(cb)) {
+      cbm <- Read10X_h5(cb); if (is.list(cbm)) cbm <- cbm[[1]]
+      keep <- intersect(colnames(cbm), colnames(mtx))
+      msg(sid, ": CellBender matrix", ncol(cbm), "cells;", length(keep), "shared with Cell Ranger calls;",
+          round(100 * (1 - sum(cbm[, keep]) / sum(mtx[, keep])), 1), "% of counts removed as ambient")
+      mtx <- cbm[, keep]
+      thr_rows[[paste0(sid, "_cellbender")]] <- data.frame(sample = sid, metric = "cellbender_removed_frac", lower = NA,
+                                                           upper = round(1 - sum(cbm[, keep]) / sum(mtx[, keep]), 4), mode = "cellbender")
+    } else msg(sid, ": AMBIENT=cellbender but", cb, "is missing (run 03a_cellbender.sbatch) - using Cell Ranger counts")
+  }
   raw_dir <- file.path(outs, "raw_feature_bc_matrix")
   raw <- if (dir.exists(raw_dir)) Read10X(raw_dir) else NULL
 
@@ -84,7 +99,7 @@ for (i in seq_len(nrow(st))) {
                                    inflection = S4Vectors::metadata(br)$inflection,
                                    cellranger_cells = ncol(mtx))
     if (calling == "emptydrops") {
-      set.seed(1)
+      set.seed(SEED)
       ed <- DropletUtils::emptyDrops(raw, lower = ed_lower, niters = 10000)
       keep_bc <- rownames(ed)[!is.na(ed$FDR) & ed$FDR <= ed_fdr]
       msg(sid, ": emptyDrops called", length(keep_bc), "cells (Cell Ranger:", ncol(mtx), ")")
@@ -179,7 +194,7 @@ for (i in seq_len(nrow(st))) {
   obj$qc_pass_fixed <- keep_fixed; obj$qc_pass_mad <- keep_mad
   obj <- obj[, keep]
   if (test_mode && ncol(obj) > test_cells) {
-    set.seed(1)
+    set.seed(SEED)
     obj <- obj[, sample(colnames(obj), test_cells)]
     msg("TEST_MODE: subsampled", sid, "to", test_cells, "cells")
   }
@@ -201,7 +216,7 @@ if (nzchar(stress_file) && file.exists(stress_file)) safe_plot({
   sg <- intersect(trimws(readLines(stress_file)), rownames(merged)); sg <- sg[nzchar(sg)]
   if (length(sg) >= 5) {
     tmp <- NormalizeData(merged, verbose = FALSE)
-    tmp <- AddModuleScore(tmp, features = list(sg), name = "stress", seed = 1)
+    tmp <- AddModuleScore(tmp, features = list(sg), name = "stress", seed = SEED)
     merged$stress_score <- tmp$stress1
     ss <- merged@meta.data |> group_by(sample) |>
       summarise(median_stress = round(median(stress_score), 3), frac_high = round(mean(stress_score > quantile(stress_score, 0.9)), 3), .groups = "drop")

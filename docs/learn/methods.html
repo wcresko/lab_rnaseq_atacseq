@@ -4099,6 +4099,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Writing the methods section – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="A methods template matched to this pipeline, and where each number comes from">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4285,13 +4288,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4312,6 +4319,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4322,6 +4333,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4378,6 +4393,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4440,6 +4459,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4548,11 +4582,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4728,7 +4766,7 @@ display: none;
   <li><a href="#citations-to-include" id="toc-citations-to-include" class="nav-link" data-scroll-target="#citations-to-include">Citations to include</a></li>
   <li><a href="#cite" id="toc-cite" class="nav-link" data-scroll-target="#cite">How to cite the pipeline</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/methods.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4750,6 +4788,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4846,6 +4890,11 @@ display: none;
 <td><code>DOUBLET_METHOD=scrublet</code>, <code>QC_MODE=fixed</code> with the preset’s caps, <code>NORM_METHOD=sct</code>, <code>INTEGRATION_METHOD=cca</code>, <code>PC_SWEEP=11,20,30,40,50</code>, <code>CLUSTER_RES=1.9</code>, <code>CONSERVED_MARKERS_BY=sample</code>, <code>KEGG=1 KEGG_VIA=dre</code>, <code>CYTOTRACE=1</code></td>
 </tr>
 <tr class="even">
+<td>Small et al. 2017, stickleback gut, germ-free vs conventional, two populations <span class="citation" data-cites="small2017gut">(<a href="#ref-small2017gut" role="doc-biblioref">Small et al. 2017</a>)</span></td>
+<td><code>stickleback</code></td>
+<td>bulk RNA track: <code>DE_METHOD=limma DE_BLOCK=flask DE_FILTER=cpm DE_MIN_CPM=2 DE_ALPHA=0.1 DE_DESIGN=&quot;~ treatment * population&quot; DE_INTERACTIONS=treatment:population DE_INTERACTION_RESIDUALS=1 DE_PERMANOVA=1 SEX_CHROM=groupXIX KEGG=1 KEGG_VIA=hsa KEGG_METHOD=gage PATHVIEW=1 GO_SOURCE=ensembl GO_ENSEMBL_DATASET=gaculeatus_gene_ensembl</code>; then <code>tools/compare_published.R</code> against the paper’s tables and the Rawls et al. 2004 zebrafish gut lists through orthologs</td>
+</tr>
+<tr class="odd">
 <td>Healey et al. 2026, craniofacial GRNs across fishes <span class="citation" data-cites="healey2026cnc">(<a href="#ref-healey2026cnc" role="doc-biblioref">Healey et al. 2026</a>)</span></td>
 <td><code>pipefish</code>, <code>stickleback</code> (extended annotation), zebrafish atlas</td>
 <td>the above, plus <code>tools/rename_matrix.R</code> to zebrafish symbols, <code>tools/cross_species_integrate.R --norm sct --method cca --downsample-equal</code>, <code>CROSS_SPECIES_DE=1 CROSS_SPECIES_N=100</code>, <code>WGCNA_MODE=cells WGCNA_BY=species WGCNA_CONNECTIVITY=1</code>, <code>tools/compare_nhoods.R</code>; bulk ATAC with <code>ATAC_BULK_PEAKS=genrich</code>; then <a href="../learn/conserved_elements.html">conserved elements</a></td>
@@ -4883,7 +4932,7 @@ Bergen, Volker, Marius Lange, Stefan Peidli, F. Alexander Wolf, and Fabian J. Th
 Cantalapiedra, Carlos P., Ana Hernández-Plaza, Ivica Letunic, Peer Bork, and Jaime Huerta-Cepas. 2021. <span>“<span class="nocase">eggNOG-mapper</span> V2: Functional Annotation, Orthology Assignments, and Domain Prediction at the Metagenomic Scale.”</span> <em>Molecular Biology and Evolution</em> 38 (12): 5825–29. <a href="https://doi.org/10.1093/molbev/msab293">https://doi.org/10.1093/molbev/msab293</a>.
 </div>
 <div id="ref-cresko2026pipeline" class="csl-entry" role="listitem">
-Cresko, William A. 2026. <em>Cresko Lab Bulk and Single Cell Analysis Workflow for Non-Model Species</em>. V. 0.11.0. Released. <a href="https://github.com/wcresko/scrnaseq_pipeline">https://github.com/wcresko/scrnaseq_pipeline</a>.
+Cresko, William A. 2026. <em>Cresko Lab Bulk and Single Cell Analysis Workflow for Non-Model Species</em>. V. 0.12.0. Released. <a href="https://github.com/wcresko/scrnaseq_pipeline">https://github.com/wcresko/scrnaseq_pipeline</a>.
 </div>
 <div id="ref-dann2022milo" class="csl-entry" role="listitem">
 Dann, Emma, Neil C. Henderson, Sarah A. Teichmann, Michael D. Morgan, and John C. Marioni. 2022. <span>“Differential Abundance Testing on Single-Cell Data Using k-Nearest Neighbor Graphs.”</span> <em>Nature Biotechnology</em> 40 (2): 245–53. <a href="https://doi.org/10.1038/s41587-021-01033-z">https://doi.org/10.1038/s41587-021-01033-z</a>.
@@ -4911,6 +4960,9 @@ Langfelder, Peter, and Steve Horvath. 2008. <span>“<span>WGCNA</span>: An <spa
 </div>
 <div id="ref-love2014deseq2" class="csl-entry" role="listitem">
 Love, Michael I., Wolfgang Huber, and Simon Anders. 2014. <span>“Moderated Estimation of Fold Change and Dispersion for <span>RNA</span>-Seq Data with <span>DESeq2</span>.”</span> <em>Genome Biology</em> 15 (12): 550. <a href="https://doi.org/10.1186/s13059-014-0550-8">https://doi.org/10.1186/s13059-014-0550-8</a>.
+</div>
+<div id="ref-small2017gut" class="csl-entry" role="listitem">
+Small, Clayton M., Kathryn Milligan-Myhre, Susan Bassham, Karen Guillemin, and William A. Cresko. 2017. <span>“Host Genotype and Microbiota Contribute Asymmetrically to Transcriptional Variation in the Threespine Stickleback Gut.”</span> <em>Genome Biology and Evolution</em> 9 (3): 504–20. <a href="https://doi.org/10.1093/gbe/evx014">https://doi.org/10.1093/gbe/evx014</a>.
 </div>
 <div id="ref-squair2021confronting" class="csl-entry" role="listitem">
 <span class="nocase">Squair, Jordan W., Matthieu Gautier, Claudia Kathe, et al.</span> 2021. <span>“Confronting False Discoveries in Single-Cell Differential Expression.”</span> <em>Nature Communications</em> 12: 5692. <a href="https://doi.org/10.1038/s41467-021-25960-2">https://doi.org/10.1038/s41467-021-25960-2</a>.
@@ -5014,7 +5066,7 @@ Young, Matthew D., and Sam Behjati. 2020. <span>“<span>SoupX</span> Removes Am
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5345,11 +5397,11 @@ Young, Matthew D., and Sam Behjati. 2020. <span>“<span>SoupX</span> Removes Am
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/methods.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

@@ -1,0 +1,18 @@
+name: Feature or method request
+description: A new step, option, species or document
+title: "[feature] short description"
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What should the pipeline do, description: "One paragraph. Which step or page, and what changes for a user." }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Which project or paper needs it, description: "The question it answers, or the reviewer comment it addresses." }
+  - type: input
+    id: ref
+    attributes: { label: Method reference, placeholder: "a paper, a tool's URL, or a lab notebook page" }
+  - type: dropdown
+    id: size
+    attributes: { label: Kind of change, options: [new option on an existing step, new step, new track, documentation only, not sure] }

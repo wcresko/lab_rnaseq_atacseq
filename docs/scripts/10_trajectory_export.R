@@ -61,7 +61,7 @@ if (evn("CYTOTRACE", 0) == 1) safe_plot({
   cells <- colnames(obj)
   if (nzchar(lin)) cells <- cells[obj$celltype %in% trimws(strsplit(lin, ",")[[1]])]
   grp <- if (nzchar(by) && by %in% colnames(obj@meta.data)) obj@meta.data[cells, by] else rep("all", length(cells))
-  set.seed(1)
+  set.seed(SEED)
   pick <- unlist(lapply(split(cells, list(obj$celltype[match(cells, colnames(obj))], grp), drop = TRUE),
                         function(x) if (length(x) > n_per) sample(x, n_per) else x))
   msg("CytoTRACE2 on", length(pick), "cells (", n_per, "per cluster", if (nzchar(by)) paste("per", by) else "", ")")

@@ -30,3 +30,5 @@ dependencies:
   - pip
   - pip:
       - liana>=1.4     # 15 cell-cell communication (LIANA=1)
+      - cellrank>=2.0  # 12 TRAJECTORY_METHOD=cellrank (fate probabilities)
+      - celltypist     # 06 ANNOTATION_METHOD=celltypist (through reticulate)

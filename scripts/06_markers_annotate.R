@@ -26,6 +26,13 @@
 #                   per cluster across its levels (markers_conserved_<cluster>.tsv)
 #   annotation_suggestions.tsv: for each cluster, the best-scoring marker set, its
 #                   score and its margin over the runner-up (a starting point, not a label)
+#   ANNOTATION_METHOD  markers (default: the tables above, you name the clusters) |
+#                   transfer (Seurat FindTransferAnchors/MapQuery from ANNOTATION_REFERENCE,
+#                   an annotated .rds such as the lab's pipefish or stickleback atlas, after
+#                   tools/rename_matrix.R when the species differ) | celltypist (a CellTypist
+#                   model, CELLTYPIST_MODEL, through reticulate; gene names must match the model)
+#                   transfer/celltypist label a cluster automatically when >= ANNOTATION_MIN_FRACTION
+#                   of its cells agree; the log still has to be reviewed and signed
 
 source("wf_common.R")
 od  <- outdir("06_markers")
@@ -137,6 +144,53 @@ if ("stress_score" %in% colnames(obj@meta.data)) safe_plot({
   if (length(hi)) msg("high-stress clusters (check before naming them a cell type):", paste(hi, collapse = ", "))
 })
 
+# ---- reference-based labels (ANNOTATION_METHOD=transfer | celltypist) ------------------
+ann_method <- tolower(ev("ANNOTATION_METHOD", "markers"))
+auto_label <- NULL
+if (ann_method %in% c("transfer", "celltypist")) safe_plot({
+  q <- JoinLayers(obj)
+  if (ann_method == "transfer") {
+    ref_file <- ev("ANNOTATION_REFERENCE"); rcol <- ev("ANNOTATION_REFERENCE_COL", "celltype")
+    if (!file.exists(ref_file)) stop("ANNOTATION_METHOD=transfer needs ANNOTATION_REFERENCE (an annotated .rds)")
+    ref <- UpdateSeuratObject(readRDS(ref_file)); if (!rcol %in% colnames(ref@meta.data)) stop("ANNOTATION_REFERENCE has no column ", rcol)
+    common <- intersect(rownames(ref), rownames(q))
+    if (length(common) < 500) stop("only ", length(common), " gene names shared with the reference: rename the matrix to shared orthologs first (tools/rename_matrix.R)")
+    if (!"pca" %in% Reductions(ref)) { ref <- NormalizeData(ref); ref <- FindVariableFeatures(ref); ref <- ScaleData(ref); ref <- RunPCA(ref, verbose = FALSE) }
+    nm <- if (DefaultAssay(q) == "SCT") "SCT" else "LogNormalize"
+    anchors <- FindTransferAnchors(reference = ref, query = q, normalization.method = nm, reference.reduction = "pca", dims = 1:30)
+    q <- MapQuery(anchorset = anchors, query = q, reference = ref, refdata = list(ref_label = rcol), reference.reduction = "pca")
+    obj$predicted_label <- q$predicted.ref_label; obj$predicted_score <- q$predicted.ref_label.score
+    msg("reference mapping from", basename(ref_file), "(", rcol, "):", length(unique(obj$predicted_label)), "labels")
+  } else {
+    ct <- reticulate::import("celltypist"); scp <- reticulate::import("scanpy"); ad <- reticulate::import("anndata")
+    adata <- ad$AnnData(X = Matrix::t(LayerData(q, layer = "counts")))
+    adata$obs_names <- colnames(q); adata$var_names <- rownames(q)
+    scp$pp$normalize_total(adata, target_sum = 1e4); scp$pp$log1p(adata)
+    model <- ev("CELLTYPIST_MODEL"); if (!nzchar(model)) stop("ANNOTATION_METHOD=celltypist needs CELLTYPIST_MODEL (a model name or .pkl)")
+    pred <- ct$annotate(adata, model = model, majority_voting = TRUE)
+    pl <- reticulate::py_to_r(pred$predicted_labels); pm <- as.matrix(reticulate::py_to_r(pred$probability_matrix))
+    obj$predicted_label <- as.character(pl$majority_voting); obj$predicted_score <- apply(pm, 1, max)
+    msg("CellTypist", model, ":", length(unique(obj$predicted_label)), "labels")
+  }
+  # cluster-level summary: the majority label, how much of the cluster agrees, the median score
+  mf <- evn("ANNOTATION_MIN_FRACTION", 0.5)
+  rm_rows <- bind_rows(lapply(levels(obj), function(cl) {
+    i <- Idents(obj) == cl; tb <- sort(table(obj$predicted_label[i]), decreasing = TRUE)
+    data.frame(cluster = cl, n_cells = sum(i), label = names(tb)[1], fraction = round(tb[1] / sum(i), 3),
+               runner_up = if (length(tb) > 1) names(tb)[2] else "", median_score = round(median(obj$predicted_score[i]), 3)) }))
+  rm_rows$auto_label <- ifelse(rm_rows$fraction >= mf & rm_rows$median_score >= 0.5, rm_rows$label, NA)
+  write_tsv(rm_rows, file.path(od, "reference_mapping_by_cluster.tsv")); print(rm_rows)
+  write_tsv(data.frame(cell = colnames(obj), cluster = as.character(Idents(obj)), predicted_label = obj$predicted_label, score = round(obj$predicted_score, 3)),
+            file.path(od, "reference_mapping_per_cell.tsv"))
+  save_plot(DimPlot(obj, group.by = "predicted_label", label = TRUE, repel = TRUE) + NoLegend() + ggtitle(paste("labels by", ann_method)),
+            file.path(od, "umap_predicted_label.pdf"))
+  save_plot(VlnPlot(obj, "predicted_score", pt.size = 0) + geom_hline(yintercept = 0.5, linetype = 2) + NoLegend() +
+              ggtitle("Mapping score per cluster (low = this cluster has no counterpart in the reference)"),
+            file.path(od, "mapping_score_by_cluster.pdf"), w = 12, h = 5)
+  auto_label <- setNames(rm_rows$auto_label, rm_rows$cluster)
+  msg(sum(!is.na(auto_label)), "of", length(auto_label), "clusters labelled automatically (fraction >=", mf, "); the rest stay C<n> until you name them")
+})
+
 # Cell-type labels: on the FIRST pass there is no map — clusters get neutral
 # "C0..Cn" labels and everything downstream runs on clusters. After you review
 # the marker tables, fill in the annotation log (cluster, celltype, markers,
@@ -152,9 +206,17 @@ if (nzchar(map_file) && file.exists(map_file)) {
     paste0("C", as.character(Idents(obj))[is.na(obj$celltype) | obj$celltype == ""])
   file.copy(map_file, file.path(od, "annotation_used.tsv"), overwrite = TRUE)
   msg("applied cell-type map:", map_file)
+} else if (!is.null(auto_label) && any(!is.na(auto_label))) {
+  lab <- auto_label[as.character(Idents(obj))]
+  obj$celltype <- ifelse(is.na(lab), paste0("C", as.character(Idents(obj))), lab)
+  write_tsv(data.frame(cluster = names(auto_label), celltype = ifelse(is.na(auto_label), paste0("C", names(auto_label)), auto_label),
+                       source = ann_method), file.path(od, "annotation_used.tsv"))
+  msg("no CELLTYPE_MAP: cell types from", ann_method, "for the clusters that passed; review annotation_log_prefilled.tsv and sign it")
 } else {
   obj$celltype <- paste0("C", as.character(Idents(obj)))
   msg("no CELLTYPE_MAP set - using cluster labels C0..Cn as celltype")
+}
+if (!nzchar(map_file) || !file.exists(map_file)) {
   # a pre-filled annotation log to copy, edit and point CELLTYPE_MAP at
   tmpl <- data.frame(cluster = levels(obj), celltype = "",
                      n_cells = as.integer(table(Idents(obj))[levels(obj)]),
@@ -163,6 +225,7 @@ if (nzchar(map_file) && file.exists(map_file)) {
                      specific_markers = best$best_markers[match(levels(obj), best$cluster)],
                      suggested = if (file.exists(file.path(od, "annotation_suggestions.tsv"))) {
                        sg <- read.delim(file.path(od, "annotation_suggestions.tsv")); paste0(sg$suggested, " (", sg$confidence, ")")[match(levels(obj), as.character(sg$cluster))] } else "",
+                     reference_label = if (!is.null(auto_label)) ifelse(is.na(auto_label[levels(obj)]), "", auto_label[levels(obj)]) else "",
                      evidence = "", who = "", date = "")
   write_tsv(tmpl, file.path(od, "annotation_log_prefilled.tsv"))
 }

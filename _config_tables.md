@@ -10,6 +10,7 @@
 |---|---|---|---|---|
 | `PIRG` | `nereus` | paths below | Your Talapas PIRG. | — |
 | `WORK` | `/projects/${PIRG}/${USER}/scrnaseq_daphnia_run1` | everything | Run directory. Use a fresh one per run or species. | new run |
+| `SEED` | `20260101` | all steps | One random seed for every step (UMAP, clustering, doublets, downsampling, permutations, GSEA). Change it to test that a result is not a fluke. | 03 |
 | `WF` | `${WORK}/workflow` | `SAMPLES_TSV` | Where this repo is staged on Talapas. | — |
 | `SLURM_MAIL` | `""` | [submit_all](guides/submit_all.qmd), [submit_atac](guides/submit_atac.qmd) | E-mail address for SLURM `--mail-type=FAIL` notices. Empty = no mail. | — |
 | `SPECIES_PRESET` | `""` | end of config.sh | Name of a file in `config/presets/` (`daphnia_lumholtzi`, `stickleback`, `pipefish`). Sourced **last**, so it overrides the species, mito, cell-cycle, ortholog and motif values. See [Presets](guides/tools.qmd#presets). | 01 |
@@ -26,6 +27,7 @@
 | `PART_ATAC` | `""` | submit scripts | Per-step override, e.g. `PART_01=computelong` for a huge genome, `PART_R=memory` for a 500k-cell run. | — |
 | `PART_BULK` | `""` | submit scripts | Per-step override, e.g. `PART_01=computelong` for a huge genome, `PART_R=memory` for a 500k-cell run. | — |
 | `PART_GPU` | `gpu` | submit scripts | Per-step override, e.g. `PART_01=computelong` for a huge genome, `PART_R=memory` for a 500k-cell run. | — |
+| `PART_TOOLS` | `""` | 00, tools/run_tool.sh | Partition for tools/run_tool.sh jobs and the stage-check checksum job (empty = SLURM_PARTITION). | — |
 
 ## Species and reference {#cfg-reference}
 
@@ -50,14 +52,16 @@ For a new species change `SPECIES` and the `GENOME_*` lines (or write a [preset]
 
 ## Raw data {#cfg-rawdata}
 
-**Steps:** [00 · Stage check](guides/00_stage_check.qmd)  
-**Learn:** [From "your FASTQs are ready" to step 00](learn/gc3f.qmd#delivery)
+**Steps:** [00 · Stage check](guides/00_stage_check.qmd) · [02m · Multiplexed samples](guides/02m_cellranger_multi.qmd)  
+**Learn:** [From "your FASTQs are ready" to step 00](learn/gc3f.qmd#delivery) · [Tagged samples on one well](learn/sample_sheet.qmd#multiplex)
 
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `FASTQ_DIR` | `${WORK}/fastq` | [00](guides/00_stage_check.qmd), [02](guides/02_cellranger_count.qmd) | The GC3F delivery folder. | 02 |
 | `SAMPLES_TSV` | `${WF}/config/samples.tsv` | [00](guides/00_stage_check.qmd), [02](guides/02_cellranger_count.qmd), [03](guides/03_qc_merge.qmd), [07](guides/07_pseudobulk_de.qmd), [08](guides/08_diff_abundance.qmd), [11](guides/11_velocyto.qmd), [submit_all](guides/submit_all.qmd) | Columns `sample_id`, `fastq_sample`, `condition`, `replicate` (header required, tab-separated; Excel CRLF line endings are tolerated). | 02 |
 | `EXPECT_CELLS` | `8000` | [02](guides/02_cellranger_count.qmd) | Per-sample loading estimate passed to Cell Ranger. | 02 |
+| `MULTIPLEX` | `none` | 00, 02m, submit_all | none, cellplex (CMO), ocm (GEM-X on-chip multiplexing) or hto (antibody hashtags). Tagged samples that share a well go through cellranger multi (02m) and need multiplex_library and cmo_id columns in samples.tsv. | 02m |
+| `HTO_FEATURE_REF` | `""` | 02m | For MULTIPLEX=hto: the 10x feature reference CSV describing the hashtag antibodies. | 02m |
 | `SAMPLE_TYPE` | `cells` | [report](guides/render_report.qmd) | `cells` or `nuclei`; recorded in the run report. Nuclei need `CR_INCLUDE_INTRONS=true`. | — |
 | `CR_CHEMISTRY` | `auto` | [02](guides/02_cellranger_count.qmd) | Cell Ranger `--chemistry`. Set `SC3Pv3`, `SC3Pv4`, `SC5P-R2` when auto-detection fails. | 02 |
 | `CR_INCLUDE_INTRONS` | `true` | [02](guides/02_cellranger_count.qmd) | Cell Ranger `--include-introns`; `false` counts exons only. The flags used are written to `outs/cellranger_flags_used.txt`. | 02 |
@@ -75,6 +79,7 @@ The `#SBATCH --account=nereus` line in every script header is only a fallback: t
 | `R_ENV` | `scrnaseq-wf-r-20261207` | [run_R_steps](guides/submit_all.qmd#r-job), [report](guides/render_report.qmd) | Must match the `name:` in `envs/environment_r.yml`. | — |
 | `PY_ENV` | `scrnaseq-wf-py-20261207` | [11](guides/11_velocyto.qmd), [12](guides/12_velocity.qmd) | Must match `envs/environment_python.yml`. | — |
 | `PY_ENV_PATH` | `${HOME}/.conda/envs/${PY_ENV}` | [run_R_steps](guides/submit_all.qmd#r-job) ([10](guides/10_trajectory_export.qmd)) | Sets `RETICULATE_PYTHON` for the `.h5ad` export. Change it if the env was built with `--prefix`. | — |
+| `ENV_PREFIX_DIR` | `""` | config.sh (env prefix block), 00 | Where the conda envs live when built with envs/build_envs.sh --prefix DIR or --shared. Every *_ENV name becomes DIR/name at the end of config.sh, so conda activate gets a path. | — |
 | `CELLRANGER` | `/projects/${PIRG}/${USER}/software/cellranger-9.0.0/cellranger` | [01](guides/01_build_reference.qmd), [02](guides/02_cellranger_count.qmd) | Full path to the binary, not the module. | — |
 | `EGGNOG_ENV` | `scrnaseq-wf-eggnog` | [13](guides/13_eggnog_mapper.qmd) | Conda env built from `envs/environment_eggnog.yml`; used by step 13 only. | — |
 
@@ -107,11 +112,15 @@ Loose defaults on purpose: inspect `03_qc/` after the first pass, then tighten (
 
 ## Ambient RNA and doublets {#cfg-ambient}
 
-**Steps:** [04 · Doublets](guides/04_doublets.qmd)  
-**Learn:** [Cells per sample and depth (doublet rate)](learn/design.qmd#cells-depth)
+**Steps:** [03a · CellBender](guides/03a_cellbender.qmd) · [04 · Doublets](guides/04_doublets.qmd)  
+**Learn:** [The data are mostly zeros](learn/concepts.qmd#sparse) · [Cells per sample and depth (doublet rate)](learn/design.qmd#cells-depth)
 
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
+| `AMBIENT` | `none` | 03a, 03 | Ambient-RNA removal: none, soupx (inside 03) or cellbender (03a on the GPU partition, then 03 reads its matrix). SOUPX=1 still means soupx. | 03 |
+| `CELLBENDER_ENV` | `scrnaseq-wf-cellbender-20261210` | 03a | Conda env built from envs/environment_cellbender.yml. | 03a |
+| `CELLBENDER_FPR` | `0.01` | 03a | CellBender false-positive rate of removal (--fpr). | 03a |
+| `CELLBENDER_EPOCHS` | `150` | 03a | CellBender training epochs. | 03a |
 | `SOUPX` | `0` | [03](guides/03_qc_merge.qmd) | `1` turns on SoupX correction. Needs `raw_feature_bc_matrix` and Cell Ranger's graphclust clusters. | 03 |
 | `SOUPX_CONTAMINATION` | `""` | [03](guides/03_qc_merge.qmd) | A fixed contamination fraction (e.g. `0.1`) used when SoupX's automatic estimate fails, or always when `SOUPX_FORCE_MANUAL=1`. | 03 |
 | `SOUPX_FORCE_MANUAL` | `0` | [03](guides/03_qc_merge.qmd) | `1` skips the automatic estimate. | 03 |
@@ -132,6 +141,8 @@ Loose defaults on purpose: inspect `03_qc/` after the first pass, then tighten (
 | `INTEGRATION_METHOD` | `harmony` | [05](guides/05_integrate_cluster.qmd) | `cca` / `rpca` (Seurat anchors, as in the papers), `none` (no correction; the guard still reports mixing). | 05 |
 | `INTEGRATION_GROUP` | `sample` | [05](guides/05_integrate_cluster.qmd) | Metadata column integrated over. 05 warns when it equals `DE_FACTOR` (integrating away the effect you test). | 05 |
 | `PC_SWEEP` | `""` | [05](guides/05_integrate_cluster.qmd) | e.g. `10,20,30,50`: clusters and mixing at each number of PCs, as the papers' 11 to 50 sweep. | 05 |
+| `HVG_METHOD` | `vst` | 05 | How step 05 picks variable genes: vst (Seurat), deviance (scry binomial deviance, Townes 2019; suited to sparse non-model data) or pearson (sctransform residual variance). | 05 |
+| `SKETCH_N` | `0` | 05 | Above 0, step 05 runs PCA, integration and clustering on this many leverage-score cells (Seurat v5 sketch) and projects the result to every cell. For atlases that do not fit in memory; 0 = off. | 05 |
 | `N_VARIABLE` | `2000` | [05](guides/05_integrate_cluster.qmd) | Variable features. | 05 |
 | `HARMONY_THETA` | `2` | [05](guides/05_integrate_cluster.qmd) | Harmony diversity penalty; higher mixes samples harder (risk of erasing real condition differences). | 05 |
 | `INTEGRATION_METRIC` | `1` | [05](guides/05_integrate_cluster.qmd) | Writes `integration_metrics.tsv` (kNN sample-mixing entropy; LISI when the `lisi` package is installed). | 05 |
@@ -140,11 +151,18 @@ Loose defaults on purpose: inspect `03_qc/` after the first pass, then tighten (
 | `CC_REGRESS` | `0` | [05](guides/05_integrate_cluster.qmd) | `1` regresses the cell-cycle difference score out before PCA. | 05 |
 | `CELLTYPE_MAP` | `""` | [06](guides/06_markers_annotate.qmd) | TSV with header; the first two columns are cluster and cell type, so a filled **annotation log** (`config/annotation_log_template.tsv`, prefilled by 06 as `annotation_log_prefilled.tsv`) can be used directly. | 06 |
 | `MARKER_SETS_TSV` | `""` | [06](guides/06_markers_annotate.qmd) | TSV with header: cell type, gene (one gene per row). | 06 |
+| `ANNOTATION_METHOD` | `markers` | 06 | How clusters get names in 06: markers (you, from the tables), transfer (Seurat label transfer from ANNOTATION_REFERENCE) or celltypist (CELLTYPIST_MODEL). Automatic labels still go through the annotation log. | 06 |
+| `ANNOTATION_REFERENCE` | `""` | 06 | An annotated .rds (a lab atlas) for ANNOTATION_METHOD=transfer; rename genes to shared orthologs first when the species differ. | 06 |
+| `ANNOTATION_REFERENCE_COL` | `celltype` | 06 | The label column of the reference. | 06 |
+| `CELLTYPIST_MODEL` | `""` | 06 | A CellTypist model name or .pkl for ANNOTATION_METHOD=celltypist; gene names must match the model. | 06 |
+| `ANNOTATION_MIN_FRACTION` | `0.5` | 06 | A cluster is labelled automatically when this fraction of its cells share the label and the median score is at least 0.5. | 06 |
 | `MARKER_SCORING` | `modulescore` | [06](guides/06_markers_annotate.qmd) | `ucell` for rank-based marker-set scores. | 06 |
 | `MARKER_SPECIFIC_IN` | `60` | [06](guides/06_markers_annotate.qmd) | The papers' DotPlot rule: a specific marker is expressed in ≥ 60 % of the cluster and ≤ 10 % of other cells (`markers_specific.tsv`). | 06 |
 | `MARKER_SPECIFIC_OUT` | `10` | [06](guides/06_markers_annotate.qmd) | The papers' DotPlot rule: a specific marker is expressed in ≥ 60 % of the cluster and ≤ 10 % of other cells (`markers_specific.tsv`). | 06 |
 | `CONSERVED_MARKERS_BY` | `""` | [06](guides/06_markers_annotate.qmd) | A metadata column (e.g. `species`, `condition`): `FindConservedMarkers` across its levels. | 06 |
 | `TRAJ_START_CLUSTER` | `""` | [10](guides/10_trajectory_export.qmd) | A `celltype` value (e.g. `C3`). | 10, then 12 |
+| `TRAJECTORY_METHOD` | `slingshot` | 12 | slingshot (10, always) or cellrank (12 also runs CellRank 2: terminal states and fate probabilities to compare with slingshot). | 12 |
+| `CELLRANK_N_STATES` | `0` | 12 | Number of CellRank macrostates; 0 = chosen from the Schur eigengap. | 12 |
 | `CYTOTRACE` | `0` | [10](guides/10_trajectory_export.qmd) | `1` runs CytoTRACE2 (potency per cell), `CYTOTRACE_N` cells per cluster (125 in the papers), optionally per `CYTOTRACE_BY` level and restricted to `CYTOTRACE_LINEAGES`. | 10 |
 | `CYTOTRACE_LINEAGES` | `""` | [10](guides/10_trajectory_export.qmd) | Optional cluster groups scored separately, `"neural:0,3,7;muscle:2,10"` (as in Healey 2024); empty = all cells together. | 10 |
 | `CYTOTRACE_BY` | `""` | [10](guides/10_trajectory_export.qmd) | Metadata column (e.g. `species`) compared within each cluster with `CYTOTRACE_N` cells per level. | 10 |
@@ -163,6 +181,18 @@ Used by [07](guides/07_pseudobulk_de.qmd), [08](guides/08_diff_abundance.qmd), [
 | `DE_DESIGN` | `"~ condition"` | 07, 08, A07 | Any DESeq2/limma-style formula over sample-sheet columns, e.g. `~ batch + condition`, `~ sex + condition`, `~ condition + time`. The last term is the one tested unless `DE_FACTOR` says otherwise. | 07 |
 | `DE_REFERENCE` | `""` | 07, 08, A07 | Reference level of `DE_FACTOR`; empty means alphabetically first. | 07 |
 | `DE_CONTRASTS` | `""` | 07, 08, A07 | `alt_vs_ref;alt2_vs_ref` to choose contrasts; empty means every level against the reference. Each contrast gets its own table (`de_<celltype>_<alt>_vs_<ref>.tsv`, `da_results_<alt>_vs_<ref>.tsv`). | 07 |
+| `DE_ALPHA` | `0.05` | 07, A07, B04, BA04 (`run_de()`) | FDR cutoff behind every "n significant" count, enrichment input list, motif set and plot. 0.1 reproduces Small et al. 2017. | 07 |
+| `DE_FILTER` | `cpm` | 07, A07, B04, BA04 (`run_de()`) | Which genes or peaks are tested: cpm (CPM >= DE_MIN_CPM in >= DE_MIN_SAMPLES samples), filterbyexpr (edgeR defaults) or total (row sum >= 10). The kept count is written to gene_filter.tsv. | 07 |
+| `DE_MIN_CPM` | `2` | 07, A07, B04, BA04 (`run_de()`) | CPM threshold for DE_FILTER=cpm. | 07 |
+| `DE_MIN_SAMPLES` | `0` | 07, A07, B04, BA04 (`run_de()`) | Samples that must pass DE_MIN_CPM; 0 = the size of the smallest group. | 07 |
+| `DE_BLOCK` | `""` | 07, A07, B04, BA04 (`run_de()`) | A sample-sheet column that groups samples without being a fixed effect (flask, tank, family, animal). limma fits it as a random effect (duplicateCorrelation); DESeq2 and edgeR add it as a fixed effect when it is not nested inside DE_FACTOR. | 07 |
+| `DE_INTERACTIONS` | `""` | 07, A07, B04, BA04 (`run_de()`) | colA:colB;... interaction terms to test. Every coefficient gets its own table (de_interaction_*.tsv). | 07 |
+| `DE_INTERACTION_RESIDUALS` | `0` | 07, A07, B04, BA04 (`run_de()`) | 1 = also run the main contrasts inside every level of the other column and screen fold-change residuals, the Small et al. 2017 approach to population-by-treatment effects. | 07 |
+| `DE_INTERACTION_TAIL` | `0.0125` | 07, A07, B04, BA04 (`run_de()`) | Fraction of genes in each tail of the residual distribution called candidates (0.0125 = outer 1.25 % each side). | 07 |
+| `DE_PERMANOVA` | `0` | 07, A07, B04, BA04 (`run_de()`) | 1 = nMDS on Bray-Curtis distances of TMM CPM plus vegan adonis2 for every design term (variance_partition.tsv) and a dispersion test per factor. | 07 |
+| `DE_SVA` | `0` | 07, A07, B04, BA04 (`run_de()`) | k > 0 adds k surrogate variables (sva::svaseq) to the design. Refuses when one tracks DE_FACTOR. | 07 |
+| `DE_SVA_MAX_R2` | `0.5` | 07, A07, B04, BA04 (`run_de()`) | A surrogate variable with R2 above this against DE_FACTOR stops the run. | 07 |
+| `SEX_CHROM` | `""` | B04, 07 | Name of the sex chromosome in GENOME_GTF (stickleback groupXIX). With a sex column the sheet is checked against clustering on those genes, and sex-biased genes are listed. | 07 |
 | `PB_MIN_CELLS` | `10` | 07, A07 | A cell type × sample aggregate with fewer cells is dropped (listed in `pseudobulk_dropped_small_samples.tsv`). | 07 |
 | `LFC_SHRINK` | `1` | 07 | `apeglm` shrinkage; adds `log2FoldChange_shrunk`. | 07 |
 | `DE_METHOD` | `deseq2` | 07, B04, BA04 (`run_de()`) | `edger` (quasi-likelihood) or `limma` (voom). Output columns are the same whatever the engine. | 07 |
@@ -176,8 +206,8 @@ Used by [07](guides/07_pseudobulk_de.qmd), [08](guides/08_diff_abundance.qmd), [
 
 Each option needs its own packages (see `envs/`) and its checkpoint; the [rerun recipes](Troubleshooting.qmd#rerun-recipes) say what to delete.
 
-**Steps:** [15 · LIANA](guides/15_cell_communication.qmd) · [16 · SAMap](guides/16_samap.qmd) · [17 · Cross-species DE](guides/17_cross_species_de.qmd) · [⚙ Tools you run by hand](guides/tools.qmd)  
-**Learn:** [Questions about processes](learn/which_analysis.qmd#processes) · [Beyond the pipeline: cross-species cell types](learn/beyond.qmd#handoff) · [Beyond the pipeline](learn/beyond.qmd#handoff)
+**Steps:** [15 · LIANA](guides/15_cell_communication.qmd) · [16 · SAMap](guides/16_samap.qmd) · [17 · Cross-species DE](guides/17_cross_species_de.qmd) · [18 · Gene regulatory networks](guides/18_grn.qmd) · [⚙ Tools you run by hand](guides/tools.qmd)  
+**Learn:** [Questions about processes](learn/which_analysis.qmd#processes) · [Beyond the pipeline: cross-species cell types](learn/beyond.qmd#handoff) · [Gene regulatory networks: SCENIC, Pando, FigR, GLUE](learn/beyond.qmd#grn) · [Beyond the pipeline](learn/beyond.qmd#handoff)
 
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
@@ -212,9 +242,23 @@ Each option needs its own packages (see `envs/`) and its checkpoint; the [rerun 
 | `KEGG` | `0` | [14](guides/14_enrichment.qmd), B05 | `1` adds KEGG pathways: through `KEGG_ORG` when KEGG has the species, otherwise through `ORTHOLOG_TABLE` to `KEGG_VIA` (`dre` zebrafish by default). Needs network at run time (cached). | 14 |
 | `KEGG_ORG` | `""` | [14](guides/14_enrichment.qmd), B05 | KEGG organism code when KEGG has this species (`dre`, `hsa`, …); empty uses `KEGG_VIA` through orthologs. | 14 |
 | `KEGG_VIA` | `dre` | [14](guides/14_enrichment.qmd), B05 | Model species whose KEGG pathways are borrowed through `ORTHOLOG_TABLE` (`dre` zebrafish, `dme` fly, `hsa` human). | 14 |
+| `KEGG_METHOD` | `ora` | 14, B05 | What runs on the KEGG sets in 14: ora (clusterProfiler; plus fgsea when GSEA=1) or gage (GAGE on the ranked statistic, Luo 2009, as Small et al. 2017 did). | 14 |
+| `PATHVIEW` | `0` | 14, B05 | 1 = with KEGG_METHOD=gage, draw the top PATHVIEW_N pathways with our fold changes on the model species' KEGG map (needs network at run time). | 14 |
+| `PATHVIEW_N` | `5` | 14, B05 | Pathways drawn by Pathview. | 14 |
+| `GO_SOURCE` | `eggnog` | 14, B05 | Where 14 gets GO terms: eggnog (step 13's annotations) or ensembl (biomaRt for GO_ENSEMBL_DATASET; Ensembl gene ids; cached under LAB_SHARED/annotations). | 14 |
+| `GO_ENSEMBL_DATASET` | `""` | 14, B05 | The Ensembl biomaRt dataset, e.g. gaculeatus_gene_ensembl. | 14 |
 | `GENE_SETS_GMT` | `""` | [14](guides/14_enrichment.qmd), B05 | Your own `.gmt` gene sets (this species' ids). | 14 |
 | `ENRICH_MARKERS` | `1` | [14](guides/14_enrichment.qmd) | Also enrich each cluster's 06 markers (what is this cluster?). | 14 |
 | `SHINYCELL` | `0` | report | Reminder flag; the export itself is [tools/export_shinycell.R](guides/tools.qmd#shinycell). | — |
+| `GRN_METHOD` | `none` | 18, submit_all | Step 18: none, scenic (pySCENIC from expression + cisTarget motif rankings of a model species) or pando (Multiome object from J02). | 18 |
+| `GRN_ENV` | `scrnaseq-wf-grn-20261210` | 18, submit_all | Conda env built from envs/environment_grn.yml (pySCENIC). | 18 |
+| `GRN_TF_LIST` | `""` | 18, submit_all | scenic: one TF symbol per line (model-species names). | 18 |
+| `GRN_RANKING_DB` | `""` | 18, submit_all | scenic: cisTarget .feather ranking files, comma-separated. | 18 |
+| `GRN_MOTIF_ANNOT` | `""` | 18, submit_all | scenic: motif-to-TF annotation .tbl. | 18 |
+| `GRN_OBJECT` | `""` | 18, submit_all | pando: the Multiome object; empty = J02_multiome.rds. | 18 |
+| `GRN_BSGENOME` | `""` | 18, submit_all | pando: a BSgenome package name; empty = scan GENOME_FASTA. | 18 |
+| `GRN_N_GENES` | `3000` | 18, submit_all | pando: variable genes modelled. | 18 |
+| `GRN_MAX_CELLS` | `20000` | 18, submit_all | Cells subsampled above this in step 18. | 18 |
 
 ## Functional annotation {#cfg-function}
 
@@ -249,6 +293,7 @@ When a `*_CONTAINER` path is set and the image exists, the matching jobs run ins
 
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
+| `CONTAINER_DIR` | `${LAB_SHARED}/containers` | containers/build_containers.sh, wf_env.sh | Where containers/build_containers.sh writes the .sif images (the lab's shared area by default). | — |
 | `R_CONTAINER` | `""` | [run_R_steps](guides/submit_all.qmd#r-job) | Path to an Apptainer `.sif`; when set and present, R steps run inside it instead of `R_ENV`. See [Containers](learn/conda.qmd#containers). | — |
 | `ATAC_CONTAINER` | `""` | [run_ATAC_steps](guides/submit_atac.qmd#r-job), [J02](guides/J02_multiome_wnn.qmd) | Same for the ATAC track. | — |
 | `PY_CONTAINER` | `""` | [12](guides/12_velocity.qmd), [15](guides/15_cell_communication.qmd) | Same for the Python steps. | — |
@@ -292,6 +337,7 @@ These live in their own block at the end of `config.sh` and are ignored by the R
 | `ATAC_PEAKS` | `cellranger` | [A05](guides/A05_atac_integrate_cluster.qmd) | `macs3` re-calls peaks per cluster with MACS3 after a first clustering, rebuilds the counts on the union (`macs3` assay) and clusters again. Downstream steps use the new assay. | A05 |
 | `ATAC_GENOME_SIZE` | `""` | [A05](guides/A05_atac_integrate_cluster.qmd) | Effective genome size for MACS3; empty means 0.8 × the FASTA length. | A05 |
 | `ATAC_N_LSI` | `30` | [A05](guides/A05_atac_integrate_cluster.qmd), [J01](guides/J01_join_rna_atac.qmd) | Component 1 is always dropped. | A05 |
+| `ATAC_DEPTHCOR_MAX` | `0.7` | A05 | A05 drops every LSI component whose absolute correlation with fragment depth is above this; the table lsi_depth_correlation.tsv records the decision. | A05 |
 | `ATAC_CLUSTER_RES` | `0.5` | [A05](guides/A05_atac_integrate_cluster.qmd) | Clustering resolution on the LSI/Harmony graph; pick from the A05 sweep as for `CLUSTER_RES`. | A05 |
 | `ATAC_CELLTYPE_MAP` | `""` | [A06](guides/A06_atac_gene_activity.qmd) | Optional TSV `cluster<TAB>celltype`. | A06 |
 | `ATAC_JASPAR_TAXGROUP` | `vertebrates` | [A08](guides/A08_atac_motifs.qmd) | `vertebrates` for fish; try `insects` for *Daphnia*. | A08 |
@@ -320,6 +366,9 @@ Own block in `config.sh`. Shares `SPECIES`, `REF_DIR`, `MITO_FASTA`, the `DE_*` 
 | `BULK_PAIRED` | `1` | [B02](guides/B02_bulk_trim_qc.qmd), [B03](guides/B03_bulk_quant.qmd) | `0` for single-end. | B02 |
 | `BULK_QUANT` | `salmon` | [B01](guides/B01_build_bulk_index.qmd), [B03](guides/B03_bulk_quant.qmd), [B04](guides/B04_bulk_de.qmd) | `star` for genome alignment with a BAM. | B01 |
 | `BULK_LIBTYPE` | `A` | [B03](guides/B03_bulk_quant.qmd), [B04](guides/B04_bulk_de.qmd) | salmon library type (`A` = detect; `ISR` for dUTP stranded). Picks the STAR strand column too. | B03 |
+| `BULK_STRAND_CHECK` | `1` | B04 | 1 = B04 stops when the samples disagree on strandedness or the reads do not fit BULK_LIBTYPE. The table is strandedness.tsv either way. | B04 |
+| `BULK_MIN_COMPATIBLE` | `0.8` | B04 | salmon's compatible_fragment_ratio below this means BULK_LIBTYPE does not describe the library. | B04 |
+| `BULK_GENES_BED12` | `""` | B03 | Optional BED12 of gene models for RSeQC infer_experiment and read_distribution after STAR (B03). Empty skips them. | B03 |
 | `SALMON_INDEX` | `${REF_DIR}/salmon_${SPECIES}` | B01, B03, B04 | Decoy-aware index + `tx2gene.tsv`. | B01 |
 | `BULK_STAR_INDEX` | `${STAR_INDEX}` | B01, B03 | Shared with 01b. | B01 |
 | `BULK_ENV` | `scrnaseq-wf-bulk-20261209` | B01–B03, BA01–BA03, 01b, 02b, contamination screen | Built from `envs/environment_bulk.yml`. | — |
@@ -349,8 +398,17 @@ Shares `GENOME_FASTA`, `ATAC_NON_NUCLEAR`, `ATAC_GENOME_SIZE`, the motif setting
 | `BATAC_MAX_FRAG` | `2000` | [BA02](guides/BA02_bulk_atac_align.qmd) | bowtie2 `-X`. | BA02 |
 | `BATAC_BLACKLIST` | `""` | [BA02](guides/BA02_bulk_atac_align.qmd) | BED of regions to exclude. | BA02 |
 | `ATAC_BULK_PEAKS` | `macs3` | [BA03](guides/BA03_bulk_atac_peaks.qmd) | `macs3` (per sample + consensus, same caller as A05), `genrich` (all replicates at once, Healey 2026), `both`. | BA03 |
+| `BATAC_MIN_REPLICATES` | `2` | submit_bulk_atac | submit_bulk_atac.sh refuses a condition with fewer libraries. 1 allows a single library (peaks only, no test). | — |
+| `BATAC_IDR` | `0` | BA03 | 1 = IDR between every pair of replicates of a condition on the MACS3 peaks (BA03 idr/idr_summary.tsv). | BA03 |
 | `BATAC_CONSENSUS_MIN` | `2` | [BA03](guides/BA03_bulk_atac_peaks.qmd) | Samples a MACS3 peak must be found in (`1` = union). | BA03 |
 | `BATAC_MACS_Q` | `0.01` | [BA03](guides/BA03_bulk_atac_peaks.qmd) | MACS3 `-q` (also Genrich `-q`). | BA03 |
+| `BATAC_MIN_TSS` | `5` | BA02, BA03, BA04, submit_bulk_atac | Flag a bulk ATAC sample whose TSS enrichment is below this (ENCODE asks for more than 7 on human; 5 is realistic for a non-model genome). | BA02 |
+| `BATAC_MAX_MITO` | `0.3` | BA02, BA03, BA04, submit_bulk_atac | Flag a sample with a higher mitochondrial read fraction. | BA02 |
+| `BATAC_MAX_DUP` | `0.3` | BA02, BA03, BA04, submit_bulk_atac | Flag a sample with a higher duplication rate. | BA02 |
+| `BATAC_MIN_NRF` | `0.7` | BA02, BA03, BA04, submit_bulk_atac | Flag a sample whose non-redundant fraction (distinct fragment positions / all) is lower. ENCODE: above 0.9 ideal, below 0.7 severe bottlenecking. | BA02 |
+| `BATAC_MIN_PBC1` | `0.7` | BA02, BA03, BA04, submit_bulk_atac | Flag a sample whose PCR bottlenecking coefficient 1 (positions seen once / distinct positions) is lower. ENCODE: above 0.9 ideal. | BA02 |
+| `BATAC_MIN_PBC2` | `1` | BA02, BA03, BA04, submit_bulk_atac | Flag a sample whose PCR bottlenecking coefficient 2 (seen once / seen twice) is lower. ENCODE: above 3 ideal, below 1 severe. | BA02 |
+| `BATAC_MIN_FRIP` | `0.2` | BA03, BA04 | Flag a sample whose fraction of fragments in peaks is lower. ENCODE: above 0.3 ideal, 0.2 acceptable. | BA04 |
 | `BATAC_MOTIFS` | `1` | [run_bulk_atac_steps](guides/submit_bulk_atac.qmd#r-job) | `1` runs [BA05](guides/BA05_bulk_atac_motifs.qmd). | BA05 |
 | `BATAC_COMPARE_SC` | `1` | [run_bulk_atac_steps](guides/submit_bulk_atac.qmd#r-job) | `1` runs [BA06](guides/BA06_bulk_vs_scatac.qmd) when the scATAC run exists. | BA06 |
 | `COUNTS_BATAC` | `${WORK}/counts_bulk_atac` | derived | Per-sample BAMs and `peaks/`; checkpoints; tables and figures. | — |
@@ -365,3 +423,4 @@ Shares `GENOME_FASTA`, `ATAC_NON_NUCLEAR`, `ATAC_GENOME_SIZE`, the motif setting
 | Variable | Default | Read by | Notes | Rerun from |
 |---|---|---|---|---|
 | `PACKAGE_GTF` | `0` | [package_results.sh](guides/tools.qmd#package) | `1` copies `GENOME_GTF` into the Dryad bundle (extended annotations). | — |
+| `ARCHIVE_DIR` | `${LAB_SHARED}/archive` | tools/package_results.sh --archive | Where package_results.sh --archive puts the bundle .tar and its sha256 before an LSRS request. | — |

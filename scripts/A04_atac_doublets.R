@@ -29,7 +29,7 @@ if (method %in% c("scdblfinder", "both")) {
   counts <- LayerData(obj, assay = "peaks", layer = "counts")
   sce <- SingleCellExperiment(assays = list(counts = counts))
   sce$sample <- obj$sample
-  set.seed(1)
+  set.seed(SEED)
   # Settings from the scDblFinder scATAC vignette: aggregate correlated peaks
   # into ~25 meta-features and compute distances on them directly.
   sce <- scDblFinder(sce, samples = "sample", aggregateFeatures = TRUE,

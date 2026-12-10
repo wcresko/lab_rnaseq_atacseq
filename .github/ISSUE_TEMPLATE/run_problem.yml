@@ -1,0 +1,34 @@
+name: Run problem
+description: A step failed or produced something that looks wrong
+title: "[step NN] short description"
+labels: [bug]
+body:
+  - type: input
+    id: step
+    attributes: { label: Step or script, placeholder: "07_pseudobulk_de.R" }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Pipeline version and commit, description: "provenance/pipeline_version.txt and pipeline_git_commit.txt", placeholder: "0.12.0, abc1234" }
+    validations: { required: true }
+  - type: dropdown
+    id: track
+    attributes: { label: Track, options: [scRNA-seq, scATAC-seq, bulk RNA-seq, bulk ATAC-seq, site or docs] }
+    validations: { required: true }
+  - type: textarea
+    id: error
+    attributes: { label: The last ~30 lines of the SLURM .err file, render: shell }
+    validations: { required: true }
+  - type: textarea
+    id: settings
+    attributes: { label: The config lines that matter, description: "From provenance/config_used.sh. Not the whole file if it holds paths you do not want public.", render: shell }
+  - type: input
+    id: species
+    attributes: { label: Species and data, placeholder: "stickleback, 6 samples, 10x 3' v3.1" }
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before filing
+      options:
+        - label: I ran scripts/preflight.sh and it passed
+        - label: I looked at the symptoms table on the Troubleshooting page

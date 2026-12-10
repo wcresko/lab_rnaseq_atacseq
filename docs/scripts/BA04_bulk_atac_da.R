@@ -25,6 +25,27 @@ counts <- as.matrix(read.delim(file.path(COUNTS_BATAC, "peaks", "counts_peaks.ts
 counts <- counts[, st$sample_id, drop = FALSE]
 msg(nrow(counts), "peaks x", ncol(counts), "samples")
 
+# ---- QC table: BA02 numbers + FRiP from BA03, flagged against ENCODE-style thresholds ----
+safe_plot({
+  qc <- bind_rows(lapply(st$sample_id, function(s) { f <- file.path(COUNTS_BATAC, s, "qc.tsv"); if (file.exists(f)) read.delim(f) }))
+  fr <- file.path(COUNTS_BATAC, "peaks", "frip.tsv")
+  if (file.exists(fr)) qc <- merge(qc, read.delim(fr)[, c("sample_id", "frip")], by = "sample_id", all.x = TRUE)
+  thr <- list(tss_enrichment = c(">=", evn("BATAC_MIN_TSS", 5)), frac_mito = c("<=", evn("BATAC_MAX_MITO", 0.3)), dup_rate = c("<=", evn("BATAC_MAX_DUP", 0.3)),
+              NRF = c(">=", evn("BATAC_MIN_NRF", 0.7)), PBC1 = c(">=", evn("BATAC_MIN_PBC1", 0.7)), PBC2 = c(">=", evn("BATAC_MIN_PBC2", 1)), frip = c(">=", evn("BATAC_MIN_FRIP", 0.2)))
+  flags <- character(nrow(qc))
+  for (m in names(thr)) if (m %in% names(qc)) {
+    v <- suppressWarnings(as.numeric(qc[[m]])); lim <- as.numeric(thr[[m]][2])
+    bad <- !is.na(v) & (if (thr[[m]][1] == ">=") v < lim else v > lim)
+    flags[bad] <- paste(flags[bad], sprintf("%s=%s(%s%s)", m, format(v[bad]), thr[[m]][1], lim))
+  }
+  qc$flags <- trimws(flags)
+  qd <- file.path(BATAC_OUT, "BA02_qc"); dir.create(qd, recursive = TRUE, showWarnings = FALSE)
+  write_tsv(qc, file.path(qd, "qc_all_samples.tsv"))
+  if (any(nzchar(qc$flags))) cat("\n!!!! ATAC QC WARNING:", sum(nzchar(qc$flags)), "sample(s) fail a threshold (BATAC_MIN_TSS/NRF/PBC1/PBC2/FRIP, BATAC_MAX_MITO/DUP):\n",
+                                paste0("     ", qc$sample_id[nzchar(qc$flags)], ": ", qc$flags[nzchar(qc$flags)], collapse = "\n"), "\n\n")
+  else msg("ATAC QC: all", nrow(qc), "samples pass the ENCODE-style thresholds")
+})
+
 # ---- QC plots from BA02 ------------------------------------------------------
 safe_plot({
   fs <- bind_rows(lapply(st$sample_id, function(s) { f <- file.path(COUNTS_BATAC, s, "fragment_sizes.txt")
@@ -58,8 +79,12 @@ safe_plot({
 # ---- design and test ------------------------------------------------------------
 ds <- design_spec(st); f <- ds$factor; coldata <- ds$coldata[colnames(counts), , drop = FALSE]
 design_ok <- check_design(coldata, f, min_reps = 2, label = "BA04")
-de <- run_de(counts, coldata, ds$formula, f, if (design_ok) ds$contrasts else list(), min_counts = 10)
+batch_cols <- check_batches(coldata, f)
+de <- run_de(counts, coldata, ds$formula, f, if (design_ok) ds$contrasts else list(), min_counts = 10,
+             interactions = if (design_ok) ds$interactions else list())
 msg("engine:", de$method)
+write_de_extras(de, od, prefix = "da_", feature = "peak")
+ordination_permanova(counts, coldata, de$design, od, colour = f)
 safe_plot({
   v <- de$vst[order(apply(de$vst, 1, var), decreasing = TRUE)[1:min(5000, nrow(de$vst))], ]
   pc <- prcomp(t(v)); pd <- data.frame(pc$x[, 1:2], coldata[rownames(pc$x), , drop = FALSE]); ve <- round(100 * pc$sdev^2 / sum(pc$sdev^2), 1)
@@ -71,16 +96,16 @@ for (key in names(de$results)) {
   r <- de$results[[key]]; r <- cbind(peak = rownames(r), r)
   if (!is.null(annot)) r <- cbind(r, annot[match(r$peak, annot$peak), c("nearest_gene", "distance_to_tss", "class")])
   write.table(r, file.path(od, paste0("da_", key, ".tsv")), sep = "\t", quote = FALSE, row.names = FALSE)
-  sig <- r[!is.na(r$padj) & r$padj < 0.05, ]
+  sig <- r[!is.na(r$padj) & r$padj < ALPHA, ]
   bed <- function(x, fn) if (nrow(x)) writeLines(paste(sub(":.*", "", x$peak), sub(".*:(\\d+)-.*", "\\1", x$peak), sub(".*-", "", x$peak), x$peak, round(x$log2FoldChange, 2), sep = "\t"), fn)
   bed(sig[sig$log2FoldChange > 0, ], file.path(od, paste0("da_", key, "_up.bed"))); bed(sig[sig$log2FoldChange < 0, ], file.path(od, paste0("da_", key, "_down.bed")))
-  msg(key, ":", nrow(sig), "peaks at padj<0.05 (", sum(sig$log2FoldChange > 0), "more open in", sub("_vs_.*", "", key), ")")
+  msg(key, ":", nrow(sig), "peaks at padj <", ALPHA, "(", sum(sig$log2FoldChange > 0), "more open in", sub("_vs_.*", "", key), ")")
   if (!is.null(annot) && nrow(sig)) write_tsv(sig |> dplyr::filter(!is.na(nearest_gene)) |> dplyr::group_by(nearest_gene) |>
     dplyr::summarise(n_peaks = dplyr::n(), n_up = sum(log2FoldChange > 0), n_down = sum(log2FoldChange < 0), min_padj = min(padj)) |> dplyr::arrange(min_padj),
     file.path(od, paste0("da_", key, "_by_gene.tsv")))
 }
-if (length(de$results)) write_tsv(data.frame(contrast = names(de$results), n_sig_padj05 = vapply(de$results, function(r) sum(r$padj < 0.05, na.rm = TRUE), integer(1))),
+if (length(de$results)) write_tsv(data.frame(contrast = names(de$results), alpha = ALPHA, n_sig = vapply(de$results, function(r) sum(r$padj < ALPHA, na.rm = TRUE), integer(1))),
                                   file.path(od, "da_summary.tsv")) else msg("DA skipped: not enough replicates per level")
-saveRDS(list(results = de$results, vst = de$vst, counts = counts, coldata = coldata, annot = annot, method = de$method,
-             design = ds[c("formula", "factor", "ref", "levels", "contrasts")]), file.path(BATAC_DATA, "BA04_da.rds"))
+saveRDS(list(results = de$results, interactions = de$interactions, vst = de$vst, counts = counts, coldata = coldata, annot = annot, method = de$method,
+             alpha = ALPHA, design = ds[c("formula", "factor", "ref", "levels", "contrasts", "interactions")]), file.path(BATAC_DATA, "BA04_da.rds"))
 msg("wrote", file.path(BATAC_DATA, "BA04_da.rds"))

@@ -21,7 +21,7 @@ subtitle: "scripts/03_qc_merge.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [The data are mostly zeros](../learn/concepts.qmd#sparse) · [QC plots](../learn/reading_figures.qmd#qc) · **Config:** [QC](../Config.qmd#cfg-qc) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [The data are mostly zeros](../learn/concepts.qmd#sparse) · [QC plots](../learn/reading_figures.qmd#qc) · **Config:** [QC](../Config.qmd#cfg-qc) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -56,7 +56,7 @@ For non-model species `percent.mt` only works if you tell the script which
 genes are mitochondrial (`MITO_PATTERN` or `MITO_GENES_FILE`). With neither,
 it is 0 for every cell and `QC_MAX_MT` does nothing. `tools/find_mito_genes.sh`
 pulls the mito gene IDs from the GTF and prints the config lines
-([Steps: species notes](../Steps.qmd#species-design-notes)).
+([Steps: species notes](../sc_steps.qmd#species-design-notes)).
 
 ## What to check
 
@@ -76,6 +76,7 @@ In `${OUT}/03_qc/`:
 
 | Setting | Our default | When to change |
 |---|---|---|
+| `AMBIENT` | `none` | `cellbender` reads the CellBender-corrected matrix from [03a](03a_cellbender.qmd) (`${COUNTS}/<sample>/cellbender/`); `soupx` runs SoupX here; `none` uses Cell Ranger's matrix as is |
 | `QC_MIN_FEATURES` | 300 | Raise to the bottom of the healthy band in the scatter plot (often 200–500). |
 | `QC_MAX_FEATURES` | 0 (no cap) | Set just above the top of the band to trim likely doublets; step 04 handles most doublets anyway. |
 | `QC_MAX_MT` | 0 (off) | Once mito genes are defined: commonly 5–20%, but set it from your plots, not from human defaults. |
@@ -93,6 +94,11 @@ droplet, so every cell looks like it expresses a little of the most abundant
 genes. SoupX estimates that "soup" from the empty droplets (the raw matrix)
 and subtracts it. If SoupX fails for one sample, the log says
 `SoupX FAILED for <sample>` and that sample continues uncorrected.
+`AMBIENT=cellbender` is the heavier alternative: a neural model of the
+background fitted on the GPU in [03a](03a_cellbender.qmd), whose output
+this step reads instead of the Cell Ranger matrix; the log then reports
+the fraction of counts removed per sample. `AMBIENT=cellbender` and
+`SOUPX=1` together are refused.
 
 ## Common problems
 

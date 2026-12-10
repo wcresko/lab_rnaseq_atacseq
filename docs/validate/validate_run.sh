@@ -5,7 +5,7 @@
 # counts fall inside the ranges in expected/ranges.tsv (filled in on the first
 # accepted run - see expected/README.md). Exit 1 on any failure.
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 export SLURM_SUBMIT_DIR="$PWD/scripts"
 track=${1:-rna}; fail=0
 export VALIDATE_TRACK="${track}"

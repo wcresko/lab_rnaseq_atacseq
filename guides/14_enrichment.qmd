@@ -21,7 +21,7 @@ subtitle: "scripts/14_enrichment.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [What p-values do and don't tell you](../learn/concepts.qmd#pvalues) · [Enrichment plots](../learn/reading_figures.qmd#enrichment) · **Config:** [Functional annotation](../Config.qmd#cfg-function) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [What p-values do and don't tell you](../learn/concepts.qmd#pvalues) · [Enrichment plots](../learn/reading_figures.qmd#enrichment) · **Config:** [Functional annotation](../Config.qmd#cfg-function) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -43,6 +43,17 @@ Lists with fewer than 10 genes are skipped.
 ## Why it matters
 
 A DE list of 300 genes is hard to interpret one gene at a time. Enrichment asks whether the list is dominated by genes with a shared function (a GO term), which is often the headline of a results section. The two tests answer different questions: over-representation asks whether a term is common among the significant genes, GSEA asks whether a term's genes sit at the top or bottom of the whole ranking, which also catches many small changes in the same direction.
+
+## The universe {#universe}
+
+Every enrichment test asks "more than expected among what?", and the
+"what" (the universe or background) decides the answer. The script's
+universe is the set of genes that were tested, not the genome: for DE
+results the genes that passed `DE_FILTER`, for cluster markers the genes
+expressed in the object. A universe of all annotated genes inflates every
+tissue-specific term, because the genes that could never have been
+detected count as absent. The universe used is written in
+`enrichment_settings.tsv` and is part of the methods draft.
 
 ## Why the background matters
 
@@ -76,6 +87,8 @@ In `${OUT}/14_enrichment/`:
 
 | Setting | Our default | When to change |
 |---|---|---|
+| `KEGG_METHOD` | `ora` | `gage` runs GAGE on the whole ranked list instead of an over-representation test on the significant genes (both need `KEGG=1` and `KEGG_VIA`); with `PATHVIEW=1` the top `PATHVIEW_N` pathways are drawn with the fold changes coloured in (`<od>/pathview/`) |
+| `GO_SOURCE`, `GO_ENSEMBL_DATASET` | `eggnog`, `""` | `ensembl` takes GO terms from Ensembl through biomaRt (`gaculeatus_gene_ensembl`, `drerio_gene_ensembl`; cached under `${LAB_SHARED}/annotations/`) for a species Ensembl annotates, instead of eggNOG; step 14 then runs without step 13 |
 | `pvalueCutoff`, `qvalueCutoff` | 0.05, 0.2 | Tighten (0.01, 0.05) when lists return hundreds of terms. |
 | Minimum list size | 10 genes | Rarely. |
 | Up vs down genes | combined | Splitting up- and down-regulated genes often gives clearer themes. |

@@ -28,6 +28,8 @@ if any(x in ("--help", "-h") for x in sys.argv[1:]):
 import os, sys
 import pandas as pd
 import scanpy as sc
+import random, numpy as np
+SEED = int(os.environ.get("SEED", "20260101")); random.seed(SEED); np.random.seed(SEED)   # config.sh SEED
 
 def ev(k, d=""):  return os.environ.get(k, d) or d
 DATA, OUT = ev("DATA"), ev("OUT")

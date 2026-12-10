@@ -12,7 +12,7 @@
 # Usage, from the repository root:  bash tools/worked_example_fill.sh [WORK]
 #   WORK defaults to the value in config/config.sh.
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 export SLURM_SUBMIT_DIR="$PWD/scripts"
 source config/config.sh >/dev/null 2>&1
 WORK=${1:-$WORK}; OUT=${WORK}/analysis/output; DATA=${WORK}/analysis/data; COUNTS=${WORK}/counts

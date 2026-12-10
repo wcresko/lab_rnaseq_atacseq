@@ -22,7 +22,7 @@ subtitle: "scripts/17_cross_species_de.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Beyond the pipeline: cross-species cell types](../learn/beyond.qmd#handoff) · **Config:** [Optional downstream steps](../Config.qmd#cfg-optional) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Beyond the pipeline: cross-species cell types](../learn/beyond.qmd#handoff) · **Config:** [Optional downstream steps](../Config.qmd#cfg-optional) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

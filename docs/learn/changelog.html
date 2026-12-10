@@ -4045,6 +4045,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Changelog and versions – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="Current version 0.12.0">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4231,13 +4234,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4258,6 +4265,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4268,6 +4279,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4324,6 +4339,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4386,6 +4405,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4494,11 +4528,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4670,28 +4708,35 @@ display: none;
   <ul>
   <li><a href="#changelog" id="toc-changelog" class="nav-link active" data-scroll-target="#changelog">Changelog</a>
   <ul class="collapse">
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">[0.11.0] - 2026-12-09</a>
+  <li><a href="#unreleased" id="toc-unreleased" class="nav-link" data-scroll-target="#unreleased">[Unreleased]</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">[0.12.0] - 2026-12-10</a>
+  <ul class="collapse">
+  <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
+  <li><a href="#changed" id="toc-changed" class="nav-link" data-scroll-target="#changed">Changed</a></li>
+  <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
+  </ul></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">[0.11.0] - 2026-12-09</a>
   <ul class="collapse">
   <li><a href="#fixed-results-could-change-minor" id="toc-fixed-results-could-change-minor" class="nav-link" data-scroll-target="#fixed-results-could-change-minor">Fixed (results could change; MINOR)</a></li>
-  <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
+  <li><a href="#added-2" id="toc-added-2" class="nav-link" data-scroll-target="#added-2">Added</a></li>
   <li><a href="#changed-site-and-docs-no-results-change" id="toc-changed-site-and-docs-no-results-change" class="nav-link" data-scroll-target="#changed-site-and-docs-no-results-change">Changed (site and docs; no results change)</a></li>
   </ul></li>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">[0.10.0] - 2026-12-09</a>
-  <ul class="collapse">
-  <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
-  <li><a href="#changed" id="toc-changed" class="nav-link" data-scroll-target="#changed">Changed</a></li>
-  <li><a href="#changed-site-and-docs-only-patch" id="toc-changed-site-and-docs-only-patch" class="nav-link" data-scroll-target="#changed-site-and-docs-only-patch">Changed (site and docs only; PATCH)</a></li>
-  <li><a href="#added-2" id="toc-added-2" class="nav-link" data-scroll-target="#added-2">Added</a></li>
-  </ul></li>
-  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">[0.9.0] - 2026-12-08</a>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">[0.10.0] - 2026-12-09</a>
   <ul class="collapse">
   <li><a href="#added-3" id="toc-added-3" class="nav-link" data-scroll-target="#added-3">Added</a></li>
+  <li><a href="#changed-1" id="toc-changed-1" class="nav-link" data-scroll-target="#changed-1">Changed</a></li>
+  <li><a href="#changed-site-and-docs-only-patch" id="toc-changed-site-and-docs-only-patch" class="nav-link" data-scroll-target="#changed-site-and-docs-only-patch">Changed (site and docs only; PATCH)</a></li>
+  <li><a href="#added-4" id="toc-added-4" class="nav-link" data-scroll-target="#added-4">Added</a></li>
+  </ul></li>
+  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">[0.9.0] - 2026-12-08</a>
+  <ul class="collapse">
+  <li><a href="#added-5" id="toc-added-5" class="nav-link" data-scroll-target="#added-5">Added</a></li>
   <li><a href="#fixed" id="toc-fixed" class="nav-link" data-scroll-target="#fixed">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">[0.1.0] - 2026-12-05</a></li>
+  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">[0.1.0] - 2026-12-05</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/changelog.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4704,7 +4749,7 @@ display: none;
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Changelog and versions</h1>
-<p class="subtitle lead">Current version 0.11.0</p>
+<p class="subtitle lead">Current version 0.12.0</p>
 </div>
 
 
@@ -4713,6 +4758,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4721,13 +4772,58 @@ display: none;
 </header>
 
 
-<p>The pipeline version lives in <code>VERSION</code> at the repo root and is copied into every run’s <code>analysis/provenance/pipeline_version.txt</code> together with the git commit. Cite it in methods as “Cresko Lab bulk and single cell analysis workflow v0.11.0”. How versions are chosen: <a href="../learn/contributing.html#versioning">Contributing → Versioning</a>.</p>
+<p>The pipeline version lives in <code>VERSION</code> at the repo root and is copied into every run’s <code>analysis/provenance/pipeline_version.txt</code> together with the git commit. Cite it in methods as “Cresko Lab bulk and single cell analysis workflow v0.12.0”. How versions are chosen: <a href="../learn/contributing.html#versioning">Contributing → Versioning</a>.</p>
 <section id="changelog" class="level1">
 <h1>Changelog</h1>
 <p>All changes that alter results get an entry and a version bump. Tag the repo at each version (<code>git tag -a v0.9.0 -m &quot;...&quot;</code>; <code>git push --tags</code>). The version in <code>VERSION</code> is written into every run’s <code>provenance/</code> folder and the run report, so a methods section can cite it.</p>
 <p>Versioning: MAJOR.MINOR.PATCH. MINOR for new steps or changed defaults (results change), PATCH for documentation and bug fixes that do not change results. v1.0.0 is reserved for the first validated run (see Validated runs).</p>
+<section id="unreleased" class="level2">
+<h2 class="anchored" data-anchor-id="unreleased">[Unreleased]</h2>
+<p>Nothing yet.</p>
+</section>
 <section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section">[0.11.0] - 2026-12-09</h2>
+<h2 class="anchored" data-anchor-id="section">[0.12.0] - 2026-12-10</h2>
+<p>Deep audit 5: statistics the lab’s bulk papers used, ENCODE QC for bulk ATAC, multiplexed and GPU-corrected single-cell inputs, regulatory networks, a shared-environment story for Talapas, tests and continuous checks, and the site split into SC and Bulk steps. Every new behaviour is off by default; a run with an unchanged <code>config.sh</code> gives the same numbers as 0.11 except that every step is now seeded by <code>SEED</code>.</p>
+<section id="added" class="level3">
+<h3 class="anchored" data-anchor-id="added">Added</h3>
+<ul>
+<li><strong>DE engine</strong> (<code>wf_common.R</code>, shared by 07, A07, B04, BA04): <code>DE_ALPHA</code> (every summary now has <code>alpha</code> and <code>n_sig</code> columns), <code>DE_FILTER</code> cpm/filterbyexpr/total with <code>gene_filter.tsv</code>, <code>DE_BLOCK</code> (random effect in limma, fixed otherwise, nested blocks refused), <code>DE_INTERACTIONS</code> with <code>DE_INTERACTION_RESIDUALS</code> outer-tail screen (<code>DE_INTERACTION_TAIL</code>), <code>DE_PERMANOVA</code> (vegan nMDS, adonis2 by term, betadisper), <code>DE_SVA</code> with <code>DE_SVA_MAX_R2</code> guard, <code>SEX_CHROM</code> sex check and <code>sex_biased_*.tsv</code>, within-level contrasts <code>alt_vs_ref@col=level</code>, <code>check_batches()</code> warnings, batch-coloured PCAs in B04.</li>
+<li><strong>One seed</strong>: <code>SEED</code> in <code>config.sh</code> reaches every R and Python step.</li>
+<li><strong>Bulk ATAC QC to ENCODE standards</strong>: NRF, PBC1, PBC2 (BA02), FRiP (BA03), <code>BATAC_MIN_*</code>/<code>BATAC_MAX_*</code> thresholds and a <code>flags</code> column in <code>qc_all_samples.tsv</code> (BA04), <code>BATAC_IDR=1</code> replicate IDR, <code>BATAC_MIN_REPLICATES</code> in <code>submit_bulk_atac.sh</code>.</li>
+<li><strong>Bulk RNA strandedness</strong>: <code>strandedness.tsv</code> from salmon’s <code>lib_format_counts.json</code> or RSeQC <code>infer_experiment</code> (STAR, <code>BULK_GENES_BED12</code>), B04 stops on disagreement (<code>BULK_STRAND_CHECK</code>, <code>BULK_MIN_COMPATIBLE</code>).</li>
+<li><strong>scATAC</strong>: <code>ATAC_DEPTHCOR_MAX</code> drops depth-correlated LSI components (<code>lsi_depth_correlation.tsv</code>).</li>
+<li><strong>Stage check as a job</strong>: the checksum part of <code>00_stage_check.sh</code> is <code>00_stage_check.sbatch</code> on <code>PART_TOOLS</code>; the submit scripts wait on it (<code>stage_dep</code>, <code>dep_join</code> in <code>wf_slurm.sh</code>); batch-confounding, multiplex column and environment path checks.</li>
+<li><strong>New steps</strong>: <code>02m_cellranger_multi.sbatch</code> (<code>MULTIPLEX</code> cellplex/ocm/hto, <code>HTO_FEATURE_REF</code>, <code>config/multi_template.csv</code>), <code>03a_cellbender.sbatch</code> (<code>AMBIENT=cellbender</code>, <code>envs/environment_cellbender.yml</code>), <code>18_grn.sbatch</code> with <code>18_grn.py</code> (pySCENIC) and <code>18_grn.R</code> (Pando) (<code>GRN_*</code>, <code>envs/environment_grn.yml</code>).</li>
+<li><strong>Method options</strong>: <code>HVG_METHOD</code> vst/deviance/pearson and <code>SKETCH_N</code> (05); <code>ANNOTATION_METHOD</code> markers/transfer/celltypist with <code>reference_mapping_*.tsv</code> (06); <code>TRAJECTORY_METHOD=cellrank</code> with CellRank 2 outputs (12); <code>KEGG_METHOD=gage</code>, <code>PATHVIEW</code>, <code>GO_SOURCE=ensembl</code> via biomaRt with a shared cache (14); <code>config/markers_zebrafish_core.tsv</code>; <code>tools/power_pseudobulk.R --from-atlas</code>; <code>tools/compare_published.R</code>.</li>
+<li><strong>Talapas</strong>: <code>envs/build_envs.sh</code> (<code>--prefix</code>, <code>--shared</code>, <code>--lock</code>, <code>--with-optional</code>), <code>ENV_PREFIX_DIR</code> resolved at the end of <code>config.sh</code>, <code>tools/run_tool.sh</code> on <code>PART_TOOLS</code>, <code>CONTAINER_DIR</code>, <code>tools/storage_report.scrontab</code>, <code>tools/package_results.sh --archive</code> into <code>ARCHIVE_DIR</code> with sha256, <code>config/software_inventory.tsv</code> and <code>tools/check_software.sh --latest</code>, <code>software_versions.tsv</code> in every run’s provenance.</li>
+<li><strong>Process</strong>: <code>.shellcheckrc</code> and shellcheck-clean scripts; testthat tests (<code>tests/run_tests.R</code>, design and engine); preflight steps 10 to 12 (shellcheck, tests, version agreement and lock freshness); <code>.github/workflows/checks.yml</code> (preflight with R, render, link check) and <code>version_watch.yml</code> (monthly); issue forms; <code>tools/check_links.py</code>; CC BY 4.0 for the documentation text; release checklist (<code>learn/contributing.qmd#release</code>).</li>
+<li><strong>Site</strong>: pages for 02m, 03a, 18 and <code>learn/offboarding.qmd</code>; site-url, repo-url, edit/issue links and last-modified dates; a track chooser on the home page; Reference gains the software inventory table (<code>_software_inventory.md</code> from <code>tools/config_doc.py</code>); ENCODE thresholds on Bulk concepts; RACS and GC3F contacts on Getting help; the bulk practice route and Small et al. 2017 expected numbers; stratified batch scheme and power pointer on Design; shared-environment and build sections on Conda; <code>run_tool.sh</code> table on Talapas; archive section on Data management; FigR and GLUE on Beyond; <code>#universe</code> on 14; blocks/interactions/perMANOVA/SVA explained on 07; new glossary, file format, reading, sample-sheet (<code>prep_batch</code>, <code>seq_batch</code>, gnotobiotic and multiplex columns) and Troubleshooting entries; the Small et al. 2017 reproduce row and <code>small2017gut</code>, <code>weiler2024cellrank2</code>, <code>aibar2017scenic</code>, <code>fleck2023pando</code> in <code>references.bib</code>.</li>
+<li><code>tools/methods_text.R</code> describes every new option.</li>
+</ul>
+</section>
+<section id="changed" class="level3">
+<h3 class="anchored" data-anchor-id="changed">Changed</h3>
+<ul>
+<li>Summary tables: <code>n_sig_padj05</code> is now <code>n_sig</code> with an <code>alpha</code> column (readers accept both).</li>
+<li><code>scripts/run_bulk_steps.sbatch</code> runs B05 when <code>GO_SOURCE=ensembl</code> even without eggNOG annotations.</li>
+<li><code>report.qmd</code> gains a scATAC section and reads J01’s <code>atac_cluster_vs_rna_label.tsv</code>.</li>
+<li><code>library(Seurat)</code> in <code>wf_common.R</code> is skipped when <code>WF_NO_SEURAT=1</code> (tests). ### Changed</li>
+<li><strong>SC Steps and Bulk Steps.</strong> The Steps menu is split in two: <code>sc_steps.qmd</code> (scRNA-seq, scATAC-seq, joining, species notes, tools) and <code>bulk_steps.qmd</code> (bulk RNA-seq, bulk ATAC-seq, bulk design notes), each with its half of the crosswalk (<code>_crosswalk_sc.md</code>, <code>_crosswalk_bulk.md</code>; <code>config/crosswalk.tsv</code> gains a <code>track</code> column). <code>Steps.qmd</code> keeps what every track shares: one-time setup, how to run, the two-pass loop, outputs, resources and checkpoints. Navbar: Home · SC Steps · Bulk Steps · Learn · Reference.</li>
+<li><strong>Positron and Jupyter</strong> replaces “Working interactively”: Positron Remote SSH to a compute node held with <code>salloc</code> (<code>talapas-node</code> host), the lab environments as interpreters, Jupyter Lab on Open OnDemand with the lab environments registered as kernels (<code>r-irkernel</code> added to the R env). RStudio mentions updated across Talapas, Troubleshooting, practice and glossary pages.</li>
+<li>Every <code>bash</code> block on the site has one blank line between commands (<code>tools/format_code_blocks.py</code>; preflight step 9).</li>
+</ul>
+</section>
+<section id="added-1" class="level3">
+<h3 class="anchored" data-anchor-id="added-1">Added</h3>
+<ul>
+<li><code>learn/onboarding.qmd#positron</code>: connect Positron to Talapas step by step (key, <code>~/.ssh/config</code>, first connection, opening a folder, compute node).</li>
+<li><code>tools/positron_setup.sh</code>: prints or appends the <code>talapas</code> and <code>talapas-node</code> SSH host entries.</li>
+<li><code>tools/format_code_blocks.py</code>.</li>
+</ul>
+</section>
+</section>
+<section id="section-1" class="level2">
+<h2 class="anchored" data-anchor-id="section-1">[0.11.0] - 2026-12-09</h2>
 <p>Deep audit #4: code fixes, bulk validation and container, and a simpler site.</p>
 <section id="fixed-results-could-change-minor" class="level3">
 <h3 class="anchored" data-anchor-id="fixed-results-could-change-minor">Fixed (results could change; MINOR)</h3>
@@ -4744,8 +4840,8 @@ display: none;
 <li><code>run_R_steps.sbatch</code> writes <code>package_versions.tsv</code> into provenance.</li>
 </ul>
 </section>
-<section id="added" class="level3">
-<h3 class="anchored" data-anchor-id="added">Added</h3>
+<section id="added-2" class="level3">
+<h3 class="anchored" data-anchor-id="added-2">Added</h3>
 <ul>
 <li><strong>Bulk validation</strong>: <code>validate/fetch_test_data.sh bulk | bulk_atac | all</code> downloads the nf-core <em>S. cerevisiae</em> test sets; <code>validate/validate_run.sh bulk | bulk_atac</code> with <code>validate/config_test_bulk.sh</code>, <code>samples_test_bulk*.tsv</code> and ranges.</li>
 <li><strong>Bulk container</strong> <code>containers/bulk.def</code> and <code>BULK_CONTAINER</code>; <code>scripts/wf_env.sh::use_env</code> lets every bulk and STARsolo job run inside a container or a conda environment with one line.</li>
@@ -4771,10 +4867,10 @@ display: none;
 </ul>
 </section>
 </section>
-<section id="section-1" class="level2">
-<h2 class="anchored" data-anchor-id="section-1">[0.10.0] - 2026-12-09</h2>
-<section id="added-1" class="level3">
-<h3 class="anchored" data-anchor-id="added-1">Added</h3>
+<section id="section-2" class="level2">
+<h2 class="anchored" data-anchor-id="section-2">[0.10.0] - 2026-12-09</h2>
+<section id="added-3" class="level3">
+<h3 class="anchored" data-anchor-id="added-3">Added</h3>
 <ul>
 <li><p><strong>Bulk RNA-seq track</strong> B01–B07 (<code>submit_bulk.sh</code>, <code>run_bulk_steps.sbatch</code>, <code>envs/environment_bulk.yml</code>, <code>config/samples_bulk.tsv</code>): salmon decoy index / STAR, fastp + MultiQC, tximport, the shared DE engine, enrichment (<code>14_enrichment.R --bulk</code>), bulk-versus-summed-single-cell check (B06) and MuSiC / BayesPrism deconvolution (B07).</p></li>
 <li><p><strong>Bulk ATAC-seq track</strong> BA01–BA06 (<code>submit_bulk_atac.sh</code>, <code>run_bulk_atac_steps.sbatch</code>, <code>config/samples_bulk_atac.tsv</code>): bowtie2, MAPQ / mito / duplicate filtering with TSS-enrichment QC, MACS3 consensus (default) or Genrich (<code>ATAC_BULK_PEAKS</code>), featureCounts, differential accessibility with nearest-gene annotation, motif enrichment in changed peaks, overlap with the scATAC peaks.</p></li>
@@ -4793,8 +4889,8 @@ display: none;
 <li><p>Learn pages: GC3F, Talapas storage and partitions, data lifecycle, species pages (pipefish, stickleback, daphnia), nf-core, run registry, reviewing an analysis, the decision log, Iso-Seq annotation, conserved elements, beyond the pipeline, reproducing a published analysis; <code>references.bib</code> +31 entries.</p></li>
 </ul>
 </section>
-<section id="changed" class="level3">
-<h3 class="anchored" data-anchor-id="changed">Changed</h3>
+<section id="changed-1" class="level3">
+<h3 class="anchored" data-anchor-id="changed-1">Changed</h3>
 <ul>
 <li>Step 07 uses <code>run_de()</code>; its outputs are unchanged for <code>DE_METHOD=deseq2</code>.</li>
 <li>QC adds <code>QC_MAX_COUNTS</code>; presets carry the papers’ QC thresholds.</li>
@@ -4810,17 +4906,17 @@ display: none;
 <li>Citations through <code>references.bib</code> only; <code>CITATION.cff</code> removed (<code>learn/methods.qmd#cite</code>). Default PIRG is <code>nereus</code>.</li>
 </ul>
 </section>
-<section id="added-2" class="level3">
-<h3 class="anchored" data-anchor-id="added-2">Added</h3>
+<section id="added-4" class="level3">
+<h3 class="anchored" data-anchor-id="added-4">Added</h3>
 <ul>
 <li><code>learn/atac_concepts.qmd</code> (scATAC-seq: how it works) from the workshop’s chromatin chapters, lectures and tutorials; A-track pages enriched (output files, QC metrics table, TF-IDF/LSI rationale, HOMER alternative, Multiome via cellranger-arc); glossary (+16 chromatin terms), reading list, practice route and file-formats page extended for ATAC.</li>
 </ul>
 </section>
 </section>
-<section id="section-2" class="level2">
-<h2 class="anchored" data-anchor-id="section-2">[0.9.0] - 2026-12-08</h2>
-<section id="added-3" class="level3">
-<h3 class="anchored" data-anchor-id="added-3">Added</h3>
+<section id="section-3" class="level2">
+<h2 class="anchored" data-anchor-id="section-3">[0.9.0] - 2026-12-08</h2>
+<section id="added-5" class="level3">
+<h3 class="anchored" data-anchor-id="added-5">Added</h3>
 <ul>
 <li>Per-script guides (RNA 00–16, ATAC A01–A09, J01, J02, tools), Learn pages, glossary, GEO page; Run / Guides / Learn navigation.</li>
 <li>scATAC-seq track (A01–A09, J01, J02), <code>submit_atac.sh</code>, <code>run_ATAC_steps.sbatch</code>, <code>envs/environment_atac.yml</code>.</li>
@@ -4854,8 +4950,8 @@ display: none;
 </ul>
 </section>
 </section>
-<section id="section-3" class="level2">
-<h2 class="anchored" data-anchor-id="section-3">[0.1.0] - 2026-12-05</h2>
+<section id="section-4" class="level2">
+<h2 class="anchored" data-anchor-id="section-4">[0.1.0] - 2026-12-05</h2>
 <ul>
 <li>First site: README, Run Guide, Steps page, scripts 00–14.</li>
 </ul>
@@ -4951,7 +5047,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5282,11 +5378,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/changelog.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

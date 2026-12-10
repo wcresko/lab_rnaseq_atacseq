@@ -21,7 +21,7 @@ subtitle: "scripts/A05_atac_integrate_cluster.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [TF-IDF and LSI](../learn/atac_concepts.qmd#lsi) · [scATAC plots](../learn/reading_figures.qmd#atac) · **Config:** [scATAC-seq track](../Config.qmd#cfg-atac) · **Troubleshooting:** [Rerun recipes: scATAC-seq](../Troubleshooting.qmd#rerun-atac) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [TF-IDF and LSI](../learn/atac_concepts.qmd#lsi) · [scATAC plots](../learn/reading_figures.qmd#atac) · **Config:** [scATAC-seq track](../Config.qmd#cfg-atac) · **Troubleshooting:** [Rerun recipes: scATAC-seq](../Troubleshooting.qmd#rerun-atac) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -64,6 +64,7 @@ partitions on large sparse graphs. More on
 
 | Setting | Default | When to change |
 |---|---|---|
+| `ATAC_DEPTHCOR_MAX` | 0.7 | LSI components whose correlation with fragment depth exceeds this are dropped (usually the first); `lsi_depth_correlation.tsv` lists every component with its correlation and whether it was kept |
 | `ATAC_N_LSI` | 30 | 20–50 is typical. More for complex tissues. |
 | `ATAC_CLUSTER_RES` | 0.5 | ATAC clusters are usually coarser than RNA clusters. Try 0.3–1.0. |
 

@@ -4064,6 +4064,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Reading list – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="Key papers for the methods this pipeline uses">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4250,13 +4253,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4277,6 +4284,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4287,6 +4298,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4343,6 +4358,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4405,6 +4424,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4513,11 +4547,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4691,7 +4729,7 @@ display: none;
   <li><a href="#by-pipeline-step" id="toc-by-pipeline-step" class="nav-link" data-scroll-target="#by-pipeline-step">By pipeline step</a></li>
   <li><a href="#books-to-keep-open" id="toc-books-to-keep-open" class="nav-link" data-scroll-target="#books-to-keep-open">Books to keep open</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/reading.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4713,6 +4751,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4759,31 +4803,33 @@ display: none;
 <section id="by-pipeline-step" class="level2">
 <h2 class="anchored" data-anchor-id="by-pipeline-step">By pipeline step</h2>
 <p><strong>02 · Cell Ranger and cell calling.</strong> <span class="citation" data-cites="zheng2017chromium"><span class="nocase">Zheng et al.</span> (<a href="#ref-zheng2017chromium" role="doc-biblioref">2017</a>)</span>; EmptyDrops <span class="citation" data-cites="lun2019emptydrops">(<a href="#ref-lun2019emptydrops" role="doc-biblioref"><span class="nocase">Lun et al.</span> 2019</a>)</span>.</p>
-<p><strong>03 · QC and ambient RNA.</strong> SoupX <span class="citation" data-cites="young2020soupx">(<a href="#ref-young2020soupx" role="doc-biblioref">Young and Behjati 2020</a>)</span>; what makes a low-quality cell <span class="citation" data-cites="ilicic2016classification">(<a href="#ref-ilicic2016classification" role="doc-biblioref">Ilicic et al. 2016</a>)</span>; normalization choices compared <span class="citation" data-cites="ahlmanneltze2023comparison">(<a href="#ref-ahlmanneltze2023comparison" role="doc-biblioref">Ahlmann-Eltze and Huber 2023</a>)</span> <strong>(benchmark)</strong>.</p>
+<p><strong>03 · QC and ambient RNA.</strong> SoupX <span class="citation" data-cites="young2020soupx">(<a href="#ref-young2020soupx" role="doc-biblioref">Young and Behjati 2020</a>)</span>; CellBender <span class="citation" data-cites="fleming2023cellbender">(<a href="#ref-fleming2023cellbender" role="doc-biblioref">Fleming et al. 2023</a>)</span>; what makes a low-quality cell <span class="citation" data-cites="ilicic2016classification">(<a href="#ref-ilicic2016classification" role="doc-biblioref">Ilicic et al. 2016</a>)</span>; normalization choices compared <span class="citation" data-cites="ahlmanneltze2023comparison">(<a href="#ref-ahlmanneltze2023comparison" role="doc-biblioref">Ahlmann-Eltze and Huber 2023</a>)</span> <strong>(benchmark)</strong>.</p>
 <p><strong>04 · Doublets.</strong> scDblFinder <span class="citation" data-cites="germain2021scdblfinder">(<a href="#ref-germain2021scdblfinder" role="doc-biblioref">Germain et al. 2021</a>)</span>; nine doublet-detection methods compared <span class="citation" data-cites="xi2021benchmarking">(<a href="#ref-xi2021benchmarking" role="doc-biblioref">Xi and Li 2021</a>)</span> <strong>(benchmark)</strong>.</p>
 <p><strong>05 · Integration and clustering.</strong> Harmony <span class="citation" data-cites="korsunsky2019harmony">(<a href="#ref-korsunsky2019harmony" role="doc-biblioref">Korsunsky et al. 2019</a>)</span>; Seurat v5 <span class="citation" data-cites="hao2024dictionary">(<a href="#ref-hao2024dictionary" role="doc-biblioref">Hao et al. 2024</a>)</span>; Leiden <span class="citation" data-cites="traag2019leiden">(<a href="#ref-traag2019leiden" role="doc-biblioref">Traag et al. 2019</a>)</span>; batch-correction benchmarks <span class="citation" data-cites="tran2020benchmark luecken2022benchmarking">(<a href="#ref-tran2020benchmark" role="doc-biblioref">Tran et al. 2020</a>; <a href="#ref-luecken2022benchmarking" role="doc-biblioref">Luecken et al. 2022</a>)</span> <strong>(benchmark)</strong>; how to read (and not over-read) a UMAP <span class="citation" data-cites="kobak2019art becht2019umap">(<a href="#ref-kobak2019art" role="doc-biblioref">Kobak and Berens 2019</a>; <a href="#ref-becht2019umap" role="doc-biblioref">Becht et al. 2019</a>)</span>.</p>
 <p><strong>06 · Markers and annotation.</strong> Annotation guidelines <span class="citation" data-cites="clarke2021tutorial">(<a href="#ref-clarke2021tutorial" role="doc-biblioref">Clarke et al. 2021</a>)</span>; DE methods for marker detection <span class="citation" data-cites="soneson2018bias">(<a href="#ref-soneson2018bias" role="doc-biblioref">Soneson and Robinson 2018</a>)</span> <strong>(benchmark)</strong>.</p>
 <p><strong>07 · Pseudobulk DE.</strong> DESeq2 <span class="citation" data-cites="love2014deseq2">(<a href="#ref-love2014deseq2" role="doc-biblioref">Love et al. 2014</a>)</span>; pseudobulk in practice <span class="citation" data-cites="crowell2020muscat">(<a href="#ref-crowell2020muscat" role="doc-biblioref">Crowell et al. 2020</a>)</span>; pseudoreplication <span class="citation" data-cites="zimmerman2021practical">(<a href="#ref-zimmerman2021practical" role="doc-biblioref">Zimmerman et al. 2021</a>)</span>; <span class="citation" data-cites="squair2021confronting"><span class="nocase">Squair et al.</span> (<a href="#ref-squair2021confronting" role="doc-biblioref">2021</a>)</span> <strong>(benchmark)</strong>.</p>
 <p><strong>08 · Differential abundance.</strong> Milo <span class="citation" data-cites="dann2022milo">(<a href="#ref-dann2022milo" role="doc-biblioref">Dann et al. 2022</a>)</span>; six DA methods compared <span class="citation" data-cites="yi2024benchmarking">(<a href="#ref-yi2024benchmarking" role="doc-biblioref"><span class="nocase">Yi et al.</span> 2024</a>)</span> <strong>(benchmark)</strong>.</p>
 <p><strong>09 · WGCNA.</strong> The framework <span class="citation" data-cites="zhang2005general">(<a href="#ref-zhang2005general" role="doc-biblioref">Zhang and Horvath 2005</a>)</span>; the R package <span class="citation" data-cites="langfelder2008wgcna">(<a href="#ref-langfelder2008wgcna" role="doc-biblioref">Langfelder and Horvath 2008</a>)</span>; the single-cell adaptation <span class="citation" data-cites="morabito2023hdwgcna">(<a href="#ref-morabito2023hdwgcna" role="doc-biblioref">Morabito et al. 2023</a>)</span>; how to read co-expression results <span class="citation" data-cites="vandam2018gene">(<a href="#ref-vandam2018gene" role="doc-biblioref">Dam et al. 2018</a>)</span>.</p>
-<p><strong>10 · Trajectories.</strong> Slingshot <span class="citation" data-cites="street2018slingshot">(<a href="#ref-street2018slingshot" role="doc-biblioref">Street et al. 2018</a>)</span>; 45 trajectory methods compared <span class="citation" data-cites="saelens2019comparison">(<a href="#ref-saelens2019comparison" role="doc-biblioref">Saelens et al. 2019</a>)</span> <strong>(benchmark)</strong>.</p>
+<p><strong>10 · Trajectories.</strong> Slingshot <span class="citation" data-cites="street2018slingshot">(<a href="#ref-street2018slingshot" role="doc-biblioref">Street et al. 2018</a>)</span>; 45 trajectory methods compared <span class="citation" data-cites="saelens2019comparison">(<a href="#ref-saelens2019comparison" role="doc-biblioref">Saelens et al. 2019</a>)</span> <strong>(benchmark)</strong>, with the interactive <a href="https://dynverse.org/dynguidelines/">dynguidelines</a> that turns the benchmark into a recommendation; CellRank 2 <span class="citation" data-cites="weiler2024cellrank2">(<a href="#ref-weiler2024cellrank2" role="doc-biblioref">Weiler et al. 2024</a>)</span> for fate probabilities from velocity or pseudotime.</p>
 <p><strong>10b · Genes along pseudotime.</strong> tradeSeq <span class="citation" data-cites="vandenberge2020tradeseq">(<a href="#ref-vandenberge2020tradeseq" role="doc-biblioref">Van den Berge et al. 2020</a>)</span>.</p>
 <p><strong>11–12 · RNA velocity.</strong> velocyto <span class="citation" data-cites="lamanno2018rnavelocity">(<a href="#ref-lamanno2018rnavelocity" role="doc-biblioref"><span class="nocase">La Manno et al.</span> 2018</a>)</span>; scVelo <span class="citation" data-cites="bergen2020scvelo">(<a href="#ref-bergen2020scvelo" role="doc-biblioref">Bergen et al. 2020</a>)</span>; why the dynamical model can mislead and when to trust velocity at all <span class="citation" data-cites="bergen2021velocity">(<a href="#ref-bergen2021velocity" role="doc-biblioref">Bergen et al. 2021</a>)</span>.</p>
 <p><strong>13–14 · Annotation transfer and enrichment.</strong> eggNOG-mapper <span class="citation" data-cites="cantalapiedra2021eggnog">(<a href="#ref-cantalapiedra2021eggnog" role="doc-biblioref">Cantalapiedra et al. 2021</a>)</span>; clusterProfiler <span class="citation" data-cites="wu2021clusterprofiler">(<a href="#ref-wu2021clusterprofiler" role="doc-biblioref"><span class="nocase">Wu et al.</span> 2021</a>)</span>; the Gene Ontology <span class="citation" data-cites="ashburner2000go">(<a href="#ref-ashburner2000go" role="doc-biblioref"><span class="nocase">Ashburner et al.</span> 2000</a>)</span>; enrichment methods compared <span class="citation" data-cites="geistlinger2021toward">(<a href="#ref-geistlinger2021toward" role="doc-biblioref">Geistlinger et al. 2021</a>)</span> <strong>(benchmark)</strong>; FDR <span class="citation" data-cites="benjamini1995controlling">(<a href="#ref-benjamini1995controlling" role="doc-biblioref">Benjamini and Hochberg 1995</a>)</span>.</p>
 <p><strong>15 · Cell–cell communication.</strong> LIANA+ <span class="citation" data-cites="dimitrov2024liana">(<a href="#ref-dimitrov2024liana" role="doc-biblioref">Dimitrov et al. 2024</a>)</span>; how much ligand–receptor methods disagree <span class="citation" data-cites="dimitrov2022comparison">(<a href="#ref-dimitrov2022comparison" role="doc-biblioref">Dimitrov et al. 2022</a>)</span> <strong>(benchmark)</strong>.</p>
 <p><strong>16 · Cross-species mapping.</strong> SAMap <span class="citation" data-cites="tarashansky2021samap">(<a href="#ref-tarashansky2021samap" role="doc-biblioref">Tarashansky et al. 2021</a>)</span>.</p>
 <p><strong>17 · Cross-species DE and the lab’s approach.</strong> Equal-cell Wilcoxon per matched cluster and syntenic orthologs from GENESPACE <span class="citation" data-cites="lovell2022genespace">(<a href="#ref-lovell2022genespace" role="doc-biblioref">Lovell et al. 2022</a>)</span> as used in <span class="citation" data-cites="healey2026cnc">(<a href="#ref-healey2026cnc" role="doc-biblioref">Healey et al. 2026</a>)</span>; frameworks for cross-species single-cell comparison <span class="citation" data-cites="shafer2019crossspecies">(<a href="#ref-shafer2019crossspecies" role="doc-biblioref">Shafer 2019</a>)</span>; module networks drawn in Cytoscape <span class="citation" data-cites="shannon2003cytoscape">(<a href="#ref-shannon2003cytoscape" role="doc-biblioref">Shannon et al. 2003</a>)</span>; UCell for signature scoring <span class="citation" data-cites="andreatta2021ucell">(<a href="#ref-andreatta2021ucell" role="doc-biblioref">Andreatta and Carmona 2021</a>)</span>; dissociation-stress genes <span class="citation" data-cites="vandenbrink2017dissociation">(<a href="#ref-vandenbrink2017dissociation" role="doc-biblioref">Brink et al. 2017</a>)</span>.</p>
-<p><strong>Bulk RNA-seq track (B01–B07).</strong> salmon <span class="citation" data-cites="patro2017salmon">(<a href="#ref-patro2017salmon" role="doc-biblioref">Patro et al. 2017</a>)</span> and why selective alignment with decoys <span class="citation" data-cites="srivastava2020alignment">(<a href="#ref-srivastava2020alignment" role="doc-biblioref">Srivastava et al. 2020</a>)</span>; fastp <span class="citation" data-cites="chen2018fastp">(<a href="#ref-chen2018fastp" role="doc-biblioref">Chen et al. 2018</a>)</span>; MultiQC <span class="citation" data-cites="ewels2016multiqc">(<a href="#ref-ewels2016multiqc" role="doc-biblioref">Ewels et al. 2016</a>)</span>; tximport <span class="citation" data-cites="soneson2015tximport">(<a href="#ref-soneson2015tximport" role="doc-biblioref">Soneson et al. 2015</a>)</span>; deconvolution with MuSiC <span class="citation" data-cites="wang2019music">(<a href="#ref-wang2019music" role="doc-biblioref">Wang et al. 2019</a>)</span> and BayesPrism <span class="citation" data-cites="chu2022bayesprism">(<a href="#ref-chu2022bayesprism" role="doc-biblioref">Chu et al. 2022</a>)</span>; nf-core as the community alternative <span class="citation" data-cites="ewels2020nfcore">(<a href="#ref-ewels2020nfcore" role="doc-biblioref">Ewels et al. 2020</a>)</span>.</p>
-<p><strong>Bulk ATAC-seq track (BA01–BA06).</strong> Bowtie 2 <span class="citation" data-cites="langmead2012bowtie2">(<a href="#ref-langmead2012bowtie2" role="doc-biblioref">Langmead and Salzberg 2012</a>)</span>; ENCODE’s standards <span class="citation" data-cites="encode2020atac">(<a href="#ref-encode2020atac" role="doc-biblioref">ENCODE Project Consortium 2020</a>)</span>; featureCounts <span class="citation" data-cites="liao2014featurecounts">(<a href="#ref-liao2014featurecounts" role="doc-biblioref">Liao et al. 2014</a>)</span>; normalisation choices matter <span class="citation" data-cites="reske2020atacworkflow">(<a href="#ref-reske2020atacworkflow" role="doc-biblioref">Reske et al. 2020</a>)</span>; csaw for window-based alternatives <span class="citation" data-cites="lun2016csaw">(<a href="#ref-lun2016csaw" role="doc-biblioref">Lun and Smyth 2016</a>)</span>; JASPAR <span class="citation" data-cites="fornes2020jaspar">(<a href="#ref-fornes2020jaspar" role="doc-biblioref">Fornes et al. 2020</a>)</span> and HOMER <span class="citation" data-cites="heinz2010homer">(<a href="#ref-heinz2010homer" role="doc-biblioref">Heinz et al. 2010</a>)</span> for motifs.</p>
+<p><strong>18 · Gene regulatory networks.</strong> SCENIC <span class="citation" data-cites="aibar2017scenic">(<a href="#ref-aibar2017scenic" role="doc-biblioref">Aibar et al. 2017</a>)</span>; Pando <span class="citation" data-cites="fleck2023pando">(<a href="#ref-fleck2023pando" role="doc-biblioref">Fleck et al. 2023</a>)</span>; the lab’s networks across fishes <span class="citation" data-cites="healey2026cnc">(<a href="#ref-healey2026cnc" role="doc-biblioref">Healey et al. 2026</a>)</span>.</p>
+<p><strong>Bulk RNA-seq track (B01–B07).</strong> The lab’s own bulk study and the model for the track’s blocks, interactions and perMANOVA <span class="citation" data-cites="small2017gut">(<a href="#ref-small2017gut" role="doc-biblioref">Small et al. 2017</a>)</span>; salmon <span class="citation" data-cites="patro2017salmon">(<a href="#ref-patro2017salmon" role="doc-biblioref">Patro et al. 2017</a>)</span> and why selective alignment with decoys <span class="citation" data-cites="srivastava2020alignment">(<a href="#ref-srivastava2020alignment" role="doc-biblioref">Srivastava et al. 2020</a>)</span>; fastp <span class="citation" data-cites="chen2018fastp">(<a href="#ref-chen2018fastp" role="doc-biblioref">Chen et al. 2018</a>)</span>; MultiQC <span class="citation" data-cites="ewels2016multiqc">(<a href="#ref-ewels2016multiqc" role="doc-biblioref">Ewels et al. 2016</a>)</span>; tximport <span class="citation" data-cites="soneson2015tximport">(<a href="#ref-soneson2015tximport" role="doc-biblioref">Soneson et al. 2015</a>)</span>; deconvolution with MuSiC <span class="citation" data-cites="wang2019music">(<a href="#ref-wang2019music" role="doc-biblioref">Wang et al. 2019</a>)</span> and BayesPrism <span class="citation" data-cites="chu2022bayesprism">(<a href="#ref-chu2022bayesprism" role="doc-biblioref">Chu et al. 2022</a>)</span>; nf-core as the community alternative <span class="citation" data-cites="ewels2020nfcore">(<a href="#ref-ewels2020nfcore" role="doc-biblioref">Ewels et al. 2020</a>)</span>.</p>
+<p><strong>Bulk ATAC-seq track (BA01–BA06).</strong> Bowtie 2 <span class="citation" data-cites="langmead2012bowtie2">(<a href="#ref-langmead2012bowtie2" role="doc-biblioref">Langmead and Salzberg 2012</a>)</span>; ENCODE’s standards <span class="citation" data-cites="encode2020atac">(<a href="#ref-encode2020atac" role="doc-biblioref">ENCODE Project Consortium 2020</a>)</span> (the thresholds are on <a href="../learn/bulk_concepts.html#atac">Bulk concepts</a>); featureCounts <span class="citation" data-cites="liao2014featurecounts">(<a href="#ref-liao2014featurecounts" role="doc-biblioref">Liao et al. 2014</a>)</span>; normalisation choices matter <span class="citation" data-cites="reske2020atacworkflow">(<a href="#ref-reske2020atacworkflow" role="doc-biblioref">Reske et al. 2020</a>)</span>; csaw for window-based alternatives <span class="citation" data-cites="lun2016csaw">(<a href="#ref-lun2016csaw" role="doc-biblioref">Lun and Smyth 2016</a>)</span>; JASPAR <span class="citation" data-cites="fornes2020jaspar">(<a href="#ref-fornes2020jaspar" role="doc-biblioref">Fornes et al. 2020</a>)</span> and HOMER <span class="citation" data-cites="heinz2010homer">(<a href="#ref-heinz2010homer" role="doc-biblioref">Heinz et al. 2010</a>)</span> for motifs.</p>
 <p><strong>Genome annotation and conservation.</strong> Single-cell Iso-Seq to extend an annotation <span class="citation" data-cites="healey2022isoseq">(<a href="#ref-healey2022isoseq" role="doc-biblioref">Healey et al. 2022</a>)</span>; minimap2 <span class="citation" data-cites="li2018minimap2">(<a href="#ref-li2018minimap2" role="doc-biblioref">Li 2018</a>)</span>; SQANTI <span class="citation" data-cites="tardaguila2018sqanti">(<a href="#ref-tardaguila2018sqanti" role="doc-biblioref"><span class="nocase">Tardaguila et al.</span> 2018</a>)</span>; Progressive Cactus <span class="citation" data-cites="armstrong2020cactus">(<a href="#ref-armstrong2020cactus" role="doc-biblioref"><span class="nocase">Armstrong et al.</span> 2020</a>)</span>; phastCons <span class="citation" data-cites="siepel2005phastcons">(<a href="#ref-siepel2005phastcons" role="doc-biblioref"><span class="nocase">Siepel et al.</span> 2005</a>)</span>.</p>
 <p><strong>Species preparation.</strong> Cell-cycle gene sets <span class="citation" data-cites="tirosh2016cellcycle">(<a href="#ref-tirosh2016cellcycle" role="doc-biblioref"><span class="nocase">Tirosh et al.</span> 2016</a>)</span> (the human lists that <code>tools/make_cc_genes.R</code> maps through orthologs); 3′-end extension of a non-model GTF with GeneExt <span class="citation" data-cites="zolotarov2024geneext">(<a href="#ref-zolotarov2024geneext" role="doc-biblioref">Zolotarov et al. 2024</a>)</span>.</p>
-<p><strong>ATAC track (A01–A09, J01, J02).</strong> The assay <span class="citation" data-cites="buenrostro2013atacseq">(<a href="#ref-buenrostro2013atacseq" role="doc-biblioref">Buenrostro et al. 2013</a>)</span> and a review of chromatin accessibility <span class="citation" data-cites="klemm2019chromatin">(<a href="#ref-klemm2019chromatin" role="doc-biblioref">Klemm et al. 2019</a>)</span> <strong>(start here)</strong>; Signac <span class="citation" data-cites="stuart2021signac">(<a href="#ref-stuart2021signac" role="doc-biblioref">Stuart et al. 2021</a>)</span>; MACS peak calling <span class="citation" data-cites="zhang2008macs">(<a href="#ref-zhang2008macs" role="doc-biblioref">Zhang et al. 2008</a>)</span>; chromVAR motif deviations <span class="citation" data-cites="schep2017chromvar">(<a href="#ref-schep2017chromvar" role="doc-biblioref">Schep et al. 2017</a>)</span>; AMULET doublets <span class="citation" data-cites="thibodeau2021amulet">(<a href="#ref-thibodeau2021amulet" role="doc-biblioref">Thibodeau et al. 2021</a>)</span>; label transfer and weighted nearest neighbours for Multiome <span class="citation" data-cites="hao2021integrated">(<a href="#ref-hao2021integrated" role="doc-biblioref"><span class="nocase">Hao et al.</span> 2021</a>)</span>; the alternative toolchains ArchR <span class="citation" data-cites="granja2021archr">(<a href="#ref-granja2021archr" role="doc-biblioref">Granja et al. 2021</a>)</span>, cisTopic <span class="citation" data-cites="cusanovich2018cistopic">(<a href="#ref-cusanovich2018cistopic" role="doc-biblioref"><span class="nocase">Cusanovich et al.</span> 2018</a>)</span> and SnapATAC2 <span class="citation" data-cites="zhang2024snapatac2">(<a href="#ref-zhang2024snapatac2" role="doc-biblioref">Zhang et al. 2024</a>)</span>; benchmarks of scATAC methods <span class="citation" data-cites="derop2024benchmark luo2024benchmark">(<a href="#ref-derop2024benchmark" role="doc-biblioref"><span class="nocase">De Rop et al.</span> 2024</a>; <a href="#ref-luo2024benchmark" role="doc-biblioref"><span class="nocase">Luo et al.</span> 2024</a>)</span> <strong>(benchmark)</strong>; composition tests with propeller <span class="citation" data-cites="phipson2022propeller">(<a href="#ref-phipson2022propeller" role="doc-biblioref">Phipson et al. 2022</a>)</span>. Background: <a href="../learn/atac_concepts.html">scATAC-seq: how it works</a>.</p>
+<p><strong>ATAC track (A01–A09, J01, J02).</strong> The assay <span class="citation" data-cites="buenrostro2013atacseq">(<a href="#ref-buenrostro2013atacseq" role="doc-biblioref">Buenrostro et al. 2013</a>)</span> and a review of chromatin accessibility <span class="citation" data-cites="klemm2019chromatin">(<a href="#ref-klemm2019chromatin" role="doc-biblioref">Klemm et al. 2019</a>)</span> <strong>(start here)</strong>; Signac <span class="citation" data-cites="stuart2021signac">(<a href="#ref-stuart2021signac" role="doc-biblioref">Stuart et al. 2021</a>)</span>; MACS peak calling <span class="citation" data-cites="zhang2008macs">(<a href="#ref-zhang2008macs" role="doc-biblioref">Zhang et al. 2008</a>)</span>; chromVAR motif deviations <span class="citation" data-cites="schep2017chromvar">(<a href="#ref-schep2017chromvar" role="doc-biblioref">Schep et al. 2017</a>)</span>; AMULET doublets <span class="citation" data-cites="thibodeau2021amulet">(<a href="#ref-thibodeau2021amulet" role="doc-biblioref">Thibodeau et al. 2021</a>)</span>; label transfer and weighted nearest neighbours for Multiome <span class="citation" data-cites="hao2021integrated">(<a href="#ref-hao2021integrated" role="doc-biblioref"><span class="nocase">Hao et al.</span> 2021</a>)</span>; the alternative toolchains ArchR <span class="citation" data-cites="granja2021archr">(<a href="#ref-granja2021archr" role="doc-biblioref">Granja et al. 2021</a>)</span>, cisTopic <span class="citation" data-cites="cusanovich2018cistopic">(<a href="#ref-cusanovich2018cistopic" role="doc-biblioref"><span class="nocase">Cusanovich et al.</span> 2018</a>)</span> and SnapATAC2 <span class="citation" data-cites="zhang2024snapatac2">(<a href="#ref-zhang2024snapatac2" role="doc-biblioref">Zhang et al. 2024</a>)</span>; benchmarks of scATAC methods <span class="citation" data-cites="derop2024benchmark luo2024benchmark">(<a href="#ref-derop2024benchmark" role="doc-biblioref"><span class="nocase">De Rop et al.</span> 2024</a>; <a href="#ref-luo2024benchmark" role="doc-biblioref"><span class="nocase">Luo et al.</span> 2024</a>)</span> <strong>(benchmark)</strong>; composition tests with propeller <span class="citation" data-cites="phipson2022propeller">(<a href="#ref-phipson2022propeller" role="doc-biblioref">Phipson et al. 2022</a>)</span>; a practical walk-through of a scATAC analysis, <a href="https://doi.org/10.1007/s42994-022-00082-5">Fundamental and practical approaches for single-cell ATAC-seq analysis</a>. Background: <a href="../learn/atac_concepts.html">scATAC-seq: how it works</a>.</p>
+<p><strong>Working on the cluster.</strong> The <a href="https://positron.posit.co/">Positron documentation</a> (Remote SSH, the R and Python consoles) for the lab’s editor, and <a href="https://ondemand.talapas.uoregon.edu/">Open OnDemand on Talapas</a> for a browser session; see <a href="../learn/interactive.html">Positron and Jupyter</a>.</p>
 <p><strong>Data sharing.</strong> FAIR principles <span class="citation" data-cites="wilkinson2016fair">(<a href="#ref-wilkinson2016fair" role="doc-biblioref"><span class="nocase">Wilkinson et al.</span> 2016</a>)</span>; GEO <span class="citation" data-cites="barrett2013geo">(<a href="#ref-barrett2013geo" role="doc-biblioref"><span class="nocase">Barrett et al.</span> 2013</a>)</span>. See also <a href="../learn/geo.html">Depositing data in GEO</a>.</p>
 </section>
 <section id="books-to-keep-open" class="level2">
 <h2 class="anchored" data-anchor-id="books-to-keep-open">Books to keep open</h2>
 <ul>
-<li><a href="https://www.sc-best-practices.org/">Single-cell best practices</a>: the field’s online textbook.</li>
+<li><a href="https://www.sc-best-practices.org/">Single-cell best practices</a> <span class="citation" data-cites="heumos2023bestpractices">(<a href="#ref-heumos2023bestpractices" role="doc-biblioref"><span class="nocase">Heumos et al.</span> 2023</a>)</span>: the field’s online textbook, with the paper that summarises it.</li>
 <li><a href="https://bioconductor.org/books/release/OSCA/">Orchestrating Single-Cell Analysis with Bioconductor (OSCA)</a> <span class="citation" data-cites="amezquita2020orchestrating">(<a href="#ref-amezquita2020orchestrating" role="doc-biblioref"><span class="nocase">Amezquita et al.</span> 2020</a>)</span>: the Bioconductor view, strong on statistics.</li>
 </ul>
 <p>The full workshop bibliography (about 140 entries) is in <code>references.bib</code> at the top of this repository. Any page on this site can cite from it with <code>[@key]</code>.</p>
@@ -4795,6 +4841,9 @@ display: none;
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-ahlmanneltze2023comparison" class="csl-entry" role="listitem">
 Ahlmann-Eltze, Constantin, and Wolfgang Huber. 2023. <span>“Comparison of Transformations for Single-Cell <span>RNA</span>-Seq Data.”</span> <em>Nature Methods</em> 20 (5): 665–72. <a href="https://doi.org/10.1038/s41592-023-01814-1">https://doi.org/10.1038/s41592-023-01814-1</a>.
+</div>
+<div id="ref-aibar2017scenic" class="csl-entry" role="listitem">
+Aibar, Sara, Carmen Bravo González-Blas, Thomas Moerman, et al. 2017. <span>“<span>SCENIC</span>: Single-Cell Regulatory Network Inference and Clustering.”</span> <em>Nature Methods</em> 14: 1083–86. <a href="https://doi.org/10.1038/nmeth.4463">https://doi.org/10.1038/nmeth.4463</a>.
 </div>
 <div id="ref-amezquita2020orchestrating" class="csl-entry" role="listitem">
 <span class="nocase">Amezquita, Robert A., Aaron T. L. Lun, Etienne Becht, et al.</span> 2020. <span>“Orchestrating Single-Cell Analysis with <span>Bioconductor</span>.”</span> <em>Nature Methods</em> 17 (2): 137–45. <a href="https://doi.org/10.1038/s41592-019-0654-x">https://doi.org/10.1038/s41592-019-0654-x</a>.
@@ -4870,6 +4919,12 @@ Ewels, Philip A., Alexander Peltzer, Sven Fillinger, et al. 2020. <span>“The N
 </div>
 <div id="ref-ewels2016multiqc" class="csl-entry" role="listitem">
 Ewels, Philip, Måns Magnusson, Sverker Lundin, and Max Käller. 2016. <span>“<span>MultiQC</span>: Summarize Analysis Results for Multiple Tools and Samples in a Single Report.”</span> <em>Bioinformatics</em> 32 (19): 3047–48. <a href="https://doi.org/10.1093/bioinformatics/btw354">https://doi.org/10.1093/bioinformatics/btw354</a>.
+</div>
+<div id="ref-fleck2023pando" class="csl-entry" role="listitem">
+Fleck, Jonas Simon, Sophie Martina Johanna Jansen, Damian Wollny, et al. 2023. <span>“Inferring and Perturbing Cell Fate Regulomes in Human Brain Organoids.”</span> <em>Nature</em> 621: 365–72. <a href="https://doi.org/10.1038/s41586-022-05279-8">https://doi.org/10.1038/s41586-022-05279-8</a>.
+</div>
+<div id="ref-fleming2023cellbender" class="csl-entry" role="listitem">
+Fleming, Stephen J., Mark D. Chaffin, Alessandro Arduini, et al. 2023. <span>“Unsupervised Removal of Systematic Background Noise from Droplet-Based Single-Cell Experiments Using <span>CellBender</span>.”</span> <em>Nature Methods</em> 20 (9): 1323–35. <a href="https://doi.org/10.1038/s41592-023-01943-7">https://doi.org/10.1038/s41592-023-01943-7</a>.
 </div>
 <div id="ref-fornes2020jaspar" class="csl-entry" role="listitem">
 Fornes, Oriol, Jaime A. Castro-Mondragon, Aziz Khan, et al. 2020. <span>“<span>JASPAR</span> 2020: Update of the Open-Access Database of Transcription Factor Binding Profiles.”</span> <em>Nucleic Acids Research</em> 48 (D1): D87–92. <a href="https://doi.org/10.1093/nar/gkz1001">https://doi.org/10.1093/nar/gkz1001</a>.
@@ -4982,6 +5037,9 @@ Shannon, Paul, Andrew Markiel, Owen Ozier, et al. 2003. <span>“Cytoscape: A So
 <div id="ref-siepel2005phastcons" class="csl-entry" role="listitem">
 <span class="nocase">Siepel, Adam, Gill Bejerano, Jakob S. Pedersen, et al.</span> 2005. <span>“Evolutionarily Conserved Elements in Vertebrate, Insect, Worm, and Yeast Genomes.”</span> <em>Genome Research</em> 15 (8): 1034–50. <a href="https://doi.org/10.1101/gr.3715005">https://doi.org/10.1101/gr.3715005</a>.
 </div>
+<div id="ref-small2017gut" class="csl-entry" role="listitem">
+Small, Clayton M., Kathryn Milligan-Myhre, Susan Bassham, Karen Guillemin, and William A. Cresko. 2017. <span>“Host Genotype and Microbiota Contribute Asymmetrically to Transcriptional Variation in the Threespine Stickleback Gut.”</span> <em>Genome Biology and Evolution</em> 9 (3): 504–20. <a href="https://doi.org/10.1093/gbe/evx014">https://doi.org/10.1093/gbe/evx014</a>.
+</div>
 <div id="ref-soneson2015tximport" class="csl-entry" role="listitem">
 Soneson, Charlotte, Michael I. Love, and Mark D. Robinson. 2015. <span>“Differential Analyses for <span class="nocase">RNA-seq</span>: Transcript-Level Estimates Improve Gene-Level Inferences.”</span> <em>F1000Research</em> 4: 1521. <a href="https://doi.org/10.12688/f1000research.7563.2">https://doi.org/10.12688/f1000research.7563.2</a>.
 </div>
@@ -5023,6 +5081,9 @@ Van den Berge, Koen, Hector Roux de Bézieux, Kelly Street, et al. 2020. <span>�
 </div>
 <div id="ref-wang2019music" class="csl-entry" role="listitem">
 Wang, Xuran, Jihwan Park, Katalin Susztak, Nancy R. Zhang, and Mingyao Li. 2019. <span>“Bulk Tissue Cell Type Deconvolution with Multi-Subject Single-Cell Expression Reference.”</span> <em>Nature Communications</em> 10: 380. <a href="https://doi.org/10.1038/s41467-018-08023-x">https://doi.org/10.1038/s41467-018-08023-x</a>.
+</div>
+<div id="ref-weiler2024cellrank2" class="csl-entry" role="listitem">
+Weiler, Philipp, Marius Lange, Michal Klein, Dana Pe’er, and Fabian J. Theis. 2024. <span>“<span>CellRank</span> 2: Unified Fate Mapping in Multiview Single-Cell Data.”</span> <em>Nature Methods</em> 21: 1196–205. <a href="https://doi.org/10.1038/s41592-024-02303-9">https://doi.org/10.1038/s41592-024-02303-9</a>.
 </div>
 <div id="ref-wilkinson2016fair" class="csl-entry" role="listitem">
 <span class="nocase">Wilkinson, Mark D., Michel Dumontier, IJsbrand Jan Aalbersberg, et al.</span> 2016. <span>“The <span>FAIR</span> Guiding Principles for Scientific Data Management and Stewardship.”</span> <em>Scientific Data</em> 3: 160018. <a href="https://doi.org/10.1038/sdata.2016.18">https://doi.org/10.1038/sdata.2016.18</a>.
@@ -5144,7 +5205,7 @@ Zolotarov, Grygoriy, Alexander J Tarashansky, Bo Wang, and Arnau Sebe-Pedros. 20
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5475,11 +5536,11 @@ Zolotarov, Grygoriy, Alexander J Tarashansky, Bo Wang, and Arnau Sebe-Pedros. 20
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/reading.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

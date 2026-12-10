@@ -21,6 +21,41 @@ width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
 
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+
 div.csl-bib-body { }
 div.csl-entry {
 clear: both;
@@ -4064,6 +4099,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Practice on a small dataset – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="A route through the workshop tutorials before your first real run">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4250,13 +4288,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4277,6 +4319,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4287,6 +4333,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4343,6 +4393,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4405,6 +4459,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4513,11 +4582,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4692,10 +4765,11 @@ display: none;
   <li><a href="#the-route" id="toc-the-route" class="nav-link" data-scroll-target="#the-route">The route</a></li>
   <li><a href="#then-try-the-cluster" id="toc-then-try-the-cluster" class="nav-link" data-scroll-target="#then-try-the-cluster">Then try the cluster</a></li>
   <li><a href="#the-scatac-seq-route" id="toc-the-scatac-seq-route" class="nav-link" data-scroll-target="#the-scatac-seq-route">The scATAC-seq route</a></li>
+  <li><a href="#bulk" id="toc-bulk" class="nav-link" data-scroll-target="#bulk">The bulk route</a></li>
   <li><a href="#expected" id="toc-expected" class="nav-link" data-scroll-target="#expected">What to expect</a></li>
   <li><a href="#what-to-try-as-you-go" id="toc-what-to-try-as-you-go" class="nav-link" data-scroll-target="#what-to-try-as-you-go">What to try as you go</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/practice.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4717,6 +4791,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4733,7 +4813,7 @@ display: none;
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<p>Follow <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_00_Setup_RStudio_Packages.html">Tutorial 00</a> to install packages, or use the pipeline’s R environment on Talapas (<a href="../learn/conda.html">Conda environments</a>) in an interactive session (<a href="../learn/talapas.html">Getting started on Talapas</a>). If the data package won’t install, load the ready-made object described on the workshop’s <a href="https://wcresko.github.io/scRNAseq_tutorial/Datasets.html">Datasets page</a>.</p>
+<p>Follow <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_00_Setup_RStudio_Packages.html">Tutorial 00</a> (written for RStudio; the lab now uses <a href="../learn/interactive.html">Positron</a>, and the R side is the same) to install packages, or use the pipeline’s R environment on Talapas (<a href="../learn/conda.html">Conda environments</a>) in an interactive session (<a href="../learn/talapas.html">Getting started on Talapas</a>). If the data package won’t install, load the ready-made object described on the workshop’s <a href="https://wcresko.github.io/scRNAseq_tutorial/Datasets.html">Datasets page</a>.</p>
 </section>
 <section id="the-route" class="level2">
 <h2 class="anchored" data-anchor-id="the-route">The route</h2>
@@ -4844,6 +4924,16 @@ display: none;
 </table>
 <p>Tutorial 16 comes first because it runs on a laptop and shows every ATAC plot the pipeline makes; Tutorial 13 needs a Talapas account, the cellranger-atac download and about 30 GB of reference.</p>
 </section>
+<section id="bulk" class="level2">
+<h2 class="anchored" data-anchor-id="bulk">The bulk route</h2>
+<p>The bulk tracks come with their own small test sets, the yeast data that nf-core uses for its own tests (a few thousand reads per sample, minutes per step). From the repo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> validate</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> validate_run.sh bulk          <span class="co"># B01 to B05 on 6 yeast RNA-seq samples</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> validate_run.sh bulk_atac     <span class="co"># BA01 to BA05 on 4 yeast ATAC samples</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>validate/config_test_bulk.sh</code> is the config; <code>validate/ranges_bulk.tsv</code> says what each number should be. Read the B04 outputs the way the <a href="#expected-bulk">Small et al. 2017</a> row below describes, then try the same settings on one of the lab’s real bulk projects.</p>
+</section>
 <section id="expected" class="level2">
 <h2 class="anchored" data-anchor-id="expected">What to expect</h2>
 <p>Rough numbers for <code>ifnb</code>, so you know whether a tutorial step went right. They vary with package versions and random seeds; the shape matters, not the digits.</p>
@@ -4893,6 +4983,8 @@ display: none;
 </tr>
 </tbody>
 </table>
+<p><span id="expected-bulk"></span></p>
+<p>For the bulk RNA track, the lab’s own reference point is the stickleback gut study <span class="citation" data-cites="small2017gut">(<a href="#ref-small2017gut" role="doc-biblioref">Small et al. 2017</a>)</span> (germ-free versus conventionalised fish of two populations, flasks as blocks). Rerun with the settings on <a href="../learn/methods.html#reproduce">Reproducing a published analysis</a> and expect, give or take the annotation version: about 13,000 genes kept after the CPM filter, a few hundred genes differentially expressed by microbiota at FDR 0.1, more by population, an interaction set of tens of genes with the outer-tail residual screen, perMANOVA with population explaining more variance than treatment, and KEGG immune and metabolic pathways at the top of the GAGE table. <code>tools/compare_published.R</code> scores the overlap with the paper’s lists.</p>
 </section>
 <section id="what-to-try-as-you-go" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-try-as-you-go">What to try as you go</h2>
@@ -4912,6 +5004,9 @@ display: none;
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-kang2017multiplexed" class="csl-entry" role="listitem">
 <span class="nocase">Kang, Hyun Min, Meena Subramaniam, Sasha Targ, et al.</span> 2018. <span>“Multiplexed Droplet Single-Cell <span>RNA</span>-Sequencing Using Natural Genetic Variation.”</span> <em>Nature Biotechnology</em> 36 (1): 89–94. <a href="https://doi.org/10.1038/nbt.4042">https://doi.org/10.1038/nbt.4042</a>.
+</div>
+<div id="ref-small2017gut" class="csl-entry" role="listitem">
+Small, Clayton M., Kathryn Milligan-Myhre, Susan Bassham, Karen Guillemin, and William A. Cresko. 2017. <span>“Host Genotype and Microbiota Contribute Asymmetrically to Transcriptional Variation in the Threespine Stickleback Gut.”</span> <em>Genome Biology and Evolution</em> 9 (3): 504–20. <a href="https://doi.org/10.1093/gbe/evx014">https://doi.org/10.1093/gbe/evx014</a>.
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -5000,7 +5095,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5331,11 +5426,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/practice.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

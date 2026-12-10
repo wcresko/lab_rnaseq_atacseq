@@ -41,7 +41,7 @@ Pipefish has no atlas of its own. The ladder the lab used:
 
 - **Whole embryos** (the 2024 atlas: two samples, 35 785 cells after integration, 30 PCs, 2 lanes).
 - **Cranial neural crest and craniofacial tissue** (the 2026 cross-species study, with stickleback and zebrafish): the brood-pouch and snout evolution questions.
-- Bulk ATAC on the same tissues (bowtie2, Genrich; [bulk ATAC track](../../Steps.qmd#bulk-atac)).
+- Bulk ATAC on the same tissues (bowtie2, Genrich; [bulk ATAC track](../../bulk_steps.qmd#bulk-atac)).
 
 ## Gotchas {#gotchas}
 

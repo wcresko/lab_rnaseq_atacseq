@@ -4080,6 +4080,11 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Troubleshooting &amp; Reruns – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="What to delete when you change something, how to resume a failed chain, and the gotchas worth knowing">
+<meta property="og:image" content="https://wcresko.github.io/scrnaseq_pipeline/images/diagrams/appendix_F_S10_slurm_workflow.svg">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
+<meta property="og:image:alt" content="SLURM job workflow from sbatch to completion">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4266,13 +4271,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="./sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="./Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4293,6 +4302,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="./guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4303,6 +4316,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="./guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/04_doublets.html">
@@ -4359,6 +4376,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="./guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./guides/render_report.html">
@@ -4421,6 +4442,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="./guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="./bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4529,11 +4565,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="./learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4719,7 +4759,7 @@ display: none;
   </ul></li>
   <li><a href="#faq" id="toc-faq" class="nav-link" data-scroll-target="#faq">Frequently asked questions</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/Troubleshooting.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4741,6 +4781,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4777,192 +4823,246 @@ display: none;
 </thead>
 <tbody>
 <tr class="odd">
+<td><code>!! batch confounding: &lt;column&gt; holds one level of &lt;factor&gt;</code></td>
+<td>00</td>
+<td>A batch column in the sheet has only one level of the factor you test, so batch and effect cannot be separated.</td>
+<td>A warning, not a stop. Read <a href="./learn/design.html#batch">design</a>; if the samples are what they are, fit the batch (<code>DE_BLOCK</code> or in <code>DE_DESIGN</code>) and say so in the methods.</td>
+</tr>
+<tr class="even">
+<td><code>samples.tsv needs multiplex_library and cmo_id columns</code></td>
+<td>00, 02m</td>
+<td><code>MULTIPLEX</code> is set but the sheet lacks the tag columns.</td>
+<td>Add them (<a href="./learn/sample_sheet.html#multiplex">sample sheet</a>), or <code>MULTIPLEX=none</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>env not found: &lt;path&gt;</code></td>
+<td>00</td>
+<td>An environment named in <code>config.sh</code> (with <code>ENV_PREFIX_DIR</code>) does not exist.</td>
+<td><code>bash envs/build_envs.sh &lt;name&gt;</code>, or fix <code>ENV_PREFIX_DIR</code> (<a href="./learn/conda.html#shared">shared envs</a>).</td>
+</tr>
+<tr class="even">
+<td><code>AMBIENT=cellbender but &lt;sample&gt;/cellbender/cellbender_filtered_seurat.h5 is missing</code></td>
+<td>03</td>
+<td>03a did not finish for that sample.</td>
+<td>Read <code>logs/03a_*.err</code>; resubmit 03a (<a href="./guides/03a_cellbender.html">03a</a>).</td>
+</tr>
+<tr class="odd">
+<td><code>strandedness: &lt;sample&gt; detected &lt;type&gt;, BULK_LIBTYPE says &lt;type&gt;</code> and a stop</td>
+<td>B04</td>
+<td>salmon or RSeQC found a library type other than the one configured, or the compatible fraction is under <code>BULK_MIN_COMPATIBLE</code>.</td>
+<td>Fix <code>BULK_LIBTYPE</code> to what <code>strandedness.tsv</code> reports; <code>BULK_STRAND_CHECK=0</code> only for a deliberately mixed set.</td>
+</tr>
+<tr class="even">
+<td><code>surrogate variable &lt;k&gt; tracks &lt;factor&gt; (R2 = …)</code></td>
+<td>07, B04, BA04</td>
+<td>An SVA component is the effect itself.</td>
+<td>Lower <code>DE_SVA</code>, or drop it: the structure it found is your factor.</td>
+</tr>
+<tr class="odd">
+<td><code>DE_BLOCK &lt;col&gt; is nested in &lt;factor&gt;</code></td>
+<td>07, B04, BA04</td>
+<td>Every block sits inside one level of the factor, so the block absorbs the effect.</td>
+<td>Use a block that crosses the factor, or none.</td>
+</tr>
+<tr class="even">
+<td><code>BATAC_MIN_REPLICATES: &lt;level&gt; has &lt;n&gt; replicates</code></td>
+<td>submit_bulk_atac</td>
+<td>A level of the design has fewer replicates than the track requires.</td>
+<td>Sequence more, or <code>BATAC_MIN_REPLICATES=1</code> for a pilot you will not publish.</td>
+</tr>
+<tr class="odd">
+<td><code>QC flags</code> column in <code>qc_all_samples.tsv</code> names a threshold</td>
+<td>BA04</td>
+<td>The sample missed one of the ENCODE standards (TSS, mito, duplicates, NRF, PBC1, PBC2, FRiP).</td>
+<td><a href="./learn/bulk_concepts.html#atac">Thresholds</a>; drop the sample from the sheet and rerun BA03 onward, or keep it and say so.</td>
+</tr>
+<tr class="even">
 <td><code>conda: command not found</code> in a job</td>
 <td>any sbatch</td>
 <td>The script sources <code>config.sh</code> and loads <code>${CONDA_MODULE}</code>; the module name is wrong or <code>config.sh</code> did not reach Talapas unedited.</td>
 <td>Check <code>CONDA_MODULE</code> against <code>module avail miniconda3</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>sbatch: error: Batch job submission failed: Invalid account</code> or <code>Invalid account or account/partition combination</code></td>
 <td>submit scripts, <code>srun</code></td>
 <td><code>PIRG</code> is not yours, or a hand submission without <code>${SB_OPTS}</code> used the header’s fallback account.</td>
 <td>Fix <code>PIRG</code>; submit with <code>sbatch ${SB_OPTS} …</code>; add <code>--account=${PIRG}</code> to <code>srun</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>!! delivery_record.txt is missing</code> or <code>fill retrieved_by_lab_manager and barcode_map</code></td>
 <td>00</td>
 <td>The lab’s data rule: every delivery has a record with the lab manager’s copy and the barcode map.</td>
 <td>Copy <code>config/delivery_record_template.txt</code> into the FASTQ folder and fill it (<a href="./learn/gc3f.html">GC3F</a>); <code>STAGE_SKIP_RECORD=1</code> for your own test data only.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>no FASTQ found for prefix</code> / <code>!! no R1 files for prefix</code> / <code>need paired R1/R2 for</code></td>
 <td>00, 02, B02, BA02</td>
 <td><code>fastq_sample</code> in the sample sheet does not match the file-name prefix before <code>_S</code>.</td>
 <td>Fix the sheet or <code>FASTQ_DIR</code>; <code>ls ${FASTQ_DIR} \| head</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>cellranger: “no reads for sample”</td>
 <td>02</td>
 <td>Same prefix mismatch, seen from Cell Ranger.</td>
 <td>As above.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>mkref dies parsing the GTF</td>
 <td>01 / A01</td>
 <td>Attributes Cell Ranger cannot read, or chromosome names that differ from the FASTA.</td>
 <td><code>grep -c &#39;  gene    &#39; genes.gtf</code>; compare <code>grep &#39;&gt;&#39; genome.fa</code> with GTF column 1; 01’s <code>mkgtf</code> filter.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>STARSOLO_WHITELIST</code> not found</td>
 <td>00</td>
 <td><code>COUNTER=starsolo</code> needs the 10x barcode whitelist file.</td>
 <td>Point <code>STARSOLO_WHITELIST</code> at the file inside the Cell Ranger install (<a href="./guides/02b_starsolo.html">02b</a>).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Error: object &#39;WORK&#39; not found</code> / <code>stopifnot(nzchar(WORK))</code></td>
 <td>any R step</td>
 <td><code>config.sh</code> was not sourced: the job was not submitted from <code>scripts/</code>, or you ran <code>Rscript</code> by hand without <code>source ../config/config.sh</code>.</td>
 <td>Submit from <code>scripts/</code>; in a session, <code>source ../config/config.sh</code> first.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>there is no package called &#39;X&#39;</code></td>
 <td>R steps</td>
 <td>The env is incomplete or the wrong one was activated.</td>
 <td>Rebuild from <code>envs/</code>; GitHub-only packages (<code>sceasy</code>, <code>presto</code>, <code>hdWGCNA</code>, <code>lisi</code>, <code>CytoTRACE2</code>, <code>MuSiC</code>) are installed separately (<a href="./learn/conda.html">Conda</a>).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>QC_MODE must be fixed, mad or both</code> and similar <code>… must be …</code> messages</td>
 <td>03, 04, 05, 07, 09</td>
 <td>A config value outside the allowed set (<code>DOUBLET_METHOD</code>, <code>INTEGRATION_METHOD</code>, <code>DE_METHOD</code>, <code>WGCNA_MODE</code>).</td>
 <td>Use one of the values the message lists (<a href="./Config.html">Config</a>).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>raw_feature_bc_matrix missing</code></td>
 <td>03</td>
 <td><code>SOUPX=1</code> or <code>CELL_CALLING=emptydrops</code> needs Cell Ranger’s raw matrix, which <code>--create-bam</code>-less or STARsolo runs may not write.</td>
 <td>Keep the raw matrix, or set <code>SOUPX=0</code> / <code>CELL_CALLING=cellranger</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>autoEstCont failed and SOUPX_CONTAMINATION is unset</code> / <code>SoupX FAILED for &lt;sample&gt;</code></td>
 <td>03</td>
 <td>SoupX could not estimate the ambient fraction (too few clusters or markers).</td>
 <td>Set <code>SOUPX_CONTAMINATION=0.1</code> (or so) or <code>SOUPX=0</code>. A <code>FAILED for</code> line continues uncorrected.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>03 keeps ~0 cells, or thousands fewer than Cell Ranger called</td>
 <td>03</td>
 <td>QC thresholds set for another species, or the mito pattern matches nothing and <code>QC_MAX_MT</code> is doing nothing.</td>
 <td>Loosen, inspect <code>03_qc/</code> plots, use <code>QC_MODE=mad</code>; check the log line reporting how many mito genes were found.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>INTEGRATION_GROUP=… equals DE_FACTOR</code></td>
 <td>05</td>
 <td>Integrating over the factor you test would erase the effect.</td>
 <td>Integrate over <code>sample</code> or <code>batch</code> (<a href="./learn/design.html#integration">design</a>).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>DE_DESIGN uses columns missing from samples.tsv</code> / <code>DE_FACTOR &#39;…&#39; …</code> / <code>DE_REFERENCE &#39;…&#39; …</code> / <code>bad DE_CONTRASTS entry</code> / <code>need &gt;= 2 levels of …</code></td>
 <td>07, 08, A07, B04, BA04</td>
 <td>The design names a column or level the sample sheet does not have, or a level has one sample.</td>
 <td>Fix <code>DE_*</code> or the sheet (<a href="./Config.html#cfg-design">Config: design</a>).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>DE skipped: not enough replicates per level</code></td>
 <td>07, B04, BA04</td>
 <td><code>check_design()</code> refuses below two replicates per level.</td>
 <td>Nothing to fix in the code; the design cannot be tested.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>KEGG=1 needs KEGG_ORG or an ORTHOLOG_TABLE</code> / <code>set ORTHOLOG_TABLE first</code> / <code>ORTHOLOG_TABLE has no column</code></td>
 <td>14, 15, A08, tools</td>
 <td>An option that works through orthologs has no table, or the table lacks the needed species column.</td>
 <td>Build it (<a href="./guides/tools.html#orthologs">Tools: orthologs</a>).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>CYTOTRACE=1 but CytoTRACE2 is not installed</code> / <code>ShinyCell not installed</code> / <code>BULK_DECONV_METHOD=… needs …</code></td>
 <td>10, tools, B07</td>
 <td>An optional GitHub package is missing.</td>
 <td>Install with the command in the message or in <code>envs/environment_r.yml</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>sceasy / <code>.h5ad</code> export fails in 10</td>
 <td>10</td>
 <td><code>RETICULATE_PYTHON</code> must point at the Python env (the R job sets it from <code>PY_ENV_PATH</code>).</td>
 <td>Fix <code>PY_ENV_PATH</code> if the env was built with <code>--prefix</code> or renamed.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>scv.utils.merge</code> keeps 0 cells</td>
 <td>12</td>
 <td>Loom barcode names do not match the <code>.h5ad</code> cell names.</td>
 <td>Check a few <code>adata.obs_names</code> against the loom; the conventions are at the top of <code>12_velocity.py</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Very few annotated genes in 14</td>
 <td>14</td>
 <td>Protein IDs in the proteome do not match gene IDs in the GTF.</td>
 <td>Add <code>${WORK}/ref/eggnog/protein2gene.tsv</code> (header row; protein, gene).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>ATAC_PEAKS=macs3 but neither macs3 nor macs2 is on PATH</code></td>
 <td>A05</td>
 <td>The ATAC env lacks MACS3.</td>
 <td>Rebuild <code>envs/environment_atac.yml</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>ATAC_MOTIF_SOURCE=cisbp but …</code></td>
 <td>A08, BA05</td>
 <td>The converted CIS-BP motif file does not exist.</td>
 <td><code>tools/cisbp_to_pfm.R</code> (<a href="./guides/tools.html#cisbp">Tools</a>).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>no ACTIVITY assay - run A06 first</code> / <code>JOIN_RNA_OBJECT not found</code> / <code>fewer than 200 shared genes</code></td>
 <td>J01</td>
 <td>J01 needs an A06 object and the annotated RNA object with the same gene names.</td>
 <td>Run A06; point <code>JOIN_RNA_OBJECT</code> at <code>06_annotated.rds</code>; both tracks must use the same GTF.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>fewer than 500 shared genes - rename through orthologs first</code></td>
 <td>cross-species tools</td>
 <td>Two species with different gene ids.</td>
 <td><code>tools/rename_matrix.R</code>, or SAMap (<a href="./guides/16_samap.html">16</a>).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>consensus (&gt;= N samples): 0 peaks</code></td>
 <td>BA03</td>
 <td><code>BATAC_CONSENSUS_MIN</code> exceeds the samples with peaks.</td>
 <td>Lower it, or check per-sample peak counts in the same log.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>multiqc failed (non-fatal)</code></td>
 <td>bulk R jobs</td>
 <td>MultiQC is missing from the bulk env; the statistics still run.</td>
 <td>Rebuild <code>envs/environment_bulk.yml</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Cannot allocate vector of size … Gb</code></td>
 <td>any R, interactive</td>
 <td>Out of memory.</td>
 <td><code>seff</code>; raise <code>--mem</code> or <code>PART_R=memory</code>; in a session, load one object and downsample (<a href="#faq">FAQ</a>).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>OUT_OF_MEMORY</code>, <code>TIMEOUT</code>, <code>DependencyNeverSatisfied</code>, <code>NODE_FAIL</code></td>
 <td>SLURM</td>
 <td>The job’s state, not the program’s error.</td>
 <td><a href="#debug-slurm">Debugging a failed SLURM job</a>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>quarto: command not found</code></td>
 <td>report</td>
 <td>The R env was built without Quarto, or did not activate.</td>
 <td>Check <code>R_ENV</code>; <code>quarto</code> ships in <code>environment_r.yml</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>!! SPECIES_PRESET=… not found</code></td>
 <td>sourcing config.sh</td>
 <td>No such file in <code>config/presets/</code>.</td>
 <td><code>ls config/presets/</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Old results keep coming back after a fix</td>
 <td>any R job</td>
 <td>A checkpoint was reused.</td>
@@ -4978,7 +5078,7 @@ display: none;
 <p>Why the long deletions: 07, 08, 09b, 10 and 17 all read 06’s output; 09 reads 07; 14 reads 07, 09’s <code>gene_modules.tsv</code> and 09b’s modules; 12 reads 10 and 11. The table follows that chain.</p>
 <section id="rerun-rna" class="level3">
 <h3 class="anchored" data-anchor-id="rerun-rna">scRNA-seq track</h3>
-<p>Steps <a href="./Steps.html#rna">00 to 17</a> · settings in <a href="./Config.html#cfg-analysis">Config</a> · background in <a href="./learn/concepts.html">Core concepts</a> and <a href="./learn/reading_figures.html">Reading the figures</a>.</p>
+<p>Steps <a href="./sc_steps.html#rna">00 to 17</a> · settings in <a href="./Config.html#cfg-analysis">Config</a> · background in <a href="./learn/concepts.html">Core concepts</a> and <a href="./learn/reading_figures.html">Reading the figures</a>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -5102,7 +5202,7 @@ display: none;
 </section>
 <section id="rerun-atac" class="level3">
 <h3 class="anchored" data-anchor-id="rerun-atac">scATAC-seq track</h3>
-<p>Steps <a href="./Steps.html#atac">A01 to J02</a> · settings in <a href="./Config.html#cfg-atac">Config: scATAC-seq</a> · background in <a href="./learn/atac_concepts.html">scATAC-seq: how it works</a>.</p>
+<p>Steps <a href="./sc_steps.html#atac">A01 to J02</a> · settings in <a href="./Config.html#cfg-atac">Config: scATAC-seq</a> · background in <a href="./learn/atac_concepts.html">scATAC-seq: how it works</a>.</p>
 <p>Same rule, with checkpoints in <code>${ATAC_DATA}</code> and <code>sbatch ${SB_OPTS} run_ATAC_steps.sbatch</code>.</p>
 <table class="caption-top table">
 <thead>
@@ -5185,7 +5285,7 @@ display: none;
 </section>
 <section id="rerun-bulk" class="level3">
 <h3 class="anchored" data-anchor-id="rerun-bulk">Bulk tracks</h3>
-<p>Steps <a href="./Steps.html#bulk">B01 to B07</a> and <a href="./Steps.html#bulk-atac">BA01 to BA06</a> · settings in <a href="./Config.html#cfg-bulk">Config: bulk RNA-seq</a> and <a href="./Config.html#cfg-bulk-atac">bulk ATAC-seq</a> · background in <a href="./learn/bulk_concepts.html">Bulk RNA-seq and ATAC-seq</a>.</p>
+<p>Steps <a href="./bulk_steps.html#bulk">B01 to B07</a> and <a href="./bulk_steps.html#bulk-atac">BA01 to BA06</a> · settings in <a href="./Config.html#cfg-bulk">Config: bulk RNA-seq</a> and <a href="./Config.html#cfg-bulk-atac">bulk ATAC-seq</a> · background in <a href="./learn/bulk_concepts.html">Bulk RNA-seq and ATAC-seq</a>.</p>
 <p>The bulk R jobs checkpoint in <code>${BULK_DATA}</code> and <code>${BATAC_DATA}</code>. Resubmit the R job after deleting a checkpoint; resubmit the whole launcher (<code>SKIP_REF=1 ./submit_bulk.sh</code> or <code>./submit_bulk_atac.sh</code>) after deleting per-sample folders.</p>
 <table class="caption-top table">
 <thead>
@@ -5398,7 +5498,8 @@ display: none;
 </table>
 <p><strong>3. Read the end of the error log.</strong> The real error is usually in the last lines, not the first:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-t</span> <span class="va">${WF}</span>/logs/ <span class="kw">|</span> <span class="fu">head</span>          <span class="co"># newest logs first</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-40</span> <span class="va">${WF}</span>/logs/<span class="op">&lt;</span>job<span class="op">&gt;</span>_<span class="op">&lt;</span>jobid<span class="op">&gt;</span>.err</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-40</span> <span class="va">${WF}</span>/logs/<span class="op">&lt;</span>job<span class="op">&gt;</span>_<span class="op">&lt;</span>jobid<span class="op">&gt;</span>.err</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For the R job, the last <code>==== RUNNING &lt;step&gt; ====</code> line in the <code>.out</code> log says which step it was in. For Cell Ranger, also check <code>${COUNTS}/&lt;sample_id&gt;/_log</code>.</p>
 <p><strong>4. Check the resources it really used.</strong> <code>seff &lt;jobid&gt;</code> reports memory and CPU efficiency. A job that used 95% of its memory before failing ran out, even if the error message doesn’t say so (R sometimes reports “cannot allocate vector of size …” instead).</p>
 <p><strong>5. Don’t trust partial output.</strong> A job killed for memory or time can leave a file that looks complete. If a later step fails with a confusing error (a corrupt <code>.rds</code>, an empty <code>.loom</code>), check the upstream job’s state first, then delete its output and rerun it (<a href="#rerun-recipes">rerun recipes</a>).</p>
@@ -5441,7 +5542,7 @@ display: none;
 <section id="faq" class="level2">
 <h2 class="anchored" data-anchor-id="faq">Frequently asked questions</h2>
 <p>Adapted from the <a href="https://wcresko.github.io/scRNAseq_tutorial/FAQ.html">workshop FAQ</a> for this pipeline.</p>
-<p><strong>Old results keep coming back, or a fix doesn’t take effect.</strong> Two kinds of staleness. <em>On disk</em>: a checkpoint in <code>${DATA}</code> was reused; delete it and everything after it (<a href="#rerun-recipes">rerun recipes</a>). <em>In memory</em>, when exploring results in an interactive R session: R still holds an older object. Restart R and reload from the <code>.rds</code>, and turn off “Restore .RData into workspace at startup” in RStudio’s global options.</p>
+<p><strong>Old results keep coming back, or a fix doesn’t take effect.</strong> Two kinds of staleness. <em>On disk</em>: a checkpoint in <code>${DATA}</code> was reused; delete it and everything after it (<a href="#rerun-recipes">rerun recipes</a>). <em>In memory</em>, when exploring results in an interactive R session: R still holds an older object. Restart R and reload from the <code>.rds</code> (in Positron, <em>Restart R</em> from the console menu); never let a session save a workspace image on exit.</p>
 <p><strong>My UMAP or cluster numbers differ from a previous run.</strong> UMAP and clustering use random seeds, and package versions change results slightly. Overall structure and cluster identities should agree; rotation, reflection and cluster numbering may not. Compare runs by cell-type labels, not cluster numbers, and record the environment (the <code>provenance/</code> folder does).</p>
 <p><strong><code>Cannot allocate vector of size … Gb</code> in an interactive session.</strong> You ran out of memory. Load only the object you need, work on a downsampled copy (<code>subset(obj, downsample = 5000)</code>) for exploration, or request more memory in your <code>srun</code> session.</p>
 <p><strong><code>Permission denied (publickey, password)</code> when logging in.</strong> Wrong password or the account isn’t active yet; check you can log in to another UO service, then contact RACS.</p>
@@ -5541,7 +5642,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5872,11 +5973,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/Troubleshooting.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

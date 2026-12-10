@@ -23,7 +23,7 @@ aliases:
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Bulk: what you need](../learn/bulk_concepts.qmd#plan) · **Config:** [Bulk RNA-seq track](../Config.qmd#cfg-bulk) · **Troubleshooting:** [Debugging a SLURM job](../Troubleshooting.qmd#debug-slurm) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Bulk: what you need](../learn/bulk_concepts.qmd#plan) · **Config:** [Bulk RNA-seq track](../Config.qmd#cfg-bulk) · **Troubleshooting:** [Debugging a SLURM job](../Troubleshooting.qmd#debug-slurm) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -55,8 +55,11 @@ without reconciling two pipelines.
 
 ```bash
 cd scripts
+
 ./00_stage_check.sh bulk
+
 ./submit_bulk.sh
+
 SKIP_REF=1 ./submit_bulk.sh              # reruns, once the index exists
 ```
 

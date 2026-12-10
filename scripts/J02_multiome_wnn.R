@@ -62,7 +62,7 @@ for (i in seq_len(nrow(st))) {
   if (max_mt > 0) keep <- keep & obj$percent.mt <= max_mt
   keep[is.na(keep)] <- FALSE
   obj <- obj[, keep]
-  if (test_mode && ncol(obj) > test_cells) { set.seed(1); obj <- obj[, sample(colnames(obj), test_cells)] }
+  if (test_mode && ncol(obj) > test_cells) { set.seed(SEED); obj <- obj[, sample(colnames(obj), test_cells)] }
   qc_rows[[sid]] <- data.frame(sample = sid, cells_called = n0, cells_kept = ncol(obj),
     median_genes = median(obj$nFeature_RNA), median_frags = median(obj$nCount_peaks),
     median_TSS = round(median(obj$TSS.enrichment), 2))

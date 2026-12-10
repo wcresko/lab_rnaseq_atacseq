@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # config/presets/pipefish.sh - Gulf pipefish, Syngnathus scovelli
 # Sourced at the end of config/config.sh when SPECIES_PRESET=pipefish.
 # Reference: NCBI RefSeq GCF_024217435.1 (Healey et al. 2024, 2026); NCBI GTFs

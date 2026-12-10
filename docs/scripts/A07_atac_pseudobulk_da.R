@@ -22,6 +22,7 @@ min_cells <- evn("PB_MIN_CELLS", 10)
 
 ds <- design_spec(st); f <- ds$factor; coldata <- ds$coldata
 design_ok <- check_design(coldata, f, min_reps = 2, label = "A07")
+batch_cols <- check_batches(coldata, f)
 
 dash <- function(x) gsub("_", "-", x)
 undash <- setNames(coldata$sample_id, dash(coldata$sample_id))
@@ -47,15 +48,13 @@ if (!design_ok) {
     }
     cd[[f]] <- droplevels(cd[[f]])
     m <- agg[, cols, drop = FALSE]; colnames(m) <- sm
-    dds <- DESeqDataSetFromMatrix(round(m), cd, design = ds$formula)
-    dds <- dds[rowSums(counts(dds)) >= 10, ]
-    dds <- DESeq(dds, quiet = TRUE)
-    for (con in ds$contrasts) {
-      alt <- con[1]; ref <- con[2]
-      if (!all(c(alt, ref) %in% levels(cd[[f]]))) next
-      r <- as.data.frame(results(dds, contrast = c(f, alt, ref)))
-      r <- r[order(r$padj), ]
-      sig <- rownames(r)[!is.na(r$padj) & r$padj < 0.05]
+    # the shared engine, DESeq2 fixed (peaks: no shrinkage); DE_FILTER/DE_BLOCK/DE_SVA apply
+    cons <- Filter(function(con) all(con %in% levels(cd[[f]])), ds$contrasts)
+    de <- run_de(m, cd, ds$formula, f, cons, method = "deseq2", shrink = FALSE)
+    for (key0 in names(de$results)) {
+      alt <- sub("_vs_.*", "", key0); ref <- sub(".*_vs_", "", key0)
+      r <- de$results[[key0]]
+      sig <- rownames(r)[!is.na(r$padj) & r$padj < ALPHA]
       if (length(sig) > 0) safe_plot({
         cf <- ClosestFeature(obj, regions = sig)
         r$closest_gene <- cf$gene_name[match(rownames(r), cf$query_region)]
@@ -65,17 +64,18 @@ if (!design_ok) {
       out <- file.path(od, paste0("da_", gsub("[^A-Za-z0-9]", "_", ct), "_", alt, "_vs_", ref, ".tsv"))
       write.table(cbind(peak = rownames(r), r), out, sep = "\t", quote = FALSE, row.names = FALSE)
       res_list[[key]] <- r
-      msg(ct, alt, "vs", ref, ":", length(sig), "peaks at padj<0.05 ->", out)
+      msg(ct, alt, "vs", ref, ":", length(sig), "peaks at padj <", ALPHA, "->", out)
     }
   }
   summ <- data.frame(celltype = sub("\\|.*", "", names(res_list)),
                      contrast = sub(".*\\|", "", names(res_list)),
-                     n_sig_padj05 = vapply(res_list, function(r) sum(r$padj < 0.05, na.rm = TRUE), integer(1)))
+                     alpha = ALPHA,
+                     n_sig = vapply(res_list, function(r) sum(r$padj < ALPHA, na.rm = TRUE), integer(1)))
   write_tsv(summ, file.path(od, "da_summary.tsv"))
   if (length(dropped)) write_tsv(bind_rows(dropped), file.path(od, "pseudobulk_dropped_small_samples.tsv"))
 }
 
-saveRDS(list(per_celltype = res_list, coldata = coldata,
+saveRDS(list(per_celltype = res_list, coldata = coldata, alpha = ALPHA,
              design = ds[c("formula", "factor", "ref", "levels", "contrasts")]),
         file.path(DATA, "A07_da.rds"))
 msg("wrote", file.path(DATA, "A07_da.rds"))

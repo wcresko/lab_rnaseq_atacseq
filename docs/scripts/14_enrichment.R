@@ -26,7 +26,7 @@
 #
 # Two tests:
 #   ORA  (clusterProfiler::enricher): are GO terms over-represented among the
-#        significant genes (padj < 0.05) vs all tested genes? Needs a cutoff.
+#        significant genes (padj < DE_ALPHA) vs all tested genes? Needs a cutoff.
 #   GSEA (fgsea, when GSEA=1): are a term's genes concentrated at the top or
 #        bottom of the FULL list ranked by the DESeq2 Wald statistic? No cutoff;
 #        catches coordinated small changes. Run per DE contrast.
@@ -45,10 +45,28 @@ if (BULK) {
   od <- file.path(ev("BULK_OUT", file.path(WORK, "analysis", "bulk", "output")), "B05_enrichment")
   dir.create(od, recursive = TRUE, showWarnings = FALSE); dir.create(BULK_DATA, recursive = TRUE, showWarnings = FALSE)
 } else od <- outdir("14_enrichment")
+go_source <- tolower(ev("GO_SOURCE", "eggnog"))   # eggnog (13) | ensembl (biomaRt, for species Ensembl annotates)
 ann_file <- ev("EGGNOG_ANNOTATIONS")
-stopifnot(nzchar(ann_file), file.exists(ann_file))
+if (go_source == "eggnog") stopifnot(nzchar(ann_file), file.exists(ann_file))
 do_gsea <- evn("GSEA", 1) == 1 && has_pkg("fgsea")
+kegg_method <- tolower(ev("KEGG_METHOD", "ora"))    # ora | gsea | gage (what runs on the KEGG sets)
 
+if (go_source == "ensembl") {
+  # ---- GO from Ensembl through biomaRt (GO_ENSEMBL_DATASET, e.g. gaculeatus_gene_ensembl), cached ----
+  # Ensembl's GO for stickleback is what Small et al. 2017 used (GOstats). Gene ids must be
+  # Ensembl gene ids, as in an Ensembl GTF; the table is cached under LAB_SHARED/annotations.
+  if (!has_pkg("biomaRt")) stop("GO_SOURCE=ensembl needs the biomaRt package")
+  dataset <- ev("GO_ENSEMBL_DATASET"); if (!nzchar(dataset)) stop("GO_SOURCE=ensembl needs GO_ENSEMBL_DATASET (e.g. gaculeatus_gene_ensembl)")
+  cache_dir <- file.path(ev("LAB_SHARED", od), "annotations"); if (!dir.exists(cache_dir)) cache_dir <- od
+  cache <- file.path(cache_dir, paste0("go_", dataset, ".tsv"))
+  if (file.exists(cache)) { t2g <- read.delim(cache, stringsAsFactors = FALSE); msg("GO from cache", cache) } else {
+    mart <- biomaRt::useEnsembl("genes", dataset = dataset, mirror = ev("ENSEMBL_MIRROR", "www"))
+    bm <- biomaRt::getBM(attributes = c("ensembl_gene_id", "go_id"), mart = mart)
+    t2g <- dplyr::distinct(data.frame(term = bm$go_id, gene = bm$ensembl_gene_id)); t2g <- t2g[nzchar(t2g$term), ]
+    dir.create(cache_dir, showWarnings = FALSE, recursive = TRUE); write_tsv(t2g, cache); msg("GO from Ensembl", dataset, "cached at", cache)
+  }
+  ann <- NULL
+} else {
 # ---- parse emapper annotations: protein -> GO terms (and descriptions) -------
 ann <- read.delim(ann_file, comment.char = "#", header = FALSE,
                   stringsAsFactors = FALSE)
@@ -71,7 +89,10 @@ ann <- ann[!is.na(ann$gene), ]
 t2g <- ann |>
   tidyr::separate_rows(GOs, sep = ",") |>
   dplyr::distinct(term = GOs, gene)
-msg(nrow(t2g), "GO-gene pairs;", length(unique(t2g$gene)), "genes annotated")
+}
+msg(nrow(t2g), "GO-gene pairs;", length(unique(t2g$gene)), "genes annotated (", go_source, ")")
+# The universe of every test below is the set of genes the DE step actually tested
+# (after its expression filter), never the whole genome: that is what ORA needs.
 # GO term names, when the GO.db package is available (makes tables readable)
 t2n <- NULL
 if (suppressWarnings(requireNamespace("GO.db", quietly = TRUE))) {
@@ -113,7 +134,38 @@ if (evn("KEGG", 0) == 1) safe_plot({
   kt2g <- dplyr::distinct(kt2g[!is.na(kt2g$gene) & nzchar(kt2g$gene), ])
   msg("KEGG:", length(unique(kt2g$term)), "pathways,", length(unique(kt2g$gene)), "of our genes mapped")
   collections$KEGG <- list(t2g = kt2g, t2n = dplyr::distinct(kp[, c("term", "name")]))
+  # our gene -> model-species Entrez id, for Pathview maps (PATHVIEW=1)
+  kegg_org_used <<- kegg_org
+  kegg_entrez <<- if (is.null(ortho)) NULL else { m <- data.frame(gene = o$gene[hit], entrez = kp$entrez); dplyr::distinct(m[!is.na(m$gene) & !is.na(m$entrez), ]) }
 })
+if (!exists("kegg_org_used")) { kegg_org_used <- NULL; kegg_entrez <- NULL }
+
+# ---- KEGG_METHOD=gage: GAGE on the KEGG sets with the ranked statistic (Luo 2009), the
+# route of Small et al. 2017; with PATHVIEW=1 the top pathways are drawn with our fold
+# changes on the model species' map (needs network; files under <od>/pathview/)
+run_gage <- function(stat, lfc, label) {
+  if (!"KEGG" %in% names(collections) || !has_pkg("gage")) return(NULL)
+  sets <- split(collections$KEGG$t2g$gene, collections$KEGG$t2g$term)
+  stat <- stat[!is.na(stat)]; stat <- stat[!duplicated(names(stat))]
+  g <- gage::gage(matrix(stat, ncol = 1, dimnames = list(names(stat), "stat")), gsets = sets, ref = NULL, samp = NULL, same.dir = TRUE, set.size = c(10, 500))
+  up <- as.data.frame(g$greater); dn <- as.data.frame(g$less)
+  res <- rbind(cbind(direction = "up", term = rownames(up), up), cbind(direction = "down", term = rownames(dn), dn))
+  res <- res[!is.na(res$q.val), ]; res$name <- collections$KEGG$t2n$name[match(res$term, collections$KEGG$t2n$term)]
+  res <- res[order(res$q.val), ]
+  write_tsv(res, file.path(od, paste0("gage_KEGG_", label, ".tsv")))
+  msg("GAGE KEGG", label, ":", sum(res$q.val < ALPHA), "pathways at q <", ALPHA)
+  if (evn("PATHVIEW", 0) == 1 && has_pkg("pathview") && !is.null(kegg_entrez) && !is.null(kegg_org_used)) safe_plot({
+    top <- head(res$term[res$q.val < ALPHA], evn("PATHVIEW_N", 5)); if (!length(top)) return(NULL)
+    gd <- lfc[kegg_entrez$gene]; names(gd) <- kegg_entrez$entrez; gd <- gd[!is.na(gd)]
+    pv_dir <- file.path(od, "pathview"); dir.create(pv_dir, showWarnings = FALSE); old <- setwd(pv_dir); on.exit(setwd(old))
+    for (pid in top) tryCatch(pathview::pathview(gene.data = gd, pathway.id = sub(paste0("^", kegg_org_used), "", pid), species = kegg_org_used,
+                                                 out.suffix = label, kegg.native = TRUE, limit = list(gene = 2)),
+                              error = function(e) msg("pathview", pid, "failed:", conditionMessage(e)))
+    msg("Pathview maps for", length(top), "pathways in", pv_dir)
+  })
+  res
+}
+
 gmt <- ev("GENE_SETS_GMT")
 if (nzchar(gmt) && file.exists(gmt)) safe_plot({
   g <- clusterProfiler::read.gmt(gmt); names(g) <- c("term", "gene")
@@ -144,15 +196,15 @@ run_gsea <- function(stat, label, coll = "GO") {
   cc <- collections[[coll]]; t2n <- cc$t2n; sets <- split(cc$t2g$gene, cc$t2g$term)
   stat <- stat[!is.na(stat)]; stat <- stat[!duplicated(names(stat))]
   if (length(stat) < 100) { msg("skip GSEA", label, "- <100 ranked genes"); return(NULL) }
-  set.seed(1)
+  set.seed(SEED)
   g <- fgsea::fgsea(pathways = sets, stats = sort(stat), minSize = 10, maxSize = 500)
   g <- g[order(g$padj), ]
   if (!is.null(t2n)) g$name <- t2n$name[match(g$pathway, t2n$term)]
   g$leadingEdge <- vapply(g$leadingEdge, paste, character(1), collapse = ",")
   write_tsv(as.data.frame(g), file.path(od, paste0("gsea_", label, ".tsv")))
-  msg("GSEA", label, ":", sum(g$padj < 0.05, na.rm = TRUE), "terms at padj<0.05")
+  msg("GSEA", label, ":", sum(g$padj < ALPHA, na.rm = TRUE), "terms at padj <", ALPHA)
   safe_plot({
-    top <- head(g[g$padj < 0.05, ], 20)
+    top <- head(g[g$padj < ALPHA, ], 20)
     if (nrow(top)) {
       lab <- if (!is.null(t2n)) ifelse(is.na(top$name), top$pathway, top$name) else top$pathway
       save_plot(ggplot(data.frame(term = factor(lab, levels = rev(lab)), NES = top$NES),
@@ -169,14 +221,16 @@ enrich_all <- function(genes, universe, label) for (coll in names(collections))
   results[[paste(coll, label, sep = "|")]] <<- run_enrich(genes, universe, label, coll)
 gsea_all <- function(stat, label) if (do_gsea) for (coll in names(collections))
   results[[paste("GSEA", coll, label, sep = "|")]] <<- run_gsea(stat, label, coll)
+gage_all <- function(stat, lfc, label) if (kegg_method == "gage") results[[paste("GAGE", "KEGG", label, sep = "|")]] <<- run_gage(stat, lfc, label)
 
 if (BULK) {
   # ---- bulk RNA-seq DE lists from B04 (one entry per contrast) ----------------------
   b <- readRDS(file.path(BULK_DATA, "B04_dds.rds"))
   for (key in names(b$results)) {
     r <- b$results[[key]]; label <- paste0("DE_", gsub("[^A-Za-z0-9]", "_", key))
-    enrich_all(rownames(r)[!is.na(r$padj) & r$padj < 0.05], rownames(r), label)
+    enrich_all(rownames(r)[!is.na(r$padj) & r$padj < ALPHA], rownames(r), label)
     gsea_all(setNames(r$stat, rownames(r)), label)
+    gage_all(setNames(r$stat, rownames(r)), setNames(r$log2FoldChange, rownames(r)), label)
   }
   saveRDS(results, file.path(BULK_DATA, "B05_enrichment.rds"))
   msg("wrote", file.path(BULK_DATA, "B05_enrichment.rds")); quit(save = "no")
@@ -187,8 +241,9 @@ pb <- readRDS(file.path(DATA, "07_dds.rds"))
 for (key in names(pb$per_celltype)) {
   r <- pb$per_celltype[[key]]
   label <- paste0("DE_", gsub("[^A-Za-z0-9]", "_", key))
-  enrich_all(rownames(r)[!is.na(r$padj) & r$padj < 0.05], rownames(r), label)
+  enrich_all(rownames(r)[!is.na(r$padj) & r$padj < ALPHA], rownames(r), label)
   gsea_all(setNames(r$stat, rownames(r)), label)
+  gage_all(setNames(r$stat, rownames(r)), setNames(r$log2FoldChange, rownames(r)), label)
 }
 
 # ---- cluster / cell-type markers from 06 (ENRICH_MARKERS=1): what is each cluster? ----

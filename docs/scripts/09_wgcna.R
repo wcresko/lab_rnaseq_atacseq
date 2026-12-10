@@ -105,7 +105,7 @@ if (mode == "samples") {
   all_mods <- list(); all_mc <- list(); per_group <- list()
   for (gname in names(groups)) {
     tag <- if (length(groups) > 1) paste0("_", gname) else ""
-    cells <- groups[[gname]]; set.seed(1); if (length(cells) > max_cells) cells <- sample(cells, max_cells)
+    cells <- groups[[gname]]; set.seed(SEED); if (length(cells) > max_cells) cells <- sample(cells, max_cells)
     sub <- subset(obj, cells = cells)
     sub <- FindVariableFeatures(sub, nfeatures = n_genes, verbose = FALSE)
     datExpr <- t(as.matrix(LayerData(sub, layer = "data")[VariableFeatures(sub), ]))
@@ -122,7 +122,7 @@ if (mode == "samples") {
     # module-cluster association: t-statistic of ME scores, cells in cluster vs rest, permutation p + FDR
     cl <- as.character(sub$celltype[match(rownames(datExpr), colnames(sub))]); ME <- as.matrix(bm$MEs)
     tstat <- function(labels) sapply(unique(cl), function(c) { i <- labels == c; apply(ME, 2, function(x) if (sum(i) > 2 && sum(!i) > 2) t.test(x[i], x[!i])$statistic else NA) })
-    obs <- tstat(cl); set.seed(1)
+    obs <- tstat(cl); set.seed(SEED)
     perm_max <- replicate(n_perm, { p <- sample(cl); max(abs(tstat(p)), na.rm = TRUE) })
     pv <- matrix(sapply(abs(obs), function(t) mean(perm_max >= t)), nrow = nrow(obs), dimnames = dimnames(obs))
     mc <- as.data.frame(as.table(obs)); names(mc) <- c("module", "celltype", "t"); mc$module <- sub("^ME", "", mc$module)

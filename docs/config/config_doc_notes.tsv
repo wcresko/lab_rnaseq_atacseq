@@ -210,3 +210,62 @@ COUNTS_BATAC	derived		Per-sample BAMs and `peaks/`; checkpoints; tables and figu
 BATAC_DATA	derived		Per-sample BAMs and `peaks/`; checkpoints; tables and figures.
 BATAC_OUT	derived		Per-sample BAMs and `peaks/`; checkpoints; tables and figures.
 PACKAGE_GTF	[package_results.sh](guides/tools.qmd#package)		`1` copies `GENOME_GTF` into the Dryad bundle (extended annotations).
+SEED	all steps	03	One random seed for every step (UMAP, clustering, doublets, downsampling, permutations, GSEA). Change it to test that a result is not a fluke.
+DE_ALPHA	07, A07, B04, BA04 (`run_de()`)	07	FDR cutoff behind every "n significant" count, enrichment input list, motif set and plot. 0.1 reproduces Small et al. 2017.
+DE_FILTER	07, A07, B04, BA04 (`run_de()`)	07	Which genes or peaks are tested: cpm (CPM >= DE_MIN_CPM in >= DE_MIN_SAMPLES samples), filterbyexpr (edgeR defaults) or total (row sum >= 10). The kept count is written to gene_filter.tsv.
+DE_MIN_CPM	07, A07, B04, BA04 (`run_de()`)	07	CPM threshold for DE_FILTER=cpm.
+DE_MIN_SAMPLES	07, A07, B04, BA04 (`run_de()`)	07	Samples that must pass DE_MIN_CPM; 0 = the size of the smallest group.
+DE_BLOCK	07, A07, B04, BA04 (`run_de()`)	07	A sample-sheet column that groups samples without being a fixed effect (flask, tank, family, animal). limma fits it as a random effect (duplicateCorrelation); DESeq2 and edgeR add it as a fixed effect when it is not nested inside DE_FACTOR.
+DE_INTERACTIONS	07, A07, B04, BA04 (`run_de()`)	07	"colA:colB;..." interaction terms to test. Every coefficient gets its own table (de_interaction_*.tsv).
+DE_INTERACTION_RESIDUALS	07, A07, B04, BA04 (`run_de()`)	07	1 = also run the main contrasts inside every level of the other column and screen fold-change residuals, the Small et al. 2017 approach to population-by-treatment effects.
+DE_INTERACTION_TAIL	07, A07, B04, BA04 (`run_de()`)	07	Fraction of genes in each tail of the residual distribution called candidates (0.0125 = outer 1.25 % each side).
+DE_PERMANOVA	07, A07, B04, BA04 (`run_de()`)	07	1 = nMDS on Bray-Curtis distances of TMM CPM plus vegan adonis2 for every design term (variance_partition.tsv) and a dispersion test per factor.
+DE_SVA	07, A07, B04, BA04 (`run_de()`)	07	k > 0 adds k surrogate variables (sva::svaseq) to the design. Refuses when one tracks DE_FACTOR.
+DE_SVA_MAX_R2	07, A07, B04, BA04 (`run_de()`)	07	A surrogate variable with R2 above this against DE_FACTOR stops the run.
+SEX_CHROM	B04, 07	07	Name of the sex chromosome in GENOME_GTF (stickleback groupXIX). With a sex column the sheet is checked against clustering on those genes, and sex-biased genes are listed.
+ATAC_DEPTHCOR_MAX	A05	A05	A05 drops every LSI component whose absolute correlation with fragment depth is above this; the table lsi_depth_correlation.tsv records the decision.
+BATAC_MIN_TSS	BA02, BA03, BA04, submit_bulk_atac	BA02	Flag a bulk ATAC sample whose TSS enrichment is below this (ENCODE asks for more than 7 on human; 5 is realistic for a non-model genome).
+BATAC_MAX_MITO	BA02, BA03, BA04, submit_bulk_atac	BA02	Flag a sample with a higher mitochondrial read fraction.
+BATAC_MAX_DUP	BA02, BA03, BA04, submit_bulk_atac	BA02	Flag a sample with a higher duplication rate.
+BATAC_MIN_NRF	BA02, BA03, BA04, submit_bulk_atac	BA02	Flag a sample whose non-redundant fraction (distinct fragment positions / all) is lower. ENCODE: above 0.9 ideal, below 0.7 severe bottlenecking.
+BATAC_MIN_PBC1	BA02, BA03, BA04, submit_bulk_atac	BA02	Flag a sample whose PCR bottlenecking coefficient 1 (positions seen once / distinct positions) is lower. ENCODE: above 0.9 ideal.
+BATAC_MIN_PBC2	BA02, BA03, BA04, submit_bulk_atac	BA02	Flag a sample whose PCR bottlenecking coefficient 2 (seen once / seen twice) is lower. ENCODE: above 3 ideal, below 1 severe.
+BATAC_MIN_FRIP	BA03, BA04	BA04	Flag a sample whose fraction of fragments in peaks is lower. ENCODE: above 0.3 ideal, 0.2 acceptable.
+BULK_STRAND_CHECK	B04	B04	1 = B04 stops when the samples disagree on strandedness or the reads do not fit BULK_LIBTYPE. The table is strandedness.tsv either way.
+BULK_MIN_COMPATIBLE	B04	B04	salmon's compatible_fragment_ratio below this means BULK_LIBTYPE does not describe the library.
+BULK_GENES_BED12	B03	B03	Optional BED12 of gene models for RSeQC infer_experiment and read_distribution after STAR (B03). Empty skips them.
+HVG_METHOD	05	05	How step 05 picks variable genes: vst (Seurat), deviance (scry binomial deviance, Townes 2019; suited to sparse non-model data) or pearson (sctransform residual variance).
+SKETCH_N	05	05	Above 0, step 05 runs PCA, integration and clustering on this many leverage-score cells (Seurat v5 sketch) and projects the result to every cell. For atlases that do not fit in memory; 0 = off.
+AMBIENT	03a, 03	03	Ambient-RNA removal: none, soupx (inside 03) or cellbender (03a on the GPU partition, then 03 reads its matrix). SOUPX=1 still means soupx.
+CELLBENDER_ENV	03a	03a	Conda env built from envs/environment_cellbender.yml.
+CELLBENDER_FPR	03a	03a	CellBender false-positive rate of removal (--fpr).
+CELLBENDER_EPOCHS	03a	03a	CellBender training epochs.
+ANNOTATION_METHOD	06	06	How clusters get names in 06: markers (you, from the tables), transfer (Seurat label transfer from ANNOTATION_REFERENCE) or celltypist (CELLTYPIST_MODEL). Automatic labels still go through the annotation log.
+ANNOTATION_REFERENCE	06	06	An annotated .rds (a lab atlas) for ANNOTATION_METHOD=transfer; rename genes to shared orthologs first when the species differ.
+ANNOTATION_REFERENCE_COL	06	06	The label column of the reference.
+CELLTYPIST_MODEL	06	06	A CellTypist model name or .pkl for ANNOTATION_METHOD=celltypist; gene names must match the model.
+ANNOTATION_MIN_FRACTION	06	06	A cluster is labelled automatically when this fraction of its cells share the label and the median score is at least 0.5.
+TRAJECTORY_METHOD	12	12	slingshot (10, always) or cellrank (12 also runs CellRank 2: terminal states and fate probabilities to compare with slingshot).
+CELLRANK_N_STATES	12	12	Number of CellRank macrostates; 0 = chosen from the Schur eigengap.
+GRN_METHOD	18, submit_all	18	Step 18: none, scenic (pySCENIC from expression + cisTarget motif rankings of a model species) or pando (Multiome object from J02).
+GRN_ENV	18, submit_all	18	Conda env built from envs/environment_grn.yml (pySCENIC).
+GRN_TF_LIST	18, submit_all	18	scenic: one TF symbol per line (model-species names).
+GRN_RANKING_DB	18, submit_all	18	scenic: cisTarget .feather ranking files, comma-separated.
+GRN_MOTIF_ANNOT	18, submit_all	18	scenic: motif-to-TF annotation .tbl.
+GRN_OBJECT	18, submit_all	18	pando: the Multiome object; empty = J02_multiome.rds.
+GRN_BSGENOME	18, submit_all	18	pando: a BSgenome package name; empty = scan GENOME_FASTA.
+GRN_N_GENES	18, submit_all	18	pando: variable genes modelled.
+GRN_MAX_CELLS	18, submit_all	18	Cells subsampled above this in step 18.
+BATAC_MIN_REPLICATES	submit_bulk_atac		submit_bulk_atac.sh refuses a condition with fewer libraries. 1 allows a single library (peaks only, no test).
+BATAC_IDR	BA03	BA03	1 = IDR between every pair of replicates of a condition on the MACS3 peaks (BA03 idr/idr_summary.tsv).
+KEGG_METHOD	14, B05	14	What runs on the KEGG sets in 14: ora (clusterProfiler; plus fgsea when GSEA=1) or gage (GAGE on the ranked statistic, Luo 2009, as Small et al. 2017 did).
+PATHVIEW	14, B05	14	1 = with KEGG_METHOD=gage, draw the top PATHVIEW_N pathways with our fold changes on the model species' KEGG map (needs network at run time).
+PATHVIEW_N	14, B05	14	Pathways drawn by Pathview.
+GO_SOURCE	14, B05	14	Where 14 gets GO terms: eggnog (step 13's annotations) or ensembl (biomaRt for GO_ENSEMBL_DATASET; Ensembl gene ids; cached under LAB_SHARED/annotations).
+GO_ENSEMBL_DATASET	14, B05	14	The Ensembl biomaRt dataset, e.g. gaculeatus_gene_ensembl.
+MULTIPLEX	00, 02m, submit_all	02m	none, cellplex (CMO), ocm (GEM-X on-chip multiplexing) or hto (antibody hashtags). Tagged samples that share a well go through cellranger multi (02m) and need multiplex_library and cmo_id columns in samples.tsv.
+HTO_FEATURE_REF	02m	02m	For MULTIPLEX=hto: the 10x feature reference CSV describing the hashtag antibodies.
+ENV_PREFIX_DIR	config.sh (env prefix block), 00		Where the conda envs live when built with envs/build_envs.sh --prefix DIR or --shared. Every *_ENV name becomes DIR/name at the end of config.sh, so conda activate gets a path.
+PART_TOOLS	00, tools/run_tool.sh		Partition for tools/run_tool.sh jobs and the stage-check checksum job (empty = SLURM_PARTITION).
+CONTAINER_DIR	containers/build_containers.sh, wf_env.sh		Where containers/build_containers.sh writes the .sif images (the lab's shared area by default).
+ARCHIVE_DIR	tools/package_results.sh --archive		Where package_results.sh --archive puts the bundle .tar and its sha256 before an LSRS request.

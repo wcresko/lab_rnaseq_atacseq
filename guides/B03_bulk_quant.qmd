@@ -21,7 +21,7 @@ subtitle: "scripts/B03_bulk_quant.sbatch"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [From reads to counts](../learn/bulk_concepts.qmd#quant) · [Bulk plots](../learn/reading_figures.qmd#bulk) · **Config:** [Bulk RNA-seq track](../Config.qmd#cfg-bulk) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [From reads to counts](../learn/bulk_concepts.qmd#quant) · [Bulk plots](../learn/reading_figures.qmd#bulk) · **Config:** [Bulk RNA-seq track](../Config.qmd#cfg-bulk) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -51,6 +51,8 @@ in; the inferred type is recorded.
 
 | Setting | Default | When to change |
 |---|---|---|
+| `BULK_STRAND_CHECK`, `BULK_MIN_COMPATIBLE` | 1, 0.8 | salmon's detected library type and, for STAR, RSeQC's `infer_experiment` are compared with `BULK_LIBTYPE`; B04 stops when the compatible fraction is below the threshold (`strandedness.tsv`) |
+| `BULK_GENES_BED12` | `""` | a BED12 of the genes for RSeQC (`read_distribution`, `infer_experiment`); built from the GTF once per species |
 | `BULK_QUANT` | `salmon` | `star` when a BAM is needed. |
 | `BULK_LIBTYPE` | `A` (auto) | Set `ISR` (dUTP stranded paired-end) or `IU` when auto-detection disagrees between samples. |
 

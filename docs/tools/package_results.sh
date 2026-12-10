@@ -10,13 +10,15 @@
 #   Nothing is deleted or moved; the bundle is a copy. Upload the folder (or
 #   the .tar) to Dryad with the manuscript; cite the DOI next to the GEO accession.
 #
-# Usage, from scripts/:   ../tools/package_results.sh [out_dir] [--tar]
+# Usage, from scripts/:   ../tools/package_results.sh [out_dir] [--tar] [--archive]
 #   out_dir default: ${WORK}/deposit      --tar also writes <bundle>.tar (no compression; .rds are already compressed)
+#   --archive: the .tar plus its sha256 go to ${ARCHIVE_DIR} (config.sh; default ${LAB_SHARED}/archive)
+#              for long-term keeping, and the LSRS request line is printed (learn/data_management#archive)
 # preflight: builtin PACKAGE_GTF
 set -euo pipefail
 cd "$(dirname "$0")/../scripts"; source ../config/config.sh
-out="${WORK}/deposit"; tar_it=0
-for a in "$@"; do case "$a" in --tar) tar_it=1;; -h|--help) sed -n 2,14p "$0"; exit 0;; *) out="$a";; esac; done
+out="${WORK}/deposit"; tar_it=0; archive=0
+for a in "$@"; do case "$a" in --tar) tar_it=1;; --archive) tar_it=1; archive=1;; -h|--help) sed -n 2,16p "$0"; exit 0;; *) out="$a";; esac; done
 run_id=$(basename "${WORK}"); b="${out}/${run_id}_bundle"; mkdir -p "${b}/objects" "${b}/tables" "${b}/provenance" "${b}/config"
 copy() { [ -e "$1" ] && { cp -r "$1" "$2"; echo "  + $(basename "$1")"; } || true; }
 echo "== packaging ${run_id} -> ${b}"
@@ -56,4 +58,11 @@ EOR
 du -sh "${b}" | sed 's/^/  size: /'
 big=$(find "${b}" -type f -size +10G | wc -l); [ "${big}" -gt 0 ] && echo "  WARNING: ${big} file(s) over 10 GB; Dryad prefers smaller files (split objects by species)"
 [ "${tar_it}" = "1" ] && { tar -C "${out}" -cf "${b}.tar" "$(basename "${b}")"; echo "  wrote ${b}.tar"; }
+if [ "${archive}" = "1" ]; then
+  ad="${ARCHIVE_DIR:-${LAB_SHARED:-/projects/${PIRG:-nereus}/shared}/archive}"; umask 002; mkdir -p "${ad}"
+  (cd "${out}" && sha256sum "$(basename "${b}").tar" > "${b}.tar.sha256")
+  cp "${b}.tar" "${b}.tar.sha256" "${ad}/" && echo "  archived to ${ad}/$(basename "${b}").tar (+ .sha256)"
+  echo "  Long-term: ask RACS to move ${ad}/$(basename "${b}").tar to LSRS (ticket: racs@uoregon.edu, \$35/TB/yr) once the paper is out;"
+  echo "  record the archive path in the registry (tools/registry_add.sh) and in config/decisions.md."
+fi
 echo "done. Upload ${b} to Dryad with the manuscript; the README is the file description."

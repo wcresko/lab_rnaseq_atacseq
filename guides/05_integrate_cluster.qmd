@@ -21,7 +21,7 @@ subtitle: "scripts/05_integrate_cluster.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Samples differ for technical reasons](../learn/concepts.qmd#batch) · [Clustering plots](../learn/reading_figures.qmd#cluster) · **Config:** [Analysis](../Config.qmd#cfg-analysis) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Samples differ for technical reasons](../learn/concepts.qmd#batch) · [Clustering plots](../learn/reading_figures.qmd#cluster) · **Config:** [Analysis](../Config.qmd#cfg-analysis) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -74,6 +74,8 @@ In `${OUT}/05_cluster/`:
 
 | Setting | Our default | When to change |
 |---|---|---|
+| `HVG_METHOD` | `vst` | `deviance` (scry, multinomial deviance, better for sparse or shallow data) or `pearson` (sctransform residual variance); the choice is written to `settings_used.tsv` |
+| `SKETCH_N` | 0 | above about 300k cells: integrate and cluster a sketch of this many cells (Seurat v5 `SketchData`, leverage score), then project the rest. Memory stays flat; clusters come from the sketch |
 | `N_PCS` | 30 | Use the elbow plot; 20–40 is typical. Too few loses rare types; many more adds noise. Also used by steps 08 and 10. |
 | `CLUSTER_RES` | 0.5 | Higher gives more, smaller clusters. There is no correct value: try a few (0.3, 0.5, 0.8, 1.0) and pick the one where every cluster can be given a defensible identity. |
 | Harmony `theta` (not set in the script, so Harmony's default) | 2 | Raise (4–6) for stubborn batch effects; lower (1) if conditions are being over-mixed. Not in `config.sh`: add `theta = …` to the `IntegrateLayers()` call if needed. |

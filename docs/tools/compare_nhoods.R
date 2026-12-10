@@ -24,7 +24,7 @@ obj <- JoinLayers(readRDS(a[1])); stopifnot(col %in% colnames(obj@meta.data))
 obj <- FindVariableFeatures(obj, nfeatures = n_hvg, verbose = FALSE); hv <- VariableFeatures(obj)
 sce <- as.SingleCellExperiment(obj); milo <- Milo(sce)
 milo <- buildGraph(milo, k = k, d = min(d, ncol(reducedDim(milo, "HARMONY"))), reduced.dim = "HARMONY")
-set.seed(1); milo <- makeNhoods(milo, prop = prop, k = k, d = min(d, ncol(reducedDim(milo, "HARMONY"))), refined = TRUE, reduced_dims = "HARMONY")
+set.seed(SEED); milo <- makeNhoods(milo, prop = prop, k = k, d = min(d, ncol(reducedDim(milo, "HARMONY"))), refined = TRUE, reduced_dims = "HARMONY")
 nh <- nhoods(milo); msg(ncol(nh), "neighbourhoods")
 X <- LayerData(obj, layer = "data")[hv, ]
 sp <- obj@meta.data[[col]]; levels_sp <- sort(unique(sp))

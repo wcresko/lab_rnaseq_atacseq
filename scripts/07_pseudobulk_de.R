@@ -29,6 +29,7 @@ ds <- design_spec(st)
 coldata <- ds$coldata
 f <- ds$factor
 design_ok <- check_design(coldata, f, min_reps = 2, label = "07")
+batch_cols <- check_batches(coldata, f)
 
 # NOTE: AggregateExpression converts "_" in group values to "-" in its column
 # names; dash() mirrors that so we can map aggregated columns back to the real
@@ -45,6 +46,9 @@ dds_all <- dds_all[rowSums(counts(dds_all)) >= 10, ]
 vst_all <- assay(vst(dds_all, blind = TRUE))
 write.table(as.data.frame(vst_all), file.path(od, "pseudobulk_vst_by_sample.tsv"),
             sep = "\t", quote = FALSE)
+# whole-transcriptome ordination + perMANOVA on the sample-level pseudobulk (DE_PERMANOVA=1)
+ordination_permanova(agg_s, coldata, ds$formula, od, label = "pseudobulk_", colour = f)
+sex_check(vst_all, coldata, od, label = "pseudobulk_")
 # sample-level PCA (all cells): do samples separate by the tested factor, or by something else?
 safe_plot({
   pc <- prcomp(t(vst_all[order(apply(vst_all, 1, var), decreasing = TRUE)[1:min(500, nrow(vst_all))], ]))
@@ -85,7 +89,8 @@ if (!design_ok) {
     cd[[f]] <- droplevels(cd[[f]])
     cons <- Filter(function(con) all(con %in% levels(cd[[f]])), ds$contrasts)
     # one engine for every DE in the pipeline: DESeq2 (default), edgeR QL or limma-voom (DE_METHOD)
-    de <- run_de(m, cd, ds$formula, f, cons)
+    de <- run_de(m, cd, ds$formula, f, cons, interactions = ds$interactions)
+    write_de_extras(de, od, prefix = paste0("de_", gsub("[^A-Za-z0-9]", "_", ct), "_"))
     # per-cell-type sample PCA
     safe_plot({
       v <- de$vst; v <- v[order(apply(v, 1, var), decreasing = TRUE)[1:min(500, nrow(v))], ]
@@ -98,13 +103,14 @@ if (!design_ok) {
       out <- file.path(od, paste0("de_", gsub("[^A-Za-z0-9]", "_", ct), "_", key0, ".tsv"))
       write.table(cbind(gene = rownames(r), r), out, sep = "\t", quote = FALSE, row.names = FALSE)
       res_list[[key]] <- r
-      msg(ct, key0, ":", sum(r$padj < 0.05, na.rm = TRUE), "genes at padj<0.05 ->", out)
+      msg(ct, key0, ":", sum(r$padj < ALPHA, na.rm = TRUE), "genes at padj <", ALPHA, "->", out)
     }
   }
   summ <- data.frame(celltype = sub("\\|.*", "", names(res_list)),
                      contrast = sub(".*\\|", "", names(res_list)),
-                     n_sig_padj05 = vapply(res_list, function(r)
-                       sum(r$padj < 0.05, na.rm = TRUE), integer(1)))
+                     alpha = ALPHA,
+                     n_sig = vapply(res_list, function(r)
+                       sum(r$padj < ALPHA, na.rm = TRUE), integer(1)))
   write_tsv(summ, file.path(od, "de_summary.tsv"))
   if (length(dropped)) write_tsv(bind_rows(dropped), file.path(od, "pseudobulk_dropped_small_samples.tsv"))
   if (length(pca_rows)) safe_plot({
@@ -116,7 +122,7 @@ if (!design_ok) {
   })
 }
 
-saveRDS(list(dds_all = dds_all, vst_all = vst_all, per_celltype = res_list, method = ev("DE_METHOD", "deseq2"),
-             coldata = coldata, design = ds[c("formula", "factor", "ref", "levels", "contrasts")]),
+saveRDS(list(dds_all = dds_all, vst_all = vst_all, per_celltype = res_list, method = ev("DE_METHOD", "deseq2"), alpha = ALPHA,
+             coldata = coldata, design = ds[c("formula", "factor", "ref", "levels", "contrasts", "interactions")]),
         file.path(DATA, "07_dds.rds"))
 msg("wrote", file.path(DATA, "07_dds.rds"))

@@ -14,17 +14,21 @@
 #   Rscript tools/power_pseudobulk.R cells [--props 0.3,0.2,0.1,0.05,0.02 --min_cells 10 --cells 2000,5000,8000,12000]
 #   Rscript tools/power_pseudobulk.R saturation <metrics_summary.csv or ${COUNTS}>
 #   Rscript tools/power_pseudobulk.R pilot    (uses ${DATA}/07_dds.rds: dispersion and cell-type proportions from your own data)
+#   Rscript tools/power_pseudobulk.R atlas --from-atlas <06_annotated.rds> [--min_cells 10 --cells 2000,5000,8000,12000]
+#       (cell-type proportions from a finished atlas of the same tissue, e.g. the lab's pipefish or
+#        stickleback object: how many cells per sample before every type has PB_MIN_CELLS cells)
+# Where the answers go: learn/design#power and the "Planning" section of the SC Steps page.
 setwd(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(), value = TRUE))), "..", "scripts"))
 source("wf_common.R")
 a <- commandArgs(trailingOnly = TRUE); mode <- a[1]
 opt <- function(k, d) { i <- which(a == paste0("--", k)); if (length(i)) a[i + 1] else d }
 nums <- function(x) as.numeric(strsplit(x, ",")[[1]])
-if (is.na(mode)) stop("mode: de | cells | saturation | pilot")
+if (is.na(mode)) stop("mode: de | cells | saturation | pilot | atlas")
 
 power_de <- function(reps, lfc, disp, n_genes, depth, n_sim = 200, alpha = 0.05) {
   # two groups, `reps` samples each; NB counts with mean from a lognormal gene-mean distribution
   suppressPackageStartupMessages(library(DESeq2))
-  set.seed(1); mu <- exp(rnorm(n_genes, log(depth / n_genes), 1.2)); de_genes <- seq_len(round(n_genes * 0.1))
+  set.seed(SEED); mu <- exp(rnorm(n_genes, log(depth / n_genes), 1.2)); de_genes <- seq_len(round(n_genes * 0.1))
   hits <- 0; tested <- 0
   for (s in seq_len(max(1, round(n_sim / n_genes * 50)))) {
     cd <- data.frame(g = factor(rep(c("a", "b"), each = reps)))
@@ -64,4 +68,18 @@ if (mode == "de") {
   d <- dispersions(dds); cat("Dispersion from your pseudobulk (07): median", round(median(d, na.rm = TRUE), 3), "; use --disp", round(median(d, na.rm = TRUE), 3), "with mode de\n")
   obj <- readRDS(file.path(DATA, "06_annotated.rds")); p <- sort(prop.table(table(obj$celltype)), decreasing = TRUE)
   cat("Cell-type proportions from your data (06): use with mode cells --props", paste(round(p, 3), collapse = ","), "\n")
-} else stop("mode: de | cells | saturation | pilot")
+} else if (mode == "atlas") {
+  f <- opt("from-atlas", ""); if (!nzchar(f) || !file.exists(f)) stop("atlas mode needs --from-atlas <annotated .rds>")
+  obj <- readRDS(f); lab <- if ("celltype" %in% colnames(obj@meta.data)) obj$celltype else as.character(Idents(obj))
+  p <- sort(prop.table(table(lab)), decreasing = TRUE); min_cells <- as.numeric(opt("min_cells", 10))
+  cells <- nums(opt("cells", "2000,5000,8000,12000,20000"))
+  cat("Cell-type proportions in", basename(f), "(", length(p), "types; rarest", names(p)[length(p)], "=", round(100 * p[length(p)], 2), "%)\n")
+  rows <- data.frame(cells_per_sample = cells)
+  rows$types_with_min_cells <- vapply(cells, function(n) sum(cells_ok <- (p * n >= min_cells)), numeric(1))
+  rows$prob_rarest_has_min <- vapply(cells, function(n) round(1 - ppois(min_cells - 1, p[length(p)] * n), 3), numeric(1))
+  rows$cells_needed_for_rarest <- ceiling(min_cells / p[length(p)])
+  print(rows, row.names = FALSE)
+  cat("\nColumns: types with >=", min_cells, "expected cells (PB_MIN_CELLS) | probability the rarest type reaches it | cells per sample for the rarest type.\n")
+  write.table(data.frame(celltype = names(p), proportion = round(as.numeric(p), 4)), "atlas_proportions.tsv", sep = "\t", quote = FALSE, row.names = FALSE)
+  cat("Proportions written to atlas_proportions.tsv (use with mode cells --props).\n")
+} else stop("mode: de | cells | saturation | pilot | atlas")

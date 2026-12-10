@@ -35,6 +35,7 @@ dependencies:
   # core single-cell
   - r-seurat>=5.2,<6
   - r-tidyverse
+  - r-irkernel          # Jupyter kernel for the lab R env (learn/interactive.qmd#jupyter)
   - r-patchwork
   - r-harmony>=1.2
   - r-hdf5r
@@ -56,6 +57,12 @@ dependencies:
   - bioconductor-apeglm          # LFC shrinkage (07, LFC_SHRINK=1)
   - bioconductor-edger           # DE_METHOD=edger (07, B04, BA04)
   - bioconductor-limma           # DE_METHOD=limma (voom); propeller-style proportion tests
+  - r-vegan                      # DE_PERMANOVA=1: nMDS + adonis2 + betadisper (07, B04)
+  - bioconductor-sva             # DE_SVA>0: surrogate variables (svaseq)
+  - bioconductor-gage            # KEGG_METHOD=gage (14)
+  - bioconductor-pathview        # PATHVIEW=1 (14)
+  - bioconductor-biomart         # GO_SOURCE=ensembl (14)
+  - bioconductor-scry            # HVG_METHOD=deviance (05)
   - bioconductor-tximport        # B04: salmon quant -> gene counts
   - r-tidyr                      # pivot_longer in 09 and 17 plots
   - r-jsonlite                   # B04 mapping rates from salmon meta_info.json

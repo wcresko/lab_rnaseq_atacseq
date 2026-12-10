@@ -1,0 +1,20 @@
+# config/multi_template.csv - cellranger multi config, filled in by 02m_cellranger_multi.sbatch
+# One run per GEM well. The script writes a copy per well into ${COUNTS}/<gem>/multi_config.csv
+# from samples.tsv (columns: sample_id, fastq_sample = GEX FASTQ prefix shared by the well,
+# multiplex_library = FASTQ prefix of the CMO / OCM / hashtag library, cmo_id = the tag).
+# MULTIPLEX=cellplex -> [samples] sample_id,cmo_ids ; ocm -> sample_id,ocm_barcode_ids ;
+# hto -> sample_id,hashtag_ids plus [feature] reference,HTO_FEATURE_REF (10x feature reference CSV).
+[gene-expression]
+reference,{CR_REF}
+create-bam,true
+include-introns,{CR_INCLUDE_INTRONS}
+expect-cells,{EXPECT_CELLS}
+
+[libraries]
+fastq_id,fastqs,feature_types
+{fastq_sample},{FASTQ_DIR},Gene Expression
+{multiplex_library},{FASTQ_DIR},{MULTI_FEATURE_TYPE}
+
+[samples]
+sample_id,{MULTI_ID_COLUMN}
+{sample_rows}

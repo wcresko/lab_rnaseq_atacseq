@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # =============================================================================
 # config.sh — the ONE file to edit per run / per species
 # Every .sbatch script sources this; R/Python steps read these as env vars.
@@ -6,6 +7,8 @@
 # ---- who/where -------------------------------------------------------------
 export PIRG=nereus                      # your PIRG (sbatch --account)
 export WORK=/projects/${PIRG}/${USER}/scrnaseq_daphnia_run1   # run directory
+export SEED=20260101                       # one random seed for every step (UMAP, clustering,
+                                           # doublets, downsampling, permutations, GSEA)
 export WF=${WORK}/workflow                 # where this folder lives on Talapas
 export SLURM_MAIL=""                       # e-mail for job FAILURE notices ("" = none);
                                            # passed by the submit scripts as --mail-user
@@ -37,7 +40,8 @@ export PART_11=""                          # velocyto: computelong for deep samp
 export PART_16=""                          # SAMap BLAST: computelong
 export PART_ATAC=""                        # run_ATAC_steps: memory when ATAC_PEAKS=macs3 on many clusters
 export PART_BULK=""                        # bulk tracks (B/BA)
-export PART_GPU=gpu                        # CellBender / scVI, run by hand (see learn/talapas)
+export PART_GPU=gpu                        # 03a CellBender (AMBIENT=cellbender); scVI by hand
+export PART_TOOLS=""                       # tools/run_tool.sh and the stage-check checksum job
 
 # ---- species / reference ---------------------------------------------------
 # Non-model species: build the Cell Ranger reference once from FASTA + GTF
@@ -71,6 +75,11 @@ export STARSOLO_UMI_LEN=12                 # 02b: 12 for 3' v3+/5' v2+, 10 for 3
 export FASTQ_DIR=${WORK}/fastq             # folder holding the GC3F FASTQs
 export SAMPLES_TSV=${WF}/config/samples.tsv
 export EXPECT_CELLS=8000                   # per-sample 10x loading estimate
+export MULTIPLEX=none                      # none | cellplex (CMO) | ocm (GEM-X on-chip
+                                           # multiplexing) | hto (antibody hashtags): tagged
+                                           # samples sharing a well go through cellranger multi
+                                           # (02m) and need multiplex_library + cmo_id columns
+export HTO_FEATURE_REF=""                  #   hto: 10x feature reference CSV of the hashtags
 export SAMPLE_TYPE=cells                   # cells | nuclei  (documented in the run
                                            # report; nuclei => keep CR_INCLUDE_INTRONS=true)
 export CR_CHEMISTRY=auto                   # cellranger --chemistry; auto detects. Set
@@ -88,6 +97,9 @@ export CONDA_MODULE=miniconda3/20260319
 export R_ENV=scrnaseq-wf-r-20261207        # built from envs/environment_r.yml
 export PY_ENV=scrnaseq-wf-py-20261207      # built from envs/environment_python.yml
 export PY_ENV_PATH=${HOME}/.conda/envs/${PY_ENV}   # change if built with --prefix
+export ENV_PREFIX_DIR=""                   # where the envs live when built with envs/build_envs.sh
+                                           # --prefix DIR or --shared (${LAB_SHARED}/envs): every
+                                           # *_ENV name above becomes DIR/<name> (end of this file)
 export CELLRANGER=/projects/${PIRG}/${USER}/software/cellranger-9.0.0/cellranger
 export EGGNOG_ENV=scrnaseq-wf-eggnog       # built from envs/environment_eggnog.yml (script 13 only)
 
@@ -129,6 +141,13 @@ export EMPTYDROPS_FDR=0.01
 export EMPTYDROPS_LOWER=100                # UMI count below which droplets are "ambient"
 
 # ---- ambient RNA + doublets -------------------------------------------------
+export AMBIENT=none                        # ambient-RNA removal: none | soupx (inside 03,
+                                           # CPU) | cellbender (03a_cellbender.sbatch on
+                                           # PART_GPU, then 03 reads its matrix). SOUPX=1
+                                           # below still means soupx (older configs)
+export CELLBENDER_ENV=scrnaseq-wf-cellbender-20261210   # envs/environment_cellbender.yml
+export CELLBENDER_FPR=0.01                 # cellbender --fpr (false positive rate of removal)
+export CELLBENDER_EPOCHS=150               # cellbender --epochs
 export SOUPX=0                             # 1 = SoupX ambient-RNA correction in
                                            # 03 (uses each sample's raw matrix
                                            # + cellranger clusters); 0 = off
@@ -164,6 +183,13 @@ export INTEGRATION_GROUP=sample            # the sample-sheet column integration
                                            # equals DE_FACTOR, see learn/design#integrate)
 export PC_SWEEP=""                         # e.g. "10,20,30,40,50": cluster at each number of
                                            # PCs and report clusters + silhouette (05); "" = skip
+export HVG_METHOD=vst                      # 05 variable genes: vst (Seurat) | deviance (scry
+                                           # binomial deviance, Townes 2019: good for sparse
+                                           # non-model data) | pearson (sctransform residuals)
+export SKETCH_N=0                          # 05: > 0 = Seurat v5 sketching: PCA, integration and
+                                           # clustering on SKETCH_N leverage-score cells, then
+                                           # projected to all (atlases > ~300k cells; see the
+                                           # memory table on the SC Steps page)
 export N_VARIABLE=2000                     # variable genes (3000-5000 for very
                                            # heterogeneous tissue)
 export HARMONY_THETA=2                     # Harmony diversity penalty (raise 4-6 for
@@ -189,6 +215,16 @@ export MARKER_SETS_TSV=""                  # optional tsv: celltype<TAB>gene (on
                                            # gene/row) -> marker-set scores assist
                                            # annotation (fish: zebrafish-atlas sets from
                                            # tools/make_atlas_markers.R; see learn/species)
+export ANNOTATION_METHOD=markers           # 06: markers (you name clusters from the tables) |
+                                           # transfer (Seurat label transfer from
+                                           # ANNOTATION_REFERENCE) | celltypist (CELLTYPIST_MODEL)
+export ANNOTATION_REFERENCE=""             #   an annotated .rds (06_annotated.rds of a lab atlas;
+                                           #   rename genes to shared orthologs first when the
+                                           #   species differ: tools/rename_matrix.R)
+export ANNOTATION_REFERENCE_COL=celltype   #   its label column
+export CELLTYPIST_MODEL=""                 #   a CellTypist model name or .pkl (gene names must match)
+export ANNOTATION_MIN_FRACTION=0.5         #   a cluster is labelled automatically when this
+                                           #   fraction of its cells agree and the median score >= 0.5
 export MARKER_SCORING=modulescore          # modulescore (Seurat AddModuleScore) | ucell
                                            # (UCell rank scores, robust to depth). Either way
                                            # 06 writes annotation_suggestions.tsv (ranked)
@@ -200,6 +236,10 @@ export CONSERVED_MARKERS_BY=""             # sample-sheet/metadata column (e.g. 
                                            # FindConservedMarkers per cluster across its levels
                                            # (06, markers_conserved.tsv); "" = skip
 export TRAJ_START_CLUSTER=""               # optional slingshot start cluster id
+export TRAJECTORY_METHOD=slingshot         # slingshot (10, always run) | cellrank (12 also runs
+                                           # CellRank 2 on the velocity graph: terminal states
+                                           # and fate probabilities; compare with slingshot)
+export CELLRANK_N_STATES=0                 #   macrostates (0 = chosen from the Schur eigengap)
 export CYTOTRACE=0                         # 10: 1 = CytoTRACE differentiation scores per cell,
                                            # violin per cluster and per CYTOTRACE_GROUPS
 export CYTOTRACE_LINEAGES=""               # optional: "neural:0,3,7;muscle:2,10" cluster groups
@@ -215,13 +255,43 @@ export DE_DESIGN="~ condition"             # DESeq2/miloR formula; extra terms m
                                            # or "~ pair + condition" for paired samples
 export DE_REFERENCE=""                     # reference level ("" = alphabetically first)
 export DE_CONTRASTS=""                     # "alt_vs_ref;alt2_vs_ref" ("" = every other
-                                           # level vs the reference; >2 groups are fine)
+                                           # level vs the reference; >2 groups are fine).
+                                           # "alt_vs_ref@sex=F" tests inside one level
+                                           # of another sample-sheet column
+export DE_ALPHA=0.05                       # FDR cutoff behind every "n significant" count,
+                                           # enrichment input list, motif set and plot
+export DE_FILTER=cpm                       # genes/peaks kept before testing: cpm (CPM >=
+                                           # DE_MIN_CPM in >= DE_MIN_SAMPLES samples; 0 =
+                                           # the smallest group) | filterbyexpr (edgeR) |
+                                           # total (row sum >= 10). Small 2017: CPM>=2 in 12/84
+export DE_MIN_CPM=2
+export DE_MIN_SAMPLES=0
+export DE_BLOCK=""                         # sample-sheet column of a grouping that is not a
+                                           # fixed effect (flask, tank, family, animal):
+                                           # limma fits it as a random effect
+                                           # (duplicateCorrelation); DESeq2/edgeR add it as
+                                           # a fixed effect when it is not nested in DE_FACTOR
+export DE_INTERACTIONS=""                  # "colA:colB;..." interaction terms to test, e.g.
+                                           # "treatment:population" (both must be columns)
+export DE_INTERACTION_RESIDUALS=0          # 1 = also run the main contrasts inside every level
+                                           # of the other column and screen fold-change
+                                           # residuals (outer DE_INTERACTION_TAIL each side)
+export DE_INTERACTION_TAIL=0.0125
+export DE_PERMANOVA=0                      # 1 = nMDS (Bray-Curtis on TMM CPM) + vegan adonis2
+                                           # per design term + dispersion test (variance_partition.tsv)
+export DE_SVA=0                            # k > 0 = add k surrogate variables (sva::svaseq);
+                                           # stops when one tracks DE_FACTOR (R2 > DE_SVA_MAX_R2)
+export DE_SVA_MAX_R2=0.5
+export SEX_CHROM=""                        # chromosome name of the sex chromosome in GENOME_GTF
+                                           # (stickleback: groupXIX); with a `sex` column the
+                                           # sheet is checked against clustering on its genes
+                                           # and sex-biased genes are listed (B04, 07)
 export PB_MIN_CELLS=10                     # pseudobulk samples built from fewer cells
                                            # (per cell type x sample) are dropped
 export LFC_SHRINK=1                        # 1 = add apeglm-shrunken log2FC (lfcShrink)
 export DE_METHOD=deseq2                    # deseq2 | edger (quasi-likelihood) | limma (voom)
-                                           # for 07 and B04; same design_spec(), same tables.
-                                           # A07 stays DESeq2. See guides/07 "Which test"
+                                           # for 07, B04 and BA04; same design_spec(), same
+                                           # tables. A07 stays DESeq2. See guides/07 "Which test"
 export CROSS_SPECIES_DE=0                  # 17: per-cluster DE between the levels of
                                            # CROSS_SPECIES_COL (default species) on an object
                                            # with several species (tools/cross_species_integrate.R):
@@ -273,12 +343,33 @@ export SAMAP_BLAST_DIR=""                  # tools/samap_blast.sh output (maps/)
 export GSEA=1                              # 14: fgsea on ranked DE lists (plus ORA)
 export KEGG=0                              # 14: 1 = KEGG pathway enrichment as well as GO
 export KEGG_ORG=""                         #   KEGG organism code when KEGG has this species
-export KEGG_VIA=dre                        #   model species whose KEGG pathways we borrow through ORTHOLOG_TABLE (dre zebrafish, dme fly, hsa human)
+export KEGG_VIA=dre                        #   model species whose KEGG pathways we borrow through ORTHOLOG_TABLE (dre zebrafish, dme fly, hsa human;
+                                           #   Small et al. 2017 used hsa for stickleback)
+export KEGG_METHOD=ora                     #   ora (clusterProfiler, with GSEA when GSEA=1) | gage (GAGE on the
+                                           #   ranked statistic, Luo 2009, as in Small et al. 2017)
+export PATHVIEW=0                          #   1 = with KEGG_METHOD=gage, draw the top PATHVIEW_N pathways with
+                                           #   our fold changes on the model species' map (network needed)
+export PATHVIEW_N=5
+export GO_SOURCE=eggnog                    # 14: eggnog (13's annotations) | ensembl (biomaRt GO for
+                                           #   GO_ENSEMBL_DATASET, e.g. gaculeatus_gene_ensembl; Ensembl
+                                           #   gene ids; cached under ${LAB_SHARED}/annotations/)
+export GO_ENSEMBL_DATASET=""
 export GENE_SETS_GMT=""                    # 14: optional .gmt of the lab's own gene sets (this
                                            #   species' ids), tested by ORA and fgsea too
 export ENRICH_MARKERS=1                    # 14: also test the 06 cluster markers (KEGG per
                                            #   cluster as in Healey 2024)
 export SHINYCELL=0                         # tools/export_shinycell.R after 06
+export GRN_METHOD=none                     # 18: none | scenic (pySCENIC, GRN_ENV; cisTarget
+                                           # resources of a model species) | pando (Multiome J02
+                                           # object + Pando in R_ENV)
+export GRN_ENV=scrnaseq-wf-grn-20261210    #   envs/environment_grn.yml
+export GRN_TF_LIST=""                      #   scenic: one TF symbol per line (model species names)
+export GRN_RANKING_DB=""                   #   scenic: cisTarget .feather ranking(s), comma-separated
+export GRN_MOTIF_ANNOT=""                  #   scenic: motif-to-TF annotation .tbl
+export GRN_OBJECT=""                       #   pando: Multiome object ("" = ${ATAC_DATA}/J02_multiome.rds)
+export GRN_BSGENOME=""                     #   pando: BSgenome package name ("" = GENOME_FASTA)
+export GRN_N_GENES=3000                    #   pando: variable genes modelled
+export GRN_MAX_CELLS=20000                 #   cells subsampled above this (both methods)
 
 # ---- functional annotation (steps 13-14, optional) ---------------------------
 export PROTEIN_FASTA=""                    # proteome for eggNOG-mapper (13)
@@ -296,15 +387,16 @@ export TEST_CELLS=500                      #     after QC, to wire-check the cha
 
 # ---- containers (optional): when set and the .sif exists, the run_* scripts
 #      execute R/Python inside Apptainer instead of the conda env --------------
-export R_CONTAINER=""                      # e.g. /projects/${PIRG}/shared/containers/scrnaseq-r.sif
-export ATAC_CONTAINER=""                   # e.g. .../scrnaseq-atac.sif
-export PY_CONTAINER=""                     # e.g. .../scrnaseq-py.sif
-export BULK_CONTAINER=""                   # e.g. .../scrnaseq-bulk.sif: B01-B03, BA01-BA03 and
+export CONTAINER_DIR=${LAB_SHARED}/containers   # where containers/build_containers.sh puts the .sif files
+export R_CONTAINER=""                      # ${CONTAINER_DIR}/scrnaseq-r.sif once built ("" = conda env)
+export ATAC_CONTAINER=""                   # ${CONTAINER_DIR}/scrnaseq-atac.sif
+export PY_CONTAINER=""                     # ${CONTAINER_DIR}/scrnaseq-py.sif
+export BULK_CONTAINER=""                   # ${CONTAINER_DIR}/scrnaseq-bulk.sif: B01-B03, BA01-BA03 and
                                            # MultiQC run inside it instead of BULK_ENV (wf_env.sh)
 
 # ---- derived paths (no need to edit) ----------------------------------------
 export COUNTS=${WORK}/counts               # cellranger output, one dir/sample
-[ "${COUNTS_ON_SCRATCH}" = "1" ] && export COUNTS=${SCRATCH}/$(basename "${WORK}")/counts
+if [ "${COUNTS_ON_SCRATCH}" = "1" ]; then _wb=$(basename "${WORK}"); export COUNTS=${SCRATCH}/${_wb}/counts; unset _wb; fi
 export ANALYSIS=${WORK}/analysis
 export DATA=${ANALYSIS}/data               # .rds checkpoints between steps
 export OUT=${ANALYSIS}/output              # figures + tables
@@ -340,7 +432,10 @@ export ATAC_PEAKS=cellranger    # cellranger = union of per-sample Cell Ranger p
 export ATAC_GENOME_SIZE=""      # MACS3 effective genome size (-g); "" = FASTA length x 0.8
 
 # ---- ATAC analysis -----------------------------------------------------------
-export ATAC_N_LSI=30            # LSI components (component 1 is dropped: depth)
+export ATAC_N_LSI=30            # LSI components computed
+export ATAC_DEPTHCOR_MAX=0.7    # A05 drops every LSI component whose |correlation| with
+                                # fragment depth exceeds this (component 1 nearly always);
+                                # the decision is in A05_cluster/lsi_depth_correlation.tsv
 export ATAC_CLUSTER_RES=0.5
 export ATAC_CELLTYPE_MAP=""     # optional tsv: cluster<TAB>celltype (after A06)
 export ATAC_JASPAR_TAXGROUP=vertebrates   # JASPAR group for motifs (A08): vertebrates
@@ -379,6 +474,12 @@ export BULK_QUANT=salmon                          # salmon (selective alignment,
                                                   # (gene-level counts from STAR --quantMode)
 export BULK_LIBTYPE=A                             # salmon --libType (A = detect; ISR for
                                                   # dUTP stranded kits such as GC3F's)
+export BULK_STRAND_CHECK=1                        # B04 stops when samples disagree on strandedness or
+                                                  # the reads do not fit BULK_LIBTYPE (salmon
+                                                  # lib_format_counts.json; STAR column counts)
+export BULK_MIN_COMPATIBLE=0.8                    # salmon compatible_fragment_ratio below this = wrong BULK_LIBTYPE
+export BULK_GENES_BED12=""                        # optional BED12 of genes for RSeQC infer_experiment /
+                                                  # read_distribution after STAR (B03); "" = skip
 export SALMON_INDEX=${REF_DIR}/salmon_${SPECIES}
 export BULK_STAR_INDEX=${STAR_INDEX}              # STAR index (shared with 01b when built)
 export BULK_ENV=scrnaseq-wf-bulk-20261209         # envs/environment_bulk.yml (fastp, salmon,
@@ -415,9 +516,21 @@ export ATAC_BULK_PEAKS=macs3                      # macs3 | genrich | both. macs
                                                   # genrich = Genrich on all replicates at once
                                                   # (what Healey 2026 used); both = run both,
                                                   # BA04 tests the macs3 consensus set
+export BATAC_MIN_REPLICATES=2                     # submit_bulk_atac.sh refuses a condition with
+                                                  # fewer libraries (1 = allowed, no test possible)
+export BATAC_IDR=0                                # 1 = IDR between every replicate pair of a
+                                                  # condition on the MACS3 peaks (BA03 idr/)
 export BATAC_CONSENSUS_MIN=2                      # a MACS3 peak enters the consensus set when
                                                   # found in >= this many samples (1 = union)
 export BATAC_MACS_Q=0.01                          # MACS3 -q
+# ENCODE-style thresholds for the per-sample QC table (BA04 flags, does not stop)
+export BATAC_MIN_TSS=5                            # TSS enrichment (ENCODE: > 7 human; ~5 for a non-model genome)
+export BATAC_MAX_MITO=0.3                         # fraction of mapped reads on the mitochondrion
+export BATAC_MAX_DUP=0.3                          # duplication rate
+export BATAC_MIN_NRF=0.7                          # non-redundant fraction (ENCODE: > 0.9 ideal, < 0.7 severe)
+export BATAC_MIN_PBC1=0.7                         # PCR bottlenecking coefficient 1 (> 0.9 ideal)
+export BATAC_MIN_PBC2=1                           # PCR bottlenecking coefficient 2 (> 3 ideal)
+export BATAC_MIN_FRIP=0.2                         # fraction of fragments in peaks (> 0.3 ideal)
 export BATAC_MOTIFS=1                             # BA05: motif enrichment on differential peaks
 export BATAC_COMPARE_SC=1                         # BA06: compare with the scATAC peaks (A05) when present
 # derived
@@ -432,9 +545,26 @@ mkdir -p "${COUNTS_BATAC}" "${BATAC_DATA}" "${BATAC_OUT}" 2>/dev/null || true
 # above are the Daphnia lumholtzi defaults; a preset overrides them.
 # ---- publishing (tools/package_results.sh) ---------------------------------------
 export PACKAGE_GTF=0                       # 1: copy GENOME_GTF into the Dryad bundle (needed when the annotation was extended)
+export ARCHIVE_DIR=${LAB_SHARED}/archive   # package_results.sh --archive: where the bundle .tar + sha256 go
 
 if [ -n "${SPECIES_PRESET}" ]; then
   _preset="$(dirname "${BASH_SOURCE[0]}")/presets/${SPECIES_PRESET}.sh"
+  # shellcheck disable=SC1090
   if [ -f "${_preset}" ]; then source "${_preset}"; else echo "!! SPECIES_PRESET=${SPECIES_PRESET}: ${_preset} not found" >&2; fi
   unset _preset
+fi
+
+# ---- env prefix (derived; keep after the preset) -----------------------------------
+# With ENV_PREFIX_DIR set, `conda activate` gets a path rather than a name, so the
+# shared or --prefix envs are found without touching ~/.condarc.
+if [ -n "${ENV_PREFIX_DIR:-}" ]; then
+  export R_ENV=${ENV_PREFIX_DIR}/${R_ENV}
+  export PY_ENV=${ENV_PREFIX_DIR}/${PY_ENV}
+  export PY_ENV_PATH=${PY_ENV}
+  export ATAC_ENV=${ENV_PREFIX_DIR}/${ATAC_ENV}
+  export BULK_ENV=${ENV_PREFIX_DIR}/${BULK_ENV}
+  export EGGNOG_ENV=${ENV_PREFIX_DIR}/${EGGNOG_ENV}
+  export SAMAP_ENV=${ENV_PREFIX_DIR}/${SAMAP_ENV}
+  export CELLBENDER_ENV=${ENV_PREFIX_DIR}/${CELLBENDER_ENV}
+  export GRN_ENV=${ENV_PREFIX_DIR}/${GRN_ENV}
 fi

@@ -4064,6 +4064,11 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="06 · Markers and cell-type annotation – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="scripts/06_markers_annotate.R">
+<meta property="og:image" content="https://wcresko.github.io/scrnaseq_pipeline/images/diagrams/lec01_annotation_workflow.svg">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
+<meta property="og:image:alt" content="Manual (marker-based) and reference-based annotation. For our species, the manual path is the main one.">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4250,13 +4255,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4277,6 +4286,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4287,6 +4300,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4343,6 +4360,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4405,6 +4426,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4513,11 +4549,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4698,7 +4738,7 @@ display: none;
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/guides/06_markers_annotate.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4720,6 +4760,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4762,7 +4808,7 @@ display: none;
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Learn:</strong> <a href="../learn/concepts.html#celltype">Cell type is something you infer</a> · <a href="../learn/reading_figures.html#markers">Marker plots</a> · <strong>Config:</strong> <a href="../Config.html#cfg-analysis">Analysis</a> · <strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a> · <a href="../Steps.html#crosswalk">every step lined up</a></p>
+<p><strong>Learn:</strong> <a href="../learn/concepts.html#celltype">Cell type is something you infer</a> · <a href="../learn/reading_figures.html#markers">Marker plots</a> · <strong>Config:</strong> <a href="../Config.html#cfg-analysis">Analysis</a> · <strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a> · <a href="../sc_steps.html#crosswalk">every step lined up</a></p>
 </div>
 </div>
 <!-- crosswalk:end -->
@@ -4827,6 +4873,16 @@ muscle  gene-XYZ2
 </tr>
 </thead>
 <tbody>
+<tr class="odd">
+<td><code>ANNOTATION_METHOD</code></td>
+<td><code>markers</code></td>
+<td><code>transfer</code>: Seurat label transfer from a reference object (<code>ANNOTATION_REFERENCE</code>, <code>ANNOTATION_REFERENCE_COL</code>); <code>celltypist</code>: a CellTypist model (<code>CELLTYPIST_MODEL</code>, needs the matrix in that species’ symbols). Both write <code>reference_mapping_by_cluster.tsv</code>, a per-cell table and a UMAP, and fill <code>reference_label</code> in the prefilled log; a cluster takes the label when at least <code>ANNOTATION_MIN_FRACTION</code> of its cells agree</td>
+</tr>
+<tr class="even">
+<td><code>MARKER_LIST_TSV</code></td>
+<td>preset</td>
+<td><code>config/markers_zebrafish_core.tsv</code> is a starting set of about 150 zebrafish markers by tissue and cell type (verify each before trusting it); the <code>tools/make_atlas_markers.R</code> route builds one from an atlas through orthologs</td>
+</tr>
 <tr class="odd">
 <td><code>CELLTYPE_MAP</code></td>
 <td>unset</td>
@@ -4903,7 +4959,7 @@ muscle  gene-XYZ2
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>
 <ul>
 <li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_03_Markers_Annotation.html">Chapter 3, markers and annotation</a> (§3.4 the five marker plots, §3.6 the decision loop, §3.8 risks) and <a href="https://wcresko.github.io/scRNAseq_tutorial/Exercise_Folder/Tutorial_03_Markers_Annotation.html">Tutorial 03</a>. <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_04_Reference_Annotation.html">Chapter 4</a> explains reference-based annotation, which becomes possible for the fish via orthologs.</li>
-<li>Species strategies: <a href="../Steps.html#species-design-notes">Steps: cell-type annotation notes</a>.</li>
+<li>Species strategies: <a href="../sc_steps.html#species-design-notes">Steps: cell-type annotation notes</a>.</li>
 <li>Papers: <a href="https://doi.org/10.1038/s41596-021-00534-0">Clarke <em>et al.</em> 2021, <em>Nature Protocols</em></a> (annotation guidelines); <a href="https://doi.org/10.7554/eLife.66747">Tarashansky <em>et al.</em> 2021, <em>eLife</em></a> (SAMap, cross-species mapping).</li>
 <li>Glossary: <a href="../learn/glossary.html#m">Marker gene</a>, <a href="../learn/glossary.html#m">Module score</a>, <a href="../learn/glossary.html#o">Ortholog</a>.</li>
 <li>Next: <a href="../guides/07_pseudobulk_de.html">07 · Pseudobulk DE</a>, <a href="../guides/08_diff_abundance.html">08 · Differential abundance</a>, <a href="../guides/10_trajectory_export.html">10 · Trajectories</a>.</li>
@@ -5011,7 +5067,7 @@ Soneson, Charlotte, and Mark D. Robinson. 2018. <span>“Bias, Robustness and Sc
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5342,11 +5398,11 @@ Soneson, Charlotte, and Mark D. Robinson. 2018. <span>“Bias, Robustness and Sc
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/guides/06_markers_annotate.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

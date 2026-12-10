@@ -1,0 +1,7 @@
+# .shellcheckrc - project settings for shellcheck (preflight step 10; .github/workflows/checks.yml)
+# SC1091: sourced files (config.sh, wf_*.sh) are resolved at run time
+# SC2154: config.sh variables are set by `source ../config/config.sh`
+# SC2086: ${SB_OPTS} and friends are meant to split into several sbatch options
+# SC2034: variables exported for the sbatch scripts look unused inside config.sh
+# SC2053: preflight compares checkpoints with glob patterns on purpose
+disable=SC1091,SC2154,SC2086,SC2034,SC2053

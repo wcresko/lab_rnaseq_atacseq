@@ -39,7 +39,7 @@ safe_plot({
   frac <- sapply(split(colnames(obj), obj@meta.data[[grp]]), function(cells) Matrix::rowMeans(m[, cells, drop = FALSE]))
   rows <- list()
   for (key in names(da$results)) {
-    r <- da$results[[key]]; sig <- rownames(r)[!is.na(r$padj) & r$padj < 0.05]
+    r <- da$results[[key]]; sig <- rownames(r)[!is.na(r$padj) & r$padj < ALPHA]
     h <- ov[queryHits(ov) %in% match(sig, names(bk_gr))]
     if (!length(h)) next
     f <- frac[subjectHits(h), , drop = FALSE]

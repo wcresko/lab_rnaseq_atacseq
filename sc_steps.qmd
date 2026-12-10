@@ -1,0 +1,281 @@
+---
+title: "SC Steps"
+subtitle: "Single-cell RNA-seq, single-cell ATAC-seq and joining the two: every step, in the order it runs"
+---
+
+Every row below is one step. The **Step page** link opens that step's own
+page, which always has the same parts: what the step does and why, what to
+check in its output, the settings you might change, common problems, the
+exact files it reads and writes, and where to go deeper. The **Workshop**
+link opens the chapter of the [lab scRNA-seq workshop]({{< var workshop >}})
+that teaches the same method on a human data set. The **Script** column
+downloads the file itself. The bulk tracks have their own hub,
+[Bulk Steps](bulk_steps.qmd); what every track shares (setup, launching,
+outputs, resources) is on [Setting up and running](Steps.qmd).
+
+::: callout-tip
+## Before you run
+
+- **Set up once** (Talapas folder, `config.sh`, sample sheet, environments, Cell Ranger, raw data, genome): [Setting up and running](Steps.qmd#one-time-setup).
+- **Launch** from `scripts/` on a login node, after the stage check:
+
+  ```bash
+  ./00_stage_check.sh && ./submit_all.sh          # scRNA-seq
+
+  ./00_stage_check.sh atac && ./submit_atac.sh    # scATAC-seq
+  ```
+
+- **Expect two passes** on a new species: loose QC and numbered clusters first, then your thresholds and cell-type names ([the two-pass loop](Steps.qmd#two-pass)).
+- **What comes out, resources per job, checkpoints:** [Setting up and running](Steps.qmd#outputs).
+:::
+
+## scRNA-seq track {#rna}
+
+### How the pieces fit together
+
+Steps 00 to 02 prepare the data on the cluster. Steps 03 to 14 are R and
+Python scripts that run one after another inside two SLURM jobs, each
+saving a **checkpoint** file so a rerun skips finished work.
+[`submit_all.sh`](guides/submit_all.qmd) launches the whole chain with one
+command. The scATAC-seq track below mirrors the same shape.
+
+```{mermaid}
+flowchart TD
+  FQ[GC3F FASTQs<br/>FASTQ_DIR] --> S00[00 stage check]
+  REF[FASTA + GTF] --> S01[01 mkref]
+  S01 --> S02[02 cellranger count<br/>array, 1 task per sample]
+  FQ --> S02
+  S02 -->|counts/sample/outs| S03[03 QC + merge]
+  S03 -->|03_merged_qc.rds| S04[04 doublets]
+  S04 -->|04_merged_dedoub.rds| S05[05 Harmony + clusters]
+  S05 -->|05_integrated.rds| S06[06 markers + annotation]
+  S06 -->|06_annotated.rds| S07[07 pseudobulk DESeq2]
+  S06 -->|06_annotated.rds| S08[08 miloR]
+  S06 -->|06_annotated.rds| S10[10 slingshot + h5ad export]
+  S07 -->|07_dds.rds| S09[09 WGCNA]
+  S06 -.->|HDWGCNA=1| S09b[09b hdWGCNA]
+  S10 -.->|TRADESEQ=1| S10b[10b tradeSeq]
+  S10 -.->|LIANA=1| S15[15 LIANA]
+  S02 -->|BAM| S11[11 velocyto<br/>array]
+  S10 -->|10_for_velocity.h5ad| S12[12 scVelo]
+  S11 -->|looms| S12
+  PROT[proteome FASTA] --> S13[13 eggNOG-mapper]
+  S13 -->|emapper.annotations| S14[14 GO enrichment]
+  S07 -->|DE lists| S14
+  S09 -->|gene_modules.tsv| S14
+  S09b -.-> S14
+  S12 --> REP[run report]
+```
+
+Solid arrows are the files one step hands to the next. Dotted arrows are
+optional steps that run only when their config flag is on. Steps 13 and 16
+are never submitted automatically; you run them by hand once per species.
+
+
+### Launching a run
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| ▶ | **Submit everything.** One command on a login node submits every job below with SLURM dependencies, so each waits for the one it needs. Snapshots `config.sh` and `samples.tsv` so you know what a run used. `SKIP_REF=1` skips the reference build on reruns. | [Step page](guides/submit_all.qmd) · [Workshop ch 10]({{< var workshop >}}/Resources_Folder/Chapter_10_Talapas_Pipeline.html) | <a href="scripts/submit_all.sh" download>`submit_all.sh`</a> |
+
+### Staging, reference and counts (00 to 02)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| 00 | **Check the delivery.** Verifies the GC3F md5 checksums, writes our own manifest, and checks that every sample in `samples.tsv` matches a FASTQ file name. Also checks `config.sh` and the environments. Seconds, on the login node. | [Step page](guides/00_stage_check.qmd) · [Workshop ch 12]({{< var workshop >}}/Resources_Folder/Chapter_12_CellRanger.html) | <a href="scripts/00_stage_check.sh" download>`00_stage_check.sh`</a> |
+| 01 | **Build the reference.** `cellranger mkref` from the species' FASTA and GTF, once per species. Non-model genomes need a clean GTF; the step checks the usual problems first. | [Step page](guides/01_build_reference.qmd) · [Workshop ch 12]({{< var workshop >}}/Resources_Folder/Chapter_12_CellRanger.html) | <a href="scripts/01_build_reference.sbatch" download>`01_build_reference.sbatch`</a> |
+| 01b/02b | **STARsolo alternative.** `COUNTER=starsolo` makes `submit_all.sh` build a STAR index and count with STARsolo instead of Cell Ranger, writing the same output layout. For draft assemblies with thousands of scaffolds. | [Step page](guides/02b_starsolo.qmd) | <a href="scripts/01b_starsolo_index.sbatch" download>`01b_starsolo_index.sbatch`</a> · <a href="scripts/02b_starsolo_count.sbatch" download>`02b_starsolo_count.sbatch`</a> |
+| 02 | **Count reads per cell.** `cellranger count` for every sample at once (one SLURM array task per row of the sample sheet). Writes the cells × genes matrix, the web summary and the BAM that velocity needs later. Skips samples already done. | [Step page](guides/02_cellranger_count.qmd) · [Workshop ch 12]({{< var workshop >}}/Resources_Folder/Chapter_12_CellRanger.html) | <a href="scripts/02_cellranger_count.sbatch" download>`02_cellranger_count.sbatch`</a> |
+| 02m | **Multiplexed samples.** `MULTIPLEX=cellplex|ocm|hto`: tagged samples that share a well go through `cellranger multi` (one array task per well) and come out laid out exactly as 02 would have written them. | [Step page](guides/02m_cellranger_multi.qmd) | <a href="scripts/02m_cellranger_multi.sbatch" download>`02m_cellranger_multi.sbatch`</a> |
+| 03a | **Ambient RNA on the GPU.** `AMBIENT=cellbender`: CellBender learns the background from the empty droplets and subtracts it per sample before 03 (SoupX stays the CPU route inside 03). | [Step page](guides/03a_cellbender.qmd) | <a href="scripts/03a_cellbender.sbatch" download>`03a_cellbender.sbatch`</a> |
+
+### Core analysis in R (03 to 08)
+
+These run in order inside one SLURM job,
+<a href="scripts/run_R_steps.sbatch" download>`run_R_steps.sbatch`</a>
+([step page](guides/submit_all.qmd#r-job)). Each step saves its result to
+`analysis/data/` and is skipped on the next submission if that file exists.
+Every R step starts by sourcing <a href="scripts/wf_common.R" download>`wf_common.R`</a>,
+the shared helper that reads `config.sh` and provides the plotting and
+table functions ([what it provides](guides/submit_all.qmd#wf-common)).
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| 03 | **Quality control and merging.** Loads each sample's counts, optionally re-calls cells (emptyDrops) and removes ambient RNA (SoupX), filters cells on genes, counts and mitochondrial fraction (fixed or data-driven thresholds), and merges the samples into one object. | [Step page](guides/03_qc_merge.qmd) · [Workshop ch 1]({{< var workshop >}}/Resources_Folder/Chapter_01_Preprocessing.html) | <a href="scripts/03_qc_merge.R" download>`03_qc_merge.R`</a> |
+| 04 | **Doublets.** Finds droplets that held two cells (scDblFinder, per sample) and removes or just labels them. | [Step page](guides/04_doublets.qmd) · [Workshop ch 1]({{< var workshop >}}/Resources_Folder/Chapter_01_Preprocessing.html) | <a href="scripts/04_doublets.R" download>`04_doublets.R`</a> |
+| 05 | **Integration and clustering.** Normalizes, scores the cell cycle, reduces to principal components, removes sample-to-sample batch effects with Harmony, clusters the cells and draws the UMAP. Includes a resolution sweep to help choose the number of clusters. | [Step page](guides/05_integrate_cluster.qmd) · [Workshop ch 2]({{< var workshop >}}/Resources_Folder/Chapter_02_DimReduction.html) and [ch 5]({{< var workshop >}}/Resources_Folder/Chapter_05_Integration.html) | <a href="scripts/05_integrate_cluster.R" download>`05_integrate_cluster.R`</a> |
+| 06 | **Markers and cell types.** Finds the genes that mark each cluster, scores known marker sets through orthologs, and writes an annotation log for you to fill in. On the second pass it applies your cluster-to-cell-type names. | [Step page](guides/06_markers_annotate.qmd) · [Workshop ch 3]({{< var workshop >}}/Resources_Folder/Chapter_03_Markers_Annotation.html) | <a href="scripts/06_markers_annotate.R" download>`06_markers_annotate.R`</a> |
+| 07 | **Differential expression.** Sums counts per cell type and sample (pseudobulk) and tests condition with DESeq2, so samples, not cells, are the replicates. Your design and contrasts come from `config.sh`. | [Step page](guides/07_pseudobulk_de.qmd) · [Workshop ch 6]({{< var workshop >}}/Resources_Folder/Chapter_06_DESeq2_DE.html) | <a href="scripts/07_pseudobulk_de.R" download>`07_pseudobulk_de.R`</a> |
+| 08 | **Differential abundance.** Asks whether conditions differ in *how many* cells of each kind they have: propeller on cell-type proportions and miloR on neighbourhoods of the graph. | [Step page](guides/08_diff_abundance.qmd) · [Workshop ch 8]({{< var workshop >}}/Resources_Folder/Chapter_08_DifferentialAbundance.html) | <a href="scripts/08_diff_abundance.R" download>`08_diff_abundance.R`</a> |
+
+### Downstream: networks, trajectories, velocity (09 to 12)
+
+Steps 09 and 10 (and their optional companions) also run inside
+`run_R_steps.sbatch`. Steps 11 and 12 are separate jobs that
+`submit_all.sh` chains after it.
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| 09 | **Gene co-expression modules.** WGCNA groups genes that rise and fall together into modules: across samples (default, module versus condition) or across cells as in the lab's papers (`WGCNA_MODE=cells`: bicor network, module–cluster permutation tests, hub genes, Cytoscape export; `WGCNA_CONNECTIVITY=1` adds the 09c hub drop-out). The optional hdWGCNA variant (`HDWGCNA=1`) works per cell type on metacells. | [Step page](guides/09_wgcna.qmd) · [cells mode](guides/09_wgcna.qmd#cells) · [hdWGCNA option](guides/09_wgcna.qmd#hdwgcna) · [Workshop ch 14]({{< var workshop >}}/Resources_Folder/Chapter_14_WGCNA.html) | <a href="scripts/09_wgcna.R" download>`09_wgcna.R`</a> · <a href="scripts/09b_hdwgcna.R" download>`09b_hdwgcna.R`</a> · <a href="scripts/09c_wgcna_connectivity.R" download>`09c_wgcna_connectivity.R`</a> |
+| 10 | **Trajectories and the velocity hand-off.** Slingshot orders cells along lineages, and the step exports the analysed object as `.h5ad` for the Python steps. The optional tradeSeq variant (`TRADESEQ=1`) finds genes that change along each lineage. | [Step page](guides/10_trajectory_export.qmd) · [tradeSeq option](guides/10_trajectory_export.qmd#tradeseq) · [Workshop ch 15]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) | <a href="scripts/10_trajectory_export.R" download>`10_trajectory_export.R`</a> · <a href="scripts/10b_tradeseq.R" download>`10b_tradeseq.R`</a> |
+| 11 | **Spliced and unspliced counts.** velocyto reads each sample's Cell Ranger BAM and counts reads from mature and immature transcripts, the raw material for velocity. One array task per sample. | [Step page](guides/11_velocyto.qmd) · [Workshop ch 15]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) | <a href="scripts/11_velocyto.sbatch" download>`11_velocyto.sbatch`</a> |
+| 12 | **RNA velocity.** scVelo combines the step 10 object with the step 11 counts, estimates where each cell is heading, and draws the arrows on the UMAP. The `.sbatch` file activates the Python environment and runs the `.py`. | [Step page](guides/12_velocity.qmd) · [Workshop ch 15]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) | <a href="scripts/12_velocity.sbatch" download>`12_velocity.sbatch`</a> · <a href="scripts/12_velocity.py" download>`12_velocity.py`</a> |
+
+### Function and enrichment (13 to 14)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| 13 | **Annotate the genes.** eggNOG-mapper gives every protein of the species GO terms and descriptions, which a non-model species does not otherwise have. Run by hand, once per species. | [Step page](guides/13_eggnog_mapper.qmd) · [Workshop ch 7]({{< var workshop >}}/Resources_Folder/Chapter_07_FunctionalAnalysis.html) | <a href="scripts/13_eggnog_mapper.sbatch" download>`13_eggnog_mapper.sbatch`</a> |
+| 14 | **Enrichment.** Which GO terms are over-represented in each DE list and each WGCNA module (over-representation and GSEA). Runs inside `run_R_steps.sbatch` as soon as `EGGNOG_ANNOTATIONS` is set. | [Step page](guides/14_enrichment.qmd) · [Workshop ch 7]({{< var workshop >}}/Resources_Folder/Chapter_07_FunctionalAnalysis.html) | <a href="scripts/14_enrichment.R" download>`14_enrichment.R`</a> |
+
+### Optional: communication and cross-species (15 to 16)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| 15 | **Cell-cell communication.** LIANA scores ligand-receptor pairs between cell types through human orthologs. `LIANA=1` makes `submit_all.sh` chain it after step 12. | [Step page](guides/15_cell_communication.qmd) · [Workshop ch 15]({{< var workshop >}}/Resources_Folder/Chapter_15_Trajectory_CellCommunication.html) | <a href="scripts/15_cell_communication.sbatch" download>`15_cell_communication.sbatch`</a> · <a href="scripts/15_cell_communication.py" download>`15_cell_communication.py`</a> |
+| 16 | **Cross-species cell-type mapping.** SAMap matches cell types between two species (for example Daphnia and stickleback) without an ortholog table, from BLAST hits between the proteomes. Run by hand after both runs finish. | [Step page](guides/16_samap.qmd) | <a href="scripts/16_samap.sbatch" download>`16_samap.sbatch`</a> · <a href="scripts/16_samap.py" download>`16_samap.py`</a> |
+
+### Optional: cross-species (17)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| 17 | **Cross-species DE.** On a joint object from `tools/cross_species_integrate.R`, per matched cluster and species pair: equal cells per species, Wilcoxon on 1:1 orthologs, padj < `DE_ALPHA` and |log2FC| > 1. `CROSS_SPECIES_DE=1`. | [Step page](guides/17_cross_species_de.qmd) | <a href="scripts/17_cross_species_de.R" download>`17_cross_species_de.R`</a> |
+
+### Optional: gene regulatory networks (18)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| 18 | **Regulons.** `GRN_METHOD=scenic` (pySCENIC from expression plus a model species' motif rankings) or `pando` (from a Multiome object): which TFs drive which genes in which cell type, as a TF × cell type activity table. | [Step page](guides/18_grn.qmd) | <a href="scripts/18_grn.sbatch" download>`18_grn.sbatch`</a> · <a href="scripts/18_grn.py" download>`18_grn.py`</a> · <a href="scripts/18_grn.R" download>`18_grn.R`</a> |
+
+### The run report
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| ■ | **One HTML page per run.** Renders the report template against the run's outputs: version and settings, Cell Ranger metrics, QC, clusters, annotation, DE, abundance, networks, trajectories, velocity, enrichment. Last job in the chain; open it first after every run. | [Step page](guides/render_report.qmd) | <a href="scripts/render_report.sbatch" download>`render_report.sbatch`</a> · <a href="report.qmd" download>`report.qmd`</a> |
+
+## scATAC-seq track {#atac}
+
+A parallel track for 10x scATAC-seq (and the ATAC half of 10x Multiome).
+It shares the genome, `config.sh`, `wf_common.R` and the SLURM pattern with
+the RNA track, and has its own A-numbered scripts, its own conda environment
+and its own sample sheet (`samples_atac.tsv`, same four columns). The
+settings live in the [ATAC block of config.sh](Config.qmd#cfg-atac). New to
+chromatin data? Read [scATAC-seq: how it works](learn/atac_concepts.qmd)
+first; it explains fragments, peaks, the QC metrics and the methods the
+steps use.
+
+```{mermaid}
+flowchart TD
+  FQA[ATAC FASTQs<br/>ATAC_FASTQ_DIR] --> A02[A02 cellranger-atac count<br/>array, 1 task per sample]
+  REF[FASTA + GTF] --> A01[A01 cellranger-atac mkref]
+  A01 --> A02
+  A02 -->|fragments + peaks| A03[A03 union peaks, QC, merge]
+  A03 -->|A03_merged_qc.rds| A04[A04 doublets]
+  A04 -->|A04_dedoub.rds| A05[A05 TF-IDF, LSI, Harmony, clusters]
+  A05 -->|A05_integrated.rds| A06[A06 gene activity, markers, labels]
+  A06 -->|A06_annotated.rds| A07[A07 pseudobulk accessibility]
+  A07 -->|A07_da.rds| A08[A08 motifs + chromVAR]
+  A08 -.->|ATAC_LINKS=1| A09[A09 peak-gene links, footprints]
+  RNA06[RNA 06_annotated.rds] -.-> J01[J01 label transfer]
+  A06 -.-> J01
+  ARC[cellranger-arc outs] -.-> J02[J02 Multiome WNN]
+  J02 -.-> A09
+```
+
+::: callout-warning
+## Status of the ATAC track
+
+- The ATAC scripts have been reviewed but have **not yet had a full run on Talapas**.
+- Do a `TEST_MODE=1` run first and report problems ([Getting help](learn/help.qmd)).
+- The first accepted run will be recorded in [Validated runs](learn/validated_runs.qmd).
+:::
+
+### Launching an ATAC run
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| ▶ | **Submit the ATAC chain.** Submits A01, A02 and the ATAC R job with SLURM dependencies, and snapshots the config and ATAC sample sheet. The join steps are not chained; submit them by hand. | [Step page](guides/submit_atac.qmd) · [Workshop ch 13]({{< var workshop >}}/Resources_Folder/Chapter_13_scATAC_CellRanger.html) | <a href="scripts/submit_atac.sh" download>`submit_atac.sh`</a> · <a href="config/samples_atac.tsv" download>`samples_atac.tsv`</a> |
+
+### Reference and counts (A01 to A02)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| A01 | **Build the ATAC reference.** `cellranger-atac mkref` from the same FASTA and GTF as the RNA reference. ATAC needs its own reference because it indexes the whole genome, not just transcripts. Checks contig names and the GTF first. | [Step page](guides/A01_build_reference_atac.qmd) · [Workshop ch 13]({{< var workshop >}}/Resources_Folder/Chapter_13_scATAC_CellRanger.html) | <a href="scripts/A01_build_reference_atac.sbatch" download>`A01_build_reference_atac.sbatch`</a> |
+| A02 | **Count fragments per cell.** `cellranger-atac count` per sample (array). Aligns reads to the whole genome, finds cell barcodes, calls peaks, and writes the fragments file, the peaks and the per-cell QC that every later step uses. | [Step page](guides/A02_cellranger_atac_count.qmd) · [Workshop ch 13]({{< var workshop >}}/Resources_Folder/Chapter_13_scATAC_CellRanger.html) | <a href="scripts/A02_cellranger_atac_count.sbatch" download>`A02_cellranger_atac_count.sbatch`</a> |
+
+### Core ATAC analysis in R (A03 to A09)
+
+These run in order inside one job,
+<a href="scripts/run_ATAC_steps.sbatch" download>`run_ATAC_steps.sbatch`</a>
+([step page](guides/submit_atac.qmd#r-job)), with checkpoints in
+`analysis/atac/data/`. They source `wf_common.R` and then
+<a href="scripts/wf_atac.R" download>`wf_atac.R`</a>, the ATAC-only helper
+([what it provides](guides/submit_atac.qmd#wf-atac)).
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| A03 | **One peak set, QC, merge.** Each sample calls its own peaks, so the step merges them into one shared set, counts every sample against it, computes the ATAC quality metrics (TSS enrichment, nucleosome signal, fraction of fragments in peaks), filters cells and merges. | [Step page](guides/A03_atac_qc_merge.qmd) · [Workshop ch 16]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html) | <a href="scripts/A03_atac_qc_merge.R" download>`A03_atac_qc_merge.R`</a> |
+| A04 | **Doublets.** scDblFinder in its ATAC mode and/or AMULET (which uses the fact that a diploid nucleus cannot have more than two fragments at one position). | [Step page](guides/A04_atac_doublets.qmd) · [Workshop ch 16]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html) | <a href="scripts/A04_atac_doublets.R" download>`A04_atac_doublets.R`</a> |
+| A05 | **Normalize, reduce, integrate, cluster.** The ATAC version of step 05: TF-IDF instead of log-normalization, LSI instead of PCA (dropping the depth component), Harmony, clustering and UMAP. Optionally re-calls peaks per cluster with MACS3 so rare cell types keep their peaks. | [Step page](guides/A05_atac_integrate_cluster.qmd) · [Workshop ch 16]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html) | <a href="scripts/A05_atac_integrate_cluster.R" download>`A05_atac_integrate_cluster.R`</a> |
+| A06 | **Gene activity, markers, labels.** Sums fragments over each gene body and promoter as a stand-in for expression, finds marker genes and marker peaks per cluster, and applies your cluster-to-cell-type names. | [Step page](guides/A06_atac_gene_activity.qmd) · [Workshop ch 16]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html) | <a href="scripts/A06_atac_gene_activity.R" download>`A06_atac_gene_activity.R`</a> |
+| A07 | **Differential accessibility.** Pseudobulk per cell type and sample, DESeq2 on peaks, same design as step 07. Significant peaks are annotated with their nearest gene. | [Step page](guides/A07_atac_pseudobulk_da.qmd) · [Workshop ch 6]({{< var workshop >}}/Resources_Folder/Chapter_06_DESeq2_DE.html) | <a href="scripts/A07_atac_pseudobulk_da.R" download>`A07_atac_pseudobulk_da.R`</a> |
+| A08 | **Transcription factor motifs.** Which motifs (JASPAR or CIS-BP) are enriched in each cluster's marker peaks, and chromVAR's per-cell motif activity scores. | [Step page](guides/A08_atac_motifs.qmd) · [Workshop ch 16]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html) | <a href="scripts/A08_atac_motifs.R" download>`A08_atac_motifs.R`</a> |
+| A09 | **Peak-gene links and footprints.** Links peaks to the genes whose activity they track (candidate enhancers), and plots Tn5 cut-site footprints for the top motifs per cluster. `ATAC_LINKS=1` (default). | [Step page](guides/A09_links_footprints.qmd) · [Workshop ch 16]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html) | <a href="scripts/A09_links_footprints.R" download>`A09_links_footprints.R`</a> |
+
+### Joining RNA and ATAC (J01 to J02)
+
+Both are submitted by hand, after the tracks they depend on.
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| J01 | **Label transfer.** For separate RNA and ATAC libraries from the same tissue: matches ATAC gene activity to RNA expression and gives every ATAC cell the RNA cell-type label with a confidence score. Needs RNA step 06 and ATAC step A06. | [Step page](guides/J01_join_rna_atac.qmd) · [Workshop ch 16]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html) | <a href="scripts/join_rna_atac.sbatch" download>`join_rna_atac.sbatch`</a> · <a href="scripts/J01_join_rna_atac.R" download>`J01_join_rna_atac.R`</a> |
+| J02 | **10x Multiome.** For libraries where every nucleus has both RNA and ATAC: joins the two with weighted nearest neighbours (WNN), clusters on both, and leaves the object for A09 to use measured expression. Needs `cellranger-arc count` output. | [Step page](guides/J02_multiome_wnn.qmd) · [Workshop ch 13]({{< var workshop >}}/Resources_Folder/Chapter_13_scATAC_CellRanger.html) | <a href="scripts/join_multiome.sbatch" download>`join_multiome.sbatch`</a> · <a href="scripts/J02_multiome_wnn.R" download>`J02_multiome_wnn.R`</a> · <a href="config/samples_multiome.tsv" download>`samples_multiome.tsv`</a> |
+
+Other toolkits for the same analysis (ArchR, SnapATAC2, cisTopic) and when
+to prefer them: [Other toolchains](learn/other_toolchains.qmd#scatac).
+
+## Species and design notes {#species-design-notes}
+
+One page per species carries the reference, the QC thresholds the lab's
+papers used, the annotation resources and the gotchas:
+[pipefish](learn/species/pipefish.qmd), [stickleback](learn/species/stickleback.qmd),
+[*Daphnia*](learn/species/daphnia.qmd). The notes below are the general
+rules.
+
+- **Mitochondrial QC.** Non-model GTFs rarely name mito genes `MT-...`. Either find the pattern your annotation uses and set `MITO_PATTERN`, or extract the gene IDs on the mitochondrial scaffold into a file and set `MITO_GENES_FILE`; `bash tools/find_mito_genes.sh genes.gtf [<mito_scaffold>]` does the search and prints the config lines ([Tools](guides/tools.qmd#mito)). If the assembly has no mito scaffold, append one (`MITO_FASTA`, `MITO_GTF`; pipefish: NC_065499.1) or leave both unset: 03 warns and QC runs on features and counts only, and `QC_MODE=mad` then catches most damaged cells.
+- **Annotation quality.** 10x reads are 3'-biased and draft GTFs often end genes at the stop codon, losing 10 to 40 % of reads. After a first Cell Ranger run, `tools/extend_gene_ends.sbatch` (GeneExt) extends the 3' ends from the data; compare median genes per cell before and after ([Tools](guides/tools.qmd#geneext)). Long-read evidence does it better: [Extending an annotation (Iso-Seq)](learn/annotation_isoseq.qmd).
+- **Ortholog table.** Several options need a species-to-human (or zebrafish) ortholog table (`ORTHOLOG_TABLE`, from `tools/make_ortholog_table.R` after step 13, or from GENESPACE for cross-species work): the cell-cycle gene list (`CC_GENES_TSV`), stress genes, atlas marker sets, LIANA (15), KEGG through `KEGG_VIA`, CIS-BP motifs (A08) and the cross-species tools. Build it once per species ([Tools](guides/tools.qmd#orthologs)).
+- **Genome sources.** *Daphnia lumholtzi*: NCBI assembly (`datasets download genome accession <GCA_...> --include genome,gtf` on a login node). *Gasterosteus aculeatus* and *Syngnathus scovelli*: Ensembl or NCBI builds; the lab's extended stickleback annotation is recorded in the [stickleback page](learn/species/stickleback.qmd). For each new species: update the `SPECIES`/`GENOME_*` lines (or write a preset), rerun 01, and use a fresh `WORK` directory per run.
+- **Functional enrichment is built in** (13 and 14, the non-model remake of workshop Module 07): run eggNOG-mapper once per species on its proteome, set `EGGNOG_ANNOTATIONS`, and the R jobs run GO enrichment on every DE list, every WGCNA module and, with `ENRICH_MARKERS=1`, every cluster's markers; `KEGG=1` adds KEGG pathways through orthologs. If the proteome's protein IDs differ from the GTF's gene IDs, drop a `protein2gene.tsv` next to the annotations file (see the 14 header).
+- **Cell-type annotation: *Daphnia* versus the fish.** The species sit in very different annotation landscapes, and the workflow exposes a hook for each (`MARKER_SETS_TSV`, scored per cluster in 06; `annotation_suggestions.tsv` ranks the hits):
+  - ***Daphnia lumholtzi***: no reference atlas exists. Annotation is de novo: 06's marker tables, eggNOG descriptions of top markers, and the *D. pulex*/*D. magna* single-cell literature (their marker genes, mapped by orthology or BLAST, make a serviceable first `MARKER_SETS_TSV`). Expect labels like "epipodite-like" with honest uncertainty.
+  - ***Gasterosteus aculeatus* / *Syngnathus scovelli***: the zebrafish atlas ecosystem is close enough to work through orthologs. The ladder: (1) zebrafish marker sets via orthology (`tools/make_atlas_markers.R` → `MARKER_SETS_TSV`, cheap, built in); (2) **SAMap** cross-species mapping against a zebrafish atlas or between our own species ([16](guides/16_samap.qmd)); (3) ligand-receptor communication through human orthologs with **LIANA** ([15](guides/15_cell_communication.qmd)), defensible for fish, to be read as families of pathways for *Daphnia*.
+- **WGCNA power.** With one lane (about four samples) module-trait correlations are exploratory sketches; the modules themselves are still useful for marker discovery. Treat condition correlations seriously only from about eight samples. For modules within a cell type use [09b hdWGCNA](guides/09_wgcna.qmd#hdwgcna); for the papers' single-cell networks use `WGCNA_MODE=cells` ([09](guides/09_wgcna.qmd#cells)).
+- **Design.** `DE_DESIGN`, `DE_FACTOR`, `DE_REFERENCE` and `DE_CONTRASTS` ([Config](Config.qmd#cfg-design)) handle batches, covariates and more than two conditions in 07, 08, A07, B04 and BA04. Every level needs at least two replicates (three for anything you would publish): [Designing an experiment](learn/design.qmd).
+- **Velocity for non-model species** works unchanged (velocyto needs only the GTF), but interpretation leans on annotation quality: a sparse GTF means fewer genes with usable intron signal.
+- **Deliberately absent** relative to the workshop: Azimuth reference annotation (human-only). CellChat is replaced by LIANA through human orthologs.
+
+## Tools you run by hand {#tools}
+
+Small scripts for jobs that come up once per species (ortholog tables,
+cell-cycle, stress and mito gene lists, motifs, GTF repair), once per
+question (sub-clustering, sweeps, comparing runs, cross-species joins) or
+once per project (new project folder, registry, methods draft, Dryad
+bundle). They are listed and explained on one page: **[Tools](guides/tools.qmd)**.
+`scripts/preflight.sh` checks the workflow itself before a pull request,
+and `Rscript <step>.R --help` prints any step's header.
+
+## How SC Steps, Learn and Reference line up {#crosswalk}
+
+Every step page carries a "Connections" box naming the [Learn](learn/index.qmd)
+section that explains it and the [Reference](Reference.qmd) sections that
+configure and fix it; this table is all the single-cell steps at once. The
+bulk half is on [Bulk Steps](bulk_steps.qmd#crosswalk); the whole table is on
+the Learn and Reference hubs.
+
+{{< include _crosswalk_sc.md >}}
+
+------------------------------------------------------------------------
+
+Every `config.sh` setting: the **[Config Reference](Config.qmd)**. When
+something fails or you change a setting: **[Troubleshooting](Troubleshooting.qmd)**.

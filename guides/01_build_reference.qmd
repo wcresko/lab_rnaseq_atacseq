@@ -21,7 +21,7 @@ subtitle: "scripts/01_build_reference.sbatch"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Reference inputs (FASTA, GTF)](../learn/file_formats.qmd#reference) · **Config:** [Species and reference](../Config.qmd#cfg-reference) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Reference inputs (FASTA, GTF)](../learn/file_formats.qmd#reference) · **Config:** [Species and reference](../Config.qmd#cfg-reference) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -58,6 +58,7 @@ Two checks that save hours:
 
 ```bash
 grep -c $'\tgene\t' ${GENOME_GTF}        # must be > 0
+
 diff <(grep '>' ${GENOME_FASTA} | sed 's/>//; s/ .*//' | sort -u) \
      <(cut -f1 ${GENOME_GTF} | grep -v '^#' | sort -u) | head
 ```
@@ -103,6 +104,6 @@ The precise inputs, outputs, config variables and behaviour of the script, for w
 - Workshop: [Chapter 12 §12.5, the reference genome]({{< var workshop >}}/Resources_Folder/Chapter_12_CellRanger.html) and [Tutorial 12]({{< var workshop >}}/Exercise_Folder/Tutorial_12_CellRanger_RawData.html); [Appendix F]({{< var workshop >}}/Resources_Folder/Appendix_F_Bioinformatics_File_Formats.html) explains FASTA and GTF line by line.
 - 10x docs: [Creating a reference for a non-model organism](https://www.10xgenomics.com/support/software/cell-ranger/latest/tutorials/cr-tutorial-mr).
 - Glossary: [GTF](../learn/glossary.qmd#g), [Reference genome](../learn/glossary.qmd#r), [mkref](../learn/glossary.qmd#m).
-- Species sources: [Steps: species and design notes](../Steps.qmd#species-design-notes).
+- Species sources: [Steps: species and design notes](../sc_steps.qmd#species-design-notes).
 - Next step: [02 · Counting reads](02_cellranger_count.qmd).
 - Key papers: [@zheng2017chromium].

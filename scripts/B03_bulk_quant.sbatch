@@ -44,6 +44,14 @@ if [ "${BULK_QUANT}" = "star" ]; then
        --outFileNamePrefix "${d}/star/" --outSAMtype BAM SortedByCoordinate \
        --quantMode GeneCounts --outSAMattributes NH HI AS nM NM
   samtools index "${d}/star/Aligned.sortedByCoord.out.bam"
+  # strandedness and where reads land (RSeQC), when the tools and a BED12 of genes are available
+  if command -v infer_experiment.py >/dev/null 2>&1 && [ -s "${BULK_GENES_BED12:-}" ]; then
+    infer_experiment.py -i "${d}/star/Aligned.sortedByCoord.out.bam" -r "${BULK_GENES_BED12}" > "${d}/star/infer_experiment.txt" 2>/dev/null || true
+    read_distribution.py -i "${d}/star/Aligned.sortedByCoord.out.bam" -r "${BULK_GENES_BED12}" > "${d}/star/read_distribution.txt" 2>/dev/null || true
+    echo "==== RSeQC: $(grep -E 'Fraction of reads explained' "${d}/star/infer_experiment.txt" | tr '\n' ' ') ===="
+  else
+    echo "note: RSeQC infer_experiment skipped (needs rseqc in the env and BULK_GENES_BED12); B04 checks strandedness from the ReadsPerGene columns instead"
+  fi
   echo "==== STAR done: ${d}/star ===="
   exit 0
 fi
@@ -58,3 +66,6 @@ else
                -p "${SLURM_CPUS_PER_TASK}" --validateMappings --seqBias -o "${d}/salmon"
 fi
 echo "==== salmon done: ${d}/salmon  (mapping rate: $(grep -o '"percent_mapped": [0-9.]*' "${d}/salmon/aux_info/meta_info.json")) ===="
+# what salmon inferred about the library: expected_format and the fraction of fragments compatible with it
+lf="${d}/salmon/lib_format_counts.json"
+echo "==== strandedness: $(grep -o '"expected_format": "[A-Z]*"' "${lf}") $(grep -o '"compatible_fragment_ratio": [0-9.]*' "${lf}") (B04 stops when the ratio is below BULK_MIN_COMPATIBLE) ===="

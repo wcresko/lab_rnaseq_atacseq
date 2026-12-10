@@ -54,8 +54,8 @@ declare -A checkpoint=(
   [B07_bulk_deconvolution.R]="${BULK_DATA}/B07_deconv.rds"
 )
 steps=(B04_bulk_de.R)
-if [ -n "${EGGNOG_ANNOTATIONS:-}" ] && [ -s "${EGGNOG_ANNOTATIONS}" ]; then steps+=(14_enrichment.R)
-else echo "==== B05 enrichment skipped (EGGNOG_ANNOTATIONS not set) ===="; fi
+if { [ -n "${EGGNOG_ANNOTATIONS:-}" ] && [ -s "${EGGNOG_ANNOTATIONS}" ]; } || [ "${GO_SOURCE:-eggnog}" = "ensembl" ]; then steps+=(14_enrichment.R)
+else echo "==== B05 enrichment skipped (EGGNOG_ANNOTATIONS not set and GO_SOURCE is not ensembl) ===="; fi
 [ "${BULK_COMPARE_SC:-0}" = "1" ] && [ -s "${DATA}/06_annotated.rds" ] && steps+=(B06_bulk_vs_pseudobulk.R)
 [ "${BULK_DECONV:-0}" = "1" ] && steps+=(B07_bulk_deconvolution.R)
 

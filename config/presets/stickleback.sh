@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # config/presets/stickleback.sh - threespine stickleback, Gasterosteus aculeatus
 # Sourced at the end of config/config.sh when SPECIES_PRESET=stickleback.
 # Reference: NCBI GCF_016920845.1 with the annotation extended by scISOr-Seq

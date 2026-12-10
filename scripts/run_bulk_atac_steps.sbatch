@@ -33,6 +33,7 @@ mkdir -p "${BATAC_OUT}/BA02_qc"
 multiqc -q -f -o "${BATAC_OUT}/BA02_qc" "${COUNTS_BATAC}" || echo "multiqc failed (non-fatal)"
 # one QC table over all samples
 { head -1 "$(ls "${COUNTS_BATAC}"/*/qc.tsv | head -1)"; for f in "${COUNTS_BATAC}"/*/qc.tsv; do tail -n +2 "$f"; done; } > "${BATAC_OUT}/BA02_qc/qc_all_samples.tsv"
+# BA04 rewrites this table with FRiP (BA03 frip.tsv) and a flags column against BATAC_MIN_*/BATAC_MAX_*
 conda deactivate 2>/dev/null || true
 if [ -n "${R_CONTAINER:-}" ] && [ -s "${R_CONTAINER}" ]; then
   run_r() { apptainer exec --bind "${WORK}" --bind "${WF}" "${R_CONTAINER}" Rscript "$@"; }

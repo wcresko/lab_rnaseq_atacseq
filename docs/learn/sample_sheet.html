@@ -4099,6 +4099,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="The lab sample sheet – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="One sheet per experiment, from the day you plan it to the day you deposit it">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4285,13 +4288,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4312,6 +4319,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4322,6 +4333,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4378,6 +4393,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4440,6 +4459,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4548,11 +4582,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4727,8 +4765,9 @@ display: none;
   <li><a href="#making-samples.tsv-from-it" id="toc-making-samples.tsv-from-it" class="nav-link" data-scroll-target="#making-samples.tsv-from-it">Making <code>samples.tsv</code> from it</a></li>
   <li><a href="#making-the-repository-uploads-from-it" id="toc-making-the-repository-uploads-from-it" class="nav-link" data-scroll-target="#making-the-repository-uploads-from-it">Making the repository uploads from it</a></li>
   <li><a href="#rules-of-thumb" id="toc-rules-of-thumb" class="nav-link" data-scroll-target="#rules-of-thumb">Rules of thumb</a></li>
+  <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/sample_sheet.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4750,6 +4789,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4845,24 +4890,44 @@ display: none;
 <td>The run id from the e-mail, the index or library name GC3F assigned, the date. <code>gc3f_index</code> ↔︎ <code>sample_id</code> <strong>is the barcode-to-sample map the lab manager needs</strong> (<a href="../learn/gc3f.html">GC3F</a>).</td>
 </tr>
 <tr class="even">
+<td><code>prep_batch</code>, <code>seq_batch</code></td>
+<td>Prep / sequencing</td>
+<td>The day or kit lot of the library prep, and the sequencing run. Step 00 warns when a batch holds only one level of the factor you test (<a href="../learn/design.html#batch">design</a>); <code>DE_BLOCK=prep_batch</code> or <code>~ seq_batch + condition</code> absorbs it in the model.</td>
+</tr>
+<tr class="odd">
+<td><code>flask</code>, <code>treatment</code>, <code>population</code>, <code>family</code></td>
+<td>Planning</td>
+<td>The gnotobiotic design the lab uses for gut studies <span class="citation" data-cites="small2017gut">(<a href="#ref-small2017gut" role="doc-biblioref">Small et al. 2017</a>)</span>: the rearing flask (the random block, <code>DE_BLOCK=flask</code>), <code>GF</code> / <code>CV</code> / <code>MONO_&lt;strain&gt;</code>, the source population and the family or cross within it.</td>
+</tr>
+<tr class="even">
+<td><code>multiplex_library</code>, <code>cmo_id</code></td>
+<td>Hand-off</td>
+<td>Only when samples were tagged and loaded together (<a href="../guides/02m_cellranger_multi.html">02m</a>): the tag library’s FASTQ prefix and the tag id (<code>CMO301</code>, <code>OB1</code> or the hashtag name).</td>
+</tr>
+<tr class="odd">
 <td><code>notes</code></td>
 <td>Any time</td>
 <td>Anything odd: a clog, a low-viability sample, a re-sequenced library.</td>
 </tr>
 </tbody>
 </table>
+<p><span id="multiplex"></span></p>
+<p><strong>Multiplexed wells.</strong> When <code>MULTIPLEX</code> is not <code>none</code>, every tagged sample needs <code>multiplex_library</code> and <code>cmo_id</code>; <code>fastq_sample</code> is the well’s gene-expression prefix and is shared by all samples of that well. The <code>cmo_id</code> ↔︎ <code>sample_id</code> pairs are the barcode map for the lab manager, in addition to <code>gc3f_index</code>.</p>
 <p>Commit the sheet to your run’s clone (or keep it next to the raw data in <code>/projects/nereus/</code>). It is small and it is the experiment’s record.</p>
 </section>
 <section id="making-samples.tsv-from-it" class="level2">
 <h2 class="anchored" data-anchor-id="making-samples.tsv-from-it">Making <code>samples.tsv</code> from it</h2>
 <p>The pipeline reads only four columns. Derive them instead of retyping:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="va">${WF}</span>/config</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">&#39;\t&#39;</span> <span class="st">&#39;NR==1 { for (i=1; i&lt;=NF; i++) c[$i]=i</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">                    print &quot;sample_id\tfastq_sample\tcondition\treplicate&quot;; next }</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">            { print $c[&quot;sample_id&quot;] &quot;\t&quot; $c[&quot;fastq_sample&quot;] &quot;\t&quot; $c[&quot;condition&quot;] &quot;\t&quot; $c[&quot;replicate&quot;] }&#39;</span> <span class="dt">\</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    sample_metadata.tsv <span class="op">&gt;</span> samples.tsv</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.tsv</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../scripts <span class="kw">&amp;&amp;</span> <span class="ex">./00_stage_check.sh</span>   <span class="co"># confirms every fastq_sample has files</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">&#39;\t&#39;</span> <span class="st">&#39;NR==1 { for (i=1; i&lt;=NF; i++) c[$i]=i</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">                    print &quot;sample_id\tfastq_sample\tcondition\treplicate&quot;; next }</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">            { print $c[&quot;sample_id&quot;] &quot;\t&quot; $c[&quot;fastq_sample&quot;] &quot;\t&quot; $c[&quot;condition&quot;] &quot;\t&quot; $c[&quot;replicate&quot;] }&#39;</span> <span class="dt">\</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    sample_metadata.tsv <span class="op">&gt;</span> samples.tsv</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> samples.tsv</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../scripts <span class="kw">&amp;&amp;</span> <span class="ex">./00_stage_check.sh</span>   <span class="co"># confirms every fastq_sample has files</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Do the same for <code>samples_atac.tsv</code>, <code>samples_bulk.tsv</code> (add <code>sc_sample</code>, the matching 10x <code>sample_id</code>, when a bulk library pairs with a single-cell one) and <code>samples_bulk_atac.tsv</code>.</p>
 </section>
 <section id="making-the-repository-uploads-from-it" class="level2">
@@ -4878,12 +4943,25 @@ display: none;
 <li>Put experimental treatment in <code>treatment</code>, never in <code>disease</code> or <code>tissue</code>.</li>
 <li>Save as tab-delimited text; check that no gene or sample names were turned into dates.</li>
 </ul>
+<!-- crosswalk:start (generated by tools/crosswalk.py; do not edit) -->
+</section>
+<section id="connections" class="level2">
+<h2 class="anchored" data-anchor-id="connections">Connections</h2>
+<ul>
+<li><strong>Steps that use this page:</strong> <a href="../guides/02m_cellranger_multi.html">02m · Multiplexed samples</a></li>
+<li><strong>Config sections:</strong> <a href="../Config.html#cfg-rawdata">Raw data</a></li>
+<li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></li>
+<li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
+</ul>
 
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-small2017gut" class="csl-entry" role="listitem">
+Small, Clayton M., Kathryn Milligan-Myhre, Susan Bassham, Karen Guillemin, and William A. Cresko. 2017. <span>“Host Genotype and Microbiota Contribute Asymmetrically to Transcriptional Variation in the Threespine Stickleback Gut.”</span> <em>Genome Biology and Evolution</em> 9 (3): 504–20. <a href="https://doi.org/10.1093/gbe/evx014">https://doi.org/10.1093/gbe/evx014</a>.
+</div>
 <div id="ref-wilkinson2016fair" class="csl-entry" role="listitem">
 <span class="nocase">Wilkinson, Mark D., Michel Dumontier, IJsbrand Jan Aalbersberg, et al.</span> 2016. <span>“The <span>FAIR</span> Guiding Principles for Scientific Data Management and Stewardship.”</span> <em>Scientific Data</em> 3: 160018. <a href="https://doi.org/10.1038/sdata.2016.18">https://doi.org/10.1038/sdata.2016.18</a>.
 </div>
@@ -4974,7 +5052,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5305,11 +5383,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/sample_sheet.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

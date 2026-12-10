@@ -21,7 +21,7 @@ subtitle: "scripts/08_diff_abundance.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Questions about conditions](../learn/which_analysis.qmd#conditions) · [DE and DA plots](../learn/reading_figures.qmd#de) · **Config:** [Design and statistics](../Config.qmd#cfg-design) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Questions about conditions](../learn/which_analysis.qmd#conditions) · [DE and DA plots](../learn/reading_figures.qmd#de) · **Config:** [Design and statistics](../Config.qmd#cfg-design) · **Troubleshooting:** [Rerun recipes: scRNA-seq](../Troubleshooting.qmd#rerun-rna) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

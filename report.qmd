@@ -189,13 +189,45 @@ if (length(ef) || length(gf)) kable(data.frame(table = c(ef, gf))) else
 first_img(file.path(OUT, "14_enrichment"), "^gsea_.*png$")
 ```
 
+## scATAC-seq track (when run)
+
+```{r atac}
+ATAC_OUT <- Sys.getenv("ATAC_OUT", file.path(W, "analysis", "atac", "output"))
+aq <- tsv(file.path(ATAC_OUT, "A03_qc", "qc_summary.tsv"))
+if (!is.null(aq)) kable(aq, caption = "scATAC QC per sample: cells before and after the fragment, TSS, FRiP, nucleosome and blacklist filters (A03)") else cat("scATAC track not run\n")
+ad <- tsv(file.path(ATAC_OUT, "A04_doublets", "doublet_summary.tsv"))
+if (!is.null(ad)) kable(ad, caption = "scATAC doublets per sample (A04)")
+al <- tsv(file.path(ATAC_OUT, "A05_cluster", "lsi_depth_correlation.tsv"))
+if (!is.null(al)) kable(al, caption = "LSI components and their correlation with depth; dropped ones are not kept (A05)")
+ac <- tsv(file.path(ATAC_OUT, "A05_cluster", "cluster_by_sample_counts.tsv"))
+if (!is.null(ac)) kable(ac, caption = "scATAC clusters by sample (A05)")
+```
+
+```{r atacumap, out.width="49%", fig.show="hold"}
+img(file.path(ATAC_OUT, "A05_cluster", "umap_clusters.png"))
+img(file.path(ATAC_OUT, "A06_markers", "umap_celltype.png"))
+```
+
+```{r atacda}
+as7 <- tsv(file.path(ATAC_OUT, "A07_da", "da_summary.tsv"))
+if (!is.null(as7)) kable(as7, caption = paste0("Differentially accessible peaks per cell type and contrast at padj < ", Sys.getenv("DE_ALPHA", "0.05"), " (A07)")) else cat("per-celltype DA not run\n")
+am <- tsv(file.path(ATAC_OUT, "A08_motifs", "motif_enrichment_by_cluster.tsv"))
+if (!is.null(am)) kable(head(am[order(am$p.adjust), ], 20), caption = "Top motif enrichments by cluster (A08)")
+aj <- tsv(file.path(ATAC_OUT, "J01_join", "atac_cluster_vs_rna_label.tsv"))
+if (!is.null(aj)) kable(aj, caption = "RNA -> ATAC label transfer: ATAC clusters by transferred RNA label (J01)")
+```
+
+```{r atacmotif, out.width="60%"}
+first_img(file.path(ATAC_OUT, "A08_motifs"), "^motif.*png$")
+```
+
 ## Bulk RNA-seq and bulk ATAC-seq (when run)
 
 ```{r bulk}
 BULK_OUT  <- Sys.getenv("BULK_OUT",  file.path(WORK, "analysis", "bulk", "output"))
 BATAC_OUT <- Sys.getenv("BATAC_OUT", file.path(WORK, "analysis", "bulk_atac", "output"))
 bs <- tsv(file.path(BULK_OUT, "B04_de", "de_summary.tsv"))
-if (!is.null(bs)) kable(bs, caption = "Bulk RNA-seq: genes at padj < 0.05 per contrast (B04)") else cat("bulk RNA-seq track not run\n")
+if (!is.null(bs)) kable(bs, caption = paste0("Bulk RNA-seq: genes at padj < ", Sys.getenv("DE_ALPHA", "0.05"), " per contrast (B04)")) else cat("bulk RNA-seq track not run\n")
 bc <- tsv(file.path(BULK_OUT, "B06_compare", "bulk_vs_pseudobulk.tsv"))
 if (!is.null(bc)) kable(bc, caption = "Bulk vs summed single-cell, per pair (B06)")
 bp <- tsv(file.path(BULK_OUT, "B07_deconv", "proportions.tsv"))
@@ -203,7 +235,7 @@ if (!is.null(bp)) kable(head(bp, 20), caption = "Estimated cell-type proportions
 aq <- tsv(file.path(BATAC_OUT, "BA02_qc", "qc_all_samples.tsv"))
 if (!is.null(aq)) kable(aq, caption = "Bulk ATAC QC per sample (BA02)") else cat("bulk ATAC-seq track not run\n")
 as <- tsv(file.path(BATAC_OUT, "BA04_da", "da_summary.tsv"))
-if (!is.null(as)) kable(as, caption = "Bulk ATAC: peaks at padj < 0.05 per contrast (BA04)")
+if (!is.null(as)) kable(as, caption = paste0("Bulk ATAC: peaks at padj < ", Sys.getenv("DE_ALPHA", "0.05"), " per contrast (BA04)"))
 ```
 
 ## Cell-cell communication (LIANA)

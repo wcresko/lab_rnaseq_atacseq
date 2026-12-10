@@ -22,12 +22,14 @@ and its hands-on [Tutorial 09]({{< var workshop >}}/Exercise_Folder/Tutorial_09_
 | Way | How | Good for |
 |---|---|---|
 | SSH | `ssh <duckid>@login.talapas.uoregon.edu`, then approve the Duo prompt. Off campus, connect to the UO VPN first. | Submitting and monitoring jobs |
-| VS Code Remote-SSH | Add the same host in VS Code's Remote-SSH extension; the editor then works on files on Talapas and its terminal is a Talapas shell. | Editing `config.sh` and scripts in place |
-| Open OnDemand | [ondemand.talapas.uoregon.edu](https://ondemand.talapas.uoregon.edu/) in a browser | File transfers, RStudio or Jupyter sessions for exploring results |
+| Positron Remote SSH | The lab's editor, on your own computer, connected to Talapas: the Explorer pane shows Talapas files, the terminal is a Talapas shell, R and Python sessions run on a compute node you hold. | Editing `config.sh` and scripts in place; exploring results |
+| Open OnDemand | [ondemand.talapas.uoregon.edu](https://ondemand.talapas.uoregon.edu/) in a browser | File transfers, Jupyter Lab sessions, a Linux desktop |
 
 Setting up an SSH key saves typing your password each time (Duo still applies).
-Workshop [§9.3]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html)
-walks through VS Code step by step.
+[Connect Positron to Talapas](onboarding.qmd#positron) walks through the
+key, the `~/.ssh/config` entries and the first connection; the workshop's
+[§9.3]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html)
+covers the same with VS Code, which works identically.
 
 ## 3. Where things go {#storage}
 
@@ -78,6 +80,7 @@ heavier than a quick check goes to a compute node through SLURM.
 | `sacct -j <jobid>` | Accounting details, including the exit state of each array task. |
 | `sinfo` | Partitions and how busy they are. |
 | `srun --account=nereus --partition=interactive --cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash` | An interactive shell on a compute node, for exploring results in R or Python. |
+| `salloc --account=nereus --partition=interactive --cpus-per-task=4 --mem=32G --time=4:00:00` | Hold a compute node without opening a shell on it; what Positron connects to ([Positron and Jupyter](interactive.qmd#positron)). |
 
 ### Partitions {#partitions}
 
@@ -113,7 +116,20 @@ job are in the [resources table](../Steps.qmd#resources).
 
 ## 7. Be a good cluster citizen
 
-- Don't run analyses on login nodes.
+- Don't run analyses on login nodes. The rule of thumb: nothing that
+  takes more than a few minutes or more than a few GB. `tools/run_tool.sh
+  "<command>"` wraps any one-off command (an index build, a conda solve, a
+  big `md5sum`) in a short batch job on `PART_TOOLS`, so the habit costs
+  nothing. Which things go where:
+
+  | Task | Where to run it |
+  |---|---|
+  | editing config, `git`, `ls`, `head`, `grep` on a small file | login node |
+  | `00_stage_check.sh` | login node (its checksum part submits itself as a job) |
+  | building a conda environment | login node inside `tmux`, or `tools/run_tool.sh "bash envs/build_envs.sh r"` |
+  | `md5sum` over FASTQs, `tar`, `rsync` of many GB | `tools/run_tool.sh`, or a `transfer`-type session |
+  | every pipeline step | `sbatch` through the submit scripts |
+  | interactive R or Python on real data | an `srun --pty` or OnDemand session ([Positron and Jupyter](interactive.qmd)) |
 - Don't ask for far more memory, CPUs or time than you need.
 - Clean up large intermediate files you no longer need.
 - Acknowledge Talapas in publications (wording in [workshop §9.16]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html)).

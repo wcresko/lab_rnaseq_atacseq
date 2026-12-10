@@ -56,7 +56,7 @@ if (nrow(diffs)) print(diffs, row.names = FALSE, right = FALSE) else cat("none\n
 sum_qc <- function(w) { t <- read_tsv(w, "analysis/output/03_qc/qc_summary.tsv"); if (is.null(t)) return(c(samples = NA, cells_after_qc = NA))
   c(samples = nrow(t), cells_after_qc = if ("cells_kept" %in% names(t)) sum(t$cells_kept) else NA) }
 n_rows  <- function(w, p) num(w, p, nrow)
-de_genes <- function(w) num(w, "analysis/output/07_de/de_summary.tsv", function(t) sum(t$n_sig_padj05, na.rm = TRUE))
+de_genes <- function(w) num(w, "analysis/output/07_de/de_summary.tsv", function(t) sum(if ("n_sig" %in% names(t)) t$n_sig else t$n_sig_padj05, na.rm = TRUE))
 hl <- rbind(
   data.frame(metric = c("samples", "cells_after_qc"), A = sum_qc(a), B = sum_qc(b)),
   data.frame(metric = "doublets_removed", A = num(a, "analysis/output/04_doublets/doublet_summary.tsv", function(t) sum(t[[grep("doublet", names(t))[1]]])),
@@ -64,7 +64,7 @@ hl <- rbind(
   data.frame(metric = "clusters", A = n_rows(a, "analysis/output/05_cluster/cluster_by_sample_counts.tsv"), B = n_rows(b, "analysis/output/05_cluster/cluster_by_sample_counts.tsv")),
   data.frame(metric = "cell_types", A = num(a, "analysis/output/06_markers/annotation_log_prefilled.tsv", function(t) length(unique(t[[grep("celltype|cell_type", names(t))[1]]]))),
              B = num(b, "analysis/output/06_markers/annotation_log_prefilled.tsv", function(t) length(unique(t[[grep("celltype|cell_type", names(t))[1]]])))),
-  data.frame(metric = "DE_genes_padj<0.05_all_contrasts", A = de_genes(a), B = de_genes(b)),
+  data.frame(metric = "DE_genes_significant_all_contrasts", A = de_genes(a), B = de_genes(b)),
   data.frame(metric = "report_rendered", A = !is.na(read_one(a, "analysis/run_report.html")), B = !is.na(read_one(b, "analysis/run_report.html")))
 )
 cat("\n==== headline numbers ====\n"); print(hl, row.names = FALSE, right = FALSE)

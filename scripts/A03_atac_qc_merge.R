@@ -65,7 +65,7 @@ for (i in seq_len(nrow(st))) {
   if (max_frags > 0) keep <- keep & obj$nCount_peaks <= max_frags
   obj <- obj[, keep]
   if (test_mode && ncol(obj) > test_cells) {
-    set.seed(1); obj <- obj[, sample(colnames(obj), test_cells)]
+    set.seed(SEED); obj <- obj[, sample(colnames(obj), test_cells)]
     msg("TEST_MODE: subsampled", sid, "to", test_cells, "cells")
   }
   qc_rows[[sid]] <- data.frame(sample = sid, cells_called = n0, cells_kept = ncol(obj),

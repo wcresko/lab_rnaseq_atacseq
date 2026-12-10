@@ -22,7 +22,7 @@ subtitle: "scripts/B04_bulk_de.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [The statistics are the same as pseudobulk](../learn/bulk_concepts.qmd#model) · [DE and DA plots](../learn/reading_figures.qmd#de) · **Config:** [Design and statistics](../Config.qmd#cfg-design) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [The statistics are the same as pseudobulk](../learn/bulk_concepts.qmd#model) · [DE and DA plots](../learn/reading_figures.qmd#de) · **Config:** [Design and statistics](../Config.qmd#cfg-design) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -44,6 +44,9 @@ and lets one methods paragraph cover both ([methods text](../learn/methods.qmd))
 
 ## What to check
 
+- `strandedness.tsv`: every sample's detected library type agrees with `BULK_LIBTYPE`; the script stops otherwise (`BULK_STRAND_CHECK=0` to override for a known mixed set).
+- `pca_samples_by_<column>.pdf`, one per batch column in the sheet: the batch should not be what separates the samples ([design](../learn/design.qmd#batch)).
+
 - `pca_samples.pdf`: replicates of a condition should sit together. One sample far from its group is the first thing to investigate (swap? degraded?).
 - `de_summary.tsv`: genes at padj < 0.05 per contrast. Zero everywhere with a clean PCA usually means the design is wrong (`DE_FACTOR` typo, wrong reference level).
 - `mapping_rates.tsv` (salmon): consistent across samples.
@@ -52,6 +55,8 @@ and lets one methods paragraph cover both ([methods text](../learn/methods.qmd))
 
 | Setting | Default | When to change |
 |---|---|---|
+| `DE_ALPHA`, `DE_FILTER`, `DE_BLOCK`, `DE_INTERACTIONS`, `DE_PERMANOVA`, `DE_SVA` | see 07 | the shared engine's options, explained on [07](07_pseudobulk_de.qmd#advanced); `gene_filter.tsv`, `de_interaction_*.tsv`, `de_residuals_*.tsv`, `variance_partition.tsv`, `surrogate_variables.tsv` land in `B04_de/` |
+| `SEX_CHROM` | `""` | the sex chromosome in the GTF: `sex_check.tsv` compares a clustering on its genes with the sheet's `sex` column, and `sex_biased_<B>_vs_<A>.tsv` lists sex-biased genes when `sex` is in the design ([stickleback](../learn/species/stickleback.qmd#sex)) |
 | `DE_METHOD` | `deseq2` | `edger` or `limma` to reproduce an older analysis, or limma when there are many samples and a complex design. |
 | `BULK_MIN_COUNTS` | `10` | Total counts a gene needs across samples to be tested. |
 | `LFC_SHRINK` | `1` | `0` to skip apeglm (DESeq2 only). |

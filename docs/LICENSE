@@ -19,3 +19,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+----------------------------------------------------------------------------
+
+Documentation licence
+
+The documentation of this repository (every .qmd page, the rendered site in
+docs/, the images in images/, and the text of the guides and Learn pages) is
+licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ . You may copy,
+adapt and teach from it, in any medium, provided you credit the Cresko Lab,
+University of Oregon, and link to https://github.com/wcresko/scrnaseq_pipeline .
+The code (scripts/, tools/, config/, envs/, containers/, validate/, tests/)
+stays under the MIT licence above.

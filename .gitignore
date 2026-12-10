@@ -5,3 +5,5 @@ logs/*
 !logs/.gitkeep
 To_parasitize/
 .DS_Store
+__pycache__/
+*.pyc

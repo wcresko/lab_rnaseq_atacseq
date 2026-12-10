@@ -43,8 +43,8 @@ shared <- Reduce(intersect, lapply(objs, rownames)); msg(length(shared), "shared
 if (length(shared) < 500) stop("fewer than 500 shared genes - rename through orthologs first (tools/rename_matrix.R) or use SAMap")
 objs <- lapply(objs, function(o) o[shared, ])
 if (flag("downsample-equal")) { n <- min(sapply(objs, ncol)); if (!is.na(max_cells)) n <- min(n, max_cells)
-  set.seed(1); objs <- lapply(objs, function(o) if (ncol(o) > n) o[, sample(colnames(o), n)] else o); msg("downsampled to", n, "cells per object")
-} else if (!is.na(max_cells)) { set.seed(1); objs <- lapply(objs, function(o) if (ncol(o) > max_cells) o[, sample(colnames(o), max_cells)] else o) }
+  set.seed(SEED); objs <- lapply(objs, function(o) if (ncol(o) > n) o[, sample(colnames(o), n)] else o); msg("downsampled to", n, "cells per object")
+} else if (!is.na(max_cells)) { set.seed(SEED); objs <- lapply(objs, function(o) if (ncol(o) > max_cells) o[, sample(colnames(o), max_cells)] else o) }
 obj <- merge(objs[[1]], objs[-1], add.cell.ids = nm)
 obj[["RNA"]] <- split(obj[["RNA"]], f = obj$species)
 if (norm == "sct") { obj <- SCTransform(obj, vst.flavor = "v2", verbose = FALSE); obj <- RunPCA(obj, npcs = 50, verbose = FALSE)

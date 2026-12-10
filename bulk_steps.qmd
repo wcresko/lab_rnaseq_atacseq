@@ -1,0 +1,116 @@
+---
+title: "Bulk Steps"
+subtitle: "Bulk RNA-seq and bulk ATAC-seq: every step, in the order it runs"
+---
+
+Every row below is one step. The **Step page** link opens that step's own
+page, which always has the same parts: what the step does and why, what to
+check in its output, the settings you might change, common problems, the
+exact files it reads and writes, and where to go deeper. The **Script**
+column downloads the file itself. The single-cell tracks have their own hub,
+[SC Steps](sc_steps.qmd); what every track shares (setup, launching,
+outputs, resources) is on [Setting up and running](Steps.qmd). New to bulk
+data? Read [Bulk RNA-seq and ATAC-seq: how they work](learn/bulk_concepts.qmd)
+first.
+
+::: callout-tip
+## Before you run
+
+- **Set up once** (Talapas folder, `config.sh`, the bulk sample sheets, the `bulk` environment, raw data, genome): [Setting up and running](Steps.qmd#one-time-setup). The bulk tracks need only `environment_bulk.yml` plus the R environment (bulk RNA statistics) or the ATAC environment (bulk ATAC statistics).
+- **Launch** from `scripts/` on a login node, after the stage check:
+
+  ```bash
+  ./00_stage_check.sh bulk && ./submit_bulk.sh                # bulk RNA-seq
+
+  ./00_stage_check.sh bulk_atac && ./submit_bulk_atac.sh      # bulk ATAC-seq
+  ```
+
+- **Design first.** `DE_DESIGN`, `DE_FACTOR`, `DE_REFERENCE` and `DE_CONTRASTS` ([Config](Config.qmd#cfg-design)) are shared with the single-cell tracks, so a bulk result and a pseudobulk result are directly comparable. Three replicates per condition is the floor ([Designing an experiment](learn/design.qmd)).
+- **What comes out, resources per job, checkpoints:** [Setting up and running](Steps.qmd#outputs).
+:::
+
+## Bulk RNA-seq track {#bulk}
+
+The bulk track is thin on purpose: it reuses `config.sh`, the `DE_*` design,
+the enrichment step and the reference of the single-cell track, so a bulk
+result and a pseudobulk result are directly comparable. Run it when the
+project has bulk libraries next to the 10x samples, or to revisit older bulk
+data with the current annotation. When to prefer nf-core/rnaseq instead:
+[Other toolchains](learn/other_toolchains.qmd#nfcore).
+
+### Launching a bulk RNA-seq run
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| ▶ | **Submit the bulk chain.** B01 → B02 (array) → B03 (array) → the bulk R job, with dependencies and a config snapshot. `SKIP_REF=1` skips the index. Run `./00_stage_check.sh bulk` first. | [Step page](guides/submit_bulk.qmd) | <a href="scripts/submit_bulk.sh" download>`submit_bulk.sh`</a> · <a href="config/samples_bulk.tsv" download>`samples_bulk.tsv`</a> |
+
+### Index, trimming, quantification (B01 to B03)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| B01 | **Build the index.** salmon decoy-aware index (default) or STAR index, from the same prepared reference as step 01 (mito genome appended, biotype-filtered GTF). Once per species. | [Step page](guides/B01_build_bulk_index.qmd) | <a href="scripts/B01_build_bulk_index.sbatch" download>`B01_build_bulk_index.sbatch`</a> |
+| B02 | **Trim and QC.** fastp per sample (array): adapters, poly-G, short reads; a QC report per sample, gathered by MultiQC. | [Step page](guides/B02_bulk_trim_qc.qmd) | <a href="scripts/B02_bulk_trim_qc.sbatch" download>`B02_bulk_trim_qc.sbatch`</a> |
+| B03 | **Quantify.** salmon selective alignment with bias correction (`BULK_QUANT=salmon`) or STAR gene counts with a BAM (`star`), per sample (array). | [Step page](guides/B03_bulk_quant.qmd) | <a href="scripts/B03_bulk_quant.sbatch" download>`B03_bulk_quant.sbatch`</a> |
+
+### Bulk statistics in R (B04 to B07)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| ⟳ | **The bulk R job.** MultiQC, then B04 to B07 in order with checkpoints in `${BULK_DATA}`. | [Step page](guides/submit_bulk.qmd#r-job) | <a href="scripts/run_bulk_steps.sbatch" download>`run_bulk_steps.sbatch`</a> |
+| B04 | **Differential expression.** tximport to gene counts, then the same design and contrasts as step 07 through the shared engine (`DE_METHOD`: DESeq2, edgeR or limma-voom). Sample PCA and one table per contrast. | [Step page](guides/B04_bulk_de.qmd) | <a href="scripts/B04_bulk_de.R" download>`B04_bulk_de.R`</a> |
+| B05 | **Enrichment.** Step 14 run with `--bulk`: GO (and KEGG, `.gmt`) ORA and GSEA on the bulk contrasts. | [Step page](guides/B05_bulk_enrichment.qmd) | <a href="scripts/14_enrichment.R" download>`14_enrichment.R`</a> |
+| B06 | **Bulk versus summed single-cell.** Correlation and joint PCA of each bulk library with the summed cells of its matching 10x sample, plus the genes lost in dissociation. | [Step page](guides/B06_bulk_vs_pseudobulk.qmd) | <a href="scripts/B06_bulk_vs_pseudobulk.R" download>`B06_bulk_vs_pseudobulk.R`</a> |
+| B07 | **Deconvolution.** Cell-type proportions in every bulk sample from the annotated single-cell reference (MuSiC or BayesPrism), tested between conditions. `BULK_DECONV=1`. | [Step page](guides/B07_bulk_deconvolution.qmd) | <a href="scripts/B07_bulk_deconvolution.R" download>`B07_bulk_deconvolution.R`</a> |
+
+## Bulk ATAC-seq track {#bulk-atac}
+
+Bulk ATAC libraries are made in the lab (GC3F does not prepare them). The
+track follows the recipe of Healey et al. 2026 and shares the design, the
+motif settings and the reference with the other tracks.
+
+### Launching a bulk ATAC run
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| ▶ | **Submit the bulk ATAC chain.** BA01 → BA02 (array) → BA03 → the bulk ATAC R job. Run `./00_stage_check.sh bulk_atac` first. | [Step page](guides/submit_bulk_atac.qmd) | <a href="scripts/submit_bulk_atac.sh" download>`submit_bulk_atac.sh`</a> · <a href="config/samples_bulk_atac.tsv" download>`samples_bulk_atac.tsv`</a> |
+
+### Alignment, peaks and counts (BA01 to BA03)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| BA01 | **bowtie2 index.** Once per species, on the prepared reference (mito genome appended so mitochondrial reads can be removed by name). | [Step page](guides/BA01_build_bowtie2_index.qmd) | <a href="scripts/BA01_build_bowtie2_index.sbatch" download>`BA01_build_bowtie2_index.sbatch`</a> |
+| BA02 | **Align, filter, QC.** fastp, bowtie2, MAPQ and proper-pair filter, mitochondrial removal, duplicate removal (Picard), optional blacklist; fragment-size and TSS-enrichment QC per sample (array). | [Step page](guides/BA02_bulk_atac_align.qmd) | <a href="scripts/BA02_bulk_atac_align.sbatch" download>`BA02_bulk_atac_align.sbatch`</a> |
+| BA03 | **Peaks and counts.** MACS3 per sample with a consensus set (default), Genrich on all replicates, or both; featureCounts fragments per peak per sample. | [Step page](guides/BA03_bulk_atac_peaks.qmd) | <a href="scripts/BA03_bulk_atac_peaks.sbatch" download>`BA03_bulk_atac_peaks.sbatch`</a> |
+
+### Bulk ATAC statistics in R (BA04 to BA06)
+
+| Step | What it does | Read more | Script |
+|:--:|---|---|---|
+| ⟳ | **The bulk ATAC R job.** MultiQC and the QC table, then BA04 to BA06 with checkpoints in `${BATAC_DATA}`. | [Step page](guides/submit_bulk_atac.qmd#r-job) | <a href="scripts/run_bulk_atac_steps.sbatch" download>`run_bulk_atac_steps.sbatch`</a> |
+| BA04 | **Differential accessibility.** The shared engine and design on the peaks × samples table; peaks annotated with the nearest gene and classed promoter / proximal / distal; BED files per contrast. | [Step page](guides/BA04_bulk_atac_da.qmd) | <a href="scripts/BA04_bulk_atac_da.R" download>`BA04_bulk_atac_da.R`</a> |
+| BA05 | **Motifs.** Which JASPAR or CIS-BP motifs are enriched in the peaks that opened or closed, against GC-matched background peaks. | [Step page](guides/BA05_bulk_atac_motifs.qmd) | <a href="scripts/BA05_bulk_atac_motifs.R" download>`BA05_bulk_atac_motifs.R`</a> |
+| BA06 | **Bulk versus single-cell ATAC.** Overlap of the two peak sets and, for every bulk differential peak, which cell types have it open. | [Step page](guides/BA06_bulk_vs_scatac.qmd) | <a href="scripts/BA06_bulk_vs_scatac.R" download>`BA06_bulk_vs_scatac.R`</a> |
+
+## Design and species notes for bulk {#design-notes}
+
+- **Same design, same engine.** 07, A07, B04 and BA04 all call `run_de()` in `wf_common.R` with the `DE_*` settings, so switching `DE_METHOD` (DESeq2, edgeR, limma-voom) changes every track at once. Batches and covariates go in `DE_DESIGN`; every level needs at least two replicates, three for anything you would publish ([Designing an experiment](learn/design.qmd)).
+- **Linking bulk to single cell.** The `sc_sample` column of `samples_bulk.tsv` names the 10x sample a bulk library matches; B06 and B07 need it, BA06 needs a finished scATAC run ([The lab sample sheet](learn/sample_sheet.qmd)).
+- **Reference.** B01 and BA01 build their indexes from the same prepared reference as step 01 (mito genome appended, biotype-filtered GTF), so gene IDs match across tracks. Mito reads are removed by scaffold name in BA02 ([species notes](sc_steps.qmd#species-design-notes)).
+- **Enrichment.** B05 is step 14 run with `--bulk`; it needs the same `EGGNOG_ANNOTATIONS` as the single-cell track, built once per species ([13](guides/13_eggnog_mapper.qmd)).
+- **Peaks.** BA03 calls MACS3 per sample and builds a consensus set by default; `ATAC_BULK_PEAKS=genrich` or `both` follows the Healey et al. 2026 recipe ([BA03](guides/BA03_bulk_atac_peaks.qmd)). Expected QC numbers and the ENCODE thresholds: [Bulk concepts](learn/bulk_concepts.qmd).
+- **Species pages** carry the references, thresholds and gotchas: [pipefish](learn/species/pipefish.qmd), [stickleback](learn/species/stickleback.qmd), [*Daphnia*](learn/species/daphnia.qmd).
+
+## How Bulk Steps, Learn and Reference line up {#crosswalk}
+
+Every step page carries a "Connections" box naming the [Learn](learn/index.qmd)
+section that explains it and the [Reference](Reference.qmd) sections that
+configure and fix it; this table is all the bulk steps at once. The
+single-cell half is on [SC Steps](sc_steps.qmd#crosswalk); the whole table is
+on the Learn and Reference hubs.
+
+{{< include _crosswalk_bulk.md >}}
+
+------------------------------------------------------------------------
+
+Every `config.sh` setting: the **[Config Reference](Config.qmd)**. When
+something fails or you change a setting: **[Troubleshooting](Troubleshooting.qmd)**.

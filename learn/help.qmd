@@ -11,10 +11,18 @@ subtitle: "Where to ask, and where to look things up"
 2. **The lab.** Ask in the lab's channel with the step number, the job ID,
    the last 20 lines of the `.err` log and the output of `seff <jobid>`.
    Someone has probably hit it before.
-3. **Talapas problems** (accounts, storage, modules, nodes): RACS, through
-   the [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/)
-   or a ticket to RACS. They cannot help with the analysis itself.
-4. **Tool problems**: the tool's own forum (below). Search first; when you
+3. **Talapas problems** (accounts, storage, modules, nodes, a shared
+   environment or module tree for the lab): RACS, through the
+   [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/)
+   or a ticket to the RACS Service Desk (the "Submit a ticket" link on the
+   knowledge base, or e-mail from your UO address). A ticket that gets
+   answered in one round names the job ID, the partition, the command
+   you ran, the full error text and whether it worked before. They cannot
+   help with the analysis itself.
+4. **Sequencing questions** (library prep, a strange delivery, a missing
+   file, the barcode map): GC3F, genomics@uoregon.edu, with the GC3F job
+   id from the delivery e-mail ([GC3F](gc3f.qmd)).
+5. **Tool problems**: the tool's own forum (below). Search first; when you
    post, include `sessionInfo()` (R) or `pip list`/`conda list` (Python), a
    minimal example and the full error.
 

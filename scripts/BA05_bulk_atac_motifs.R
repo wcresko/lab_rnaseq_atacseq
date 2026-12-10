@@ -42,7 +42,7 @@ find_motifs <- function(fg, n_bg = 40000) {
   # GC-matched background: sample from the pool with weights following the foreground GC distribution
   br <- cut(gc, breaks = seq(0, 1, 0.05), include.lowest = TRUE); fg_d <- table(br[names(gr) %in% fg]) / length(fg)
   w <- as.numeric(fg_d[br[match(bg_pool, names(gr))]]); w[is.na(w)] <- 0
-  set.seed(1); bg <- sample(bg_pool, min(n_bg, sum(w > 0)), prob = w)
+  set.seed(SEED); bg <- sample(bg_pool, min(n_bg, sum(w > 0)), prob = w)
   fg_c <- colSums(hits[fg, , drop = FALSE]); bg_c <- colSums(hits[bg, , drop = FALSE])
   p <- phyper(fg_c - 1, bg_c, length(bg) - bg_c, length(fg), lower.tail = FALSE)
   data.frame(motif = names(fg_c), motif.name = motif_names[names(fg_c)], observed = fg_c, percent.observed = 100 * fg_c / length(fg),
@@ -53,7 +53,7 @@ res <- list()
 for (key in names(da$results)) {
   r <- da$results[[key]]
   for (dir in c("up", "down")) {
-    fg <- rownames(r)[!is.na(r$padj) & r$padj < 0.05 & (if (dir == "up") r$log2FoldChange > 0 else r$log2FoldChange < 0)]
+    fg <- rownames(r)[!is.na(r$padj) & r$padj < ALPHA & (if (dir == "up") r$log2FoldChange > 0 else r$log2FoldChange < 0)]
     e <- find_motifs(fg); if (is.null(e)) { msg("skip", key, dir, "- <50 peaks"); next }
     res[[paste(key, dir)]] <- e; write_tsv(e, file.path(od, paste0("motifs_", key, "_", dir, ".tsv")))
     msg(key, dir, ":", sum(e$p.adjust < 0.05), "motifs at FDR<0.05 among", length(fg), "peaks")

@@ -22,7 +22,7 @@ aliases:
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [What a bulk ATAC-seq library measures](../learn/bulk_concepts.qmd#atac) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Debugging a SLURM job](../Troubleshooting.qmd#debug-slurm) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [What a bulk ATAC-seq library measures](../learn/bulk_concepts.qmd#atac) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Debugging a SLURM job](../Troubleshooting.qmd#debug-slurm) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -52,8 +52,11 @@ from this chain can be compared directly with the scATAC peaks
 
 ```bash
 cd scripts
+
 ./00_stage_check.sh bulk_atac
+
 ./submit_bulk_atac.sh
+
 SKIP_REF=1 ./submit_bulk_atac.sh         # reruns, once the index exists
 ```
 

@@ -27,7 +27,7 @@ if (method %in% c("scdblfinder", "both")) {
   # scDblFinder runs per sample (samples=) so inter-sample barcode collisions
   # and depth differences don't skew the simulation.
   sce <- as.SingleCellExperiment(obj)
-  set.seed(1)
+  set.seed(SEED)
   sce <- scDblFinder(sce, samples = "sample")
   obj$dbl_class <- as.character(sce$scDblFinder.class)
   obj$dbl_score <- sce$scDblFinder.score

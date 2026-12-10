@@ -21,7 +21,7 @@ subtitle: "scripts/BA04_bulk_atac_da.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [The statistics are the same as pseudobulk](../learn/bulk_concepts.qmd#model) · [DE and DA plots](../learn/reading_figures.qmd#de) · **Config:** [Design and statistics](../Config.qmd#cfg-design) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [The statistics are the same as pseudobulk](../learn/bulk_concepts.qmd#model) · [DE and DA plots](../learn/reading_figures.qmd#de) · **Config:** [Design and statistics](../Config.qmd#cfg-design) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -46,6 +46,8 @@ candidate enhancers, promoter changes usually track expression directly.
 - `pca_samples.pdf` (top 5000 variable peaks): replicates together.
 - `da_summary.tsv`; `da_<contrast>_by_gene.tsv` for genes with several changed peaks.
 - `fragment_sizes.pdf` and `tss_profiles.pdf`: all samples should show the same shape.
+- `BA02_qc/qc_all_samples.tsv`: every ENCODE number per sample (TSS, mito, duplicates, NRF, PBC1, PBC2, FRiP) and a `flags` column naming the thresholds a sample missed ([thresholds](../learn/bulk_concepts.qmd#atac)). A flagged sample is kept; decide whether to drop it and rerun.
+- The engine's extras, as in [07](07_pseudobulk_de.qmd#advanced) with the `da_` prefix: `da_interaction_*.tsv`, `variance_partition.tsv` when `DE_PERMANOVA=1`.
 
 ## Common problems
 

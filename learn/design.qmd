@@ -59,6 +59,20 @@ rescue that. If samples must be split across chips or days, spread each
 condition across both. Record it in the sample sheet (a `batch` column
 works with `DE_DESIGN="~ batch + condition"`).
 
+A **stratified scheme** is the simple rule: every batch (dissociation day,
+chip, library-prep day, sequencing lane) holds every level of the factor
+you will test, in the same proportions. With two conditions and two days
+that is two of each per day, not four of one and then four of the other.
+Write `prep_batch` and `seq_batch` in the sample sheet as you go; step 00
+reads them and warns when a batch holds only one level
+(`!! batch confounding`), and B04 draws a PCA coloured by each batch
+column so you can see whether the batch, not the treatment, separates the
+samples. When a batch has to be in the model, `DE_BLOCK=prep_batch` fits
+it as a random effect (limma) or a fixed one (DESeq2, edgeR); when the
+nuisance is unknown, `DE_SVA=2` estimates surrogate variables and refuses
+to use one that tracks the factor. The lab's gut studies used the rearing
+flask as the block [@small2017gut].
+
 ## Integration can erase your effect {#integration}
 
 Integration (Harmony, Seurat anchors) removes variation associated with the
@@ -91,6 +105,15 @@ questions that decide the real design: does the reference work, what
 fraction of reads map, how many cells and genes per cell, is there a
 mitochondrial contig, does the dissociation produce damaged cells (the MAD
 QC in [step 03](../guides/03_qc_merge.qmd) shows it).
+
+[]{#power}
+
+**How many samples.** `tools/power_pseudobulk.R` answers it two ways:
+from a pilot run of your own (`--from-run`), or from a published atlas of
+the same tissue (`--from-atlas`, with the dispersions and library sizes
+the atlas implies). Both give the number of replicates per group needed
+to see a given fold change in the cell types you care about
+([Tools: power](../guides/tools.qmd#power)).
 
 ## A design checklist
 

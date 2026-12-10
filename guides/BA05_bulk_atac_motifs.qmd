@@ -18,7 +18,7 @@ subtitle: "scripts/BA05_bulk_atac_motifs.R"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Reading the clusters: motifs](../learn/atac_concepts.qmd#interpret) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Reading the clusters: motifs](../learn/atac_concepts.qmd#interpret) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

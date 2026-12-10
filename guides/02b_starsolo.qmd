@@ -19,7 +19,7 @@ subtitle: "scripts/01b_starsolo_index.sbatch · scripts/02b_starsolo_count.sbatc
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Count matrices: what STARsolo writes](../learn/file_formats.qmd#counts) · **Config:** [Software](../Config.qmd#cfg-software) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Count matrices: what STARsolo writes](../learn/file_formats.qmd#counts) · **Config:** [Software](../Config.qmd#cfg-software) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

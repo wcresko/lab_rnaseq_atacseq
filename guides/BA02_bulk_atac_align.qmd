@@ -21,7 +21,7 @@ subtitle: "scripts/BA02_bulk_atac_align.sbatch"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Bulk ATAC-seq, for comparison](../learn/atac_concepts.qmd#bulk) · [Bulk plots](../learn/reading_figures.qmd#bulk) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Bulk ATAC-seq, for comparison](../learn/atac_concepts.qmd#bulk) · [Bulk plots](../learn/reading_figures.qmd#bulk) · **Config:** [Bulk ATAC-seq track](../Config.qmd#cfg-bulk-atac) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -54,6 +54,7 @@ table than from a flat differential result.
 
 | Setting | Default | When to change |
 |---|---|---|
+| `BATAC_MIN_TSS`, `BATAC_MAX_MITO`, `BATAC_MAX_DUP`, `BATAC_MIN_NRF`, `BATAC_MIN_PBC1`, `BATAC_MIN_PBC2` | ENCODE "acceptable" | `qc.tsv` per sample carries TSS enrichment, mito and duplicate fractions and the library-complexity numbers NRF, PBC1 and PBC2 (computed on the deduplicated-position counts before Picard); BA04 flags samples that fall short ([thresholds](../learn/bulk_concepts.qmd#atac)) |
 | `BATAC_MIN_MAPQ` | `10` | `30` for a very repeat-rich genome. |
 | `BATAC_MAX_FRAG` | `2000` | Rarely. |
 | `BATAC_BLACKLIST` | empty | A BED of artefact regions when one exists for the species (none published for ours; a lab-made one from input or high-signal regions is fine). |

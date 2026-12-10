@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -4045,6 +4080,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="Contributing to the pipeline – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="How to change a script, add a step, or fix the docs without breaking anyone’s run">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4231,13 +4269,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4258,6 +4300,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4268,6 +4314,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4324,6 +4374,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4386,6 +4440,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4494,11 +4563,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4671,13 +4744,14 @@ display: none;
   <li><a href="#principles" id="toc-principles" class="nav-link active" data-scroll-target="#principles">Design principles</a></li>
   <li><a href="#pr" id="toc-pr" class="nav-link" data-scroll-target="#pr">Branch and pull request</a></li>
   <li><a href="#versioning" id="toc-versioning" class="nav-link" data-scroll-target="#versioning">Versioning</a></li>
+  <li><a href="#release" id="toc-release" class="nav-link" data-scroll-target="#release">Cutting a release</a></li>
   <li><a href="#new-step" id="toc-new-step" class="nav-link" data-scroll-target="#new-step">Adding a step</a></li>
   <li><a href="#testing" id="toc-testing" class="nav-link" data-scroll-target="#testing">Testing a change</a></li>
   <li><a href="#style" id="toc-style" class="nav-link" data-scroll-target="#style">Style</a></li>
   <li><a href="#docs-style" id="toc-docs-style" class="nav-link" data-scroll-target="#docs-style">Documentation style</a></li>
   <li><a href="#review" id="toc-review" class="nav-link" data-scroll-target="#review">Review checklist for a pull request</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/contributing.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4699,6 +4773,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4731,7 +4811,27 @@ display: none;
 <li><strong>MINOR</strong>: a new step, a new option, or a changed default. Results of a rerun can differ.</li>
 <li><strong>MAJOR</strong>: 1.0.0 is the first <a href="../learn/validated_runs.html">validated run</a>; later majors for changes that break old configs.</li>
 </ul>
-<p>Every version gets a <code>CHANGELOG.md</code> entry and a git tag. The version is written into every run’s provenance folder, so a methods section can say “Cresko Lab bulk and single cell analysis workflow v0.11.0 (commit abc1234)”.</p>
+<p>Every version gets a <code>CHANGELOG.md</code> entry and a git tag. The version is written into every run’s provenance folder, so a methods section can say “Cresko Lab bulk and single cell analysis workflow v0.12.0 (commit abc1234)”.</p>
+</section>
+<section id="release" class="level2">
+<h2 class="anchored" data-anchor-id="release">Cutting a release</h2>
+<p>A release is a version that a run’s provenance can cite. The order matters because the preflight checks the agreement at step 5.</p>
+<ol type="1">
+<li>Finish the changes on a branch; every result-changing one has a <code>CHANGELOG.md</code> line under <code>[Unreleased]</code>.</li>
+<li>Decide the bump (PATCH, MINOR or MAJOR, above). Run the <a href="../learn/validated_runs.html">validation set</a> for a MINOR or MAJOR.</li>
+<li>Rename <code>[Unreleased]</code> to <code>[x.y.z] - YYYY-MM-DD</code> in <code>CHANGELOG.md</code> and open a fresh <code>[Unreleased]</code> above it.</li>
+<li>Set the number in <code>VERSION</code>, in <code>_variables.yml</code> (<code>version:</code>) and in the <code>cresko2026pipeline</code> entry of <code>references.bib</code>.</li>
+<li><code>bash scripts/preflight.sh</code> (step 12 checks the four agree and that the env lock files are not older than their yml) and <code>quarto render</code>.</li>
+<li>Merge to <code>main</code>, then from <code>main</code>:</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">-a</span> vx.y.z <span class="at">-m</span> <span class="st">&quot;x.y.z: one line from the changelog&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">--tags</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="7" type="1">
+<li>If a tool was updated in <code>envs/</code>, rebuild the env, run <code>envs/make_lockfiles.sh</code>, and commit the lock files with the release.</li>
+<li>Post the changelog entry to the lab channel; a run started after this date records the new version in its <code>provenance/</code>.</li>
+</ol>
+<p>The monthly <a href="https://github.com/wcresko/scrnaseq_pipeline/actions">version watch</a> opens an issue when a pinned tool in <code>config/software_inventory.tsv</code> is behind its latest release; updating is a release decision, never automatic.</p>
 </section>
 <section id="new-step" class="level2">
 <h2 class="anchored" data-anchor-id="new-step">Adding a step</h2>
@@ -4739,8 +4839,8 @@ display: none;
 <li>Copy <code>scripts/templates/step_template.R</code> to <code>scripts/NN_name.R</code>. Use <code>wf_common.R</code> helpers only: <code>ev()</code>, <code>evn()</code>, <code>outdir()</code>, <code>write_tsv()</code>, <code>save_plot()</code>, <code>safe_plot()</code>, <code>msg()</code>, and <code>design_spec()</code> / <code>check_design()</code> for anything that compares conditions.</li>
 <li>Register it in <code>run_R_steps.sbatch</code> (checkpoint map and the steps list; optional steps go behind a config flag).</li>
 <li>New config variables: <code>config/config.sh</code> with a comment, a row in <code>config/config_doc_notes.tsv</code>, then <code>python3 tools/config_doc.py</code> (preflight fails while a variable has no row).</li>
-<li>Docs: a step page from <code>guides/_template.qmd</code> (its <em>Exactly what it reads, writes and checks</em> section replaces the old Step Reference), a row in the step table and the checkpoint table of <code>Steps.qmd</code>, an entry in the Steps menu of <code>_quarto.yml</code>, and one row in <code>config/crosswalk.tsv</code> naming its Learn section, Config section and Troubleshooting section; then <code>python3 tools/crosswalk.py</code> writes the page’s “Connections” box (preflight fails while a step page has no row).</li>
-<li>Report: a section in <code>report.qmd</code> if the step has a summary table.</li>
+<li>Docs: a step page from <code>guides/_template.qmd</code> (its <em>Exactly what it reads, writes and checks</em> section replaces the old Step Reference), a row in the step table of its hub (<code>sc_steps.qmd</code> or <code>bulk_steps.qmd</code>) and the checkpoint table of <code>Troubleshooting.qmd</code>, an entry in the SC Steps or Bulk Steps menu of <code>_quarto.yml</code>, and one row in <code>config/crosswalk.tsv</code> naming its track, Learn section, Config section and Troubleshooting section; then <code>python3 tools/crosswalk.py</code> writes the page’s “Connections” box (preflight fails while a step page has no row).</li>
+<li>Report: a section in <code>report.qmd</code> if the step has a summary table. Any page with a <code>bash</code> block: <code>python3 tools/format_code_blocks.py</code> (preflight step 9 checks the blank line between commands).</li>
 <li>Bump <code>VERSION</code>, add the changelog entry.</li>
 </ol>
 </section>
@@ -4756,25 +4856,29 @@ display: none;
 <tbody>
 <tr class="odd">
 <td>Anything</td>
-<td><code>bash scripts/preflight.sh</code> (<a href="../guides/tools.html#preflight">what it checks</a>)</td>
+<td><code>bash scripts/preflight.sh</code> (<a href="../guides/tools.html#preflight">what it checks</a>); GitHub runs the same on every pull request (<code>.github/workflows/checks.yml</code>)</td>
 </tr>
 <tr class="even">
+<td><code>wf_common.R</code> helpers (design, filters, engine)</td>
+<td><code>Rscript tests/run_tests.R</code> (testthat; preflight step 11 runs it when testthat is installed)</td>
+</tr>
+<tr class="odd">
 <td>Shell or sbatch</td>
 <td><code>bash -n file</code>; a <code>TEST_MODE=1</code> submission</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>R</td>
 <td><code>Rscript -e &#39;invisible(parse(&quot;file.R&quot;))&#39;</code>; a <code>TEST_MODE=1</code> run of that step</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Python</td>
 <td><code>python -m py_compile file.py</code>; a run</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Site</td>
 <td><code>quarto render</code> with no warnings; click the new links</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Anything that changes results</td>
 <td>the <a href="../learn/validated_runs.html">validation run</a> and <code>validate/validate_run.sh</code></td>
 </tr>
@@ -4800,7 +4904,7 @@ display: none;
 <ul class="task-list">
 <li><label><input type="checkbox">Runs in <code>TEST_MODE=1</code> on Talapas, log attached or linked.</label></li>
 <li><label><input type="checkbox">Config variable documented in config.sh and Config.qmd.</label></li>
-<li><label><input type="checkbox">Step page, Steps tables, Steps menu updated.</label></li>
+<li><label><input type="checkbox">Step page, hub table (SC Steps or Bulk Steps), menu updated.</label></li>
 <li><label><input type="checkbox"><code>quarto render</code> clean.</label></li>
 <li><label><input type="checkbox">VERSION and CHANGELOG.</label></li>
 <li><label><input type="checkbox">No data files, logs or <code>.DS_Store</code> in the diff.</label></li>
@@ -4896,7 +5000,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5227,11 +5331,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/contributing.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

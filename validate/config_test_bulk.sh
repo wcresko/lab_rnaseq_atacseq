@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # validate/config_test_bulk.sh - overrides for the validated BULK test runs
 # (bulk RNA-seq B01-B07 and bulk ATAC-seq BA01-BA06). Source it AFTER
 # config/config.sh and validate/config_test.sh (validate_run.sh does).

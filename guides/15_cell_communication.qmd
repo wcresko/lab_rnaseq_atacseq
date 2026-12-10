@@ -23,7 +23,7 @@ subtitle: "scripts/15_cell_communication.py · optional, LIANA=1"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Questions about processes](../learn/which_analysis.qmd#processes) · **Config:** [Optional downstream steps](../Config.qmd#cfg-optional) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Questions about processes](../learn/which_analysis.qmd#processes) · **Config:** [Optional downstream steps](../Config.qmd#cfg-optional) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

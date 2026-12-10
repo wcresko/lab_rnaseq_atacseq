@@ -11,6 +11,8 @@ read the outputs with someone who has done it before.
 
 1. **Accounts.** Talapas account under the `nereus` PIRG, GitHub access to
    the pipeline repo, the lab Slack. [Getting started on Talapas](talapas.qmd).
+   Then [connect Positron to Talapas](#positron) (below) so you edit files
+   on Talapas from your own computer.
 2. **Read the overview.** [Home](../index.qmd) and [Steps](../Steps.qmd)
    once, without trying to remember details.
 3. **The biology and statistics you need.** [Core concepts](concepts.qmd),
@@ -30,7 +32,7 @@ read the outputs with someone who has done it before.
 8. **How we name and record samples.** [The lab sample sheet](sample_sheet.qmd)
    and [Data management](data_management.qmd).
 9. **The species specifics.** The species notes in the
-   [Steps](../Steps.qmd#species-design-notes); mito genes,
+   [Steps](../sc_steps.qmd#species-design-notes); mito genes,
    ortholog tables and GeneExt in [Tools](../guides/tools.qmd).
 10. **Annotation.** Fill an annotation log for the practice run
     ([Markers and annotation](../guides/06_markers_annotate.qmd)) and have it
@@ -39,16 +41,81 @@ read the outputs with someone who has done it before.
 12. **Git.** [Git for the lab pipeline](git.qmd) and [Contributing](contributing.qmd);
     make one small documentation pull request.
 
+## Connect Positron to Talapas {#positron}
+
+The lab edits and explores on Talapas through [Positron](https://positron.posit.co/)
+on your own computer. Done once, this gives you a Positron window whose
+Explorer pane lists your Talapas folders, whose editor saves straight to
+them, and whose terminal is a Talapas shell. About twenty minutes.
+
+1. **Install Positron** on your Mac from
+   [positron.posit.co](https://positron.posit.co/download.html). Install
+   nothing on Talapas by hand; Positron does that itself.
+
+2. **Make an SSH key and give it to Talapas.** In the Mac's Terminal
+   (RACS recommends an ed25519 key; off campus, connect to the UO VPN first):
+
+   ```bash
+   ssh-keygen -t ed25519
+
+   ssh-copy-id <duckid>@login.talapas.uoregon.edu
+   ```
+
+   `ssh-copy-id` asks for your DuckID password and Duo once. From then on
+   the key logs you in. [RACS: logging in to Talapas](https://uoracs.github.io/talapas2-knowledge-base/docs/how-to_articles/how-to_login_to_talapas).
+
+3. **Write the two host entries** into `~/.ssh/config` on the Mac. The
+   helper in the repository prints them filled in with your DuckID and
+   appends them when asked:
+
+   ```bash
+   bash tools/positron_setup.sh <duckid>            # show the entries
+
+   bash tools/positron_setup.sh <duckid> --write    # append them to ~/.ssh/config
+   ```
+
+   `talapas` is a login node, for editing and submitting. `talapas-node`
+   reaches a compute node you hold with `salloc`, for R and Python
+   sessions ([Positron and Jupyter](interactive.qmd#positron)). The entries
+   also keep the connection alive (`ServerAliveInterval`) and reuse one Duo
+   approval for every window (`ControlMaster`).
+
+4. **Connect.** In Positron, Command Palette (`Cmd+Shift+P`), *Remote-SSH:
+   Connect to Host*, choose `talapas`. The first connection installs
+   Positron's server into `~/.positron-server` on Talapas (about 300 MB,
+   from your 250 GB home quota) and takes a minute; later ones take seconds.
+
+5. **Open your folder.** *File, Open Folder*, type
+   `/projects/nereus/<duckid>/` and press Enter. The Explorer pane on the
+   left now shows that folder on Talapas; open a file, edit, save. *Terminal,
+   New Terminal* opens a shell on the login node in that folder, where
+   `squeue`, `sbatch` and `git` work as usual. Positron reopens the same
+   folder next time.
+
+6. **Pick the lab R and Python** the first time you start a session
+   (interpreter chooser, top right, *Enter path*), and only ever start a
+   session on `talapas-node`, never on the login node:
+   [Positron and Jupyter](interactive.qmd#positron).
+
+What it looks like when it worked: the bottom-left corner of the window
+says `SSH: talapas`, the Explorer lists `/projects/nereus/<duckid>`, and
+`hostname` in the terminal prints a `login` node. Three things that go
+wrong: the Mac app and the Talapas server disagree on version (update
+Positron on the Mac and reconnect); Duo times out while the server
+installs (connect once in a plain terminal first, then in Positron); or
+the home quota is full (`du -sh ~/.conda ~/.positron-server`, and move
+environments to `/projects`, [Conda environments](conda.qmd)).
+
 ## Paths by role {#roles}
 
 Not everyone needs the whole two weeks. Pick the list that fits and come
 back for the rest when you need it.
 
-- **Rotation student (three weeks, one question).** [Core concepts](concepts.qmd) · [Practice on a small dataset](practice.qmd) through step 06 · [Reading the figures](reading_figures.qmd) · [Working interactively](interactive.qmd) on an existing run's `06_annotated.rds` · one filled annotation log, reviewed. Skip the environment build: use an existing run.
+- **Rotation student (three weeks, one question).** [Core concepts](concepts.qmd) · [Practice on a small dataset](practice.qmd) through step 06 · [Reading the figures](reading_figures.qmd) · [Positron and Jupyter](interactive.qmd) on an existing run's `06_annotated.rds` · one filled annotation log, reviewed. Skip the environment build: use an existing run.
 - **Graduate student or postdoc who will run the pipeline.** All of weeks 1 and 2, then [Lab rules](lab_rules.qmd), [Designing an experiment](design.qmd) before the first delivery, [Steps: setting up](../Steps.qmd#one-time-setup) on your own `WORK`, and [Contributing](contributing.qmd) for the first fix you make.
 - **Collaborator reading our results.** [Reading the figures](reading_figures.qmd) · [What comes out](../Steps.qmd#outputs) · [Writing the methods](methods.qmd) · the [glossary](glossary.qmd). The run report is self-contained; the tables are TSV.
 - **Reviewer or PI checking a run.** [Reviewing an analysis](review.qmd) with the run report open · [the decision log](review.qmd#decisions) · [Validated runs](validated_runs.qmd) for what the pipeline has been shown to do · [Lab rules](lab_rules.qmd) for what was expected.
-- **Bulk data only.** [Bulk RNA-seq and ATAC-seq](bulk_concepts.qmd) · [Steps: bulk](../Steps.qmd#bulk) · [Designing an experiment](design.qmd) · [Reading the figures](reading_figures.qmd#bulk). The single-cell steps can wait.
+- **Bulk data only.** [Bulk RNA-seq and ATAC-seq](bulk_concepts.qmd) · [Steps: bulk](../bulk_steps.qmd#bulk) · [Designing an experiment](design.qmd) · [Reading the figures](reading_figures.qmd#bulk). The single-cell steps can wait.
 
 ## Then
 

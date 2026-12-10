@@ -4080,6 +4080,9 @@ display: none;
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
+<meta property="og:title" content="File formats – Cresko Lab bulk and single cell analysis">
+<meta property="og:description" content="Every kind of file the pipeline reads or writes, and how to look inside it">
+<meta property="og:site_name" content="Cresko Lab bulk and single cell analysis">
 </head>
 
 <body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -4266,13 +4269,17 @@ display: none;
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Steps</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sc-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SC Steps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-steps">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sc-steps">    
+        <li>
+    <a class="dropdown-item" href="../sc_steps.html">
+ <span class="dropdown-text">SC Steps: scRNA-seq, scATAC-seq, joining them</span></a>
+  </li>  
         <li>
     <a class="dropdown-item" href="../Steps.html">
- <span class="dropdown-text">Steps: setup, how to run, every step, outputs</span></a>
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">scRNA-seq</li>
@@ -4293,6 +4300,10 @@ display: none;
  <span class="dropdown-text">02 · Cell Ranger count</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../guides/02m_cellranger_multi.html">
+ <span class="dropdown-text">02m · Multiplexed samples</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../guides/02b_starsolo.html">
  <span class="dropdown-text">01b/02b · STARsolo alternative</span></a>
   </li>  
@@ -4303,6 +4314,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/03_qc_merge.html">
  <span class="dropdown-text">03 · QC and merging</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/03a_cellbender.html">
+ <span class="dropdown-text">03a · CellBender ambient RNA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/04_doublets.html">
@@ -4359,6 +4374,10 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/17_cross_species_de.html">
  <span class="dropdown-text">17 · Cross-species DE (optional)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../guides/18_grn.html">
+ <span class="dropdown-text">18 · Gene regulatory networks</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../guides/render_report.html">
@@ -4421,6 +4440,21 @@ display: none;
         <li>
     <a class="dropdown-item" href="../guides/J02_multiome_wnn.html">
  <span class="dropdown-text">J02 · 10x Multiome (WNN)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bulk-steps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bulk Steps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bulk-steps">    
+        <li>
+    <a class="dropdown-item" href="../bulk_steps.html">
+ <span class="dropdown-text">Bulk Steps: bulk RNA-seq, bulk ATAC-seq</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Steps.html">
+ <span class="dropdown-text">Setting up and running (all tracks)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Bulk RNA-seq</li>
@@ -4529,11 +4563,15 @@ display: none;
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/interactive.html">
- <span class="dropdown-text">Working interactively (RStudio, Jupyter)</span></a>
+ <span class="dropdown-text">Positron and Jupyter: working interactively</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../learn/lab_rules.html">
  <span class="dropdown-text">Lab rules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learn/offboarding.html">
+ <span class="dropdown-text">Offboarding: leaving a project in order</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Plan</li>
@@ -4714,7 +4752,7 @@ display: none;
   <li><a href="#coordinate-conventions" id="toc-coordinate-conventions" class="nav-link" data-scroll-target="#coordinate-conventions">Coordinate conventions</a></li>
   <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/file_formats.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4736,6 +4774,12 @@ display: none;
 
     
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 9, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -4878,10 +4922,12 @@ display: none;
 <h2 class="anchored" data-anchor-id="reference">Reference inputs</h2>
 <p><strong>FASTA</strong> is the simplest format: a header line starting with <code>&gt;</code>, then sequence lines. A genome FASTA has one record per chromosome or scaffold; a proteome FASTA one per protein. Count the records and check the names:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">&#39;^&gt;&#39;</span> <span class="va">${GENOME_FASTA}</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="st">&#39;^&gt;&#39;</span> <span class="va">${GENOME_FASTA}</span> <span class="kw">|</span> <span class="fu">head</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="st">&#39;^&gt;&#39;</span> <span class="va">${GENOME_FASTA}</span> <span class="kw">|</span> <span class="fu">head</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>GTF</strong> has one feature per line, nine tab-separated columns: sequence name, source, feature type (<code>gene</code>, <code>transcript</code>, <code>exon</code>), start, end, score, strand, frame, and attributes (<code>gene_id &quot;…&quot;; transcript_id &quot;…&quot;;</code>). Coordinates are 1-based and inclusive. Two things break step 01 most often: the sequence names in column 1 don’t match the FASTA headers, or there are no <code>exon</code> lines. Check both:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cut</span> <span class="at">-f1</span> <span class="va">${GENOME_GTF}</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-v</span> <span class="st">&#39;^#&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">head</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cut</span> <span class="at">-f3</span> <span class="va">${GENOME_GTF}</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cut</span> <span class="at">-f3</span> <span class="va">${GENOME_GTF}</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>GFF3 looks similar but uses <code>ID=…;Parent=…</code> in column 9. Cell Ranger needs GTF; convert GFF3 with <code>gffread -T</code> first (see <a href="../guides/01_build_reference.html">01 · Building the reference</a>).</p>
 </section>
 <section id="reads" class="level2">
@@ -4896,7 +4942,8 @@ display: none;
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">zcat</span> sample_S1_L001_R2_001.fastq.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>BAM</strong> is the compressed, binary form of SAM: one line per aligned read, with its position, its alignment (CIGAR string) and tags. Cell Ranger adds <code>CB</code> (corrected cell barcode), <code>UB</code> (corrected UMI) and <code>GN</code> (gene). The pipeline keeps the BAM (<code>--create-bam=true</code>) only because velocyto needs it; it is the largest file in a run. To peek:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load samtools</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> view <span class="va">${COUNTS}</span>/<span class="op">&lt;</span>sample<span class="op">&gt;</span>/outs/possorted_genome_bam.bam <span class="kw">|</span> <span class="fu">head</span> <span class="at">-3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> view <span class="va">${COUNTS}</span>/<span class="op">&lt;</span>sample<span class="op">&gt;</span>/outs/possorted_genome_bam.bam <span class="kw">|</span> <span class="fu">head</span> <span class="at">-3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="counts" class="level2">
 <h2 class="anchored" data-anchor-id="counts">Count matrices</h2>
@@ -4951,6 +4998,9 @@ display: none;
 </tbody>
 </table>
 <p>Background: <a href="../learn/atac_concepts.html#files">scATAC-seq: how it works</a>.</p>
+<p><strong>CellBender h5</strong> (<code>${COUNTS}/&lt;sample&gt;/cellbender/cellbender_filtered_seurat.h5</code>, <a href="../guides/03a_cellbender.html">03a</a>): the corrected counts in the 10x h5 layout, rewritten by <code>ptrepack</code> so that <code>Read10X_h5()</code> reads it; the original <code>cellbender.h5</code> carries extra groups (latent cell probability, the ambient profile) that Seurat ignores.</p>
+<p><strong><code>multi_config.csv</code></strong> (<a href="../guides/02m_cellranger_multi.html">02m</a>): the <code>cellranger multi</code> config, sections <code>[gene-expression]</code>, <code>[libraries]</code> (one row per FASTQ set with its feature type) and <code>[samples]</code> (sample id and tag id). Written by the script from <code>samples.tsv</code> and <code>config/multi_template.csv</code>.</p>
+<p><strong><code>.h5mu</code></strong> (MuData): the Python counterpart of a Seurat object with several assays, one AnnData per modality under one file; what SnapATAC2 and the Python Multiome tools write. <code>mudata</code> reads it; <code>sceasy</code> does not, so convert modality by modality through <code>.h5ad</code>.</p>
 </section>
 <section id="analysis-objects" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-objects">Analysis objects</h2>
@@ -4970,6 +5020,7 @@ display: none;
 <section id="bulk" class="level2">
 <h2 class="anchored" data-anchor-id="bulk">Bulk files</h2>
 <p><strong><code>quant.sf</code></strong> (salmon, one per sample in <code>${COUNTS_BULK}/&lt;sample&gt;/salmon/</code>) is a TSV of transcript, length, effective length, TPM and estimated reads. <code>lib_format_counts.json</code> next to it records the library type salmon detected (<code>ISR</code> for dUTP stranded kits); <code>meta_info.json</code> the mapping rate. B04 sums transcripts to genes with <code>${SALMON_INDEX}/tx2gene.tsv</code> (transcript, gene), which B01 builds from the GTF.</p>
+<p><strong><code>strandedness.tsv</code></strong> (B04) has one row per sample: the library type salmon detected (<code>lib_format_counts.json</code>: <code>expected_format</code>, <code>compatible_fragment_ratio</code>) or RSeQC’s <code>infer_experiment</code> fractions for STAR, next to <code>BULK_LIBTYPE</code>.</p>
 <p><strong><code>ReadsPerGene.out.tab</code></strong> (STAR) has four columns: gene, unstranded count, count for reads on the gene’s strand, count for the opposite strand. B04 picks the column from <code>BULK_LIBTYPE</code>. The first four rows are summary lines (unmapped, multimapping, no feature, ambiguous), not genes.</p>
 <p><strong><code>.narrowPeak</code></strong> (MACS3 per sample, Genrich for all replicates) is BED with six extra columns: name, score, strand, signal value, -log10 p, -log10 q, summit offset from the start. <strong><code>consensus_peaks.bed</code></strong> is the three-column merge of per-sample peaks found in at least <code>BATAC_CONSENSUS_MIN</code> samples; <strong><code>peaks.saf</code></strong> is the same regions as <code>GeneID</code> (<code>chr:start-end</code>), <code>Chr</code>, <code>Start</code>, <code>End</code>, <code>Strand</code>, the format featureCounts takes. <strong><code>counts_peaks.tsv</code></strong> is what featureCounts wrote: one row per peak, one column per sample, fragments (pairs) not reads, with a <code>.summary</code> file giving assigned and unassigned totals.</p>
 <p><strong><code>fastp.json</code></strong> per sample holds the before and after read counts, the adapter and poly-G trimming, duplication and insert size; <code>fastp.html</code> is the same as a page. <strong><code>multiqc_report.html</code></strong> gathers every sample’s fastp, salmon or STAR, bowtie2, Picard and featureCounts reports.</p>
@@ -5079,7 +5130,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5410,11 +5461,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.11.0</p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.12.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/file_formats.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

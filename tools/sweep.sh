@@ -37,7 +37,7 @@ for spec in "$@"; do
   echo "== sweep ${tag}: from step ${from}, settings: ${spec}"
   echo "   ${sw}  (counts -> ${COUNTS}; checkpoints before ${from} copied)"
   if [ "${SWEEP_DRY:-0}" = "1" ]; then echo "   (dry run)"; continue; fi
-  ( cd "${sw}/workflow/scripts" && export SLURM_SUBMIT_DIR="$PWD" && jid=$(sbatch --parsable ${SB_OPTS} $(part_for R) --job-name="sweep_${tag}" run_R_steps.sbatch) && echo "   submitted job ${jid}" )
+  ( cd "${sw}/workflow/scripts" && export SLURM_SUBMIT_DIR="$PWD" && jid=$(sbatch --parsable ${SB_OPTS} "$(part_for R)" --job-name="sweep_${tag}" run_R_steps.sbatch) && echo "   submitted job ${jid}" )
 done
 echo; echo "When done:  Rscript ../tools/compare_runs.R ${WORK} ${WORK}/sweeps/<tag>   (config differences + headline numbers)"
 echo "Sub-runs are disposable: rm -rf ${WORK}/sweeps/<tag> once the choice is made; record it in config.sh and the decision log (learn/decisions)."

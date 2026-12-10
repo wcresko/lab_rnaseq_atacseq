@@ -7,11 +7,23 @@
 #   scratch (the 90-day purge clock), and lists the BAMs that KEEP_BAM=0
 #   would delete. Run it monthly, or before asking for more quota.
 #
-# Usage: bash tools/storage_report.sh [WORK]   (default: WORK from config.sh)
+# Usage: bash tools/storage_report.sh [WORK] [--log] [--mail]
+#   --log   also write ${WORK}/logs/storage_report_<date>.txt
+#   --mail  e-mail the report to SLURM_MAIL (config.sh) with `mail`, when available
+# Monthly, automatically: tools/storage_report.scrontab (scrontab -e).
 set -uo pipefail
 src=$(cd "$(dirname "$0")/.." && pwd); export SLURM_SUBMIT_DIR="${src}/scripts"
 source "${src}/config/config.sh" 2>/dev/null || true
-W="${1:-${WORK:-$PWD}}"
+W=""; do_log=0; do_mail=0
+for a in "$@"; do case "$a" in --log) do_log=1 ;; --mail) do_mail=1 ;; *) W="$a" ;; esac; done
+W="${W:-${WORK:-$PWD}}"
+if [ "${do_log}" = 1 ] || [ "${do_mail}" = 1 ]; then
+  rep="${W}/logs/storage_report_$(date +%F).txt"; mkdir -p "${W}/logs"
+  bash "$0" "${W}" > "${rep}" 2>&1
+  echo "report written to ${rep}"
+  [ "${do_mail}" = 1 ] && [ -n "${SLURM_MAIL:-}" ] && command -v mail >/dev/null 2>&1 && mail -s "storage report $(date +%F) ${W}" "${SLURM_MAIL}" < "${rep}"
+  exit 0
+fi
 hs() { du -sh "$1" 2>/dev/null | cut -f1; }
 echo "== run: ${W}"
 printf "%-10s %s\n" "$(hs "${W}")" "total"

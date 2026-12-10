@@ -35,9 +35,13 @@ or the free [Pro Git book](https://git-scm.com/book) [@chacon2014progit].
 
 ```bash
 cd /projects/nereus/${USER}
+
 mkdir -p scrnaseq_<species>_<run> && cd scrnaseq_<species>_<run>
+
 git clone https://github.com/wcresko/scrnaseq_pipeline.git workflow
+
 cd workflow
+
 git log -1 --oneline        # note this commit
 ```
 
@@ -50,8 +54,11 @@ If `main` gained a fix after you cloned:
 
 ```bash
 cd ${WF}
+
 git stash           # set aside your config edits
+
 git pull            # bring in the fix
+
 git stash pop       # put your config edits back
 ```
 
@@ -66,9 +73,12 @@ your values, delete the `<<<<<<<`, `=======` and `>>>>>>>` lines, and run
 
 ```bash
 git switch -c fix-doublet-threshold      # new branch
+
 # edit, test with TEST_MODE=true
 git add scripts/04_doublets.R
+
 git commit -m "Make doublet rate configurable"
+
 git push -u origin fix-doublet-threshold
 ```
 

@@ -30,6 +30,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 export SLURM_SUBMIT_DIR="$PWD"
 source ../config/config.sh
+source ./wf_slurm.sh
 
 # the track argument switches delivery folder, sample sheet and the tools checked
 mode="${1:-rna}"
@@ -63,6 +64,12 @@ if [ -s "${SAMPLES_TSV}" ]; then
   for col in sample_id fastq_sample ${DE_FACTOR}; do
     echo "${hdr}" | tr '\t' '\n' | grep -qx "${col}" || { echo "   !!  samples.tsv has no '${col}' column (DE_FACTOR=${DE_FACTOR}, DE_DESIGN='${DE_DESIGN}')"; cfg_fail=1; }
   done
+  if [ "${MULTIPLEX:-none}" != "none" ]; then
+    for col in multiplex_library cmo_id; do
+      echo "${hdr}" | tr '\t' '\n' | grep -qx "${col}" || { echo "   !!  MULTIPLEX=${MULTIPLEX} needs a '${col}' column in samples.tsv (see learn/sample_sheet#multiplex)"; cfg_fail=1; }
+    done
+    [ "${MULTIPLEX}" != "hto" ] || [ -s "${HTO_FEATURE_REF:-}" ] || { echo "   !!  MULTIPLEX=hto needs HTO_FEATURE_REF (feature reference CSV)"; cfg_fail=1; }
+  fi
   # every term in DE_DESIGN must be a sample-sheet column
   for term in $(echo "${DE_DESIGN}" | tr '~+*:' '    '); do
     echo "${hdr}" | tr '\t' '\n' | grep -qx "${term}" || { echo "   !!  DE_DESIGN term '${term}' is not a samples.tsv column"; cfg_fail=1; }
@@ -70,10 +77,18 @@ if [ -s "${SAMPLES_TSV}" ]; then
   n=$(($(grep -c . "${SAMPLES_TSV}") - 1))
   echo "   design: ${DE_DESIGN} on ${n} sample(s); levels of ${DE_FACTOR}: $(tail -n +2 "${SAMPLES_TSV}" | tr -d '\r' | awk -F'\t' -v c="$(echo "${hdr}" | tr '\t' '\n' | grep -nx "${DE_FACTOR}" | cut -d: -f1)" '{print $c}' | sort | uniq -c | awk '{printf "%s(%s) ", $2, $1}')"
   [ "$n" -lt 2 ] && echo "   note: <2 samples, 07/08 will be skipped"
+  # a level of DE_FACTOR that sits entirely in one prep or sequencing batch cannot be told apart from that batch
+  fc=$(echo "${hdr}" | tr '\t' '\n' | grep -nx "${DE_FACTOR}" | cut -d: -f1)
+  for bcol in prep_batch seq_batch batch; do
+    bc=$(echo "${hdr}" | tr '\t' '\n' | grep -nx "${bcol}" | cut -d: -f1); [ -n "${bc}" ] || continue
+    conf=$(tail -n +2 "${SAMPLES_TSV}" | tr -d '\r' | awk -F'\t' -v f="${fc}" -v b="${bc}" '{k[$f][$b]=1} END{for(l in k){n=0; for(x in k[l]) n++; if(n==1) printf "%s ", l}}' 2>/dev/null || true)
+    nb=$(tail -n +2 "${SAMPLES_TSV}" | tr -d '\r' | cut -f"${bc}" | sort -u | grep -c .)
+    [ -n "${conf}" ] && [ "${nb}" -gt 1 ] && echo "   !!  ${bcol}: level(s) ${conf}of ${DE_FACTOR} come from a single ${bcol} - batch and effect are confounded (learn/design#batches)"
+  done
 fi
 if command -v conda >/dev/null 2>&1 || module load "${CONDA_MODULE}" 2>/dev/null; then
   for e in ${envs}; do
-    conda env list 2>/dev/null | awk '{print $1}' | grep -qx "${!e}" && echo "   OK  conda env ${!e}" || echo "   ??  conda env ${!e} (${e}) not found - build it from envs/ before submitting"
+    if [ -d "${!e}" ] || conda env list 2>/dev/null | awk '{print $1}' | grep -qx "${!e}"; then echo "   OK  conda env ${!e}"; else echo "   ??  conda env ${!e} (${e}) not found - envs/build_envs.sh $(echo ${e} | cut -d_ -f1 | tr A-Z a-z) before submitting"; fi
   done
 fi
 [ $cfg_fail -eq 0 ] || { echo "!! config problems above - fix config/config.sh before submitting"; exit 1; }
@@ -109,20 +124,6 @@ esac
 
 cd "${FASTQ_DIR}"
 echo "== FASTQ files in ${FASTQ_DIR}: $(ls *.fastq.gz 2>/dev/null | wc -l)"
-
-shopt -s nullglob
-sums=(md5sum*.txt *.md5 MD5*.txt checksums*.txt)
-if [ ${#sums[@]} -gt 0 ]; then
-  echo "== verifying delivered checksums: ${sums[*]}"
-  fail=0
-  for f in "${sums[@]}"; do md5sum -c "$f" --quiet || fail=1; done
-  [ $fail -eq 0 ] && echo "== ALL CHECKSUMS OK" || { echo "!! CHECKSUM FAILURES - re-transfer before proceeding"; exit 1; }
-else
-  echo "== no checksum file in delivery - computing our own manifest"
-fi
-md5sum *.fastq.gz > fastq_manifest.md5
-echo "== wrote ${FASTQ_DIR}/fastq_manifest.md5"
-
 echo "== matching sample-sheet prefixes to files:"
 ok=1
 # Read from process substitution, not a pipe: a piped while-loop runs in a
@@ -135,5 +136,18 @@ done < <(tail -n +2 "${SAMPLES_TSV}" | tr -d '\r')
 [ "$ok" -eq 1 ] || { echo "!! sample-sheet prefixes without FASTQs - fix the sample sheet or FASTQ directory before running counts"; exit 1; }
 if [ -s "${rec}" ] && ! grep -qE "^md5_verified=[^ #]" "${rec}"; then
   sed -i "s/^md5_verified=.*/md5_verified=$(date +%F)/" "${rec}" 2>/dev/null && echo "== recorded md5_verified=$(date +%F) in delivery_record.txt"
+fi
+# ---- 1-2. checksums: a compute-node job, not the login node (hours of md5 on large deliveries) ----
+# submit_*.sh wait for it when it is still queued (wf_slurm.sh stage_dep); STAGE_NO_SUBMIT=1
+# skips it (own test data), STAGE_MD5_HERE=1 runs it right here (small deliveries, inside salloc).
+if [ "${STAGE_MD5_HERE:-0}" = "1" ]; then
+  bash "${SLURM_SUBMIT_DIR}/00_stage_check.sbatch" "${mode}"
+elif [ "${STAGE_NO_SUBMIT:-0}" != "1" ] && command -v sbatch >/dev/null 2>&1; then
+  mkdir -p "${LOGS}"
+  jid=$(cd "${SLURM_SUBMIT_DIR}" && sbatch --parsable ${SB_OPTS} "$(part_for TOOLS)" 00_stage_check.sbatch "${mode}")
+  echo "${jid}" > "${LOGS}/stage_check_job_${mode}.txt"
+  echo "== checksum job ${jid} submitted (writes ${FASTQ_DIR}/fastq_manifest.md5 and .stage_check_ok); submit_*.sh will wait for it"
+else
+  echo "== checksums not run here (STAGE_NO_SUBMIT=1 or no sbatch): run 00_stage_check.sbatch on a compute node"
 fi
 echo "== stage check complete (${mode})"

@@ -23,6 +23,15 @@ few words of yours. The step pages have longer "Common problems" tables.
 
 | You see | Where | Cause | Fix |
 |---|---|---|---|
+| `!! batch confounding: <column> holds one level of <factor>` | 00 | A batch column in the sheet has only one level of the factor you test, so batch and effect cannot be separated. | A warning, not a stop. Read [design](learn/design.qmd#batch); if the samples are what they are, fit the batch (`DE_BLOCK` or in `DE_DESIGN`) and say so in the methods. |
+| `samples.tsv needs multiplex_library and cmo_id columns` | 00, 02m | `MULTIPLEX` is set but the sheet lacks the tag columns. | Add them ([sample sheet](learn/sample_sheet.qmd#multiplex)), or `MULTIPLEX=none`. |
+| `env not found: <path>` | 00 | An environment named in `config.sh` (with `ENV_PREFIX_DIR`) does not exist. | `bash envs/build_envs.sh <name>`, or fix `ENV_PREFIX_DIR` ([shared envs](learn/conda.qmd#shared)). |
+| `AMBIENT=cellbender but <sample>/cellbender/cellbender_filtered_seurat.h5 is missing` | 03 | 03a did not finish for that sample. | Read `logs/03a_*.err`; resubmit 03a ([03a](guides/03a_cellbender.qmd)). |
+| `strandedness: <sample> detected <type>, BULK_LIBTYPE says <type>` and a stop | B04 | salmon or RSeQC found a library type other than the one configured, or the compatible fraction is under `BULK_MIN_COMPATIBLE`. | Fix `BULK_LIBTYPE` to what `strandedness.tsv` reports; `BULK_STRAND_CHECK=0` only for a deliberately mixed set. |
+| `surrogate variable <k> tracks <factor> (R2 = …)` | 07, B04, BA04 | An SVA component is the effect itself. | Lower `DE_SVA`, or drop it: the structure it found is your factor. |
+| `DE_BLOCK <col> is nested in <factor>` | 07, B04, BA04 | Every block sits inside one level of the factor, so the block absorbs the effect. | Use a block that crosses the factor, or none. |
+| `BATAC_MIN_REPLICATES: <level> has <n> replicates` | submit_bulk_atac | A level of the design has fewer replicates than the track requires. | Sequence more, or `BATAC_MIN_REPLICATES=1` for a pilot you will not publish. |
+| `QC flags` column in `qc_all_samples.tsv` names a threshold | BA04 | The sample missed one of the ENCODE standards (TSS, mito, duplicates, NRF, PBC1, PBC2, FRiP). | [Thresholds](learn/bulk_concepts.qmd#atac); drop the sample from the sheet and rerun BA03 onward, or keep it and say so. |
 | `conda: command not found` in a job | any sbatch | The script sources `config.sh` and loads `${CONDA_MODULE}`; the module name is wrong or `config.sh` did not reach Talapas unedited. | Check `CONDA_MODULE` against `module avail miniconda3`. |
 | `sbatch: error: Batch job submission failed: Invalid account` or `Invalid account or account/partition combination` | submit scripts, `srun` | `PIRG` is not yours, or a hand submission without `${SB_OPTS}` used the header's fallback account. | Fix `PIRG`; submit with `sbatch ${SB_OPTS} …`; add `--account=${PIRG}` to `srun`. |
 | `!! delivery_record.txt is missing` or `fill retrieved_by_lab_manager and barcode_map` | 00 | The lab's data rule: every delivery has a record with the lab manager's copy and the barcode map. | Copy `config/delivery_record_template.txt` into the FASTQ folder and fill it ([GC3F](learn/gc3f.qmd)); `STAGE_SKIP_RECORD=1` for your own test data only. |
@@ -77,7 +86,7 @@ reads 07; 14 reads 07, 09's `gene_modules.tsv` and 09b's modules; 12 reads
 
 ### scRNA-seq track {#rerun-rna}
 
-Steps [00 to 17](Steps.qmd#rna) · settings in [Config](Config.qmd#cfg-analysis) · background in [Core concepts](learn/concepts.qmd) and [Reading the figures](learn/reading_figures.qmd).
+Steps [00 to 17](sc_steps.qmd#rna) · settings in [Config](Config.qmd#cfg-analysis) · background in [Core concepts](learn/concepts.qmd) and [Reading the figures](learn/reading_figures.qmd).
 
 | Step | Checkpoint (skips when present) | Settings that send you back here | Delete, then resubmit |
 |---|---|---|---|
@@ -102,7 +111,7 @@ Steps [00 to 17](Steps.qmd#rna) · settings in [Config](Config.qmd#cfg-analysis)
 
 ### scATAC-seq track {#rerun-atac}
 
-Steps [A01 to J02](Steps.qmd#atac) · settings in [Config: scATAC-seq](Config.qmd#cfg-atac) · background in [scATAC-seq: how it works](learn/atac_concepts.qmd).
+Steps [A01 to J02](sc_steps.qmd#atac) · settings in [Config: scATAC-seq](Config.qmd#cfg-atac) · background in [scATAC-seq: how it works](learn/atac_concepts.qmd).
 
 Same rule, with checkpoints in `${ATAC_DATA}` and `sbatch ${SB_OPTS} run_ATAC_steps.sbatch`.
 
@@ -122,7 +131,7 @@ Same rule, with checkpoints in `${ATAC_DATA}` and `sbatch ${SB_OPTS} run_ATAC_st
 
 ### Bulk tracks {#rerun-bulk}
 
-Steps [B01 to B07](Steps.qmd#bulk) and [BA01 to BA06](Steps.qmd#bulk-atac) · settings in [Config: bulk RNA-seq](Config.qmd#cfg-bulk) and [bulk ATAC-seq](Config.qmd#cfg-bulk-atac) · background in [Bulk RNA-seq and ATAC-seq](learn/bulk_concepts.qmd).
+Steps [B01 to B07](bulk_steps.qmd#bulk) and [BA01 to BA06](bulk_steps.qmd#bulk-atac) · settings in [Config: bulk RNA-seq](Config.qmd#cfg-bulk) and [bulk ATAC-seq](Config.qmd#cfg-bulk-atac) · background in [Bulk RNA-seq and ATAC-seq](learn/bulk_concepts.qmd).
 
 The bulk R jobs checkpoint in `${BULK_DATA}` and `${BATAC_DATA}`. Resubmit
 the R job after deleting a checkpoint; resubmit the whole launcher
@@ -213,6 +222,7 @@ lines, not the first:
 
 ```bash
 ls -t ${WF}/logs/ | head          # newest logs first
+
 tail -40 ${WF}/logs/<job>_<jobid>.err
 ```
 
@@ -296,8 +306,8 @@ Adapted from the [workshop FAQ]({{< var workshop >}}/FAQ.html) for this pipeline
 staleness. *On disk*: a checkpoint in `${DATA}` was reused; delete it and
 everything after it ([rerun recipes](#rerun-recipes)). *In memory*, when
 exploring results in an interactive R session: R still holds an older object.
-Restart R and reload from the `.rds`, and turn off "Restore .RData into
-workspace at startup" in RStudio's global options.
+Restart R and reload from the `.rds` (in Positron, *Restart R* from the
+console menu); never let a session save a workspace image on exit.
 
 **My UMAP or cluster numbers differ from a previous run.** UMAP and clustering
 use random seeds, and package versions change results slightly. Overall

@@ -3,8 +3,8 @@ title: "Reference"
 subtitle: "Look things up: every setting, every error and rerun, every file format and term, and how each maps to a step and its background"
 ---
 
-The **Reference** menu is for looking things up while you work. **Steps**
-is the how and **Learn** is the why; the three are kept in step by the
+The **Reference** menu is for looking things up while you work. **SC Steps**
+and **Bulk Steps** are the how and **Learn** is the why; the three are kept in step by the
 table at the bottom of this page and the "Connections" boxes on every step
 and Learn page.
 
@@ -18,9 +18,19 @@ and Learn page.
 | [Cheat sheets](learn/cheatsheets.qmd) | one-page references for SLURM, R, Seurat, Signac, the bulk tools. |
 | [Changelog](learn/changelog.qmd) | what changed in each pipeline version. |
 
+## Software: every tool, its version pin and where it lives {#software}
+
+Generated from `config/software_inventory.tsv` by `tools/config_doc.py`
+(preflight step 7 checks that it is current). `bash tools/check_software.sh`
+prints the same table with the versions installed in your environments,
+and `--latest` adds the newest release of each tool from GitHub.
+
+{{< include _software_inventory.md >}}
+
 ## Every step, its Reference sections and its Learn page {#crosswalk}
 
-One row per step page. The same table is on [Steps](Steps.qmd#crosswalk)
-and [Learn](learn/index.qmd#crosswalk).
+One row per step page. The same table is on [Learn](learn/index.qmd#crosswalk);
+[SC Steps](sc_steps.qmd#crosswalk) and [Bulk Steps](bulk_steps.qmd#crosswalk)
+each show their half.
 
 {{< include _crosswalk.md >}}

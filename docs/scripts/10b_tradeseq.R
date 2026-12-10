@@ -33,7 +33,7 @@ vf <- VariableFeatures(obj)
 if (!length(vf)) vf <- rownames(counts)[order(apply(counts, 1, var), decreasing = TRUE)]
 vf <- head(vf[Matrix::rowSums(counts[vf, ] > 0) >= 0.01 * ncol(counts)], n_genes)
 # cells: subsample for speed, keeping the lineage weights
-set.seed(1)
+set.seed(SEED)
 cells <- if (ncol(counts) > max_cells) sample(ncol(counts), max_cells) else seq_len(ncol(counts))
 msg("tradeSeq on", length(vf), "genes x", length(cells), "cells,", ncol(pt), "lineages")
 
@@ -49,7 +49,7 @@ write_tsv(asso, file.path(od, "association_test.tsv"))
 sve <- startVsEndTest(sce, lineages = TRUE)
 sve$gene <- rownames(sve); sve$padj <- p.adjust(sve$pvalue, "fdr")
 write_tsv(sve[order(sve$pvalue), ], file.path(od, "start_vs_end_test.tsv"))
-msg(sum(asso$padj < 0.05, na.rm = TRUE), "genes associated with pseudotime at FDR<0.05")
+msg(sum(asso$padj < ALPHA, na.rm = TRUE), "genes associated with pseudotime at FDR <", ALPHA)
 
 # plots: top 6 associated genes
 safe_plot({

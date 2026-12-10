@@ -31,7 +31,8 @@ setting or a tool here ([reproducing a published analysis](methods.qmd#reproduce
 **02 · Cell Ranger and cell calling.** @zheng2017chromium; EmptyDrops
 [@lun2019emptydrops].
 
-**03 · QC and ambient RNA.** SoupX [@young2020soupx]; what makes a
+**03 · QC and ambient RNA.** SoupX [@young2020soupx]; CellBender
+[@fleming2023cellbender]; what makes a
 low-quality cell [@ilicic2016classification]; normalization choices
 compared [@ahlmanneltze2023comparison] **(benchmark)**.
 
@@ -60,7 +61,10 @@ compared [@yi2024benchmarking] **(benchmark)**.
 [@vandam2018gene].
 
 **10 · Trajectories.** Slingshot [@street2018slingshot]; 45 trajectory
-methods compared [@saelens2019comparison] **(benchmark)**.
+methods compared [@saelens2019comparison] **(benchmark)**, with the
+interactive [dynguidelines](https://dynverse.org/dynguidelines/) that
+turns the benchmark into a recommendation; CellRank 2
+[@weiler2024cellrank2] for fate probabilities from velocity or pseudotime.
 
 **10b · Genes along pseudotime.** tradeSeq [@vandenberge2020tradeseq].
 
@@ -81,9 +85,14 @@ ligand–receptor methods disagree [@dimitrov2022comparison] **(benchmark)**.
 
 **17 · Cross-species DE and the lab's approach.** Equal-cell Wilcoxon per matched cluster and syntenic orthologs from GENESPACE [@lovell2022genespace] as used in [@healey2026cnc]; frameworks for cross-species single-cell comparison [@shafer2019crossspecies]; module networks drawn in Cytoscape [@shannon2003cytoscape]; UCell for signature scoring [@andreatta2021ucell]; dissociation-stress genes [@vandenbrink2017dissociation].
 
-**Bulk RNA-seq track (B01–B07).** salmon [@patro2017salmon] and why selective alignment with decoys [@srivastava2020alignment]; fastp [@chen2018fastp]; MultiQC [@ewels2016multiqc]; tximport [@soneson2015tximport]; deconvolution with MuSiC [@wang2019music] and BayesPrism [@chu2022bayesprism]; nf-core as the community alternative [@ewels2020nfcore].
+**18 · Gene regulatory networks.** SCENIC [@aibar2017scenic]; Pando
+[@fleck2023pando]; the lab's networks across fishes [@healey2026cnc].
 
-**Bulk ATAC-seq track (BA01–BA06).** Bowtie 2 [@langmead2012bowtie2]; ENCODE's standards [@encode2020atac]; featureCounts [@liao2014featurecounts]; normalisation choices matter [@reske2020atacworkflow]; csaw for window-based alternatives [@lun2016csaw]; JASPAR [@fornes2020jaspar] and HOMER [@heinz2010homer] for motifs.
+**Bulk RNA-seq track (B01–B07).** The lab's own bulk study and the model
+for the track's blocks, interactions and perMANOVA
+[@small2017gut]; salmon [@patro2017salmon] and why selective alignment with decoys [@srivastava2020alignment]; fastp [@chen2018fastp]; MultiQC [@ewels2016multiqc]; tximport [@soneson2015tximport]; deconvolution with MuSiC [@wang2019music] and BayesPrism [@chu2022bayesprism]; nf-core as the community alternative [@ewels2020nfcore].
+
+**Bulk ATAC-seq track (BA01–BA06).** Bowtie 2 [@langmead2012bowtie2]; ENCODE's standards [@encode2020atac] (the thresholds are on [Bulk concepts](bulk_concepts.qmd#atac)); featureCounts [@liao2014featurecounts]; normalisation choices matter [@reske2020atacworkflow]; csaw for window-based alternatives [@lun2016csaw]; JASPAR [@fornes2020jaspar] and HOMER [@heinz2010homer] for motifs.
 
 **Genome annotation and conservation.** Single-cell Iso-Seq to extend an annotation [@healey2022isoseq]; minimap2 [@li2018minimap2]; SQANTI [@tardaguila2018sqanti]; Progressive Cactus [@armstrong2020cactus]; phastCons [@siepel2005phastcons].
 
@@ -100,14 +109,21 @@ Multiome [@hao2021integrated]; the alternative toolchains ArchR
 [@granja2021archr], cisTopic [@cusanovich2018cistopic] and SnapATAC2
 [@zhang2024snapatac2]; benchmarks of scATAC methods [@derop2024benchmark;
 @luo2024benchmark] **(benchmark)**; composition tests with propeller
-[@phipson2022propeller]. Background: [scATAC-seq: how it works](atac_concepts.qmd).
+[@phipson2022propeller]; a practical walk-through of a scATAC analysis,
+[Fundamental and practical approaches for single-cell ATAC-seq analysis](https://doi.org/10.1007/s42994-022-00082-5).
+Background: [scATAC-seq: how it works](atac_concepts.qmd).
+
+**Working on the cluster.** The [Positron documentation](https://positron.posit.co/)
+(Remote SSH, the R and Python consoles) for the lab's editor, and
+[Open OnDemand on Talapas](https://ondemand.talapas.uoregon.edu/) for a
+browser session; see [Positron and Jupyter](interactive.qmd).
 
 **Data sharing.** FAIR principles [@wilkinson2016fair]; GEO
 [@barrett2013geo]. See also [Depositing data in GEO](geo.qmd).
 
 ## Books to keep open
 
-- [Single-cell best practices](https://www.sc-best-practices.org/): the field's online textbook.
+- [Single-cell best practices](https://www.sc-best-practices.org/) [@heumos2023bestpractices]: the field's online textbook, with the paper that summarises it.
 - [Orchestrating Single-Cell Analysis with Bioconductor (OSCA)](https://bioconductor.org/books/release/OSCA/) [@amezquita2020orchestrating]: the Bioconductor view, strong on statistics.
 
 The full workshop bibliography (about 140 entries) is in

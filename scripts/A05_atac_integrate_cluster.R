@@ -28,9 +28,20 @@ lsi_cluster <- function(obj, tag = "") {
   obj <- RunTFIDF(obj)                       # weight each peak by specificity, normalise depth
   obj <- FindTopFeatures(obj, min.cutoff = "q5")
   obj <- RunSVD(obj, n = max(n_lsi, 30))
-  # LSI component 1 usually tracks sequencing depth, not biology. Check, then drop it.
+  # LSI components that track sequencing depth, not biology, are dropped: every component
+  # whose |correlation| with the per-cell fragment count exceeds ATAC_DEPTHCOR_MAX
+  # (component 1 nearly always; the choice is written to lsi_depth_correlation.tsv)
   safe_plot(save_plot(DepthCor(obj), file.path(od, paste0("lsi_depth_correlation", tag, ".pdf")), w = 8, h = 5))
-  dims <- 2:n_lsi
+  emb <- Embeddings(obj, "lsi")[, seq_len(n_lsi), drop = FALSE]
+  depth <- obj@meta.data[[paste0("nCount_", DefaultAssay(obj))]]
+  if (is.null(depth)) depth <- Matrix::colSums(LayerData(obj, layer = "counts"))
+  rr <- apply(emb, 2, function(x) cor(x, log10(depth + 1)))
+  drop_max <- evn("ATAC_DEPTHCOR_MAX", 0.7)
+  dropped <- which(abs(rr) > drop_max); if (!1 %in% dropped && abs(rr[1]) > 0.5) dropped <- c(1, dropped)
+  write_tsv(data.frame(component = seq_len(n_lsi), cor_with_depth = round(rr, 3), kept = !(seq_len(n_lsi) %in% dropped)),
+            file.path(od, paste0("lsi_depth_correlation", tag, ".tsv")))
+  msg("LSI components dropped for depth correlation (|r| >", drop_max, "):", if (length(dropped)) paste(dropped, collapse = ", ") else "none")
+  dims <- setdiff(seq_len(n_lsi), dropped)
   obj <- RunHarmony(obj, group.by.vars = "sample", reduction.use = "lsi",
                     dims.use = dims, assay.use = DefaultAssay(obj), project.dim = FALSE)
   hd <- seq_along(dims)

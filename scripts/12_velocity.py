@@ -29,6 +29,10 @@ import os, glob
 import scanpy as sc
 import scvelo as scv
 import anndata as ad
+import random, numpy as np
+import pandas as pd
+SEED = int(os.environ.get("SEED", "20260101")); random.seed(SEED); np.random.seed(SEED)   # config.sh SEED
+scv.settings.seed = SEED
 
 WORK   = os.environ["WORK"]
 DATA   = os.environ.get("DATA",   f"{WORK}/analysis/data")
@@ -94,7 +98,45 @@ if color:
     adata.obs.groupby(color)[["velocity_length", "velocity_confidence"]].mean().to_csv(
         f"{od}/velocity_summary_by_celltype.tsv", sep="\t")
 
+# ---- TRAJECTORY_METHOD=cellrank: terminal states and fate probabilities (CellRank 2) --------
+# slingshot (10) draws curves through clusters; CellRank combines the velocity graph with
+# expression similarity into a Markov chain, finds where cells end up (macrostates that
+# are terminal) and gives every cell a probability of reaching each end. Compare the two:
+# agreement is reassuring, disagreement says the lineage structure is not simple.
+TRAJ = os.environ.get("TRAJECTORY_METHOD", "slingshot").lower()
+if TRAJ == "cellrank":
+    try:
+        import cellrank as cr
+        vk = cr.kernels.VelocityKernel(adata).compute_transition_matrix()
+        ck = cr.kernels.ConnectivityKernel(adata).compute_transition_matrix()
+        kern = 0.8 * vk + 0.2 * ck
+        g = cr.estimators.GPCCA(kern)
+        n_states = int(os.environ.get("CELLRANK_N_STATES", "0"))
+        g.compute_schur(n_components=(n_states + 2) if n_states else 12)
+        if n_states:
+            g.compute_macrostates(n_states=n_states, cluster_key=color)
+        else:
+            g.compute_macrostates(cluster_key=color)
+        g.predict_terminal_states(method="stability")
+        g.compute_fate_probabilities()
+        fp = g.fate_probabilities
+        pd.DataFrame(np.asarray(fp), index=adata.obs_names, columns=list(fp.names)).round(4).to_csv(
+            f"{od}/cellrank_fate_probabilities.tsv", sep="\t")
+        adata.obs["cellrank_terminal_state"] = g.terminal_states.astype(str)
+        pd.DataFrame({"macrostate": list(g.macrostates.cat.categories),
+                      "terminal": [m in list(g.terminal_states.cat.categories) for m in g.macrostates.cat.categories]}).to_csv(
+            f"{od}/cellrank_macrostates.tsv", sep="\t", index=False)
+        g.plot_macrostates(which="terminal", basis="umap", save=f"{od}/cellrank_terminal_states.png", show=False)
+        g.plot_fate_probabilities(basis="umap", same_plot=False, save=f"{od}/cellrank_fate_probabilities.png", show=False)
+        drivers = g.compute_lineage_drivers()
+        drivers.to_csv(f"{od}/cellrank_lineage_drivers.tsv", sep="\t")
+        if color:
+            pd.crosstab(adata.obs[color], adata.obs["cellrank_terminal_state"]).to_csv(f"{od}/cellrank_terminal_by_celltype.tsv", sep="\t")
+        print(f"==== CellRank: {len(fp.names)} terminal states: {', '.join(fp.names)} ====")
+    except Exception as e:   # the velocity results above still stand
+        print(f"!!!! CellRank failed ({e}); slingshot (10) remains the trajectory result")
+
 with open(f"{od}/velocity_settings_used.txt", "w") as fh:
-    fh.write(f"VELOCITY_MODE={MODE}\nn_pcs=30\nn_neighbors=30\nn_top_genes=2000\n")
+    fh.write(f"VELOCITY_MODE={MODE}\nTRAJECTORY_METHOD={TRAJ}\nn_pcs=30\nn_neighbors=30\nn_top_genes=2000\n")
 adata.write(f"{od}/adata_velocity.h5ad")
 print(f"==== wrote {od}/adata_velocity.h5ad ({MODE} mode) ====")

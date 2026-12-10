@@ -7,7 +7,7 @@ subtitle: "tools/ · ortholog tables, cell-cycle genes, mito genes, sub-clusteri
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Beyond the pipeline](../learn/beyond.qmd#handoff) · **Config:** [Optional downstream steps](../Config.qmd#cfg-optional) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Beyond the pipeline](../learn/beyond.qmd#handoff) · **Config:** [Optional downstream steps](../Config.qmd#cfg-optional) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -54,7 +54,15 @@ from `config/config.sh` where it makes sense. Run the R ones **from
 | [`make_shared_area.sh`](#shared-area) | once per lab | `${LAB_SHARED}/` layout |
 | [`registry_add.sh`](#registry) | every run, and when its status changes | a row in the run registry |
 | [`storage_report.sh`](#storage) | when space runs short | what takes the space and what can go |
+| [`positron_setup.sh`](#positron) | once, on your own computer | the `~/.ssh/config` entries Positron needs for Talapas |
+| [`format_code_blocks.py`](#codeblocks) | after editing a page with bash blocks | one blank line between commands |
 | [`scripts/preflight.sh`](#preflight) | before a run or a pull request | static checks |
+| [`tests/run_tests.R`](#tests) | after touching `wf_common.R` | the design and DE engine unit tests |
+| [`check_software.sh`](#check-software) | before a release, or when a tool misbehaves | every tool's pinned, installed and latest version |
+| [`envs/build_envs.sh`](#build-envs) | once per account, or once for the lab | the conda environments, lock files included |
+| [`run_tool.sh`](#run-tool) | any command that would take minutes on a login node | the same command as a short batch job |
+| [`compare_published.R`](#compare-published) | after a DE run that reproduces a paper | overlap and rank agreement with the published lists |
+| [`check_links.py`](#check-links) | after rendering the site | broken internal links and anchors |
 | `Rscript <step>.R --help` | any time | the step's header: purpose, inputs, outputs, settings |
 
 ## Why these exist
@@ -71,6 +79,7 @@ human ortholog, and how we know. Two modes:
 # fast: from the step-13 eggNOG annotations (Preferred_name = best-hit symbol)
 Rscript ../tools/make_ortholog_table.R eggnog ${WORK}/ref/eggnog/${SPECIES}.emapper.annotations \
         ${WORK}/ref/orthologs/${SPECIES}_orthologs.tsv
+
 # better: from an OrthoFinder run that included the human proteome
 Rscript ../tools/make_ortholog_table.R orthofinder Orthologues/Orthologues_${SPECIES}/ \
         ${WORK}/ref/orthologs/${SPECIES}_orthologs.tsv --human-name Homo_sapiens
@@ -136,6 +145,7 @@ in the GTF, and prints the config lines to use:
 
 ```bash
 bash tools/find_mito_genes.sh ref/${SPECIES}.genes.gtf           # look for the contig
+
 bash tools/find_mito_genes.sh ref/${SPECIES}.genes.gtf NC_012345.1   # list its genes
 ```
 
@@ -217,6 +227,7 @@ Rscript ../tools/cross_species_integrate.R ${DATA}/cross \
         stickleback=../../stickleback_run/analysis/data/06_annotated_zf.rds \
         zebrafish=${LAB_SHARED}/refs/zebrafish/atlas_zf.rds \
         --norm sct --method cca --downsample-equal --pc-sweep 11,20,30,40,50 --expected-clusters 30
+
 # the fast default: Harmony, all cells
 Rscript ../tools/cross_species_integrate.R ${DATA}/cross A=runA.rds B=runB.rds
 ```
@@ -286,7 +297,9 @@ updates its status. `new_project.sh` registers a new run with
 
 ```bash
 bash tools/registry_add.sh                     # interactive, fields prefilled from config.sh
+
 bash tools/registry_add.sh --status analysed   # this run (WORK) is analysed
+
 bash tools/registry_add.sh --status published --geo-accession GSE123456
 ```
 
@@ -300,6 +313,7 @@ PIRG group. Monthly, or before asking for more quota.
 
 ```bash
 bash tools/storage_report.sh            # the run in config.sh
+
 bash tools/storage_report.sh /projects/nereus/$USER/old_run
 ```
 
@@ -338,8 +352,11 @@ answers the three design questions with numbers from the lab's own pilots:
 
 ```bash
 Rscript tools/power_pseudobulk.R de --lfc 1 --disp 0.1 --reps 2,3,4,6     # power of pseudobulk DE per replicate count
+
 Rscript tools/power_pseudobulk.R cells --props 0.3,0.1,0.02 --min_cells 10 # cells per sample so rare types reach PB_MIN_CELLS
+
 Rscript tools/power_pseudobulk.R saturation ${COUNTS}                     # is a pilot saturated? (from metrics_summary.csv)
+
 Rscript tools/power_pseudobulk.R pilot                                    # dispersion and proportions from your own 06/07 outputs
 ```
 
@@ -359,7 +376,9 @@ becomes a documented decision rather than a guess.
 
 ```bash
 cd scripts
+
 ../tools/sweep.sh 05 CLUSTER_RES=0.3 CLUSTER_RES=0.8 "N_PCS=20,CLUSTER_RES=0.5"   # three sub-runs from step 05
+
 Rscript ../tools/compare_runs.R ${WORK} ${WORK}/sweeps/CLUSTER_RES_0.8                 # when they finish
 ```
 
@@ -454,6 +473,39 @@ reads. Low Cell Ranger mapping rates are explained here rather than guessed
 at. Setting up the database once for the lab:
 [Daphnia notes](../learn/species/daphnia.qmd#contamination).
 
+## Positron SSH setup {#positron}
+
+<a href="../tools/positron_setup.sh" download>`positron_setup.sh`</a> runs
+on **your own computer**, not on Talapas. It prints the two `~/.ssh/config`
+entries that [Positron](../learn/interactive.qmd#positron) needs:
+`talapas` (a login node, for editing and submitting) and `talapas-node`
+(the compute node your `salloc` job holds, found through `squeue` on the
+login node, for R and Python sessions). `--write` appends them when they
+are not there yet.
+
+```bash
+bash tools/positron_setup.sh <duckid>            # show the entries
+
+bash tools/positron_setup.sh <duckid> --write    # append them to ~/.ssh/config
+```
+
+The walkthrough, with the SSH key and the first connection, is
+[Onboarding: connect Positron to Talapas](../learn/onboarding.qmd#positron).
+
+## Bash blocks on the site {#codeblocks}
+
+<a href="../tools/format_code_blocks.py" download>`format_code_blocks.py`</a>
+rewrites every `bash` block in the site's pages so that separate commands
+are one blank line apart, keeping a comment with the command under it,
+backslash continuations, heredocs, loops and conditionals together. Run it
+after editing a page; preflight step 9 fails when a block is unformatted.
+
+```bash
+python3 tools/format_code_blocks.py            # rewrite in place
+
+python3 tools/format_code_blocks.py --check    # what preflight runs
+```
+
 ## Preflight checks {#preflight}
 
 <a href="../scripts/preflight.sh" download>`preflight.sh`</a> is the static
@@ -473,6 +525,96 @@ the `#SBATCH --account` headers agree, and that every file the site offers
 for download exists. It exits non-zero on any failure, so it can gate a
 pull request.
 
+Steps 10 and 11 (shellcheck, the unit tests) and 12 (version agreement
+between `VERSION`, `_variables.yml`, `references.bib` and the changelog;
+lock-file freshness) were added in 0.12; steps 7 to 9 check the generated
+Config tables, the crosswalk and the bash blocks.
+
+## Unit tests {#tests}
+
+```bash
+Rscript tests/run_tests.R
+```
+
+testthat tests of the pieces of `wf_common.R` that every track shares:
+`design_spec()` (formula, reference level, contrasts, the `@col=level`
+within-contrast syntax, interactions), `filter_counts()`, the residual
+screen, and `run_de()` on a simulated count matrix with each engine,
+with a block and with a within-contrast. Tests that need a package the
+environment lacks are skipped and say so; the GitHub Action runs them all.
+
+## Software inventory and versions {#check-software}
+
+`config/software_inventory.tsv` lists every tool the pipeline calls, where
+it comes from (conda, container, by hand), its version pin and the steps
+that use it; it is rendered on [Reference](../Reference.qmd#software).
+
+```bash
+bash tools/check_software.sh            # pinned versus installed, per environment
+
+bash tools/check_software.sh --latest   # adds the newest GitHub release of each tool
+```
+
+A monthly GitHub Action (`version_watch.yml`) runs the same check and
+opens an issue when a pinned tool is more than one release behind.
+
+## Building the environments {#build-envs}
+
+```bash
+bash envs/build_envs.sh all --lock
+
+bash envs/build_envs.sh r py --prefix /projects/nereus/<duckid>/envs
+
+bash envs/build_envs.sh all --shared     # the lab's copy under ${LAB_SHARED}/envs
+```
+
+Builds the named environments (`r py atac bulk eggnog samap cellbender
+grn`, or `all`), installs the GitHub-only R packages afterwards, and with
+`--lock` refreshes `envs/*.lock.yml`. `--with-optional` adds the heavy
+optional packages (hdWGCNA, CytoTRACE2, MuSiC). Details on
+[Conda environments](../learn/conda.qmd#build).
+
+## Running one command as a job {#run-tool}
+
+```bash
+bash tools/run_tool.sh "md5sum -c ${FASTQ_DIR}/md5.txt"
+
+bash tools/run_tool.sh --cpus 8 --mem 32G --time 2:00:00 "salmon index -t tx.fa -i idx"
+```
+
+Wraps the command in `sbatch --wrap` on `PART_TOOLS` (falls back to
+`SLURM_PARTITION`) with the environment of `WF_TOOL_ENV` activated when
+set, and prints the job id and the log path. The habit that keeps the
+login nodes usable ([Talapas](../learn/talapas.qmd)).
+
+## Comparing with a published analysis {#compare-published}
+
+```bash
+Rscript tools/compare_published.R --ours analysis/output/B04_de/de_CV_vs_GF.tsv \
+  --published published/small2017_tableS2.tsv --by gene --alpha 0.1
+
+Rscript tools/compare_published.R --ours de_CV_vs_GF.tsv --published rawls2004_zebrafish.tsv \
+  --orthologs ${LAB_SHARED}/orthologs/stickleback_zebrafish.tsv
+```
+
+Joins our DE table with a published one (through an ortholog table when
+the species differ), and reports the overlap of significant genes with a
+Fisher test, the Kendall tau of the log fold changes, and the genes that
+disagree in sign. Written for the [reproduce](../learn/methods.qmd#reproduce)
+rows; useful for any reviewer's "does this agree with X?".
+
+## Link check {#check-links}
+
+```bash
+quarto render --to html --output-dir _site_check
+
+python3 tools/check_links.py _site_check
+```
+
+Walks every rendered page, follows every internal link and anchor, and
+lists the broken ones. The site job of the GitHub Action runs it on every
+pull request.
+
 ## Help for any step {#help}
 
 Every R step, the Python steps and the tools print their header comment
@@ -481,5 +623,6 @@ packages or data:
 
 ```bash
 cd scripts && Rscript 07_pseudobulk_de.R --help
+
 python 12_velocity.py --help
 ```

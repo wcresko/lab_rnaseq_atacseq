@@ -4,9 +4,11 @@
 In plain words:
   config/crosswalk.tsv has one row per step page: which Learn section explains
   it, which figures page shows its plots, which Config section holds its
-  settings and which Troubleshooting section fixes it. This script writes the
-  same table into the three hub pages (Steps.qmd, learn/index.qmd,
-  Reference.qmd, via _crosswalk.md and learn/_crosswalk.md), puts a
+  settings and which Troubleshooting section fixes it, and which hub it sits
+  on (track = sc or bulk). This script writes the table into the hub pages
+  (sc_steps.qmd and bulk_steps.qmd get their half via _crosswalk_sc.md and
+  _crosswalk_bulk.md; learn/index.qmd and Reference.qmd get all of it via
+  learn/_crosswalk.md and _crosswalk.md), puts a
   "Connections" box on every step page, and a "Connections" section on every
   Learn page that a step maps to. tools/config_doc.py reads the same file to
   name the steps under each Config section.
@@ -53,9 +55,13 @@ def ts_cell(r, from_file):
     return link(TS_LABEL[r["troubleshoot"]], "Troubleshooting.qmd#" + r["troubleshoot"], from_file)
 
 # ---- 1. the hub table -------------------------------------------------------
-def table(from_file):
+HUB = {"sc": "sc_steps.qmd", "bulk": "bulk_steps.qmd"}
+
+def table(from_file, track=None):
     out = ["| Steps | Learn | Reference: Config | Reference: Troubleshooting |", "|---|---|---|---|"]
     for r in rows:
+        if track and r["track"] != track:
+            continue
         out.append(f"| {link(r['step'], r['step_page'], from_file)} | {learn_cell(r, from_file)} | {cfg_cell(r, from_file)} | {ts_cell(r, from_file)} |")
     return "\n".join(out) + "\n"
 
@@ -63,7 +69,7 @@ def table(from_file):
 def step_box(r, f):
     return (f"{START}\n::: {{.callout-tip .crosswalk}}\n## Connections\n\n"
             f"**Learn:** {learn_cell(r, f)} · **Config:** {cfg_cell(r, f)} · **Troubleshooting:** {ts_cell(r, f)} · "
-            f"{link('every step lined up', 'Steps.qmd#crosswalk', f)}\n:::\n{END}\n")
+            f"{link('every step lined up', HUB[r['track']] + '#crosswalk', f)}\n:::\n{END}\n")
 
 def splice(text, block, where):
     """replace an existing generated block, or insert `block` at index `where`"""
@@ -95,7 +101,9 @@ def put(path, new):
         if not CHECK:
             open(path, "w", encoding="utf-8").write(new)
 
-put("_crosswalk.md", table("Steps.qmd"))
+put("_crosswalk.md", table("Reference.qmd"))
+put("_crosswalk_sc.md", table("sc_steps.qmd", "sc"))
+put("_crosswalk_bulk.md", table("bulk_steps.qmd", "bulk"))
 put("learn/_crosswalk.md", table("learn/index.qmd"))
 
 for r in rows:

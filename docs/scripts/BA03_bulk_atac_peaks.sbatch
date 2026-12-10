@@ -54,6 +54,28 @@ if [ "${mode}" = "macs3" ] || [ "${mode}" = "both" ]; then
   cat merged_in_*.bed | sort -k1,1 -k2,2n | uniq -c | awk -v m="${BATAC_CONSENSUS_MIN}" '$1>=m{print $2"\t"$3"\t"$4}' > consensus_peaks.bed
   rm -f merged_in_*.bed all_macs3.bed merged.bed
   echo "consensus (>= ${BATAC_CONSENSUS_MIN} samples): $(wc -l < consensus_peaks.bed) peaks"
+  # BATAC_IDR=1: irreproducible discovery rate between every pair of replicates of a condition
+  # (the ENCODE reproducibility test); idr/idr_summary.tsv counts peaks passing IDR < 0.05
+  if [ "${BATAC_IDR:-0}" = "1" ]; then
+    if command -v idr >/dev/null 2>&1; then
+      mkdir -p idr; printf "condition\trep_a\trep_b\tpeaks_a\tpeaks_b\tpassing_idr_0.05\n" > idr/idr_summary.tsv
+      ccol=$(head -1 "${BATAC_SAMPLES_TSV}" | tr -d '\r' | tr '\t' '\n' | grep -nx "${DE_FACTOR:-condition}" | cut -d: -f1)
+      for cond in $(tail -n +2 "${BATAC_SAMPLES_TSV}" | tr -d '\r' | cut -f"${ccol}" | sort -u); do
+        reps=$(tail -n +2 "${BATAC_SAMPLES_TSV}" | tr -d '\r' | awk -F'\t' -v c="${ccol}" -v k="${cond}" '$c==k{print $1}')
+        set -- ${reps}
+        while [ $# -ge 2 ]; do a=$1; shift
+          for b in "$@"; do
+            sort -k8,8nr "macs3/${a}_peaks.narrowPeak" > idr/a.narrowPeak; sort -k8,8nr "macs3/${b}_peaks.narrowPeak" > idr/b.narrowPeak
+            idr --samples idr/a.narrowPeak idr/b.narrowPeak --input-file-type narrowPeak --rank p.value \
+                --output-file "idr/${cond}_${a}_${b}.txt" --soft-idr-threshold 0.05 --plot --log-output-file "idr/${cond}_${a}_${b}.log" || true
+            np=$(awk '$5>=540' "idr/${cond}_${a}_${b}.txt" 2>/dev/null | wc -l)
+            printf "%s\t%s\t%s\t%s\t%s\t%s\n" "${cond}" "${a}" "${b}" "$(wc -l < macs3/${a}_peaks.narrowPeak)" "$(wc -l < macs3/${b}_peaks.narrowPeak)" "${np}" >> idr/idr_summary.tsv
+          done
+        done
+      done
+      rm -f idr/a.narrowPeak idr/b.narrowPeak; echo "==== IDR ===="; cat idr/idr_summary.tsv
+    else echo "note: BATAC_IDR=1 but idr is not on PATH (add idr to envs/environment_atac.yml)"; fi
+  fi
 fi
 if [ "${mode}" = "genrich" ] || [ "${mode}" = "both" ]; then
   echo "==== Genrich on all replicates (-j ATAC mode) ===="
@@ -74,4 +96,9 @@ featureCounts -T "${T}" -p --countReadPairs -F SAF -a peaks.saf -o counts_peaks.
 # header: sample ids instead of BAM paths
 { printf "peak"; for s in ${samples}; do printf "\t%s" "${s}"; done; printf "\n"; tail -n +3 counts_peaks.raw | cut -f1,7-; } > counts_peaks.tsv
 mv counts_peaks.raw.summary counts_peaks.tsv.summary; rm -f counts_peaks.raw
+# FRiP per sample: assigned fragments / all fragments featureCounts saw (ENCODE: > 0.3 ideal, > 0.2 acceptable)
+{ printf "sample_id\tfragments_in_peaks\tfragments_total\tfrip\n"
+  i=2; for s in ${samples}; do
+    awk -v c="$i" -v s="$s" 'NR>1{t+=$c} $1=="Assigned"{a=$c} END{printf "%s\t%d\t%d\t%.4f\n", s, a, t, (t>0)?a/t:0}' counts_peaks.tsv.summary; i=$((i+1)); done; } > frip.tsv
+cat frip.tsv
 echo "==== wrote ${pk}/counts_peaks.tsv ($(($(wc -l < counts_peaks.tsv)-1)) peaks x $(echo ${samples} | wc -w) samples) ===="

@@ -3,7 +3,7 @@ title: "scATAC-seq: how it works"
 subtitle: "What chromatin accessibility measures, what the files contain, how the quality metrics and methods in steps A01 to A09 work, and what goes wrong"
 ---
 
-This page is the background for the [scATAC-seq track](../Steps.qmd#atac).
+This page is the background for the [scATAC-seq track](../sc_steps.qmd#atac).
 It condenses the chromatin chapters, lectures and tutorials of the
 [lab workshop]({{< var workshop >}}) (Chapters 13 and 16) and adds the
 things that matter for our non-model species. Read it once before your
@@ -261,6 +261,13 @@ accessibility with DESeq2 or edgeR. The QC vocabulary is identical (TSS
 enrichment, FRiP, fragment-length ladder), so the single-cell track's
 metrics will look familiar. Single-cell adds the barcode, the sparsity,
 and the need to call cell types before comparing conditions.
+
+The bulk track scores each library against the ENCODE standards (TSS
+enrichment, mito and duplicate fractions, NRF, PBC1, PBC2, FRiP, IDR
+between replicates); the thresholds and the settings that carry them are
+tabulated on [Bulk concepts](bulk_concepts.qmd#atac). Cell Ranger ATAC
+reports the single-cell counterparts per sample
+([the six metrics](#qc)).
 
 ## Further reading {#reading}
 

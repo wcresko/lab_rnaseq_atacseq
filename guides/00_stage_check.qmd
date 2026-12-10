@@ -20,7 +20,7 @@ subtitle: "scripts/00_stage_check.sh"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [From "your FASTQs are ready" to step 00](../learn/gc3f.qmd#delivery) · **Config:** [Raw data](../Config.qmd#cfg-rawdata) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [From "your FASTQs are ready" to step 00](../learn/gc3f.qmd#delivery) · **Config:** [Raw data](../Config.qmd#cfg-rawdata) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -56,7 +56,18 @@ does not say "your file was cut short". Two minutes here saves a day.
 
 - `== config OK`, after one `OK` line per path and a `design:` line that
   names the factor levels and how many samples each has.
-- `== ALL CHECKSUMS OK` (or the note that there was no checksum file).
+- The checksum part no longer runs on the login node: the script submits
+  `00_stage_check.sbatch` (`sbatch` on `PART_TOOLS`) and prints the job id;
+  `${LOGS}/stage_check_job_<mode>.txt` holds it and `.stage_check_ok` in
+  the FASTQ folder appears when `== ALL CHECKSUMS OK`. The submit scripts
+  wait for that job (`stage_dep`). `STAGE_MD5_HERE=1` runs it in place
+  for a small test set; `STAGE_NO_SUBMIT=1` skips it.
+- A `!! batch confounding` line when `prep_batch` or `seq_batch` holds
+  only one level of `DE_FACTOR` ([design](../learn/design.qmd#batch)).
+  It is a warning: the run continues.
+- With `MULTIPLEX` set, that `multiplex_library` and `cmo_id` exist
+  ([sample sheet](../learn/sample_sheet.qmd#multiplex)), and that every
+  environment named in `config.sh` resolves to a folder (`ENV_PREFIX_DIR`).
 - One `OK` line per sample, each with at least one R1 file. Several R1 files
   for one sample is normal: it means the sample ran on several lanes
   (`L001`, `L002`, …), and Cell Ranger combines them.

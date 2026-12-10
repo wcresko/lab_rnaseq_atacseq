@@ -20,7 +20,7 @@ aliases:
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Running jobs with SLURM](../learn/talapas.qmd#slurm) · **Config:** [Who and where](../Config.qmd#cfg-where) · **Troubleshooting:** [Debugging a SLURM job](../Troubleshooting.qmd#debug-slurm) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [Running jobs with SLURM](../learn/talapas.qmd#slurm) · **Config:** [Who and where](../Config.qmd#cfg-where) · **Troubleshooting:** [Debugging a SLURM job](../Troubleshooting.qmd#debug-slurm) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -63,22 +63,41 @@ reportable (which job, which log).
 
 ```bash
 cd ${WF}/scripts
+
 ./00_stage_check.sh            # always first
+
 ./submit_all.sh                # first run for a species: includes mkref
+
 SKIP_REF=1 ./submit_all.sh     # reference already built (reruns, new samples)
+
 squeue -u $USER                # watch the chain
 ```
+
+Optional jobs join the chain from `config.sh` alone: `MULTIPLEX` other
+than `none` submits [02m](02m_cellranger_multi.qmd) in place of 02;
+`AMBIENT=cellbender` adds [03a](03a_cellbender.qmd) on the GPU partition
+between 02 and the R job; `GRN_METHOD` other than `none` adds
+[18](18_grn.qmd) after the R job. Every chain also waits on the stage
+check's checksum job when one was submitted (`stage_dep` in
+`wf_slurm.sh`), and writes `software_versions.tsv` into the provenance
+folder at submission.
 
 **Stage by stage** (equivalent, for manual control; `SB_OPTS` adds
 `--account=${PIRG}` and the failure e-mail):
 
 ```bash
 source ../config/config.sh
+
 sbatch ${SB_OPTS} 01_build_reference.sbatch                       # reference (once per species)
+
 sbatch ${SB_OPTS} --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 02_cellranger_count.sbatch
+
 sbatch ${SB_OPTS} run_R_steps.sbatch                               # steps 03-10 (+ options, 14), checkpointed
+
 sbatch ${SB_OPTS} --array=1-$(($(wc -l < ../config/samples.tsv)-1)) 11_velocyto.sbatch
+
 sbatch ${SB_OPTS} 12_velocity.sbatch                               # after both lines above
+
 sbatch ${SB_OPTS} render_report.sbatch                             # the HTML run report
 ```
 

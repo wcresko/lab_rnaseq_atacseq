@@ -21,7 +21,7 @@ subtitle: "scripts/B01_build_bulk_index.sbatch"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [From reads to counts](../learn/bulk_concepts.qmd#quant) · **Config:** [Bulk RNA-seq track](../Config.qmd#cfg-bulk) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../Steps.qmd#crosswalk)
+**Learn:** [From reads to counts](../learn/bulk_concepts.qmd#quant) · **Config:** [Bulk RNA-seq track](../Config.qmd#cfg-bulk) · **Troubleshooting:** [Rerun recipes: bulk tracks](../Troubleshooting.qmd#rerun-bulk) · [every step lined up](../bulk_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
