@@ -4740,7 +4740,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/bulk/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/">
  <span class="dropdown-text">Bulk analysis: bulk RNA-seq and bulk ATAC-seq</span></a>
   </li>  
     </ul>
@@ -4748,7 +4748,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4792,7 +4792,7 @@ display: none;
   <li><a href="#v" id="toc-v" class="nav-link" data-scroll-target="#v">V</a></li>
   <li><a href="#w" id="toc-w" class="nav-link" data-scroll-target="#w">W</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/glossary.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/glossary.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -5082,7 +5082,7 @@ The sum of a gene’s adjacencies to all other genes in its module (intramodular
 </dd>
 <dt><strong>Consensus peaks</strong></dt>
 <dd>
-The peak set shared by at least <em>n</em> samples (<code>BATAC_CONSENSUS_MIN</code>), built by merging per-sample peaks with bedtools; counting reads in consensus peaks gives every sample the same features so they can be tested. <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA03_bulk_atac_peaks.html">BA03</a>.
+The peak set shared by at least <em>n</em> samples (<code>BATAC_CONSENSUS_MIN</code>), built by merging per-sample peaks with bedtools; counting reads in consensus peaks gives every sample the same features so they can be tested. <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA03_bulk_atac_peaks.html">BA03</a>.
 </dd>
 <dt><strong>Conserved markers</strong></dt>
 <dd>
@@ -5131,7 +5131,7 @@ The per-run table (<code>config/decisions.md</code>) of settings chosen, the evi
 </dd>
 <dt><strong>Deconvolution (bulk)</strong></dt>
 <dd>
-Estimating cell type proportions in a bulk RNA-seq sample from a single-cell reference of the same tissue (MuSiC, BayesPrism). <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/B07_bulk_deconvolution.html">B07</a> does it with the pipeline’s own annotated object as the reference.
+Estimating cell type proportions in a bulk RNA-seq sample from a single-cell reference of the same tissue (MuSiC, BayesPrism). <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/B07_bulk_deconvolution.html">B07</a> does it with the pipeline’s own annotated object as the reference.
 </dd>
 <dt><strong>Demultiplexing</strong></dt>
 <dd>
@@ -5342,7 +5342,7 @@ In a <em>VCF</em> file, the called alleles at a variant site for a specific samp
 </dd>
 <dt><strong>Genrich</strong></dt>
 <dd>
-A peak caller written for ATAC-seq that handles replicates jointly, removes PCR duplicates and mitochondrial reads itself and centres on cut sites (<code>-j</code>). The 2026 study’s bulk ATAC caller; <code>ATAC_BULK_PEAKS=genrich</code> in <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA03_bulk_atac_peaks.html">BA03</a> (MACS3 is the default).
+A peak caller written for ATAC-seq that handles replicates jointly, removes PCR duplicates and mitochondrial reads itself and centres on cut sites (<code>-j</code>). The 2026 study’s bulk ATAC caller; <code>ATAC_BULK_PEAKS=genrich</code> in <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA03_bulk_atac_peaks.html">BA03</a> (MACS3 is the default).
 </dd>
 <dt><strong>GFF3 / GTF</strong></dt>
 <dd>
@@ -5412,7 +5412,7 @@ The statistical test underlying over-representation analysis (ORA): given a univ
 <dl>
 <dt><strong>IDR (irreproducible discovery rate)</strong></dt>
 <dd>
-A statistic for how well two replicates’ ranked peak lists agree; peaks that pass IDR 0.05 are reproducible, the rest are noise in one replicate. ENCODE’s replicate standard; <code>BATAC_IDR=1</code> in <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA03_bulk_atac_peaks.html">BA03</a>.
+A statistic for how well two replicates’ ranked peak lists agree; peaks that pass IDR 0.05 are reproducible, the rest are noise in one replicate. ENCODE’s replicate standard; <code>BATAC_IDR=1</code> in <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA03_bulk_atac_peaks.html">BA03</a>.
 </dd>
 <dt><strong>Imputation</strong></dt>
 <dd>
@@ -5673,7 +5673,7 @@ In <em>GSEA</em>, the raw enrichment score rescaled by the mean of the null dist
 </dd>
 <dt><strong>NRF (non-redundant fraction)</strong></dt>
 <dd>
-Distinct fragment positions divided by all fragments: 1 means every fragment is unique, below 0.7 a library that was over-amplified or started from too little DNA. One of the ENCODE library-complexity metrics, with PBC1 and PBC2 (<a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA02_bulk_atac_align.html">BA02</a>).
+Distinct fragment positions divided by all fragments: 1 means every fragment is unique, below 0.7 a library that was over-amplified or started from too little DNA. One of the ENCODE library-complexity metrics, with PBC1 and PBC2 (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA02_bulk_atac_align.html">BA02</a>).
 </dd>
 <dt><strong>Nucleosome-free region (NFR)</strong></dt>
 <dd>
@@ -5715,7 +5715,7 @@ A SLURM concept grouping nodes by hardware class and maximum wall-clock time; ev
 </dd>
 <dt><strong>PBC1 and PBC2 (PCR bottlenecking coefficients)</strong></dt>
 <dd>
-PBC1 is the fraction of genomic positions covered by exactly one fragment among those covered at all; PBC2 is positions covered once over positions covered twice. Both fall when a library was bottlenecked by PCR. ENCODE asks for PBC1 above 0.7 and PBC2 above 1 (<a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/learn/bulk_concepts.html#atac">thresholds</a>).
+PBC1 is the fraction of genomic positions covered by exactly one fragment among those covered at all; PBC2 is positions covered once over positions covered twice. Both fall when a library was bottlenecked by PCR. ENCODE asks for PBC1 above 0.7 and PBC2 above 1 (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/learn/bulk_concepts.html#atac">thresholds</a>).
 </dd>
 <dt><strong>PCR</strong></dt>
 <dd>
@@ -6238,7 +6238,7 @@ Small, Clayton M., Kathryn Milligan-Myhre, Susan Bassham, Karen Guillemin, and W
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/sc");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/sc");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -6569,11 +6569,11 @@ Small, Clayton M., Kathryn Milligan-Myhre, Susan Bassham, Karen Guillemin, and W
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/glossary.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/glossary.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

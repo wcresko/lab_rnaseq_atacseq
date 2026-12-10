@@ -10,5 +10,5 @@
 #SCRON --time=00:30:00
 #SCRON --mem=2G
 #SCRON --job-name=storage_report
-#SCRON --output=/projects/nereus/%u/lab_scRNAseq_workflow/logs/storage_report_%j.out
-0 8 1 * * bash /projects/nereus/$USER/lab_scRNAseq_workflow/tools/storage_report.sh --log --mail
+#SCRON --output=/projects/nereus/%u/lab_rnaseq_atacseq/logs/storage_report_%j.out
+0 8 1 * * bash /projects/nereus/$USER/lab_rnaseq_atacseq/tools/storage_report.sh --log --mail

@@ -29,6 +29,6 @@ docs/, the images in images/, and the text of the guides and Learn pages) is
 licensed under the Creative Commons Attribution 4.0 International licence
 (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/ . You may copy,
 adapt and teach from it, in any medium, provided you credit the Cresko Lab,
-University of Oregon, and link to https://github.com/wcresko/scrnaseq_pipeline .
+University of Oregon, and link to https://github.com/wcresko/lab_rnaseq_atacseq .
 The code (scripts/, tools/, config/, envs/, containers/, validate/, tests/)
 stays under the MIT licence above.

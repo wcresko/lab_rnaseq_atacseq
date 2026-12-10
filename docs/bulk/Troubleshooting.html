@@ -4474,7 +4474,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -4482,7 +4482,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4518,7 +4518,7 @@ display: none;
   </ul></li>
   <li><a href="#faq" id="toc-faq" class="nav-link" data-scroll-target="#faq">Frequently asked questions</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/Troubleshooting.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/Troubleshooting.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4659,7 +4659,7 @@ display: none;
 <td><code>STARSOLO_WHITELIST</code> not found</td>
 <td>00</td>
 <td><code>COUNTER=starsolo</code> needs the 10x barcode whitelist file.</td>
-<td>Point <code>STARSOLO_WHITELIST</code> at the file inside the Cell Ranger install (<a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02b_starsolo.html">02b</a>).</td>
+<td>Point <code>STARSOLO_WHITELIST</code> at the file inside the Cell Ranger install (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02b_starsolo.html">02b</a>).</td>
 </tr>
 <tr class="even">
 <td><code>Error: object &#39;WORK&#39; not found</code> / <code>stopifnot(nzchar(WORK))</code></td>
@@ -4707,7 +4707,7 @@ display: none;
 <td><code>fewer than 500 shared genes - rename through orthologs first</code></td>
 <td>cross-species tools</td>
 <td>Two species with different gene ids.</td>
-<td><code>tools/rename_matrix.R</code>, or SAMap (<a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/16_samap.html">16</a>).</td>
+<td><code>tools/rename_matrix.R</code>, or SAMap (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/16_samap.html">16</a>).</td>
 </tr>
 <tr class="even">
 <td><code>consensus (&gt;= N samples): 0 peaks</code></td>
@@ -4762,7 +4762,7 @@ display: none;
 <p>Why the long deletions: 07, 08, 09b, 10 and 17 all read 06’s output; 09 reads 07; 14 reads 07, 09’s <code>gene_modules.tsv</code> and 09b’s modules; 12 reads 10 and 11. The table follows that chain.</p>
 <section id="single-cell-tracks" class="level3">
 <h3 class="anchored" data-anchor-id="single-cell-tracks">Single-cell tracks</h3>
-<p><span id="rerun-rna"></span><span id="rerun-atac"></span> The scRNA-seq and scATAC-seq rerun tables are on the single-cell site: <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/Troubleshooting.html#rerun-rna">rerun recipes</a>.</p>
+<p><span id="rerun-rna"></span><span id="rerun-atac"></span> The scRNA-seq and scATAC-seq rerun tables are on the single-cell site: <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/Troubleshooting.html#rerun-rna">rerun recipes</a>.</p>
 </section>
 <section id="rerun-bulk" class="level3">
 <h3 class="anchored" data-anchor-id="rerun-bulk">Bulk tracks</h3>
@@ -4945,7 +4945,7 @@ Tip
 <ul>
 <li><strong><code>00_stage_check.sh</code> stops on missing samples.</strong> If any <code>fastq_sample</code> prefix in <code>samples.tsv</code> matches no <code>&lt;prefix&gt;_S*_R1_*.fastq.gz</code> file, it exits with an error. Fix the sheet or <code>FASTQ_DIR</code> before submitting 02.</li>
 <li><strong>SBATCH account.</strong> The submit scripts pass <code>--account=${PIRG}</code> from <code>config.sh</code> (via <code>SB_OPTS</code>), which overrides the fallback <code>#SBATCH --account=nereus</code> header. A script submitted by hand without <code>${SB_OPTS}</code> uses the header’s account.</li>
-<li><strong>The 02 and 11 headers say <code>--array=1-4</code>.</strong> <code>submit_all.sh</code> overrides it with the real sample count; a hand submission must pass <code>--array</code> itself (<a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html">submit_all</a> shows the command).</li>
+<li><strong>The 02 and 11 headers say <code>--array=1-4</code>.</strong> <code>submit_all.sh</code> overrides it with the real sample count; a hand submission must pass <code>--array</code> itself (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html">submit_all</a> shows the command).</li>
 <li><strong><code>TEST_MODE</code> subsamples inside 03.</strong> Every checkpoint from a test run is built on ~500 cells per sample. Delete all of them when you switch back.</li>
 <li><strong>SoupX failures do not stop the run.</strong> Look for <code>SoupX FAILED for</code> in the R log; that sample continues uncorrected.</li>
 <li><strong>Mito QC is silent when unset.</strong> With neither <code>MITO_PATTERN</code> nor <code>MITO_GENES_FILE</code>, <code>percent.mt</code> is 0 everywhere and <code>QC_MAX_MT</code> has no effect. With <code>MITO_GENES_FILE</code>, the log reports how many listed genes were found in the matrix; 0 means the IDs don’t match the GTF.</li>
@@ -5076,7 +5076,7 @@ Tip
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5407,11 +5407,11 @@ Tip
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/Troubleshooting.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/Troubleshooting.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

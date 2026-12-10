@@ -1,1 +1,1 @@
-Sitemap: https://wcresko.github.io/scrnaseq_pipeline/sc/sitemap.xml
+Sitemap: https://wcresko.github.io/lab_rnaseq_atacseq/sc/sitemap.xml

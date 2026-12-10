@@ -4046,7 +4046,7 @@ display: none;
 .callout.crosswalk .callout-body p { margin: 0; }
 </style>
 <meta property="og:title" content="Changelog and versions – Cresko Lab single-cell analysis">
-<meta property="og:description" content="Current version 0.13.0">
+<meta property="og:description" content="Current version 0.13.1">
 <meta property="og:site_name" content="Cresko Lab single-cell analysis">
 </head>
 
@@ -4582,7 +4582,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/bulk/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/">
  <span class="dropdown-text">Bulk analysis: bulk RNA-seq and bulk ATAC-seq</span></a>
   </li>  
     </ul>
@@ -4590,7 +4590,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4613,35 +4613,36 @@ display: none;
   <li><a href="#changelog" id="toc-changelog" class="nav-link active" data-scroll-target="#changelog">Changelog</a>
   <ul class="collapse">
   <li><a href="#unreleased" id="toc-unreleased" class="nav-link" data-scroll-target="#unreleased">[Unreleased]</a></li>
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">[0.13.0] - 2026-12-10</a></li>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">[0.12.0] - 2026-12-10</a>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">[0.13.1] - 2026-12-10</a></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">[0.13.0] - 2026-12-10</a></li>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">[0.12.0] - 2026-12-10</a>
   <ul class="collapse">
   <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
   <li><a href="#changed" id="toc-changed" class="nav-link" data-scroll-target="#changed">Changed</a></li>
   <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
   </ul></li>
-  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">[0.11.0] - 2026-12-09</a>
+  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">[0.11.0] - 2026-12-09</a>
   <ul class="collapse">
   <li><a href="#fixed-results-could-change-minor" id="toc-fixed-results-could-change-minor" class="nav-link" data-scroll-target="#fixed-results-could-change-minor">Fixed (results could change; MINOR)</a></li>
   <li><a href="#added-2" id="toc-added-2" class="nav-link" data-scroll-target="#added-2">Added</a></li>
   <li><a href="#changed-site-and-docs-no-results-change" id="toc-changed-site-and-docs-no-results-change" class="nav-link" data-scroll-target="#changed-site-and-docs-no-results-change">Changed (site and docs; no results change)</a></li>
   </ul></li>
-  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">[0.10.0] - 2026-12-09</a>
+  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">[0.10.0] - 2026-12-09</a>
   <ul class="collapse">
   <li><a href="#added-3" id="toc-added-3" class="nav-link" data-scroll-target="#added-3">Added</a></li>
   <li><a href="#changed-1" id="toc-changed-1" class="nav-link" data-scroll-target="#changed-1">Changed</a></li>
   <li><a href="#changed-site-and-docs-only-patch" id="toc-changed-site-and-docs-only-patch" class="nav-link" data-scroll-target="#changed-site-and-docs-only-patch">Changed (site and docs only; PATCH)</a></li>
   <li><a href="#added-4" id="toc-added-4" class="nav-link" data-scroll-target="#added-4">Added</a></li>
   </ul></li>
-  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">[0.9.0] - 2026-12-08</a>
+  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5">[0.9.0] - 2026-12-08</a>
   <ul class="collapse">
   <li><a href="#added-5" id="toc-added-5" class="nav-link" data-scroll-target="#added-5">Added</a></li>
   <li><a href="#fixed" id="toc-fixed" class="nav-link" data-scroll-target="#fixed">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5">[0.1.0] - 2026-12-05</a></li>
+  <li><a href="#section-6" id="toc-section-6" class="nav-link" data-scroll-target="#section-6">[0.1.0] - 2026-12-05</a></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/changelog.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/changelog.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4654,7 +4655,7 @@ display: none;
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Changelog and versions</h1>
-<p class="subtitle lead">Current version 0.13.0</p>
+<p class="subtitle lead">Current version 0.13.1</p>
 </div>
 
 
@@ -4677,7 +4678,7 @@ display: none;
 </header>
 
 
-<p>The pipeline version lives in <code>VERSION</code> at the repo root and is copied into every run’s <code>analysis/provenance/pipeline_version.txt</code> together with the git commit. Cite it in methods as “Cresko Lab bulk and single cell analysis workflow v0.13.0” (one pipeline, two sites). How versions are chosen: <a href="../learn/contributing.html#versioning">Contributing → Versioning</a>.</p>
+<p>The pipeline version lives in <code>VERSION</code> at the repo root and is copied into every run’s <code>analysis/provenance/pipeline_version.txt</code> together with the git commit. Cite it in methods as “Cresko Lab bulk and single cell analysis workflow v0.13.1” (one pipeline, two sites). How versions are chosen: <a href="../learn/contributing.html#versioning">Contributing → Versioning</a>.</p>
 <section id="changelog" class="level1">
 <h1>Changelog</h1>
 <p>All changes that alter results get an entry and a version bump. Tag the repo at each version (<code>git tag -a v0.9.0 -m &quot;...&quot;</code>; <code>git push --tags</code>). The version in <code>VERSION</code> is written into every run’s <code>provenance/</code> folder and the run report, so a methods section can cite it.</p>
@@ -4687,7 +4688,16 @@ display: none;
 <p>Nothing yet.</p>
 </section>
 <section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section">[0.13.0] - 2026-12-10</h2>
+<h2 class="anchored" data-anchor-id="section">[0.13.1] - 2026-12-10</h2>
+<p>The repository was renamed from <code>lab_scRNAseq_workflow</code> to <code>lab_rnaseq_atacseq</code>, to say that it holds both RNA-seq and ATAC-seq workflows (single-cell and bulk). The sites moved with it, to https://wcresko.github.io/lab_rnaseq_atacseq/ (<code>sc/</code>, <code>bulk/</code>). GitHub forwards the old repository URL for git and the web, but not the old Pages address, so every link now uses the new one. No script or setting changed; results are identical to 0.13.0.</p>
+<ul>
+<li>Site URLs and repository links updated in <code>_quarto.yml</code>, <code>_quarto-sc.yml</code>, <code>_quarto-bulk.yml</code>, <code>_quarto-root.yml</code>, <code>_variables.yml</code>, <code>index.qmd</code>, <code>index_root.qmd</code>, <code>README.md</code>, <code>LICENSE</code>, <code>references.bib</code>, <code>learn/methods.qmd</code>, <code>learn/contributing.qmd</code>, <code>tools/methods_text.R</code>, <code>tools/package_results.sh</code> and <code>tools/new_project.sh</code>. Several of these still pointed at <code>scrnaseq_pipeline</code>, a name the repository never had.</li>
+<li>The Talapas clone folder in <code>tools/storage_report.scrontab</code> and the container labels (<code>containers/r.def</code>, <code>containers/bulk.def</code>) now use the new name. A fresh <code>git clone</code> makes a <code>lab_rnaseq_atacseq/</code> folder.</li>
+<li>The methods text and the BibTeX entry name the workflow “Cresko Lab bulk and single cell analysis workflow” (the methods page’s example entry was still at 0.11.0).</li>
+</ul>
+</section>
+<section id="section-1" class="level2">
+<h2 class="anchored" data-anchor-id="section-1">[0.13.0] - 2026-12-10</h2>
 <p>The one site became three. The computing pages (Talapas, SLURM, conda and containers, Positron and Jupyter, Git, onboarding and offboarding, lab rules for computing, data management, GC3F, the general cheat sheets, file formats and glossary terms) moved to the lab’s new computing handbook, github.com/wcresko/lab_computing. This repository now renders two sites with Quarto profiles: the single-cell site (<code>docs/sc/</code>) and the bulk site (<code>docs/bulk/</code>), with a one-page landing at the root and a redirect at every old URL. No script or setting changed; results are identical to 0.12.0.</p>
 <ul>
 <li><code>_quarto.yml</code> is the shared part; <code>_quarto-sc.yml</code>, <code>_quarto-bulk.yml</code> and <code>_quarto-root.yml</code> hold each site’s title, navbar, page list and output folder. <code>bash tools/render_all.sh</code> renders everything (use it instead of <code>quarto render</code>).</li>
@@ -4701,8 +4711,8 @@ display: none;
 <li><code>.github/workflows/checks.yml</code> renders all three sites.</li>
 </ul>
 </section>
-<section id="section-1" class="level2">
-<h2 class="anchored" data-anchor-id="section-1">[0.12.0] - 2026-12-10</h2>
+<section id="section-2" class="level2">
+<h2 class="anchored" data-anchor-id="section-2">[0.12.0] - 2026-12-10</h2>
 <p>Deep audit 5: statistics the lab’s bulk papers used, ENCODE QC for bulk ATAC, multiplexed and GPU-corrected single-cell inputs, regulatory networks, a shared-environment story for Talapas, tests and continuous checks, and the site split into SC and Bulk steps. Every new behaviour is off by default; a run with an unchanged <code>config.sh</code> gives the same numbers as 0.11 except that every step is now seeded by <code>SEED</code>.</p>
 <section id="added" class="level3">
 <h3 class="anchored" data-anchor-id="added">Added</h3>
@@ -4742,8 +4752,8 @@ display: none;
 </ul>
 </section>
 </section>
-<section id="section-2" class="level2">
-<h2 class="anchored" data-anchor-id="section-2">[0.11.0] - 2026-12-09</h2>
+<section id="section-3" class="level2">
+<h2 class="anchored" data-anchor-id="section-3">[0.11.0] - 2026-12-09</h2>
 <p>Deep audit #4: code fixes, bulk validation and container, and a simpler site.</p>
 <section id="fixed-results-could-change-minor" class="level3">
 <h3 class="anchored" data-anchor-id="fixed-results-could-change-minor">Fixed (results could change; MINOR)</h3>
@@ -4787,8 +4797,8 @@ display: none;
 </ul>
 </section>
 </section>
-<section id="section-3" class="level2">
-<h2 class="anchored" data-anchor-id="section-3">[0.10.0] - 2026-12-09</h2>
+<section id="section-4" class="level2">
+<h2 class="anchored" data-anchor-id="section-4">[0.10.0] - 2026-12-09</h2>
 <section id="added-3" class="level3">
 <h3 class="anchored" data-anchor-id="added-3">Added</h3>
 <ul>
@@ -4833,8 +4843,8 @@ display: none;
 </ul>
 </section>
 </section>
-<section id="section-4" class="level2">
-<h2 class="anchored" data-anchor-id="section-4">[0.9.0] - 2026-12-08</h2>
+<section id="section-5" class="level2">
+<h2 class="anchored" data-anchor-id="section-5">[0.9.0] - 2026-12-08</h2>
 <section id="added-5" class="level3">
 <h3 class="anchored" data-anchor-id="added-5">Added</h3>
 <ul>
@@ -4870,8 +4880,8 @@ display: none;
 </ul>
 </section>
 </section>
-<section id="section-5" class="level2">
-<h2 class="anchored" data-anchor-id="section-5">[0.1.0] - 2026-12-05</h2>
+<section id="section-6" class="level2">
+<h2 class="anchored" data-anchor-id="section-6">[0.1.0] - 2026-12-05</h2>
 <ul>
 <li>First site: README, Run Guide, Steps page, scripts 00–14.</li>
 </ul>
@@ -4967,7 +4977,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/sc");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/sc");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5298,11 +5308,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/changelog.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/changelog.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

@@ -155,6 +155,7 @@ learn/changelog.html#section-2
 learn/changelog.html#section-3
 learn/changelog.html#section-4
 learn/changelog.html#section-5
+learn/changelog.html#section-6
 learn/changelog.html#unreleased
 learn/cheatsheets.html
 learn/cheatsheets.html#differential-expression-enrichment

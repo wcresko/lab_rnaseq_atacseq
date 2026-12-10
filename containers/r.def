@@ -17,4 +17,4 @@ From: condaforge/miniforge3:latest
     exec Rscript "$@"
 %labels
     Maintainer Cresko Lab
-    Workflow lab_scRNAseq_workflow
+    Workflow lab_rnaseq_atacseq

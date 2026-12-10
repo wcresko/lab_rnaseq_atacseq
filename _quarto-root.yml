@@ -12,20 +12,20 @@ site_profile: root
 website:
   title: "Cresko Lab analysis"
   description: "The Cresko Laboratory's analysis sites: single-cell, bulk, and the computing handbook"
-  site-url: https://wcresko.github.io/scrnaseq_pipeline
+  site-url: https://wcresko.github.io/lab_rnaseq_atacseq
   search: false
   navbar:
     background: primary
     left:
-      - href: https://wcresko.github.io/scrnaseq_pipeline/
+      - href: https://wcresko.github.io/lab_rnaseq_atacseq/
         text: Home
-      - href: https://wcresko.github.io/scrnaseq_pipeline/sc/
+      - href: https://wcresko.github.io/lab_rnaseq_atacseq/sc/
         text: "Single-cell analysis"
-      - href: https://wcresko.github.io/scrnaseq_pipeline/bulk/
+      - href: https://wcresko.github.io/lab_rnaseq_atacseq/bulk/
         text: "Bulk analysis"
       - href: https://wcresko.github.io/lab_computing/
         text: "Computing handbook"
     right:
       - icon: github
-        href: https://github.com/wcresko/scrnaseq_pipeline
+        href: https://github.com/wcresko/lab_rnaseq_atacseq
         aria-label: GitHub

@@ -4474,7 +4474,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -4482,7 +4482,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4525,7 +4525,7 @@ display: none;
   <li><a href="#cfg-atac" id="toc-cfg-atac" class="nav-link" data-scroll-target="#cfg-atac">scATAC-seq track</a></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/Config.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/Config.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4708,7 +4708,7 @@ display: none;
 <tr class="odd">
 <td><code>SLURM_MAIL</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html">submit_all</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_atac.html">submit_atac</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html">submit_all</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_atac.html">submit_atac</a></td>
 <td>E-mail address for SLURM <code>--mail-type=FAIL</code> notices. Empty = no mail.</td>
 <td>—</td>
 </tr>
@@ -4743,7 +4743,7 @@ display: none;
 <tr class="even">
 <td><code>KEEP_BAM</code></td>
 <td><code>1</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/11_velocyto.html">11</a>, BA02</td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/11_velocyto.html">11</a>, BA02</td>
 <td><code>0</code> deletes <code>possorted_genome_bam.bam</code> once the velocyto loom exists (20 to 60 GB per sample).</td>
 <td>—</td>
 </tr>
@@ -4837,7 +4837,7 @@ display: none;
 <tr class="odd">
 <td><code>SPECIES</code></td>
 <td><code>daphnia_lumholtzi</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/01_build_reference.html">01</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/13_eggnog_mapper.html">13</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/01_build_reference.html">01</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/13_eggnog_mapper.html">13</a></td>
 <td>Used in reference and eggNOG output names.</td>
 <td>01</td>
 </tr>
@@ -4851,21 +4851,21 @@ display: none;
 <tr class="odd">
 <td><code>GENOME_FASTA</code></td>
 <td><code>${REF_DIR}/${SPECIES}.genome.fa</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/01_build_reference.html">01</a>, every index (<code>wf_ref.sh</code>)</td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/01_build_reference.html">01</a>, every index (<code>wf_ref.sh</code>)</td>
 <td>Genome FASTA. Chromosome names must match the GTF.</td>
 <td>01</td>
 </tr>
 <tr class="even">
 <td><code>GENOME_GTF</code></td>
 <td><code>${REF_DIR}/${SPECIES}.genes.gtf</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/01_build_reference.html">01</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/11_velocyto.html">11</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/01_build_reference.html">01</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/11_velocyto.html">11</a></td>
 <td>Chromosome names must match the FASTA.</td>
 <td>01</td>
 </tr>
 <tr class="odd">
 <td><code>CR_REF</code></td>
 <td><code>${REF_DIR}/cellranger_${SPECIES}</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/01_build_reference.html">01</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02_cellranger_count.html">02</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/01_build_reference.html">01</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02_cellranger_count.html">02</a></td>
 <td>Output folder of mkref.</td>
 <td>02</td>
 </tr>
@@ -4886,28 +4886,28 @@ display: none;
 <tr class="even">
 <td><code>COUNTER</code></td>
 <td><code>cellranger</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html">submit_all</a>, 00</td>
-<td><code>starsolo</code> runs <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02b_starsolo.html">01b/02b</a> instead of 01/02.</td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html">submit_all</a>, 00</td>
+<td><code>starsolo</code> runs <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02b_starsolo.html">01b/02b</a> instead of 01/02.</td>
 <td>01</td>
 </tr>
 <tr class="odd">
 <td><code>STAR_INDEX</code></td>
 <td><code>${REF_DIR}/star_${SPECIES}</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02b_starsolo.html">01b/02b</a>, B01</td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02b_starsolo.html">01b/02b</a>, B01</td>
 <td>STAR index built by 01b when <code>COUNTER=starsolo</code>; shared with the bulk track as <code>BULK_STAR_INDEX</code>.</td>
 <td>01b</td>
 </tr>
 <tr class="even">
 <td><code>STARSOLO_WHITELIST</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02b_starsolo.html">02b</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02b_starsolo.html">02b</a></td>
 <td>10x barcode whitelist for the chemistry (from the Cell Ranger install). Required for <code>COUNTER=starsolo</code>.</td>
 <td>02b</td>
 </tr>
 <tr class="odd">
 <td><code>STARSOLO_UMI_LEN</code></td>
 <td><code>12</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02b_starsolo.html">02b</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02b_starsolo.html">02b</a></td>
 <td><code>10</code> for 3’ v2.</td>
 <td>02b</td>
 </tr>
@@ -4930,21 +4930,21 @@ display: none;
 <tr class="odd">
 <td><code>FASTQ_DIR</code></td>
 <td><code>${WORK}/fastq</code></td>
-<td><a href="./guides/00_stage_check.html">00</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02_cellranger_count.html">02</a></td>
+<td><a href="./guides/00_stage_check.html">00</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02_cellranger_count.html">02</a></td>
 <td>The GC3F delivery folder.</td>
 <td>02</td>
 </tr>
 <tr class="even">
 <td><code>SAMPLES_TSV</code></td>
 <td><code>${WF}/config/samples.tsv</code></td>
-<td><a href="./guides/00_stage_check.html">00</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02_cellranger_count.html">02</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/03_qc_merge.html">03</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/07_pseudobulk_de.html">07</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/08_diff_abundance.html">08</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/11_velocyto.html">11</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html">submit_all</a></td>
+<td><a href="./guides/00_stage_check.html">00</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02_cellranger_count.html">02</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/03_qc_merge.html">03</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/07_pseudobulk_de.html">07</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/08_diff_abundance.html">08</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/11_velocyto.html">11</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html">submit_all</a></td>
 <td>Columns <code>sample_id</code>, <code>fastq_sample</code>, <code>condition</code>, <code>replicate</code> (header required, tab-separated; Excel CRLF line endings are tolerated).</td>
 <td>02</td>
 </tr>
 <tr class="odd">
 <td><code>EXPECT_CELLS</code></td>
 <td><code>8000</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02_cellranger_count.html">02</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02_cellranger_count.html">02</a></td>
 <td>Per-sample loading estimate passed to Cell Ranger.</td>
 <td>02</td>
 </tr>
@@ -4972,14 +4972,14 @@ display: none;
 <tr class="odd">
 <td><code>CR_CHEMISTRY</code></td>
 <td><code>auto</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02_cellranger_count.html">02</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02_cellranger_count.html">02</a></td>
 <td>Cell Ranger <code>--chemistry</code>. Set <code>SC3Pv3</code>, <code>SC3Pv4</code>, <code>SC5P-R2</code> when auto-detection fails.</td>
 <td>02</td>
 </tr>
 <tr class="even">
 <td><code>CR_INCLUDE_INTRONS</code></td>
 <td><code>true</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02_cellranger_count.html">02</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02_cellranger_count.html">02</a></td>
 <td>Cell Ranger <code>--include-introns</code>; <code>false</code> counts exons only. The flags used are written to <code>outs/cellranger_flags_used.txt</code>.</td>
 <td>02</td>
 </tr>
@@ -5010,21 +5010,21 @@ display: none;
 <tr class="even">
 <td><code>R_ENV</code></td>
 <td><code>scrnaseq-wf-r-20261207</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html#r-job">run_R_steps</a>, <a href="./guides/render_report.html">report</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html#r-job">run_R_steps</a>, <a href="./guides/render_report.html">report</a></td>
 <td>Must match the <code>name:</code> in <code>envs/environment_r.yml</code>.</td>
 <td>—</td>
 </tr>
 <tr class="odd">
 <td><code>PY_ENV</code></td>
 <td><code>scrnaseq-wf-py-20261207</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/11_velocyto.html">11</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/12_velocity.html">12</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/11_velocyto.html">11</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/12_velocity.html">12</a></td>
 <td>Must match <code>envs/environment_python.yml</code>.</td>
 <td>—</td>
 </tr>
 <tr class="even">
 <td><code>PY_ENV_PATH</code></td>
 <td><code>${HOME}/.conda/envs/${PY_ENV}</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html#r-job">run_R_steps</a> (<a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/10_trajectory_export.html">10</a>)</td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html#r-job">run_R_steps</a> (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/10_trajectory_export.html">10</a>)</td>
 <td>Sets <code>RETICULATE_PYTHON</code> for the <code>.h5ad</code> export. Change it if the env was built with <code>--prefix</code>.</td>
 <td>—</td>
 </tr>
@@ -5038,14 +5038,14 @@ display: none;
 <tr class="even">
 <td><code>CELLRANGER</code></td>
 <td><code>/projects/${PIRG}/${USER}/software/cellranger-9.0.0/cellranger</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/01_build_reference.html">01</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02_cellranger_count.html">02</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/01_build_reference.html">01</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02_cellranger_count.html">02</a></td>
 <td>Full path to the binary, not the module.</td>
 <td>—</td>
 </tr>
 <tr class="odd">
 <td><code>EGGNOG_ENV</code></td>
 <td><code>scrnaseq-wf-eggnog</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/13_eggnog_mapper.html">13</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/13_eggnog_mapper.html">13</a></td>
 <td>Conda env built from <code>envs/environment_eggnog.yml</code>; used by step 13 only.</td>
 <td>—</td>
 </tr>
@@ -5054,7 +5054,7 @@ display: none;
 </section>
 <section id="cfg-design" class="level2">
 <h2 class="anchored" data-anchor-id="cfg-design">Design and statistics</h2>
-<p>Used by <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/07_pseudobulk_de.html">07</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/08_diff_abundance.html">08</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A07_atac_pseudobulk_da.html">A07</a>, <a href="./guides/B04_bulk_de.html">B04</a> and <a href="./guides/BA04_bulk_atac_da.html">BA04</a> through <code>design_spec()</code> and <code>run_de()</code> in <code>wf_common.R</code>. With the defaults the behaviour is the original: <code>~ condition</code>, every level against the alphabetically first. <code>check_design()</code> prints a loud warning when any level has fewer than three replicates and skips the test below two.</p>
+<p>Used by <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/07_pseudobulk_de.html">07</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/08_diff_abundance.html">08</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A07_atac_pseudobulk_da.html">A07</a>, <a href="./guides/B04_bulk_de.html">B04</a> and <a href="./guides/BA04_bulk_atac_da.html">BA04</a> through <code>design_spec()</code> and <code>run_de()</code> in <code>wf_common.R</code>. With the defaults the behaviour is the original: <code>~ condition</code>, every level against the alphabetically first. <code>check_design()</code> prints a loud warning when any level has fewer than three replicates and skips the test below two.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -5202,28 +5202,28 @@ display: none;
 <tr class="even">
 <td><code>CROSS_SPECIES_DE</code></td>
 <td><code>0</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/17_cross_species_de.html">17</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/17_cross_species_de.html">17</a></td>
 <td><code>1</code> runs per-cluster DE between species (<code>CROSS_SPECIES_COL</code>, <code>CROSS_SPECIES_N</code> cells per species, 1:1:1 orthologs) on <code>CROSS_SPECIES_OBJECT</code>.</td>
 <td>17</td>
 </tr>
 <tr class="odd">
 <td><code>CROSS_SPECIES_COL</code></td>
 <td><code>species</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/17_cross_species_de.html">17</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/17_cross_species_de.html">17</a></td>
 <td>Metadata column whose levels are compared (default <code>species</code>).</td>
 <td>17</td>
 </tr>
 <tr class="even">
 <td><code>CROSS_SPECIES_N</code></td>
 <td><code>100</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/17_cross_species_de.html">17</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/17_cross_species_de.html">17</a></td>
 <td>Cells per level per cluster, downsampled to equal numbers before testing (100 in the papers).</td>
 <td>17</td>
 </tr>
 <tr class="odd">
 <td><code>CROSS_SPECIES_OBJECT</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/17_cross_species_de.html">17</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/17_cross_species_de.html">17</a></td>
 <td>The joint object from <a href="./guides/tools.html#cross-species">tools/cross_species_integrate.R</a>; empty = <code>${DATA}/cross/cross_integrated.rds</code>. 17 is skipped when it does not exist.</td>
 <td>17</td>
 </tr>
@@ -5253,21 +5253,21 @@ display: none;
 <tr class="odd">
 <td><code>PROTEIN_FASTA</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/13_eggnog_mapper.html">13</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/13_eggnog_mapper.html">13</a></td>
 <td>Species proteome. 13 exits if unset.</td>
 <td>13</td>
 </tr>
 <tr class="even">
 <td><code>EGGNOG_DATA</code></td>
 <td><code>/projects/${PIRG}/shared/eggnog_data</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/13_eggnog_mapper.html">13</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/13_eggnog_mapper.html">13</a></td>
 <td>~50 GB shared database, downloaded once for the lab.</td>
 <td>—</td>
 </tr>
 <tr class="odd">
 <td><code>EGGNOG_ANNOTATIONS</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html#r-job">run_R_steps</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/14_enrichment.html">14</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html#r-job">run_R_steps</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/14_enrichment.html">14</a></td>
 <td>Path to <code>&lt;SPECIES&gt;.emapper.annotations</code>. When set and non-empty, 14 runs.</td>
 <td>14</td>
 </tr>
@@ -5290,14 +5290,14 @@ display: none;
 <tr class="odd">
 <td><code>TEST_MODE</code></td>
 <td><code>0</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/03_qc_merge.html">03</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html#r-job">run_R_steps</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/03_qc_merge.html">03</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html#r-job">run_R_steps</a></td>
 <td><code>1</code> subsamples each sample to <code>TEST_CELLS</code> after QC to wire-check the chain. Turning it off means redoing everything from 03.</td>
 <td>03</td>
 </tr>
 <tr class="even">
 <td><code>TEST_CELLS</code></td>
 <td><code>500</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/03_qc_merge.html">03</a>, A03</td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/03_qc_merge.html">03</a>, A03</td>
 <td>Cells kept per sample after QC when <code>TEST_MODE=1</code>.</td>
 <td>03</td>
 </tr>
@@ -5328,21 +5328,21 @@ display: none;
 <tr class="even">
 <td><code>R_CONTAINER</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html#r-job">run_R_steps</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html#r-job">run_R_steps</a></td>
 <td>Path to an Apptainer <code>.sif</code>; when set and present, R steps run inside it instead of <code>R_ENV</code>. See <a href="./learn/environments.html#containers">Containers</a>.</td>
 <td>—</td>
 </tr>
 <tr class="odd">
 <td><code>ATAC_CONTAINER</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_atac.html#r-job">run_ATAC_steps</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/J02_multiome_wnn.html">J02</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_atac.html#r-job">run_ATAC_steps</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/J02_multiome_wnn.html">J02</a></td>
 <td>Same for the ATAC track.</td>
 <td>—</td>
 </tr>
 <tr class="even">
 <td><code>PY_CONTAINER</code></td>
 <td><code>&quot;&quot;</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/12_velocity.html">12</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/15_cell_communication.html">15</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/12_velocity.html">12</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/15_cell_communication.html">15</a></td>
 <td>Same for the Python steps.</td>
 <td>—</td>
 </tr>
@@ -5792,27 +5792,27 @@ display: none;
 <p>These sections are on the single-cell site’s Config Reference; the variables live in the same <code>config.sh</code>.</p>
 <section id="cfg-ambient" class="level3">
 <h3 class="anchored" data-anchor-id="cfg-ambient">Ambient RNA and doublets</h3>
-<p>On the other site: <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/Config.html#cfg-ambient">Ambient RNA and doublets</a>.</p>
+<p>On the other site: <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/Config.html#cfg-ambient">Ambient RNA and doublets</a>.</p>
 </section>
 <section id="cfg-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="cfg-analysis">Analysis</h3>
-<p>On the other site: <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/Config.html#cfg-analysis">Analysis</a>.</p>
+<p>On the other site: <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/Config.html#cfg-analysis">Analysis</a>.</p>
 </section>
 <section id="cfg-optional" class="level3">
 <h3 class="anchored" data-anchor-id="cfg-optional">Optional downstream steps</h3>
-<p>On the other site: <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/Config.html#cfg-optional">Optional downstream steps</a>.</p>
+<p>On the other site: <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/Config.html#cfg-optional">Optional downstream steps</a>.</p>
 </section>
 <section id="cfg-qc" class="level3">
 <h3 class="anchored" data-anchor-id="cfg-qc">QC</h3>
-<p>On the other site: <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/Config.html#cfg-qc">QC</a>.</p>
+<p>On the other site: <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/Config.html#cfg-qc">QC</a>.</p>
 </section>
 <section id="cfg-velocity" class="level3">
 <h3 class="anchored" data-anchor-id="cfg-velocity">Velocity</h3>
-<p>On the other site: <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/Config.html#cfg-velocity">Velocity</a>.</p>
+<p>On the other site: <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/Config.html#cfg-velocity">Velocity</a>.</p>
 </section>
 <section id="cfg-atac" class="level3">
 <h3 class="anchored" data-anchor-id="cfg-atac">scATAC-seq track</h3>
-<p>On the other site: <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/Config.html#cfg-atac">scATAC-seq track</a>.</p>
+<p>On the other site: <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/Config.html#cfg-atac">scATAC-seq track</a>.</p>
 <!-- _config_tables.md is the copy of _config_tables_sc.md or _config_tables_bulk.md that tools/select_profile.py puts in place for the site being rendered (tools/render_all.sh does this). -->
 <hr>
 <p>The tables above are generated from <code>config/config.sh</code> by <code>tools/config_doc.py</code>, with the <em>Read by</em>, <em>Notes</em> and <em>Rerun from</em> columns coming from <code>config/config_doc_notes.tsv</code> and the section titles from <code>config/config_doc_sections.tsv</code>. To document a new variable, add it to <code>config.sh</code>, add a row to the notes file, and run <code>python3 tools/config_doc.py</code>; <code>scripts/preflight.sh</code> fails when the page is stale or a variable has no row.</p>
@@ -5908,7 +5908,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -6239,11 +6239,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/Config.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/Config.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

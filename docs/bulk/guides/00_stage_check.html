@@ -4474,7 +4474,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -4482,7 +4482,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4510,7 +4510,7 @@ display: none;
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/guides/00_stage_check.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/guides/00_stage_check.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4560,7 +4560,7 @@ display: none;
 <li><strong>Script:</strong> <a href="../scripts/00_stage_check.sh" download><code>00_stage_check.sh</code></a></li>
 <li><strong>How it runs:</strong> by hand on a login node, from <code>scripts/</code>, in seconds to minutes</li>
 <li><strong>Comes after:</strong> —</li>
-<li><strong>Feeds:</strong> <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/01_build_reference.html">01 · Build the reference</a></li>
+<li><strong>Feeds:</strong> <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/01_build_reference.html">01 · Build the reference</a></li>
 <li><strong>Settings:</strong> <a href="../Config.html#cfg-rawdata"><code>FASTQ_DIR</code>, <code>SAMPLES_TSV</code></a></li>
 <li><strong>Expected:</strong> <code>== stage check complete</code> in seconds; every checksum <code>OK</code>, one line per sample prefix matched, <code>fastq_manifest.md5</code> written.</li>
 <li><strong>To rerun:</strong> runs again on every submission (no checkpoint)</li>
@@ -4579,7 +4579,7 @@ display: none;
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Learn:</strong> <a href="../learn/registry.html#delivery">The delivery record</a> · <strong>Config:</strong> <a href="../Config.html#cfg-rawdata">Raw data</a> · <strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#symptoms">Find your error</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/sc_steps.html#crosswalk">every step lined up</a></p>
+<p><strong>Learn:</strong> <a href="../learn/registry.html#delivery">The delivery record</a> · <strong>Config:</strong> <a href="../Config.html#cfg-rawdata">Raw data</a> · <strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#symptoms">Find your error</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/sc_steps.html#crosswalk">every step lined up</a></p>
 </div>
 </div>
 <!-- crosswalk:end -->
@@ -4694,7 +4694,7 @@ display: none;
 <ul>
 <li>Workshop: <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Chapter_12_CellRanger.html">Chapter 12, Cell Ranger</a> (§12.2–12.3 on what the sequencer produces) and <a href="https://wcresko.github.io/scRNAseq_tutorial/Resources_Folder/Appendix_E_Databases_FileFormats.html">Appendix E, file formats</a> (the 10x naming convention).</li>
 <li>Glossary: <a href="../learn/glossary.html#f">FASTQ</a>, <a href="../learn/glossary.html#u">UMI</a>, <a href="../learn/glossary.html#c">Checksum</a>.</li>
-<li>Next step: <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/01_build_reference.html">01 · Building the reference</a>.</li>
+<li>Next step: <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/01_build_reference.html">01 · Building the reference</a>.</li>
 </ul>
 
 
@@ -4787,7 +4787,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5118,11 +5118,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/guides/00_stage_check.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/guides/00_stage_check.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

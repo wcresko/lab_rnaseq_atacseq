@@ -20,8 +20,8 @@ orthologs, eggNOG GO enrichment. Every step is checkpointed, every run ends
 with a provenance folder and a citable version.
 
 **Documentation:** two sites rendered from this repository (`docs/`, served
-by GitHub Pages): the [single-cell site](https://wcresko.github.io/scrnaseq_pipeline/sc/)
-(scRNA-seq, scATAC-seq) and the [bulk site](https://wcresko.github.io/scrnaseq_pipeline/bulk/)
+by GitHub Pages): the [single-cell site](https://wcresko.github.io/lab_rnaseq_atacseq/sc/)
+(scRNA-seq, scATAC-seq) and the [bulk site](https://wcresko.github.io/lab_rnaseq_atacseq/bulk/)
 (bulk RNA-seq, bulk ATAC-seq), with a landing page at the root. The
 computing they rest on (Talapas, SLURM, environments, Positron, Git, data
 management) is the lab's [computing handbook](https://wcresko.github.io/lab_computing/)

@@ -4066,7 +4066,7 @@ display: none;
 </style>
 <meta property="og:title" content="scATAC-seq: how it works – Cresko Lab single-cell analysis">
 <meta property="og:description" content="What chromatin accessibility measures, what the files contain, how the quality metrics and methods in steps A01 to A09 work, and what goes wrong">
-<meta property="og:image" content="https://wcresko.github.io/scrnaseq_pipeline/sc/images/diagrams/overview_atac.jpeg">
+<meta property="og:image" content="https://wcresko.github.io/lab_rnaseq_atacseq/sc/images/diagrams/overview_atac.jpeg">
 <meta property="og:site_name" content="Cresko Lab single-cell analysis">
 <meta property="og:image:alt" content="Overview of ATAC-seq: Tn5 transposase inserts adapters into open chromatin, which is then sequenced.">
 </head>
@@ -4603,7 +4603,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/bulk/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/">
  <span class="dropdown-text">Bulk analysis: bulk RNA-seq and bulk ATAC-seq</span></a>
   </li>  
     </ul>
@@ -4611,7 +4611,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4649,7 +4649,7 @@ display: none;
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Further reading</a></li>
   <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/atac_concepts.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/atac_concepts.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -5001,7 +5001,7 @@ display: none;
 <section id="bulk" class="level2">
 <h2 class="anchored" data-anchor-id="bulk">Bulk ATAC-seq, for comparison</h2>
 <p>The lab also runs bulk ATAC-seq. The chemistry is the same, without the droplet step, and the analysis is the classic peak pipeline: trim, align (Bowtie2 or BWA), remove duplicates and mitochondrial reads, shift reads for the Tn5 insertion offset, call peaks with MACS2 or MACS3, build a consensus peak set across samples, count, and test differential accessibility with DESeq2 or edgeR. The QC vocabulary is identical (TSS enrichment, FRiP, fragment-length ladder), so the single-cell track’s metrics will look familiar. Single-cell adds the barcode, the sparsity, and the need to call cell types before comparing conditions.</p>
-<p>The bulk track scores each library against the ENCODE standards (TSS enrichment, mito and duplicate fractions, NRF, PBC1, PBC2, FRiP, IDR between replicates); the thresholds and the settings that carry them are tabulated on <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/learn/bulk_concepts.html#atac">Bulk concepts</a>. Cell Ranger ATAC reports the single-cell counterparts per sample (<a href="#qc">the six metrics</a>).</p>
+<p>The bulk track scores each library against the ENCODE standards (TSS enrichment, mito and duplicate fractions, NRF, PBC1, PBC2, FRiP, IDR between replicates); the thresholds and the settings that carry them are tabulated on <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/learn/bulk_concepts.html#atac">Bulk concepts</a>. Cell Ranger ATAC reports the single-cell counterparts per sample (<a href="#qc">the six metrics</a>).</p>
 </section>
 <section id="reading" class="level2">
 <h2 class="anchored" data-anchor-id="reading">Further reading</h2>
@@ -5019,7 +5019,7 @@ display: none;
 <section id="connections" class="level2">
 <h2 class="anchored" data-anchor-id="connections">Connections</h2>
 <ul>
-<li><strong>Steps that use this page:</strong> <a href="../guides/submit_atac.html">▶ submit_atac.sh</a> · <a href="../guides/A01_build_reference_atac.html">A01 · ATAC reference</a> · <a href="../guides/A02_cellranger_atac_count.html">A02 · cellranger-atac count</a> · <a href="../guides/A03_atac_qc_merge.html">A03 · ATAC QC and merging</a> · <a href="../guides/A04_atac_doublets.html">A04 · ATAC doublets</a> · <a href="../guides/A05_atac_integrate_cluster.html">A05 · LSI and clustering</a> · <a href="../guides/A06_atac_gene_activity.html">A06 · Gene activity and labels</a> · <a href="../guides/A08_atac_motifs.html">A08 · Motifs and chromVAR</a> · <a href="../guides/A09_links_footprints.html">A09 · Links and footprints</a> · <a href="../guides/J01_join_rna_atac.html">J01 · Joining RNA and ATAC</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA02_bulk_atac_align.html">BA02 · Align, filter, QC</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA03_bulk_atac_peaks.html">BA03 · Peaks and counts</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA05_bulk_atac_motifs.html">BA05 · Motifs in changed peaks</a></li>
+<li><strong>Steps that use this page:</strong> <a href="../guides/submit_atac.html">▶ submit_atac.sh</a> · <a href="../guides/A01_build_reference_atac.html">A01 · ATAC reference</a> · <a href="../guides/A02_cellranger_atac_count.html">A02 · cellranger-atac count</a> · <a href="../guides/A03_atac_qc_merge.html">A03 · ATAC QC and merging</a> · <a href="../guides/A04_atac_doublets.html">A04 · ATAC doublets</a> · <a href="../guides/A05_atac_integrate_cluster.html">A05 · LSI and clustering</a> · <a href="../guides/A06_atac_gene_activity.html">A06 · Gene activity and labels</a> · <a href="../guides/A08_atac_motifs.html">A08 · Motifs and chromVAR</a> · <a href="../guides/A09_links_footprints.html">A09 · Links and footprints</a> · <a href="../guides/J01_join_rna_atac.html">J01 · Joining RNA and ATAC</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA02_bulk_atac_align.html">BA02 · Align, filter, QC</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA03_bulk_atac_peaks.html">BA03 · Peaks and counts</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA05_bulk_atac_motifs.html">BA05 · Motifs in changed peaks</a></li>
 <li><strong>Config sections:</strong> <a href="../Config.html#cfg-atac">scATAC-seq track</a> · <a href="../Config.html#cfg-bulk-atac">Bulk ATAC-seq track</a></li>
 <li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#debug-slurm">Debugging a SLURM job</a> · <a href="../Troubleshooting.html#rerun-atac">Rerun recipes: scATAC-seq</a> · <a href="../Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></li>
 <li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
@@ -5150,7 +5150,7 @@ Zhang, Yong, Tao Liu, Clifford A. Meyer, et al. 2008. <span>“Model-Based Analy
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/sc");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/sc");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5481,11 +5481,11 @@ Zhang, Yong, Tao Liu, Clifford A. Meyer, et al. 2008. <span>“Model-Based Analy
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/atac_concepts.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/atac_concepts.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

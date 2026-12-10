@@ -4509,7 +4509,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -4517,7 +4517,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4552,7 +4552,7 @@ display: none;
   <li><a href="#design-notes" id="toc-design-notes" class="nav-link" data-scroll-target="#design-notes">Design and species notes for bulk</a></li>
   <li><a href="#crosswalk" id="toc-crosswalk" class="nav-link" data-scroll-target="#crosswalk">How Bulk Steps, Learn and Reference line up</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/bulk_steps.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/bulk_steps.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4588,7 +4588,7 @@ display: none;
 </header>
 
 
-<p>Every row below is one step. The <strong>Step page</strong> link opens that step’s own page, which always has the same parts: what the step does and why, what to check in its output, the settings you might change, common problems, the exact files it reads and writes, and where to go deeper. The <strong>Script</strong> column downloads the file itself. The single-cell tracks have their own hub, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/sc_steps.html">SC Steps</a>; what every track shares (setup, launching, outputs, resources) is on <a href="./Steps.html">Setting up and running</a>. New to bulk data? Read <a href="./learn/bulk_concepts.html">Bulk RNA-seq and ATAC-seq: how they work</a> first.</p>
+<p>Every row below is one step. The <strong>Step page</strong> link opens that step’s own page, which always has the same parts: what the step does and why, what to check in its output, the settings you might change, common problems, the exact files it reads and writes, and where to go deeper. The <strong>Script</strong> column downloads the file itself. The single-cell tracks have their own hub, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/sc_steps.html">SC Steps</a>; what every track shares (setup, launching, outputs, resources) is on <a href="./Steps.html">Setting up and running</a>. New to bulk data? Read <a href="./learn/bulk_concepts.html">Bulk RNA-seq and ATAC-seq: how they work</a> first.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -4815,15 +4815,15 @@ display: none;
 <ul>
 <li><strong>Same design, same engine.</strong> 07, A07, B04 and BA04 all call <code>run_de()</code> in <code>wf_common.R</code> with the <code>DE_*</code> settings, so switching <code>DE_METHOD</code> (DESeq2, edgeR, limma-voom) changes every track at once. Batches and covariates go in <code>DE_DESIGN</code>; every level needs at least two replicates, three for anything you would publish (<a href="./learn/design.html">Designing an experiment</a>).</li>
 <li><strong>Linking bulk to single cell.</strong> The <code>sc_sample</code> column of <code>samples_bulk.tsv</code> names the 10x sample a bulk library matches; B06 and B07 need it, BA06 needs a finished scATAC run (<a href="./learn/sample_sheet.html">The lab sample sheet</a>).</li>
-<li><strong>Reference.</strong> B01 and BA01 build their indexes from the same prepared reference as step 01 (mito genome appended, biotype-filtered GTF), so gene IDs match across tracks. Mito reads are removed by scaffold name in BA02 (<a href="https://wcresko.github.io/scrnaseq_pipeline/sc/sc_steps.html#species-design-notes">species notes</a>).</li>
-<li><strong>Enrichment.</strong> B05 is step 14 run with <code>--bulk</code>; it needs the same <code>EGGNOG_ANNOTATIONS</code> as the single-cell track, built once per species (<a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/13_eggnog_mapper.html">13</a>).</li>
+<li><strong>Reference.</strong> B01 and BA01 build their indexes from the same prepared reference as step 01 (mito genome appended, biotype-filtered GTF), so gene IDs match across tracks. Mito reads are removed by scaffold name in BA02 (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/sc_steps.html#species-design-notes">species notes</a>).</li>
+<li><strong>Enrichment.</strong> B05 is step 14 run with <code>--bulk</code>; it needs the same <code>EGGNOG_ANNOTATIONS</code> as the single-cell track, built once per species (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/13_eggnog_mapper.html">13</a>).</li>
 <li><strong>Peaks.</strong> BA03 calls MACS3 per sample and builds a consensus set by default; <code>ATAC_BULK_PEAKS=genrich</code> or <code>both</code> follows the Healey et al. 2026 recipe (<a href="./guides/BA03_bulk_atac_peaks.html">BA03</a>). Expected QC numbers and the ENCODE thresholds: <a href="./learn/bulk_concepts.html">Bulk concepts</a>.</li>
 <li><strong>Species pages</strong> carry the references, thresholds and gotchas: <a href="./learn/species/pipefish.html">pipefish</a>, <a href="./learn/species/stickleback.html">stickleback</a>, <a href="./learn/species/daphnia.html"><em>Daphnia</em></a>.</li>
 </ul>
 </section>
 <section id="crosswalk" class="level2">
 <h2 class="anchored" data-anchor-id="crosswalk">How Bulk Steps, Learn and Reference line up</h2>
-<p>Every step page carries a “Connections” box naming the <a href="./learn/index.html">Learn</a> section that explains it and the <a href="./Reference.html">Reference</a> sections that configure and fix it; this table is all the bulk steps at once. The single-cell half is on <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/sc_steps.html#crosswalk">SC Steps</a>; the whole table is on the Learn and Reference hubs.</p>
+<p>Every step page carries a “Connections” box naming the <a href="./learn/index.html">Learn</a> section that explains it and the <a href="./Reference.html">Reference</a> sections that configure and fix it; this table is all the bulk steps at once. The single-cell half is on <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/sc_steps.html#crosswalk">SC Steps</a>; the whole table is on the Learn and Reference hubs.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -4866,7 +4866,7 @@ display: none;
 </tr>
 <tr class="even">
 <td><a href="./guides/B05_bulk_enrichment.html">B05 · Bulk enrichment</a></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/learn/concepts.html#pvalues">What p-values do and don’t tell you</a> · <a href="./learn/reading_figures.html#enrichment">Enrichment plots</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/concepts.html#pvalues">What p-values do and don’t tell you</a> · <a href="./learn/reading_figures.html#enrichment">Enrichment plots</a></td>
 <td><a href="./Config.html#cfg-function">Functional annotation</a></td>
 <td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
 </tr>
@@ -4896,13 +4896,13 @@ display: none;
 </tr>
 <tr class="odd">
 <td><a href="./guides/BA02_bulk_atac_align.html">BA02 · Align, filter, QC</a></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/learn/atac_concepts.html#bulk">Bulk ATAC-seq, for comparison</a> · <a href="./learn/reading_figures.html#bulk">Bulk plots</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/atac_concepts.html#bulk">Bulk ATAC-seq, for comparison</a> · <a href="./learn/reading_figures.html#bulk">Bulk plots</a></td>
 <td><a href="./Config.html#cfg-bulk-atac">Bulk ATAC-seq track</a></td>
 <td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
 </tr>
 <tr class="even">
 <td><a href="./guides/BA03_bulk_atac_peaks.html">BA03 · Peaks and counts</a></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/learn/atac_concepts.html#peaks">Peaks: callers and consensus</a> · <a href="./learn/reading_figures.html#bulk">Bulk plots</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/atac_concepts.html#peaks">Peaks: callers and consensus</a> · <a href="./learn/reading_figures.html#bulk">Bulk plots</a></td>
 <td><a href="./Config.html#cfg-bulk-atac">Bulk ATAC-seq track</a></td>
 <td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
 </tr>
@@ -4914,7 +4914,7 @@ display: none;
 </tr>
 <tr class="even">
 <td><a href="./guides/BA05_bulk_atac_motifs.html">BA05 · Motifs in changed peaks</a></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/learn/atac_concepts.html#interpret">Reading the clusters: motifs</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/atac_concepts.html#interpret">Reading the clusters: motifs</a></td>
 <td><a href="./Config.html#cfg-bulk-atac">Bulk ATAC-seq track</a></td>
 <td><a href="./Troubleshooting.html#rerun-bulk">Rerun recipes: bulk tracks</a></td>
 </tr>
@@ -5019,7 +5019,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5350,11 +5350,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/bulk_steps.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/bulk_steps.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

@@ -2,7 +2,7 @@
 """tools/redirects.py - redirect pages for every URL of the one-site layout (before v0.13).
 
 In plain words:
-  Until v0.12 the site lived at the root of docs/ (…/scrnaseq_pipeline/Steps.html);
+  Until v0.12 the site lived at the root of docs/ (…/lab_scRNAseq_workflow/Steps.html);
   from v0.13 there are two sites, docs/sc/ and docs/bulk/, and a one-page
   landing at the root. Bookmarks, the lab's Slack history and the workshop
   still point at the old URLs, so this script writes a small HTML page at

@@ -4632,7 +4632,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -4640,7 +4640,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4683,7 +4683,7 @@ display: none;
   <li><a href="#v" id="toc-v" class="nav-link" data-scroll-target="#v">V</a></li>
   <li><a href="#w" id="toc-w" class="nav-link" data-scroll-target="#w">W</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/glossary.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/glossary.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4857,7 +4857,7 @@ A method that scores each cell for each <em>motif</em>: how much more (or less) 
 </dd>
 <dt><strong>CIS-BP</strong></dt>
 <dd>
-The Catalog of Inferred Sequence Binding Preferences: a database of transcription-factor motifs that, unlike <em>JASPAR</em>, includes motifs <strong>inferred</strong> for species without direct binding data from the TF’s DNA-binding domain similarity. The pipeline converts a CIS-BP bulk download with <code>tools/cisbp_to_pfm.R</code> for <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A08_atac_motifs.html">A08</a> (<code>ATAC_MOTIF_SOURCE=cisbp</code>), the better choice for a crustacean or fish than JASPAR’s vertebrate set. <a href="http://cisbp.ccbr.utoronto.ca/">Learn more →</a>
+The Catalog of Inferred Sequence Binding Preferences: a database of transcription-factor motifs that, unlike <em>JASPAR</em>, includes motifs <strong>inferred</strong> for species without direct binding data from the TF’s DNA-binding domain similarity. The pipeline converts a CIS-BP bulk download with <code>tools/cisbp_to_pfm.R</code> for <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A08_atac_motifs.html">A08</a> (<code>ATAC_MOTIF_SOURCE=cisbp</code>), the better choice for a crustacean or fish than JASPAR’s vertebrate set. <a href="http://cisbp.ccbr.utoronto.ca/">Learn more →</a>
 </dd>
 <dt><strong>Cluster</strong></dt>
 <dd>
@@ -4889,7 +4889,7 @@ When two factors change together so their effects cannot be separated, e.g. eve
 </dd>
 <dt><strong>Connectivity (WGCNA)</strong></dt>
 <dd>
-The sum of a gene’s adjacencies to all other genes in its module (intramodular connectivity, <em>kME</em> when expressed as correlation with the module eigengene). Hub genes have the highest connectivity; the drop-out test of <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/09_wgcna.html#connectivity">09c</a> ranks hubs by how much module connectivity falls when they are removed.
+The sum of a gene’s adjacencies to all other genes in its module (intramodular connectivity, <em>kME</em> when expressed as correlation with the module eigengene). Hub genes have the highest connectivity; the drop-out test of <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/09_wgcna.html#connectivity">09c</a> ranks hubs by how much module connectivity falls when they are removed.
 </dd>
 <dt><strong>Consensus peaks</strong></dt>
 <dd>
@@ -5060,7 +5060,7 @@ A consumable device used in sequencing platforms on which DNA or RNA fragments a
 </dd>
 <dt><strong>Footprint (TF footprint)</strong></dt>
 <dd>
-In ATAC-seq, the dip in Tn5 insertions at a bound transcription-factor motif, flanked by raised insertions where the nucleosome-free DNA is exposed. Aggregating insertion profiles around every instance of a <em>motif</em> per cluster shows which cell types have that factor bound. <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A09_links_footprints.html">A09</a> draws footprints for the top <code>ATAC_FOOTPRINT_N</code> motifs per cluster (Signac <code>Footprint()</code>).
+In ATAC-seq, the dip in Tn5 insertions at a bound transcription-factor motif, flanked by raised insertions where the nucleosome-free DNA is exposed. Aggregating insertion profiles around every instance of a <em>motif</em> per cluster shows which cell types have that factor bound. <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A09_links_footprints.html">A09</a> draws footprints for the top <code>ATAC_FOOTPRINT_N</code> motifs per cluster (Signac <code>Footprint()</code>).
 </dd>
 <dt><strong>Fragment file</strong></dt>
 <dd>
@@ -5101,7 +5101,7 @@ A framework that extends linear regression to non-normal response variables by l
 </dd>
 <dt><strong>Gene regulatory network (GRN)</strong></dt>
 <dd>
-A graph of which transcription factors regulate which genes, inferred from expression (SCENIC), from paired expression and accessibility (Pando, FigR) or from both plus a prior graph (GLUE). Step <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/18_grn.html">18</a> writes a TF × cell-type activity table; the lab’s craniofacial work draws such networks in Cytoscape.
+A graph of which transcription factors regulate which genes, inferred from expression (SCENIC), from paired expression and accessibility (Pando, FigR) or from both plus a prior graph (GLUE). Step <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/18_grn.html">18</a> writes a TF × cell-type activity table; the lab’s craniofacial work draws such networks in Cytoscape.
 </dd>
 <dt><strong>GENESPACE</strong></dt>
 <dd>
@@ -5142,7 +5142,7 @@ Hierarchical Data Format version 5 — a binary file format that organizes data 
 </dd>
 <dt><strong>HOMER</strong></dt>
 <dd>
-A command-line suite for motif discovery and enrichment (<code>findMotifsGenome.pl</code>, <code>annotatePeaks.pl</code>). The classic alternative to Signac’s <code>FindMotifs</code> and chromVAR; takes a BED file of peaks and a genome and returns known and de novo motifs with p-values. See <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A08_atac_motifs.html#alternative-homer">A08</a>.
+A command-line suite for motif discovery and enrichment (<code>findMotifsGenome.pl</code>, <code>annotatePeaks.pl</code>). The classic alternative to Signac’s <code>FindMotifs</code> and chromVAR; takes a BED file of peaks and a genome and returns known and de novo motifs with p-values. See <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A08_atac_motifs.html#alternative-homer">A08</a>.
 </dd>
 <dt><strong>HPC cluster</strong></dt>
 <dd>
@@ -5213,7 +5213,7 @@ Converting genomic coordinates from one assembly to another (hg19 to hg38, mm10 
 </dd>
 <dt><strong>liftOver / halLiftover</strong></dt>
 <dd>
-Mapping genomic intervals (peaks, elements) from one genome’s coordinates to another through a pairwise chain or a Cactus <code>.hal</code> alignment, so that “the same element” can be compared across species. <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/learn/conserved_elements.html">Conserved elements</a>.
+Mapping genomic intervals (peaks, elements) from one genome’s coordinates to another through a pairwise chain or a Cactus <code>.hal</code> alignment, so that “the same element” can be compared across species. <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/conserved_elements.html">Conserved elements</a>.
 </dd>
 <dt><strong>Likelihood-ratio test (LRT)</strong></dt>
 <dd>
@@ -5373,7 +5373,7 @@ In ATAC-seq, a genomic region with more fragments than background: an accessible
 </dd>
 <dt><strong>Peak calling</strong></dt>
 <dd>
-Finding the genomic intervals where sequenced fragments pile up above background; those intervals are the <em>peaks</em> that become the features of a scATAC-seq matrix. Done by Cell Ranger ATAC on pooled nuclei, and optionally again per cluster with MACS3 in <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A05_atac_integrate_cluster.html">A05</a>.
+Finding the genomic intervals where sequenced fragments pile up above background; those intervals are the <em>peaks</em> that become the features of a scATAC-seq matrix. Done by Cell Ranger ATAC on pooled nuclei, and optionally again per cluster with MACS3 in <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A05_atac_integrate_cluster.html">A05</a>.
 </dd>
 <dt><strong>perMANOVA</strong></dt>
 <dd>
@@ -5381,7 +5381,7 @@ Permutational multivariate analysis of variance (vegan’s <code>adonis2</code>)
 </dd>
 <dt><strong>phastCons</strong></dt>
 <dd>
-A phylogenetic hidden Markov model that scores each base of a multiple alignment for conservation and calls conserved elements (Siepel <em>et al.</em> 2005). Used on a Cactus alignment to ask whether ATAC peaks sit on old sequence. <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/learn/conserved_elements.html">Conserved elements</a>.
+A phylogenetic hidden Markov model that scores each base of a multiple alignment for conservation and calls conserved elements (Siepel <em>et al.</em> 2005). Used on a Cactus alignment to ask whether ATAC peaks sit on old sequence. <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/conserved_elements.html">Conserved elements</a>.
 </dd>
 <dt><strong>Picard</strong></dt>
 <dd>
@@ -5760,7 +5760,7 @@ Small, Clayton M., Kathryn Milligan-Myhre, Susan Bassham, Karen Guillemin, and W
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -6091,11 +6091,11 @@ Small, Clayton M., Kathryn Milligan-Myhre, Susan Bassham, Karen Guillemin, and W
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/glossary.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/glossary.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

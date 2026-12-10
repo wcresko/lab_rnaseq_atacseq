@@ -43,7 +43,7 @@ cat > "${b}/README.md" <<EOR
 # ${run_id}: analysed data bundle
 
 Species: ${SPECIES:-?}. Produced with the Cresko Lab scRNA-seq workflow v${ver} (commit ${commit}),
-https://github.com/wcresko/scrnaseq_pipeline, on the University of Oregon Talapas cluster. Packaged $(date -I).
+https://github.com/wcresko/lab_rnaseq_atacseq, on the University of Oregon Talapas cluster. Packaged $(date -I).
 
 - objects/      Seurat (.rds; Seurat ${seurat:-?}) and AnnData (.h5ad) objects. \`readRDS()\` in R; \`anndata.read_h5ad()\` in Python.
                 06_annotated.rds carries per-cell metadata (sample, condition, cluster, celltype, QC) and the integrated embedding.

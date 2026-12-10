@@ -7684,7 +7684,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/bulk/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/">
  <span class="dropdown-text">Bulk analysis: bulk RNA-seq and bulk ATAC-seq</span></a>
   </li>  
     </ul>
@@ -7692,7 +7692,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -7719,7 +7719,7 @@ display: none;
   <li><a href="#not-answered" id="toc-not-answered" class="nav-link" data-scroll-target="#not-answered">Questions the pipeline does not answer</a></li>
   <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/which_analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/which_analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -7783,9 +7783,9 @@ display: none;
 </div>
 <section id="before" class="level2">
 <h2 class="anchored" data-anchor-id="before">Before you design the experiment</h2>
-<p>The questions biologists ask before the samples exist, with the short answers the lab works from. The long answers are in <a href="../learn/design.html">Designing an experiment</a> and <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/learn/bulk_concepts.html">Bulk RNA-seq and ATAC-seq</a>.</p>
+<p>The questions biologists ask before the samples exist, with the short answers the lab works from. The long answers are in <a href="../learn/design.html">Designing an experiment</a> and <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/learn/bulk_concepts.html">Bulk RNA-seq and ATAC-seq</a>.</p>
 <ul>
-<li><strong>Single-cell or bulk?</strong> Bulk when the question is a difference between conditions, populations or time points in a tissue whose composition you already know, and when many samples matter more than resolution. Single-cell when the question is <em>which cells</em>: new cell types, a response in one population, trajectories, regulation per cell type. Many projects do both: a few 10x samples for the atlas, bulk for the replication (<a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/B06_bulk_vs_pseudobulk.html">B06</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/B07_bulk_deconvolution.html">B07</a>).</li>
+<li><strong>Single-cell or bulk?</strong> Bulk when the question is a difference between conditions, populations or time points in a tissue whose composition you already know, and when many samples matter more than resolution. Single-cell when the question is <em>which cells</em>: new cell types, a response in one population, trajectories, regulation per cell type. Many projects do both: a few 10x samples for the atlas, bulk for the replication (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/B06_bulk_vs_pseudobulk.html">B06</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/B07_bulk_deconvolution.html">B07</a>).</li>
 <li><strong>Cells or nuclei?</strong> Nuclei for frozen tissue, for tissues that do not dissociate into intact cells (brain, muscle, adult fish tissues with tough matrix), and when dissociation stress would dominate; cells when cytoplasmic RNA matters (more genes per cell, better for velocity and communication). Nuclei need <code>CR_INCLUDE_INTRONS=true</code> (the default) and <code>SAMPLE_TYPE=nuclei</code>.</li>
 <li><strong>How many cells per sample?</strong> Enough to see the rarest type you care about at least 50 times: at 1 % abundance that is 5,000 cells; at 0.1 %, 50,000. A 10x channel yields 5,000 to 10,000 good cells; <code>tools/power_pseudobulk.R</code> estimates from the lab’s own pilots (<a href="../guides/tools.html#power">Tools: power</a>).</li>
 <li><strong>How many samples?</strong> Three biological replicates per condition is the floor for DE and abundance; cells within a sample are not replicates. Four samples on one lane is a pilot; eight is an experiment. Spread conditions across chips and days, never one condition per day (<a href="../learn/design.html#batch">batch</a>).</li>
@@ -7922,27 +7922,27 @@ display: none;
 <tr class="even">
 <td>Does the bulk experiment agree with the single-cell one?</td>
 <td>B04, B06</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/B04_bulk_de.html">Bulk DE</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/B06_bulk_vs_pseudobulk.html">Bulk vs summed single-cell</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/B04_bulk_de.html">Bulk DE</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/B06_bulk_vs_pseudobulk.html">Bulk vs summed single-cell</a></td>
 </tr>
 <tr class="odd">
 <td>Does the composition shift hold across many cheap samples?</td>
 <td>B07</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/B07_bulk_deconvolution.html">Deconvolution</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/B07_bulk_deconvolution.html">Deconvolution</a></td>
 </tr>
 <tr class="even">
 <td>Does my suspension represent the tissue (what did dissociation lose)?</td>
 <td>B06</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/B06_bulk_vs_pseudobulk.html">Bulk vs summed single-cell</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/B06_bulk_vs_pseudobulk.html">Bulk vs summed single-cell</a></td>
 </tr>
 <tr class="odd">
 <td>Which regions differ in accessibility between populations (no single cells)?</td>
 <td>BA04, BA05</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA04_bulk_atac_da.html">Bulk differential accessibility</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA05_bulk_atac_motifs.html">Motifs</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA04_bulk_atac_da.html">Bulk differential accessibility</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA05_bulk_atac_motifs.html">Motifs</a></td>
 </tr>
 <tr class="even">
 <td>Which cell type carries a bulk chromatin change?</td>
 <td>BA06</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA06_bulk_vs_scatac.html">Bulk vs single-cell ATAC</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA06_bulk_vs_scatac.html">Bulk vs single-cell ATAC</a></td>
 </tr>
 <tr class="odd">
 <td>My design has more than one factor</td>
@@ -8061,7 +8061,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/sc");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/sc");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -8392,11 +8392,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/which_analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/which_analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

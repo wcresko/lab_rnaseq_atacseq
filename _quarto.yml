@@ -38,7 +38,7 @@ project:
     - "_redirects.tsv"
 
 website:
-  repo-url: https://github.com/wcresko/scrnaseq_pipeline
+  repo-url: https://github.com/wcresko/lab_rnaseq_atacseq
   repo-branch: main
   repo-actions: [edit, issue]
   open-graph: true
@@ -48,7 +48,7 @@ website:
   page-navigation: true
   back-to-top-navigation: true
   page-footer:
-    left: "© Cresko Laboratory · University of Oregon · pipeline v{{< var version >}} · code [MIT](https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE), text [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+    left: "© Cresko Laboratory · University of Oregon · pipeline v{{< var version >}} · code [MIT](https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE), text [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
     right: "Built with [Quarto](https://quarto.org)"
 
 # Citations: every page can cite workshop/pipeline papers with [@key].

@@ -24,8 +24,8 @@ sed -i.bak "s#^export WORK=.*#export WORK=/projects/\${PIRG}/\${USER}/${name}   
   && rm -f "$dest/config/config.sh.bak"
 cat > "$dest/README.md" <<EOT
 # ${name}
-Analysis project created $(date +%F) from lab_scRNAseq_workflow $(cat "$src/VERSION" 2>/dev/null).
-Workflow docs: https://wcresko.github.io/scrnaseq_pipeline/
+Analysis project created $(date +%F) from lab_rnaseq_atacseq $(cat "$src/VERSION" 2>/dev/null).
+Workflow docs: https://wcresko.github.io/lab_rnaseq_atacseq/
 1. Edit config/config.sh (WORK, SPECIES, GENOME_FASTA, GENOME_GTF, FASTQ_DIR, MITO_PATTERN).
 2. Fill config/samples.tsv (sample_id fastq_sample condition replicate).
 3. bash scripts/00_stage_check.sh, then cd scripts && ./submit_all.sh
@@ -37,7 +37,7 @@ logs/*
 *.rds
 *.h5ad
 EOT
-( cd "$dest" && git init -q && git add -A && git commit -qm "New project ${name} from lab_scRNAseq_workflow $(cat "$src/VERSION" 2>/dev/null)" )
+( cd "$dest" && git init -q && git add -A && git commit -qm "New project ${name} from lab_rnaseq_atacseq $(cat "$src/VERSION" 2>/dev/null)" )
 sp=$(echo "${name}" | cut -d_ -f1); ti=$(echo "${name}" | cut -d_ -f2)
 bash "$src/tools/registry_add.sh" --run-id "${name}" --species "${sp}" --tissue "${ti}" --track rna --status test \
      --work-path "/projects/\${PIRG}/\${USER}/${name}" --n-samples "" --delivery-date "" --raw-path "" < /dev/null >/dev/null 2>&1 \

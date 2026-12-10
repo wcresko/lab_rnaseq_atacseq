@@ -60,7 +60,7 @@ git push --tags
 7. If a tool was updated in `envs/`, rebuild the env, run `envs/make_lockfiles.sh`, and commit the lock files with the release.
 8. Post the changelog entry to the lab channel; a run started after this date records the new version in its `provenance/`.
 
-The monthly [version watch](https://github.com/wcresko/scrnaseq_pipeline/actions) opens an issue when a pinned tool in `config/software_inventory.tsv` is behind its latest release; updating is a release decision, never automatic.
+The monthly [version watch](https://github.com/wcresko/lab_rnaseq_atacseq/actions) opens an issue when a pinned tool in `config/software_inventory.tsv` is behind its latest release; updating is a release decision, never automatic.
 
 ## Adding a step {#new-step}
 

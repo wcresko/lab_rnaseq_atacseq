@@ -7595,7 +7595,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -7603,7 +7603,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -7632,7 +7632,7 @@ display: none;
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/bulk_concepts.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/bulk_concepts.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -7668,7 +7668,7 @@ display: none;
 </header>
 
 
-<p>Bulk sequencing measures a whole sample at once: every transcript (RNA-seq) or every open stretch of chromatin (ATAC-seq) in a piece of tissue, pooled over all its cells. It is cheaper per sample than single-cell by an order of magnitude, it needs no dissociation, and it has decades of statistics behind it. What it cannot do is say which cells produced the signal. The lab’s bulk tracks exist so that the two kinds of data answer each other: bulk for many samples, conditions and populations, single-cell for the cell-type resolution, both run through one configuration so the results line up gene for gene and peak for peak. If single-cell is new to you, read <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/learn/concepts.html">Core concepts</a> first; if chromatin is, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/learn/atac_concepts.html">scATAC-seq: how it works</a>.</p>
+<p>Bulk sequencing measures a whole sample at once: every transcript (RNA-seq) or every open stretch of chromatin (ATAC-seq) in a piece of tissue, pooled over all its cells. It is cheaper per sample than single-cell by an order of magnitude, it needs no dissociation, and it has decades of statistics behind it. What it cannot do is say which cells produced the signal. The lab’s bulk tracks exist so that the two kinds of data answer each other: bulk for many samples, conditions and populations, single-cell for the cell-type resolution, both run through one configuration so the results line up gene for gene and peak for peak. If single-cell is new to you, read <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/concepts.html">Core concepts</a> first; if chromatin is, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/atac_concepts.html">scATAC-seq: how it works</a>.</p>
 <section id="rna" class="level2">
 <h2 class="anchored" data-anchor-id="rna">What a bulk RNA-seq library measures</h2>
 <p>Tissue is lysed, RNA is extracted, and messenger RNA is selected either by its poly-A tail (most kits) or by removing ribosomal RNA (needed for degraded or non-polyadenylated samples). The RNA is reverse-transcribed, fragmented, ligated to adapters and sequenced, usually paired-end, 50 to 150 bases per read. Most current kits, including the ones GC3F uses, are <strong>stranded</strong> by the dUTP method: the second read maps to the gene’s strand, which is what salmon calls library type <code>ISR</code>. Strandedness matters for genes that overlap on opposite strands, which draft annotations have many of; the pipeline detects it (<code>BULK_LIBTYPE=A</code>) and you check the result.</p>
@@ -8000,7 +8000,7 @@ Zhang, Yong, Tao Liu, Clifford A. Meyer, et al. 2008. <span>“Model-Based Analy
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -8331,11 +8331,11 @@ Zhang, Yong, Tao Liu, Clifford A. Meyer, et al. 2008. <span>“Model-Based Analy
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/bulk_concepts.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/bulk_concepts.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

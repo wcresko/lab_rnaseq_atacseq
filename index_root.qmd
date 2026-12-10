@@ -59,10 +59,10 @@ reference, design and enrichment as the single-cell tracks.
 The three sites share one style and link to each other wherever a step
 needs a skill or a result from another. Every pipeline run ends with a
 provenance folder and a citable version; the code is on
-[GitHub](https://github.com/wcresko/scrnaseq_pipeline).
+[GitHub](https://github.com/wcresko/lab_rnaseq_atacseq).
 
 ------------------------------------------------------------------------
 
 *Questions or improvements: open an issue on
-[GitHub](https://github.com/wcresko/scrnaseq_pipeline), or find us at the
+[GitHub](https://github.com/wcresko/lab_rnaseq_atacseq), or find us at the
 [Cresko Lab](https://creskolab.uoregon.edu).*

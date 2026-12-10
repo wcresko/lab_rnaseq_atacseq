@@ -7611,7 +7611,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -7619,7 +7619,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -7648,7 +7648,7 @@ display: none;
   <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources: what each job asks for</a></li>
   <li><a href="#checkpoints" id="toc-checkpoints" class="nav-link" data-scroll-target="#checkpoints">Checkpoints: what a rerun skips</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/Steps.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/Steps.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -7684,7 +7684,7 @@ display: none;
 </header>
 
 
-<p>This page is what the four tracks share: how to set the pipeline up once, how to launch any track, how the two-pass loop works, what a run writes and what each job asks of Talapas. The steps themselves, one table row per script with its own page, are on two hub pages: <strong><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/sc_steps.html">SC Steps</a></strong> for scRNA-seq, scATAC-seq and joining them (the single-cell site), and <strong><a href="./bulk_steps.html">Bulk Steps</a></strong> for bulk RNA-seq and bulk ATAC-seq (the bulk site); both sites are rendered from the same repository. Deploying the pipeline? Clone the repository rather than downloading files one by one; <code>scripts/</code>, <code>envs/</code>, <code>tools/</code> and <code>config/</code> are exactly what you copy to Talapas. The computing underneath (Talapas, SLURM, environments, Positron, Git) is on the <a href="https://wcresko.github.io/lab_computing/">computing handbook</a>.</p>
+<p>This page is what the four tracks share: how to set the pipeline up once, how to launch any track, how the two-pass loop works, what a run writes and what each job asks of Talapas. The steps themselves, one table row per script with its own page, are on two hub pages: <strong><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/sc_steps.html">SC Steps</a></strong> for scRNA-seq, scATAC-seq and joining them (the single-cell site), and <strong><a href="./bulk_steps.html">Bulk Steps</a></strong> for bulk RNA-seq and bulk ATAC-seq (the bulk site); both sites are rendered from the same repository. Deploying the pipeline? Clone the repository rather than downloading files one by one; <code>scripts/</code>, <code>envs/</code>, <code>tools/</code> and <code>config/</code> are exactly what you copy to Talapas. The computing underneath (Talapas, SLURM, environments, Positron, Git) is on the <a href="https://wcresko.github.io/lab_computing/">computing handbook</a>.</p>
 <section id="tracks" class="level2">
 <h2 class="anchored" data-anchor-id="tracks">The four tracks</h2>
 <p>One configuration file, one reference, one experimental design and one enrichment step serve four kinds of data. Each track is a chain of SLURM jobs launched by one command; the single-cell tracks are the lab’s descendants of the workshop, the bulk tracks are thin on purpose.</p>
@@ -7740,14 +7740,14 @@ display: none;
 <tr class="odd">
 <td>scRNA-seq</td>
 <td><code>./submit_all.sh</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/sc_steps.html#rna">SC Steps: 00 to 17</a></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/learn/concepts.html">Core concepts</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/sc_steps.html#rna">SC Steps: 00 to 17</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/concepts.html">Core concepts</a></td>
 </tr>
 <tr class="even">
 <td>scATAC-seq</td>
 <td><code>./submit_atac.sh</code></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/sc_steps.html#atac">SC Steps: A01 to A09, J01, J02</a></td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/learn/atac_concepts.html">scATAC-seq: how it works</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/sc_steps.html#atac">SC Steps: A01 to A09, J01, J02</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/atac_concepts.html">scATAC-seq: how it works</a></td>
 </tr>
 <tr class="odd">
 <td>Bulk RNA-seq</td>
@@ -7780,8 +7780,8 @@ display: none;
 <p>If the lab already has a shared set, skip the build and set <code>ENV_PREFIX_DIR=/projects/nereus/shared/envs</code> in <code>config.sh</code>. Details, the commands by hand, checks and fixes: <a href="./learn/environments.html#build">Conda environments</a>. Images instead of environments: <a href="./learn/environments.html#containers">Containers</a>.</p></li>
 <li><p><strong>Install Cell Ranger</strong> (and cellranger-atac for the ATAC track) by hand; Talapas’s module is from 2019. Get the current tarball from the 10x download page (it needs a fresh signed URL), untar under <code>/projects/&lt;pirg&gt;/&lt;duckid&gt;/software/</code>, and point <code>CELLRANGER</code> (<code>CELLRANGER_ATAC</code>) in <code>config.sh</code> at the binary. Walkthrough: workshop Module 12.</p></li>
 <li><p><strong>Stage the raw data</strong>: copy the GC3F delivery into <code>${FASTQ_DIR}</code> (<code>ATAC_FASTQ_DIR</code>, <code>BULK_FASTQ_DIR</code>, <code>BATAC_FASTQ_DIR</code> for the other tracks) with its <code>delivery_record.txt</code> (<a href="https://wcresko.github.io/lab_computing/learn/gc3f.html">GC3F and the lab’s data rule</a>). GC3F delivers demultiplexed <code>*_S*_L00*_R[12]_001.fastq.gz</code>, exactly what <code>cellranger count --fastqs</code> expects; no <code>mkfastq</code> step. Every <code>fastq_sample</code> prefix in the sample sheet must match file names in the folder; step 00 checks.</p></li>
-<li><p><strong>Stage the genome</strong>: FASTA and GTF for the species into <code>${REF_DIR}</code> (see the <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/sc_steps.html#species-design-notes">species notes</a> for sources). Two checks that save hours: <code>grep -c &#39;   gene    &#39; genes.gtf</code> is nonzero, and chromosome names match between FASTA headers and GTF column 1. The mito genome can be appended at build time (<code>MITO_FASTA</code>, <code>MITO_GTF</code>).</p></li>
-<li><p><strong>Once per species, after the first run</strong>: the eggNOG annotation (<a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/13_eggnog_mapper.html">13</a>), the ortholog table, the cell-cycle, stress and mito gene lists (<a href="./guides/tools.html">Tools</a>).</p></li>
+<li><p><strong>Stage the genome</strong>: FASTA and GTF for the species into <code>${REF_DIR}</code> (see the <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/sc_steps.html#species-design-notes">species notes</a> for sources). Two checks that save hours: <code>grep -c &#39;   gene    &#39; genes.gtf</code> is nonzero, and chromosome names match between FASTA headers and GTF column 1. The mito genome can be appended at build time (<code>MITO_FASTA</code>, <code>MITO_GTF</code>).</p></li>
+<li><p><strong>Once per species, after the first run</strong>: the eggNOG annotation (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/13_eggnog_mapper.html">13</a>), the ortholog table, the cell-cycle, stress and mito gene lists (<a href="./guides/tools.html">Tools</a>).</p></li>
 </ol>
 </section>
 <section id="setup" class="level2">
@@ -7843,11 +7843,11 @@ display: none;
 <tr class="even">
 <td><a href="config/annotation_log_template.tsv" download><code>annotation_log_template.tsv</code></a></td>
 <td>The annotation log: cluster, cell type, evidence, who, when. Step 06 prefills one; the filled file becomes <code>CELLTYPE_MAP</code>.</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/06_markers_annotate.html">06 · Markers and annotation</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/06_markers_annotate.html">06 · Markers and annotation</a></td>
 </tr>
 <tr class="odd">
 <td><a href="VERSION" download><code>VERSION</code></a></td>
-<td>Pipeline version 0.13.0, written into every run’s provenance folder.</td>
+<td>Pipeline version 0.13.1, written into every run’s provenance folder.</td>
 <td><a href="./learn/changelog.html">Changelog</a></td>
 </tr>
 </tbody>
@@ -7865,7 +7865,7 @@ display: none;
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="va">SKIP_REF</span><span class="op">=</span>1 <span class="ex">./submit_bulk.sh</span>    <span class="co"># reruns, once the index exists</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Bulk ATAC-seq: <code>./00_stage_check.sh bulk_atac</code> then <code>./submit_bulk_atac.sh</code> (<a href="./guides/submit_bulk_atac.html">details</a>).</li>
-<li>The single-cell tracks (<code>./submit_all.sh</code>, <code>./submit_atac.sh</code>) are launched the same way: <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/Steps.html#run">single-cell site</a>.</li>
+<li>The single-cell tracks (<code>./submit_all.sh</code>, <code>./submit_atac.sh</code>) are launched the same way: <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/Steps.html#run">single-cell site</a>.</li>
 </ul>
 <p>A failed stage cancels its dependents (<code>DependencyNeverSatisfied</code> in <code>squeue</code>); fix the problem and rerun the launcher with <code>SKIP_REF=1</code>. Checkpoints make finished R steps, finished Cell Ranger samples and finished velocyto samples a no-op; mkref (unless skipped), scVelo and the report always run again (<a href="./Troubleshooting.html#rerun-recipes">Troubleshooting</a>).</p>
 <p><strong>First time with real data?</strong> Run the bulk track on the yeast test sets in <code>validate/</code> first (under an hour: <a href="./learn/validated_runs.html">Validated runs</a>), then on one lane of your own samples before the whole delivery.</p>
@@ -7879,7 +7879,7 @@ display: none;
 <li><strong>Strandedness and QC flags.</strong> B04 stops when salmon or RSeQC finds a library type other than <code>BULK_LIBTYPE</code>, and BA04 marks samples that miss the ENCODE standards in <code>qc_all_samples.tsv</code>. Read <code>multiqc_report.html</code> and the QC tables, fix <code>BULK_LIBTYPE</code> or drop a sample in the sheet, delete the B04 (or BA04) checkpoint and resubmit the R job (<a href="./Troubleshooting.html#rerun-bulk">rerun recipes</a>).</li>
 <li><strong>The design.</strong> The first DE tables show whether a batch column is confounded (<code>!! batch confounding</code>), whether <code>DE_BLOCK</code> helps, and which contrasts matter. Change the <code>DE_*</code> lines, delete from B04 onwards, resubmit: minutes, not hours.</li>
 </ol>
-<p>The single-cell tracks have a longer loop (QC thresholds, then annotation): <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/Steps.html#two-pass">the single-cell site</a>.</p>
+<p>The single-cell tracks have a longer loop (QC thresholds, then annotation): <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/Steps.html#two-pass">the single-cell site</a>.</p>
 </section>
 <section id="outputs" class="level2">
 <h2 class="anchored" data-anchor-id="outputs">What comes out</h2>
@@ -8191,7 +8191,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -8522,11 +8522,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/Steps.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/Steps.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

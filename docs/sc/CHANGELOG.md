@@ -13,6 +13,30 @@ results. v1.0.0 is reserved for the first validated run (see Validated runs).
 
 Nothing yet.
 
+## [0.13.1] - 2026-12-10
+
+The repository was renamed from `lab_scRNAseq_workflow` to
+`lab_rnaseq_atacseq`, to say that it holds both RNA-seq and ATAC-seq
+workflows (single-cell and bulk). The sites moved with it, to
+https://wcresko.github.io/lab_rnaseq_atacseq/ (`sc/`, `bulk/`). GitHub
+forwards the old repository URL for git and the web, but not the old Pages
+address, so every link now uses the new one. No script or setting changed;
+results are identical to 0.13.0.
+
+- Site URLs and repository links updated in `_quarto.yml`,
+  `_quarto-sc.yml`, `_quarto-bulk.yml`, `_quarto-root.yml`,
+  `_variables.yml`, `index.qmd`, `index_root.qmd`, `README.md`, `LICENSE`,
+  `references.bib`, `learn/methods.qmd`, `learn/contributing.qmd`,
+  `tools/methods_text.R`, `tools/package_results.sh` and
+  `tools/new_project.sh`. Several of these still pointed at
+  `scrnaseq_pipeline`, a name the repository never had.
+- The Talapas clone folder in `tools/storage_report.scrontab` and the
+  container labels (`containers/r.def`, `containers/bulk.def`) now use the
+  new name. A fresh `git clone` makes a `lab_rnaseq_atacseq/` folder.
+- The methods text and the BibTeX entry name the workflow "Cresko Lab bulk
+  and single cell analysis workflow" (the methods page's example entry was
+  still at 0.11.0).
+
 ## [0.13.0] - 2026-12-10
 
 The one site became three. The computing pages (Talapas, SLURM, conda and

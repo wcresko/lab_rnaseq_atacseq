@@ -4636,7 +4636,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/bulk/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/">
  <span class="dropdown-text">Bulk analysis: bulk RNA-seq and bulk ATAC-seq</span></a>
   </li>  
     </ul>
@@ -4644,7 +4644,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4669,7 +4669,7 @@ display: none;
   <li><a href="#move-peaks-between-genomes" id="toc-move-peaks-between-genomes" class="nav-link" data-scroll-target="#move-peaks-between-genomes">3 · Move peaks between genomes</a></li>
   <li><a href="#where-this-leads" id="toc-where-this-leads" class="nav-link" data-scroll-target="#where-this-leads">Where this leads</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/conserved_elements.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/conserved_elements.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4705,7 +4705,7 @@ display: none;
 </header>
 
 
-<p>Differential accessibility says <em>where</em> chromatin changed between species; conservation says whether the sequence under a peak is old. The 2026 study asked both: which pipefish craniofacial peaks sit on elements conserved across teleosts, and which have been lost or gained <span class="citation" data-cites="healey2026cnc">(<a href="#ref-healey2026cnc" role="doc-biblioref">Healey et al. 2026</a>)</span>. The pipeline stops at the peak tables (<a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA04_bulk_atac_da.html">BA04</a>, <a href="../guides/A08_atac_motifs.html">A08</a>); this page is the manual continuation, run once per set of genomes.</p>
+<p>Differential accessibility says <em>where</em> chromatin changed between species; conservation says whether the sequence under a peak is old. The 2026 study asked both: which pipefish craniofacial peaks sit on elements conserved across teleosts, and which have been lost or gained <span class="citation" data-cites="healey2026cnc">(<a href="#ref-healey2026cnc" role="doc-biblioref">Healey et al. 2026</a>)</span>. The pipeline stops at the peak tables (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA04_bulk_atac_da.html">BA04</a>, <a href="../guides/A08_atac_motifs.html">A08</a>); this page is the manual continuation, run once per set of genomes.</p>
 <section id="align-the-genomes" class="level2">
 <h2 class="anchored" data-anchor-id="align-the-genomes">1 · Align the genomes</h2>
 <p>Progressive Cactus <span class="citation" data-cites="armstrong2020cactus">(<a href="#ref-armstrong2020cactus" role="doc-biblioref"><span class="nocase">Armstrong et al.</span> 2020</a>)</span> builds a reference-free whole-genome alignment from a guide tree and soft-masked FASTAs. It is a day or more on Talapas for four fish genomes; run it on <code>computelong</code> with the Cactus container:</p>
@@ -4731,7 +4731,7 @@ display: none;
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">bedtools</span> intersect <span class="at">-u</span> <span class="at">-a</span> da_up_in_stickleback.bed <span class="at">-b</span> conserved.bed <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>      <span class="co"># DA peaks on conserved elements</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">bedtools</span> intersect <span class="at">-v</span> <span class="at">-a</span> <span class="va">${BATAC_OUT}</span>/BA03_peaks/consensus_peaks.bed <span class="at">-b</span> <span class="op">&lt;(</span><span class="ex">halLiftover</span> fishes.hal stickleback stickleback_peaks.bed pipefish /dev/stdout<span class="op">)</span>   <span class="co"># pipefish peaks with no stickleback counterpart</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Report the fraction of DA peaks on conserved elements against the fraction for all peaks (a hypergeometric test, as in <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/guides/BA05_bulk_atac_motifs.html">BA05</a> for motifs), and the motif content of lineage-specific peaks.</p>
+<p>Report the fraction of DA peaks on conserved elements against the fraction for all peaks (a hypergeometric test, as in <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/guides/BA05_bulk_atac_motifs.html">BA05</a> for motifs), and the motif content of lineage-specific peaks.</p>
 </section>
 <section id="where-this-leads" class="level2">
 <h2 class="anchored" data-anchor-id="where-this-leads">Where this leads</h2>
@@ -4838,7 +4838,7 @@ Healey, Hope, Clara Rehmann, Susan Bassham, and William A. Cresko. 2026. <span>�
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/sc");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/sc");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5169,11 +5169,11 @@ Healey, Hope, Clara Rehmann, Susan Bassham, and William A. Cresko. 2026. <span>�
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/conserved_elements.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/conserved_elements.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

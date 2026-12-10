@@ -1,299 +1,299 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/sc_steps.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/sc_steps.html</loc>
     <lastmod>2026-12-10T02:41:36.199Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/which_analysis.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/which_analysis.html</loc>
     <lastmod>2026-12-09T21:56:12.607Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/species/stickleback.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/species/stickleback.html</loc>
     <lastmod>2026-12-10T02:41:36.192Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/species/daphnia.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/species/daphnia.html</loc>
     <lastmod>2026-12-09T16:59:47.290Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/review.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/review.html</loc>
     <lastmod>2026-12-10T04:41:47.369Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/reading_figures.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/reading_figures.html</loc>
     <lastmod>2026-12-09T20:07:53.924Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/practice.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/practice.html</loc>
     <lastmod>2026-12-10T04:41:47.362Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/methods.html</loc>
-    <lastmod>2026-12-10T02:41:36.186Z</lastmod>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/methods.html</loc>
+    <lastmod>2026-12-10T23:11:14.420Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/index.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/index.html</loc>
     <lastmod>2026-12-10T04:41:47.359Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/glossary.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/glossary.html</loc>
     <lastmod>2026-12-10T04:41:47.357Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/first_run.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/first_run.html</loc>
     <lastmod>2026-12-10T04:41:47.356Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/environments.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/environments.html</loc>
     <lastmod>2026-12-10T04:41:47.354Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/contributing.html</loc>
-    <lastmod>2026-12-10T04:41:47.352Z</lastmod>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/contributing.html</loc>
+    <lastmod>2026-12-10T23:10:55.281Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/concepts.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/concepts.html</loc>
     <lastmod>2026-12-10T04:41:47.351Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/changelog.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/changelog.html</loc>
     <lastmod>2026-12-10T04:41:47.349Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/atac_concepts.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/atac_concepts.html</loc>
     <lastmod>2026-12-10T02:41:36.172Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/index.html</loc>
-    <lastmod>2026-12-10T04:41:47.321Z</lastmod>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/index.html</loc>
+    <lastmod>2026-12-10T23:10:55.309Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_atac.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_atac.html</loc>
     <lastmod>2026-12-10T04:41:47.307Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/render_report.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/render_report.html</loc>
     <lastmod>2026-12-09T21:55:46.953Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/J01_join_rna_atac.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/J01_join_rna_atac.html</loc>
     <lastmod>2026-12-09T21:55:46.400Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A08_atac_motifs.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A08_atac_motifs.html</loc>
     <lastmod>2026-12-09T21:55:15.482Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A06_atac_gene_activity.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A06_atac_gene_activity.html</loc>
     <lastmod>2026-12-09T21:55:14.937Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A04_atac_doublets.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A04_atac_doublets.html</loc>
     <lastmod>2026-12-09T21:55:14.344Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A02_cellranger_atac_count.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A02_cellranger_atac_count.html</loc>
     <lastmod>2026-12-09T21:55:13.485Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/18_grn.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/18_grn.html</loc>
     <lastmod>2026-12-10T02:41:36.160Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/16_samap.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/16_samap.html</loc>
     <lastmod>2026-12-09T21:55:12.622Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/14_enrichment.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/14_enrichment.html</loc>
     <lastmod>2026-12-10T02:41:36.159Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/12_velocity.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/12_velocity.html</loc>
     <lastmod>2026-12-10T02:41:36.159Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/10_trajectory_export.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/10_trajectory_export.html</loc>
     <lastmod>2026-12-09T21:54:42.693Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/08_diff_abundance.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/08_diff_abundance.html</loc>
     <lastmod>2026-12-09T21:54:42.128Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/06_markers_annotate.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/06_markers_annotate.html</loc>
     <lastmod>2026-12-10T02:41:36.156Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/04_doublets.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/04_doublets.html</loc>
     <lastmod>2026-12-09T21:54:40.996Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/03_qc_merge.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/03_qc_merge.html</loc>
     <lastmod>2026-12-10T02:41:36.154Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02b_starsolo.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02b_starsolo.html</loc>
     <lastmod>2026-12-09T21:54:40.133Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/01_build_reference.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/01_build_reference.html</loc>
     <lastmod>2026-12-09T21:54:39.593Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/Troubleshooting.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/Troubleshooting.html</loc>
     <lastmod>2026-12-10T04:41:47.277Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/Reference.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/Reference.html</loc>
     <lastmod>2026-12-10T04:41:47.274Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/Config.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/Config.html</loc>
     <lastmod>2026-12-10T04:41:47.272Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/Steps.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/Steps.html</loc>
     <lastmod>2026-12-10T04:41:47.276Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/00_stage_check.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/00_stage_check.html</loc>
     <lastmod>2026-12-10T04:41:47.303Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02_cellranger_count.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02_cellranger_count.html</loc>
     <lastmod>2026-12-09T21:54:39.883Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02m_cellranger_multi.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02m_cellranger_multi.html</loc>
     <lastmod>2026-12-10T02:41:36.152Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/03a_cellbender.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/03a_cellbender.html</loc>
     <lastmod>2026-12-10T02:41:36.154Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/05_integrate_cluster.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/05_integrate_cluster.html</loc>
     <lastmod>2026-12-10T02:41:36.155Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/07_pseudobulk_de.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/07_pseudobulk_de.html</loc>
     <lastmod>2026-12-10T02:41:36.157Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/09_wgcna.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/09_wgcna.html</loc>
     <lastmod>2026-12-10T04:41:47.304Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/11_velocyto.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/11_velocyto.html</loc>
     <lastmod>2026-12-10T04:41:47.305Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/13_eggnog_mapper.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/13_eggnog_mapper.html</loc>
     <lastmod>2026-12-09T21:55:11.712Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/15_cell_communication.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/15_cell_communication.html</loc>
     <lastmod>2026-12-09T21:55:12.221Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/17_cross_species_de.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/17_cross_species_de.html</loc>
     <lastmod>2026-12-09T21:55:12.922Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A01_build_reference_atac.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A01_build_reference_atac.html</loc>
     <lastmod>2026-12-09T21:55:13.188Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A03_atac_qc_merge.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A03_atac_qc_merge.html</loc>
     <lastmod>2026-12-09T21:55:14.051Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A05_atac_integrate_cluster.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A05_atac_integrate_cluster.html</loc>
     <lastmod>2026-12-10T02:41:36.161Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A07_atac_pseudobulk_da.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A07_atac_pseudobulk_da.html</loc>
     <lastmod>2026-12-09T21:55:15.236Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A09_links_footprints.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A09_links_footprints.html</loc>
     <lastmod>2026-12-09T21:55:15.739Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/J02_multiome_wnn.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/J02_multiome_wnn.html</loc>
     <lastmod>2026-12-09T21:55:46.672Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html</loc>
     <lastmod>2026-12-10T04:41:47.306Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/guides/tools.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/tools.html</loc>
     <lastmod>2026-12-10T04:41:47.313Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/annotation_isoseq.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/annotation_isoseq.html</loc>
     <lastmod>2026-12-09T16:59:45.012Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/beyond.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/beyond.html</loc>
     <lastmod>2026-12-10T02:41:36.173Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/cheatsheets.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/cheatsheets.html</loc>
     <lastmod>2026-12-10T04:41:47.350Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/conserved_elements.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/conserved_elements.html</loc>
     <lastmod>2026-12-09T21:55:50.533Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/design.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/design.html</loc>
     <lastmod>2026-12-10T04:41:47.353Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/file_formats.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/file_formats.html</loc>
     <lastmod>2026-12-10T04:41:47.355Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/geo.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/geo.html</loc>
     <lastmod>2026-12-09T16:58:39.443Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/help.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/help.html</loc>
     <lastmod>2026-12-10T04:41:47.358Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/lab_rules.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/lab_rules.html</loc>
     <lastmod>2026-12-10T04:41:47.360Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/other_toolchains.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/other_toolchains.html</loc>
     <lastmod>2026-12-10T04:41:47.361Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/reading.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/reading.html</loc>
     <lastmod>2026-12-10T04:41:47.367Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/registry.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/registry.html</loc>
     <lastmod>2026-12-10T04:41:47.368Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/sample_sheet.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/sample_sheet.html</loc>
     <lastmod>2026-12-10T04:41:47.374Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/species/pipefish.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/species/pipefish.html</loc>
     <lastmod>2026-12-10T04:41:47.375Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/validated_runs.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/validated_runs.html</loc>
     <lastmod>2026-12-09T21:56:12.020Z</lastmod>
   </url>
   <url>
-    <loc>https://wcresko.github.io/scrnaseq_pipeline/sc/learn/worked_example.html</loc>
+    <loc>https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/worked_example.html</loc>
     <lastmod>2026-12-09T20:07:54.991Z</lastmod>
   </url>
 </urlset>

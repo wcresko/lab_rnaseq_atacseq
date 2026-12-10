@@ -24,7 +24,7 @@ site_title: "Cresko Lab single-cell analysis"
 website:
   title: "Cresko Lab single-cell analysis"
   description: "Single-cell RNA-seq and single-cell ATAC-seq on Talapas2, for non-model species: Daphnia, stickleback and pipefish"
-  site-url: https://wcresko.github.io/scrnaseq_pipeline/sc
+  site-url: https://wcresko.github.io/lab_rnaseq_atacseq/sc
   navbar:
     background: primary
     left:
@@ -208,12 +208,12 @@ website:
         menu:
           - href: https://wcresko.github.io/lab_computing/
             text: "Computing handbook: Talapas, SLURM, environments, Positron, Git"
-          - href: https://wcresko.github.io/scrnaseq_pipeline/bulk/
+          - href: https://wcresko.github.io/lab_rnaseq_atacseq/bulk/
             text: "Bulk analysis: bulk RNA-seq and bulk ATAC-seq"
     right:
       - icon: github
-        href: https://github.com/wcresko/scrnaseq_pipeline
+        href: https://github.com/wcresko/lab_rnaseq_atacseq
         aria-label: GitHub
 # the other site, for tools/crosslink.lua (same values as _variables.yml)
-sc_url: https://wcresko.github.io/scrnaseq_pipeline/sc
-bulk_url: https://wcresko.github.io/scrnaseq_pipeline/bulk
+sc_url: https://wcresko.github.io/lab_rnaseq_atacseq/sc
+bulk_url: https://wcresko.github.io/lab_rnaseq_atacseq/bulk

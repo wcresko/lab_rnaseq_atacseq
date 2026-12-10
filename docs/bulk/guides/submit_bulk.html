@@ -4509,7 +4509,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -4517,7 +4517,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4548,7 +4548,7 @@ display: none;
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Exactly what it reads, writes and checks</a></li>
   <li><a href="#go-deeper" id="toc-go-deeper" class="nav-link" data-scroll-target="#go-deeper">Go deeper</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/guides/submit_bulk.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/guides/submit_bulk.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4624,7 +4624,7 @@ display: none;
 <!-- crosswalk:end -->
 <section id="what-it-does" class="level2">
 <h2 class="anchored" data-anchor-id="what-it-does">What it does</h2>
-<p>One command submits the whole bulk RNA-seq chain with SLURM dependencies: the salmon (or STAR) index, trimming and QC per sample, quantification per sample, then the R job that runs differential expression, enrichment, the comparison with the single-cell pseudobulk and, if asked, deconvolution. It is the bulk twin of <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html">submit_all.sh</a> and uses the same <code>config.sh</code>, the same <code>DE_*</code> design and the same <code>--account=${PIRG}</code>.</p>
+<p>One command submits the whole bulk RNA-seq chain with SLURM dependencies: the salmon (or STAR) index, trimming and QC per sample, quantification per sample, then the R job that runs differential expression, enrichment, the comparison with the single-cell pseudobulk and, if asked, deconvolution. It is the bulk twin of <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html">submit_all.sh</a> and uses the same <code>config.sh</code>, the same <code>DE_*</code> design and the same <code>--account=${PIRG}</code>.</p>
 </section>
 <section id="why-it-matters" class="level2">
 <h2 class="anchored" data-anchor-id="why-it-matters">Why it matters</h2>
@@ -4652,7 +4652,7 @@ display: none;
 </section>
 <section id="r-job" class="level2">
 <h2 class="anchored" data-anchor-id="r-job">The bulk R job: run_bulk_steps.sbatch</h2>
-<p>One SLURM job that runs the bulk statistics in order. It first gathers all fastp and salmon/STAR reports into one MultiQC page (from <code>BULK_ENV</code>, or <code>BULK_CONTAINER</code>), then runs the R steps in <code>R_ENV</code> (or <code>R_CONTAINER</code>), skipping any whose checkpoint exists. At the end it copies the config and sample sheet used and writes <code>sessionInfo</code>. Same pattern as <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/submit_all.html#r-job">run_R_steps</a>: one job, one log, resumable. A failed step leaves no checkpoint, so resubmitting picks up where it stopped.</p>
+<p>One SLURM job that runs the bulk statistics in order. It first gathers all fastp and salmon/STAR reports into one MultiQC page (from <code>BULK_ENV</code>, or <code>BULK_CONTAINER</code>), then runs the R steps in <code>R_ENV</code> (or <code>R_CONTAINER</code>), skipping any whose checkpoint exists. At the end it copies the config and sample sheet used and writes <code>sessionInfo</code>. Same pattern as <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/submit_all.html#r-job">run_R_steps</a>: one job, one log, resumable. A failed step leaves no checkpoint, so resubmitting picks up where it stopped.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -4759,7 +4759,7 @@ display: none;
 <h2 class="anchored" data-anchor-id="go-deeper">Go deeper</h2>
 <ul>
 <li>Next: <a href="../guides/B01_build_bulk_index.html">B01 · Build the salmon/STAR index</a>; <a href="../learn/bulk_concepts.html">Bulk RNA-seq and ATAC-seq: how they work</a>.</li>
-<li>The design shared with the single-cell track: <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/07_pseudobulk_de.html#design">07 · Pseudobulk DE</a>.</li>
+<li>The design shared with the single-cell track: <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/07_pseudobulk_de.html#design">07 · Pseudobulk DE</a>.</li>
 <li>When to use nf-core/rnaseq instead: <a href="../learn/nfcore.html">nf-core pipelines</a>.</li>
 </ul>
 
@@ -4853,7 +4853,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5184,11 +5184,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/guides/submit_bulk.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/guides/submit_bulk.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

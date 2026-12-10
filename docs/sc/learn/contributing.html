@@ -4617,7 +4617,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/bulk/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/">
  <span class="dropdown-text">Bulk analysis: bulk RNA-seq and bulk ATAC-seq</span></a>
   </li>  
     </ul>
@@ -4625,7 +4625,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4655,7 +4655,7 @@ display: none;
   <li><a href="#docs-style" id="toc-docs-style" class="nav-link" data-scroll-target="#docs-style">Documentation style</a></li>
   <li><a href="#review" id="toc-review" class="nav-link" data-scroll-target="#review">Review checklist for a pull request</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/contributing.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/contributing.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4680,7 +4680,7 @@ display: none;
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 9, 2026</p>
+      <p class="date-modified">December 10, 2026</p>
     </div>
   </div>
     
@@ -4715,7 +4715,7 @@ display: none;
 <li><strong>MINOR</strong>: a new step, a new option, or a changed default. Results of a rerun can differ.</li>
 <li><strong>MAJOR</strong>: 1.0.0 is the first <a href="../learn/validated_runs.html">validated run</a>; later majors for changes that break old configs.</li>
 </ul>
-<p>Every version gets a <code>CHANGELOG.md</code> entry and a git tag. The version is written into every run’s provenance folder, so a methods section can say “Cresko Lab bulk and single cell analysis workflow v0.13.0 (commit abc1234)”.</p>
+<p>Every version gets a <code>CHANGELOG.md</code> entry and a git tag. The version is written into every run’s provenance folder, so a methods section can say “Cresko Lab bulk and single cell analysis workflow v0.13.1 (commit abc1234)”.</p>
 </section>
 <section id="release" class="level2">
 <h2 class="anchored" data-anchor-id="release">Cutting a release</h2>
@@ -4735,7 +4735,7 @@ display: none;
 <li>If a tool was updated in <code>envs/</code>, rebuild the env, run <code>envs/make_lockfiles.sh</code>, and commit the lock files with the release.</li>
 <li>Post the changelog entry to the lab channel; a run started after this date records the new version in its <code>provenance/</code>.</li>
 </ol>
-<p>The monthly <a href="https://github.com/wcresko/scrnaseq_pipeline/actions">version watch</a> opens an issue when a pinned tool in <code>config/software_inventory.tsv</code> is behind its latest release; updating is a release decision, never automatic.</p>
+<p>The monthly <a href="https://github.com/wcresko/lab_rnaseq_atacseq/actions">version watch</a> opens an issue when a pinned tool in <code>config/software_inventory.tsv</code> is behind its latest release; updating is a release decision, never automatic.</p>
 </section>
 <section id="new-step" class="level2">
 <h2 class="anchored" data-anchor-id="new-step">Adding a step</h2>
@@ -4904,7 +4904,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/sc");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/sc");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5235,11 +5235,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/contributing.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/contributing.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

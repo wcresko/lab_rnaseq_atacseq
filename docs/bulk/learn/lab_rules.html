@@ -4474,7 +4474,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -4482,7 +4482,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4543,7 +4543,7 @@ display: none;
 <li><strong>Nothing is run by hand outside the pipeline, or if it is, it is written down.</strong> Interactive sessions explore; they do not produce the numbers in a figure. When a session changes a label or a threshold, the change goes into the config or the annotation log and the run is resubmitted, and the reason goes in the decision log. <a href="../learn/first_run.html#interactive">Working interactively</a>, <a href="../learn/review.html#decisions">the decision log</a>.</li>
 <li><strong>Three replicates per condition</strong> for anything that will be published; two is a pilot. Cells are never replicates. The integration grouping is never the factor being tested. <a href="../learn/design.html">Designing an experiment</a>.</li>
 <li><strong>Thresholds come from the data.</strong> QC caps, resolution and the trajectory root are chosen from the first-pass plots and the sweeps, and the choice is recorded with its evidence. <a href="../Steps.html#two-pass">The two-pass loop</a>, <a href="../guides/tools.html#sweep">sweeps</a>.</li>
-<li><strong>Annotations carry evidence.</strong> Every cell-type label in the annotation log has a marker, a reference and a person behind it; “cluster 7” is not a label. <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/06_markers_annotate.html">06 · Markers and annotation</a>.</li>
+<li><strong>Annotations carry evidence.</strong> Every cell-type label in the annotation log has a marker, a reference and a person behind it; “cluster 7” is not a label. <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/06_markers_annotate.html">06 · Markers and annotation</a>.</li>
 <li><strong>Milestone runs are backed up and packaged.</strong> Talapas is not backed up. After a run that will be in a talk or a paper: copy <code>analysis/</code> off the cluster, <code>tools/package_results.sh</code> for the deposit bundle, and update the registry status. <a href="https://wcresko.github.io/lab_computing/learn/data_management.html#keep">Data management</a>, <a href="../guides/tools.html#package">Tools: package</a>.</li>
 <li><strong>A result is reviewed before it leaves the lab.</strong> A second person goes through the review checklist with the run report open, and the outcome is in the decision log. <a href="../learn/review.html">Reviewing an analysis</a>.</li>
 <li><strong>The version is cited.</strong> Methods sections name the pipeline version (and commit) from the run’s provenance, built with <code>tools/methods_text.R</code>, and the deposit (GEO, Dryad) happens before submission. <a href="../learn/methods.html">Writing the methods</a>, <a href="../learn/geo.html">GEO</a>.</li>
@@ -4640,7 +4640,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -4971,11 +4971,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/lab_rules.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/lab_rules.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

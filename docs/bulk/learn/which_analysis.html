@@ -7576,7 +7576,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -7584,7 +7584,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -7611,7 +7611,7 @@ display: none;
   <li><a href="#not-answered" id="toc-not-answered" class="nav-link" data-scroll-target="#not-answered">Questions the pipeline does not answer</a></li>
   <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/which_analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/which_analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -7683,7 +7683,7 @@ display: none;
 <li><strong>How many samples?</strong> Three biological replicates per condition is the floor for DE and abundance; cells within a sample are not replicates. Four samples on one lane is a pilot; eight is an experiment. Spread conditions across chips and days, never one condition per day (<a href="../learn/design.html#batch">batch</a>).</li>
 <li><strong>How deep?</strong> 20,000 to 50,000 reads per cell for 10x RNA (saturation above 50 % in the Cell Ranger summary); 25,000 fragments per nucleus for scATAC; 20 to 30 million read pairs per bulk RNA library; 50 million pairs per bulk ATAC library.</li>
 <li><strong>Multiome or separate RNA and ATAC libraries?</strong> Multiome (J02) when the pairing within one nucleus is the point (which peaks drive which gene, in which cell); separate libraries (J01) when cells are precious, when the tissues or stages differ, or when ATAC needs more nuclei than RNA. Separate libraries are cheaper per cell and the label transfer works well for distinct cell types.</li>
-<li><strong>Which reference?</strong> The best assembly with a GTF, not the newest; the lab’s presets name them per species. Budget a first run to extend the annotation (GeneExt, Iso-Seq) if median genes per cell comes in low (<a href="https://wcresko.github.io/scrnaseq_pipeline/sc/sc_steps.html#species-design-notes">species notes</a>).</li>
+<li><strong>Which reference?</strong> The best assembly with a GTF, not the newest; the lab’s presets name them per species. Budget a first run to extend the annotation (GeneExt, Iso-Seq) if median genes per cell comes in low (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/sc_steps.html#species-design-notes">species notes</a>).</li>
 <li><strong>What should I decide before the delivery arrives?</strong> The sample sheet, the design formula (<code>DE_DESIGN</code>), which sample is the reference level, the mito gene definition for the species, and who holds the lab manager’s copy of the data (<a href="../learn/lab_rules.html">Lab rules</a>).</li>
 </ul>
 </section>
@@ -7701,7 +7701,7 @@ display: none;
 <tr class="odd">
 <td>What cell types are in this tissue?</td>
 <td>05, 06</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/05_integrate_cluster.html">Integration and clustering</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/06_markers_annotate.html">Markers</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/05_integrate_cluster.html">Integration and clustering</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/06_markers_annotate.html">Markers</a></td>
 </tr>
 <tr class="even">
 <td>Is this cluster really two populations?</td>
@@ -7711,27 +7711,27 @@ display: none;
 <tr class="odd">
 <td>How many clusters should I use?</td>
 <td>05</td>
-<td>the resolution sweep in <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/05_integrate_cluster.html">05</a></td>
+<td>the resolution sweep in <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/05_integrate_cluster.html">05</a></td>
 </tr>
 <tr class="even">
 <td>Is this the same cell type as in stickleback?</td>
 <td>16</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/16_samap.html">SAMap</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/16_samap.html">SAMap</a></td>
 </tr>
 <tr class="odd">
 <td>What is this cell type’s gene program?</td>
 <td>09b, 14</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/09_wgcna.html#hdwgcna">hdWGCNA</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/14_enrichment.html">Enrichment</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/09_wgcna.html#hdwgcna">hdWGCNA</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/14_enrichment.html">Enrichment</a></td>
 </tr>
 <tr class="even">
 <td>Which cells signal to which?</td>
 <td>15</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/15_cell_communication.html">LIANA</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/15_cell_communication.html">LIANA</a></td>
 </tr>
 <tr class="odd">
 <td>Are these cells dividing?</td>
 <td>05</td>
-<td>cell-cycle scores in <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/05_integrate_cluster.html">05</a></td>
+<td>cell-cycle scores in <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/05_integrate_cluster.html">05</a></td>
 </tr>
 </tbody>
 </table>
@@ -7750,17 +7750,17 @@ display: none;
 <tr class="odd">
 <td>Is there a differentiation path?</td>
 <td>10</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/10_trajectory_export.html">Trajectories</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/10_trajectory_export.html">Trajectories</a></td>
 </tr>
 <tr class="even">
 <td>Which genes change along it?</td>
 <td>10b</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/10_trajectory_export.html#tradeseq">tradeSeq</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/10_trajectory_export.html#tradeseq">tradeSeq</a></td>
 </tr>
 <tr class="odd">
 <td>Which way does it go?</td>
 <td>11, 12</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/11_velocyto.html">velocyto</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/12_velocity.html">scVelo</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/11_velocyto.html">velocyto</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/12_velocity.html">scVelo</a></td>
 </tr>
 </tbody>
 </table>
@@ -7779,37 +7779,37 @@ display: none;
 <tr class="odd">
 <td>Which genes change with treatment, per cell type?</td>
 <td>07</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/07_pseudobulk_de.html">Pseudobulk DE</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/07_pseudobulk_de.html">Pseudobulk DE</a></td>
 </tr>
 <tr class="even">
 <td>Which pathways?</td>
 <td>14</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/14_enrichment.html">Enrichment</a> (GSEA on the ranked list)</td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/14_enrichment.html">Enrichment</a> (GSEA on the ranked list)</td>
 </tr>
 <tr class="odd">
 <td>Does the proportion of a cell type change?</td>
 <td>08</td>
-<td>propeller in <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/08_diff_abundance.html">Differential abundance</a></td>
+<td>propeller in <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/08_diff_abundance.html">Differential abundance</a></td>
 </tr>
 <tr class="even">
 <td>Does a <em>state</em> within a type change?</td>
 <td>08</td>
-<td>miloR in <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/08_diff_abundance.html">Differential abundance</a></td>
+<td>miloR in <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/08_diff_abundance.html">Differential abundance</a></td>
 </tr>
 <tr class="odd">
 <td>Do co-expression modules track the condition?</td>
 <td>09</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/09_wgcna.html">WGCNA</a> (needs replicates)</td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/09_wgcna.html">WGCNA</a> (needs replicates)</td>
 </tr>
 <tr class="even">
 <td>Does chromatin change?</td>
 <td>A07</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A07_atac_pseudobulk_da.html">Differential accessibility</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A07_atac_pseudobulk_da.html">Differential accessibility</a></td>
 </tr>
 <tr class="odd">
 <td>Which transcription factors?</td>
 <td>A08, A09</td>
-<td><a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A08_atac_motifs.html">Motifs</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/A09_links_footprints.html">Footprints</a></td>
+<td><a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A08_atac_motifs.html">Motifs</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/A09_links_footprints.html">Footprints</a></td>
 </tr>
 <tr class="even">
 <td>Does the bulk experiment agree with the single-cell one?</td>
@@ -7857,7 +7857,7 @@ display: none;
 <section id="connections" class="level2">
 <h2 class="anchored" data-anchor-id="connections">Connections</h2>
 <ul>
-<li><strong>Steps that use this page:</strong> <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/08_diff_abundance.html">08 · Differential abundance</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/09_wgcna.html">09 · WGCNA</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/10_trajectory_export.html">10 · Trajectories</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/12_velocity.html">12 · scVelo</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/15_cell_communication.html">15 · LIANA</a></li>
+<li><strong>Steps that use this page:</strong> <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/08_diff_abundance.html">08 · Differential abundance</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/09_wgcna.html">09 · WGCNA</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/10_trajectory_export.html">10 · Trajectories</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/12_velocity.html">12 · scVelo</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/15_cell_communication.html">15 · LIANA</a></li>
 <li><strong>Config sections:</strong> <a href="../Config.html#cfg-design">Design and statistics</a> · <a href="../Config.html#cfg-analysis">Analysis</a> · <a href="../Config.html#cfg-velocity">Velocity</a> · <a href="../Config.html#cfg-optional">Optional downstream steps</a></li>
 <li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a> · <a href="../Troubleshooting.html#symptoms">Find your error</a></li>
 <li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
@@ -7953,7 +7953,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -8284,11 +8284,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/which_analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/which_analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

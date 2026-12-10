@@ -4493,7 +4493,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -4501,7 +4501,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4534,7 +4534,7 @@ display: none;
   <li><a href="#a-design-checklist" id="toc-a-design-checklist" class="nav-link" data-scroll-target="#a-design-checklist">A design checklist</a></li>
   <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/design.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/design.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4570,7 +4570,7 @@ display: none;
 </header>
 
 
-<p>Most single-cell studies that fail do so before the first FASTQ exists. This page is what to settle <strong>before</strong> tissue is dissociated. The pipeline enforces the minimum (steps <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/07_pseudobulk_de.html">07</a> and <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/08_diff_abundance.html">08</a> refuse to test conditions without replicates), but it cannot invent replicates afterwards.</p>
+<p>Most single-cell studies that fail do so before the first FASTQ exists. This page is what to settle <strong>before</strong> tissue is dissociated. The pipeline enforces the minimum (steps <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/07_pseudobulk_de.html">07</a> and <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/08_diff_abundance.html">08</a> refuse to test conditions without replicates), but it cannot invent replicates afterwards.</p>
 <section id="replicates" class="level2">
 <h2 class="anchored" data-anchor-id="replicates">Replicates are samples, not cells</h2>
 <p>The unit of replication is the <strong>biological sample</strong> (one animal, one pool of animals, one culture), never the cell. Ten thousand cells from one <em>Daphnia</em> clone are one observation of that clone. Pseudobulk DE <span class="citation" data-cites="squair2021confronting crowell2020muscat">(<a href="#ref-squair2021confronting" role="doc-biblioref"><span class="nocase">Squair et al.</span> 2021</a>; <a href="#ref-crowell2020muscat" role="doc-biblioref">Crowell et al. 2020</a>)</span> and differential abundance <span class="citation" data-cites="dann2022milo phipson2022propeller">(<a href="#ref-dann2022milo" role="doc-biblioref">Dann et al. 2022</a>; <a href="#ref-phipson2022propeller" role="doc-biblioref">Phipson et al. 2022</a>)</span> both test <em>between samples</em>.</p>
@@ -4596,7 +4596,7 @@ display: none;
 </tr>
 <tr class="even">
 <td style="text-align: center;">4 to 6</td>
-<td>Comfortable for moderate effects; needed for WGCNA module-trait tests (<a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/09_wgcna.html">step 09</a>).</td>
+<td>Comfortable for moderate effects; needed for WGCNA module-trait tests (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/09_wgcna.html">step 09</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -4686,7 +4686,7 @@ display: none;
 </section>
 <section id="integration" class="level2">
 <h2 class="anchored" data-anchor-id="integration">Integration can erase your effect</h2>
-<p>Integration (Harmony, Seurat anchors) removes variation associated with the grouping it is given. Given <code>sample</code>, it removes sample-to-sample batch effects and keeps the condition effect, because every condition has several samples. Given <code>condition</code>, it removes the condition effect itself: the pseudobulk test in step 07 then sees a flattened difference and the differential-abundance test in 08 sees mixed neighbourhoods, both false negatives by construction. Integrate over <code>sample</code> (the default, <code>INTEGRATION_GROUP</code>); step 05 prints a loud warning when the group equals <code>DE_FACTOR</code>, and its before/after UMAPs show whether the condition still separates within cell types after integration. Across species the same logic applies: the species is the grouping to integrate over for a shared cell-type map, and the species difference is then read from the cross-species DE (<a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/17_cross_species_de.html">17</a>), not from the integrated embedding.</p>
+<p>Integration (Harmony, Seurat anchors) removes variation associated with the grouping it is given. Given <code>sample</code>, it removes sample-to-sample batch effects and keeps the condition effect, because every condition has several samples. Given <code>condition</code>, it removes the condition effect itself: the pseudobulk test in step 07 then sees a flattened difference and the differential-abundance test in 08 sees mixed neighbourhoods, both false negatives by construction. Integrate over <code>sample</code> (the default, <code>INTEGRATION_GROUP</code>); step 05 prints a loud warning when the group equals <code>DE_FACTOR</code>, and its before/after UMAPs show whether the condition still separates within cell types after integration. Across species the same logic applies: the species is the grouping to integrate over for a shared cell-type map, and the species difference is then read from the cross-species DE (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/17_cross_species_de.html">17</a>), not from the integrated embedding.</p>
 </section>
 <section id="covariates" class="level2">
 <h2 class="anchored" data-anchor-id="covariates">Sex, stage, and other covariates</h2>
@@ -4694,7 +4694,7 @@ display: none;
 </section>
 <section id="pilot" class="level2">
 <h2 class="anchored" data-anchor-id="pilot">Pilot first</h2>
-<p>For a new species, one sample through the whole pipeline (<code>TEST_MODE=0</code>, one lane shared with another project) answers the questions that decide the real design: does the reference work, what fraction of reads map, how many cells and genes per cell, is there a mitochondrial contig, does the dissociation produce damaged cells (the MAD QC in <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/03_qc_merge.html">step 03</a> shows it).</p>
+<p>For a new species, one sample through the whole pipeline (<code>TEST_MODE=0</code>, one lane shared with another project) answers the questions that decide the real design: does the reference work, what fraction of reads map, how many cells and genes per cell, is there a mitochondrial contig, does the dissociation produce damaged cells (the MAD QC in <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/03_qc_merge.html">step 03</a> shows it).</p>
 <p><span id="power"></span></p>
 <p><strong>How many samples.</strong> <code>tools/power_pseudobulk.R</code> answers it two ways: from a pilot run of your own (<code>--from-run</code>), or from a published atlas of the same tissue (<code>--from-atlas</code>, with the dispersions and library sizes the atlas implies). Both give the number of replicates per group needed to see a given fold change in the cell types you care about (<a href="../guides/tools.html#power">Tools: power</a>).</p>
 </section>
@@ -4715,7 +4715,7 @@ display: none;
 <section id="connections" class="level2">
 <h2 class="anchored" data-anchor-id="connections">Connections</h2>
 <ul>
-<li><strong>Steps that use this page:</strong> <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/04_doublets.html">04 · Doublets</a></li>
+<li><strong>Steps that use this page:</strong> <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/04_doublets.html">04 · Doublets</a></li>
 <li><strong>Config sections:</strong> <a href="../Config.html#cfg-ambient">Ambient RNA and doublets</a></li>
 <li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a></li>
 <li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
@@ -4837,7 +4837,7 @@ Zimmerman, Kip D., Mark A. Espeland, and Carl D. Langefeld. 2021. <span>“A Pra
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5168,11 +5168,11 @@ Zimmerman, Kip D., Mark A. Espeland, and Carl D. Langefeld. 2021. <span>“A Pra
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/design.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/design.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>

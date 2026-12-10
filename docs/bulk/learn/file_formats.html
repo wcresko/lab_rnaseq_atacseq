@@ -4509,7 +4509,7 @@ display: none;
  <span class="dropdown-text">Computing handbook: Talapas, SLURM, environments, Positron, Git</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis: scRNA-seq and scATAC-seq</span></a>
   </li>  
     </ul>
@@ -4517,7 +4517,7 @@ display: none;
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/wcresko/scrnaseq_pipeline"> <i class="bi bi-github" role="img" aria-label="GitHub">
+    <a class="nav-link" href="https://github.com/wcresko/lab_rnaseq_atacseq"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -4545,7 +4545,7 @@ display: none;
   <li><a href="#coordinate-conventions" id="toc-coordinate-conventions" class="nav-link" data-scroll-target="#coordinate-conventions">Coordinate conventions</a></li>
   <li><a href="#connections" id="toc-connections" class="nav-link" data-scroll-target="#connections">Connections</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/file_formats.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/file_formats.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -4673,7 +4673,7 @@ display: none;
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cut</span> <span class="at">-f1</span> <span class="va">${GENOME_GTF}</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-v</span> <span class="st">&#39;^#&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">head</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cut</span> <span class="at">-f3</span> <span class="va">${GENOME_GTF}</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>GFF3 looks similar but uses <code>ID=…;Parent=…</code> in column 9. Cell Ranger needs GTF; convert GFF3 with <code>gffread -T</code> first (see <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/01_build_reference.html">01 · Building the reference</a>).</p>
+<p>GFF3 looks similar but uses <code>ID=…;Parent=…</code> in column 9. Cell Ranger needs GTF; convert GFF3 with <code>gffread -T</code> first (see <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/01_build_reference.html">01 · Building the reference</a>).</p>
 </section>
 <section id="annotation" class="level2">
 <h2 class="anchored" data-anchor-id="annotation">Tables and annotation</h2>
@@ -4682,7 +4682,7 @@ display: none;
 </section>
 <section id="count-matrices" class="level2">
 <h2 class="anchored" data-anchor-id="count-matrices">Count matrices</h2>
-<p><span id="counts"></span>The bulk tracks count at the sample level: salmon’s <code>quant.sf</code> per sample (transcripts, summed to genes by tximport in B04), STAR’s <code>ReadsPerGene.out.tab</code>, and featureCounts’ <code>counts_peaks.tsv</code> for peaks, all described below. The 10x cell × gene matrices (MTX folders, <code>.h5</code>) are on the single-cell site: <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/learn/file_formats.html#counts">count matrices</a>.</p>
+<p><span id="counts"></span>The bulk tracks count at the sample level: salmon’s <code>quant.sf</code> per sample (transcripts, summed to genes by tximport in B04), STAR’s <code>ReadsPerGene.out.tab</code>, and featureCounts’ <code>counts_peaks.tsv</code> for peaks, all described below. The 10x cell × gene matrices (MTX folders, <code>.h5</code>) are on the single-cell site: <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/learn/file_formats.html#counts">count matrices</a>.</p>
 </section>
 <section id="bulk" class="level2">
 <h2 class="anchored" data-anchor-id="bulk">Bulk files</h2>
@@ -4701,7 +4701,7 @@ display: none;
 <section id="connections" class="level2">
 <h2 class="anchored" data-anchor-id="connections">Connections</h2>
 <ul>
-<li><strong>Steps that use this page:</strong> <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/01_build_reference.html">01 · Reference</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02_cellranger_count.html">02 · Cell Ranger count</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/02b_starsolo.html">01b/02b · STARsolo</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/11_velocyto.html">11 · velocyto</a> · <a href="https://wcresko.github.io/scrnaseq_pipeline/sc/guides/13_eggnog_mapper.html">13 · eggNOG-mapper</a></li>
+<li><strong>Steps that use this page:</strong> <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/01_build_reference.html">01 · Reference</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02_cellranger_count.html">02 · Cell Ranger count</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/02b_starsolo.html">01b/02b · STARsolo</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/11_velocyto.html">11 · velocyto</a> · <a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/guides/13_eggnog_mapper.html">13 · eggNOG-mapper</a></li>
 <li><strong>Config sections:</strong> <a href="../Config.html#cfg-reference">Species and reference</a> · <a href="../Config.html#cfg-software">Software</a> · <a href="../Config.html#cfg-velocity">Velocity</a> · <a href="../Config.html#cfg-function">Functional annotation</a></li>
 <li><strong>Troubleshooting:</strong> <a href="../Troubleshooting.html#rerun-rna">Rerun recipes: scRNA-seq</a> · <a href="../Troubleshooting.html#symptoms">Find your error</a></li>
 <li><a href="../learn/index.html#crosswalk">Every step lined up with its Learn and Reference pages</a> <!-- crosswalk:end --></li>
@@ -4797,7 +4797,7 @@ display: none;
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/scrnaseq_pipeline\/bulk");
+        var filterRegex = new RegExp("https:\/\/wcresko\.github\.io\/lab_rnaseq_atacseq\/bulk");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -5128,11 +5128,11 @@ display: none;
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.0 · code <a href="https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Cresko Laboratory · University of Oregon · pipeline v0.13.1 · code <a href="https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/LICENSE">MIT</a>, text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
        
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/scrnaseq_pipeline/edit/main/learn/file_formats.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/scrnaseq_pipeline/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/edit/main/learn/file_formats.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wcresko/lab_rnaseq_atacseq/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Built with <a href="https://quarto.org">Quarto</a></p>
 </div>
