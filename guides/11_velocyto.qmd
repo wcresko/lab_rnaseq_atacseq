@@ -75,7 +75,7 @@ Samples that already have a loom are skipped. To redo one, delete
 |---|---|
 | `possorted_genome_bam.bam` not found | Step 02 ran without `--create-bam=true`; rerun 02 for that sample. |
 | Very slow or out of memory | It is I/O-bound on large BAMs; `seff` to check, raise `--mem` or `--time`. |
-| `velocyto: command not found` | The Python env didn't activate; check `PY_ENV` in `config.sh` ([Conda on Talapas](../learn/conda.qmd)). |
+| `velocyto: command not found` | The Python env didn't activate; check `PY_ENV` in `config.sh` ([Conda on Talapas](../learn/environments.qmd)). |
 
 ## Exactly what it reads, writes and checks {#details}
 

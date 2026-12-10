@@ -1,0 +1,1 @@
+Sitemap: https://wcresko.github.io/scrnaseq_pipeline/bulk/sitemap.xml

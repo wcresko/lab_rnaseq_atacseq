@@ -15,7 +15,7 @@ and Learn page.
 | [File formats](learn/file_formats.qmd) | what every input and output file is and which tool reads it. |
 | [Glossary](learn/glossary.qmd) | the terms, from ambient RNA to WNN. |
 | [Reading list](learn/reading.qmd) | the papers behind each step. |
-| [Cheat sheets](learn/cheatsheets.qmd) | one-page references for SLURM, R, Seurat, Signac, the bulk tools. |
+| [Cheat sheets](learn/cheatsheets.qmd) | one-page references for the analysis tools; SLURM, R and Git sheets are on the [computing handbook]({{< var core >}}/reference/cheatsheets.html). |
 | [Changelog](learn/changelog.qmd) | what changed in each pipeline version. |
 
 ## Software: every tool, its version pin and where it lives {#software}
@@ -29,8 +29,8 @@ and `--latest` adds the newest release of each tool from GitHub.
 
 ## Every step, its Reference sections and its Learn page {#crosswalk}
 
-One row per step page. The same table is on [Learn](learn/index.qmd#crosswalk);
-[SC Steps](sc_steps.qmd#crosswalk) and [Bulk Steps](bulk_steps.qmd#crosswalk)
-each show their half.
+One row per step page of this site. The same table is on
+[Learn](learn/index.qmd#crosswalk) and on the steps hub; the other site
+has its own.
 
 {{< include _crosswalk.md >}}

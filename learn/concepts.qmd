@@ -202,7 +202,7 @@ replicate in a second cluster, sample or method?
 
 ## Where to go next
 
-- [Getting started on Talapas](talapas.qmd) and [Steps](../Steps.qmd#run) to run things.
+- [Getting started on Talapas]({{< var core >}}/skills/talapas.html) and [Steps](../Steps.qmd#run) to run things.
 - The [step pages](../Steps.qmd) for each step.
 - [scATAC-seq: how it works](atac_concepts.qmd) for the chromatin track.
 - The [Glossary](glossary.qmd) for any term you don't recognize, and [File formats](file_formats.qmd) for any file.

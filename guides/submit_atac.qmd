@@ -47,7 +47,7 @@ you say later exactly what a run used.
 
 1. Fill in the ATAC block of `config/config.sh` (`ATAC_FASTQ_DIR`, `CELLRANGER_ATAC`, `ATAC_NON_NUCLEAR`).
 2. Install cellranger-atac 2.2 next to Cell Ranger in your PIRG software folder.
-3. Build the ATAC conda environment once: `conda env create --solver=libmamba -f envs/environment_atac.yml` ([Conda on Talapas](../learn/conda.qmd)).
+3. Build the ATAC conda environment once: `conda env create --solver=libmamba -f envs/environment_atac.yml` ([Conda on Talapas](../learn/environments.qmd)).
 4. Fill in `config/samples_atac.tsv` (same four columns as `samples.tsv`).
 5. Check the FASTQs: `./00_stage_check.sh atac`.
 6. First run on a new species: set `TEST_MODE=1` in `config.sh` to check the wiring on 500 cells per sample, then delete the A03–A09 checkpoints and set it back to 0 for the real run. (`config.sh` sets `TEST_MODE`, so putting it on the command line has no effect.)
@@ -134,6 +134,6 @@ Sourced after `wf_common.R` by every ATAC step.
 
 ## Go deeper
 
-- [Talapas and SLURM](../learn/talapas.qmd) for dependencies and arrays; [Troubleshooting](../Troubleshooting.qmd#rerun-atac).
+- [Talapas and SLURM]({{< var core >}}/skills/talapas.html) for dependencies and arrays; [Troubleshooting](../Troubleshooting.qmd#rerun-atac).
 - Next: [A01 · Building the ATAC reference](A01_build_reference_atac.qmd).
 - Workshop: [Tutorial 13]({{< var workshop >}}/Exercise_Folder/Tutorial_13_scATAC_CellRanger_RawData.html) (step 7, a SLURM array for many ATAC samples), [Chapter 10]({{< var workshop >}}/Resources_Folder/Chapter_10_Talapas_Pipeline.html) (the checkpoint pattern) and [Chapter 16, scATAC-seq analysis]({{< var workshop >}}/Resources_Folder/Chapter_16_ATAC.html).

@@ -1,0 +1,68 @@
+---
+title: "Cresko Lab analysis"
+subtitle: "Three sites: the computing every analysis rests on, single-cell analysis, and bulk analysis"
+toc: false
+---
+
+The Cresko Laboratory (University of Oregon) documents its sequencing
+analysis on three sites. The two analysis sites are rendered from this
+repository; the computing handbook has its own.
+
+![](images/hero_cells.svg){fig-alt="Clusters of cells coloured by type above a chromatin accessibility track" .hero-img}
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+::: {.callout-note}
+## Computing handbook
+
+The command line, Talapas and SLURM, environments and containers,
+Positron, Git, moving files, data management, reproducibility. Start
+here if you are new to the lab or to clusters.
+
+[Open the handbook](https://wcresko.github.io/lab_computing/){.btn .btn-primary}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.callout-note}
+## Single-cell analysis
+
+10x scRNA-seq (steps 00 to 18) and scATAC-seq (A01 to A09), the joins
+between them and 10x Multiome, for non-model species.
+
+[Open the single-cell site](sc/index.html){.btn .btn-primary}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.callout-note}
+## Bulk analysis
+
+Bulk RNA-seq (B01 to B07) and bulk ATAC-seq (BA01 to BA06) on the same
+reference, design and enrichment as the single-cell tracks.
+
+[Open the bulk site](bulk/index.html){.btn .btn-primary}
+:::
+:::
+
+:::
+
+| You have | Go to |
+|---|---|
+| A new Talapas account, or a job that will not run | [Computing handbook](https://wcresko.github.io/lab_computing/) |
+| 10x single-cell or single-nucleus RNA or ATAC libraries, or Multiome | [Single-cell analysis](sc/index.html) |
+| Bulk RNA or ATAC libraries, several replicates per condition | [Bulk analysis](bulk/index.html) |
+| Bulk and single-cell RNA of the same tissue | the [bulk site](bulk/index.html): B06 (bulk versus pseudobulk) and B07 (deconvolution) |
+| Not sure what the question needs | [Which analysis?](sc/learn/which_analysis.html) |
+
+The three sites share one style and link to each other wherever a step
+needs a skill or a result from another. Every pipeline run ends with a
+provenance folder and a citable version; the code is on
+[GitHub](https://github.com/wcresko/scrnaseq_pipeline).
+
+------------------------------------------------------------------------
+
+*Questions or improvements: open an issue on
+[GitHub](https://github.com/wcresko/scrnaseq_pipeline), or find us at the
+[Cresko Lab](https://creskolab.uoregon.edu).*

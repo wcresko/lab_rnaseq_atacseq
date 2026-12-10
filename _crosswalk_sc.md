@@ -1,7 +1,7 @@
 | Steps | Learn | Reference: Config | Reference: Troubleshooting |
 |---|---|---|---|
-| [▶ submit_all.sh](guides/submit_all.qmd) | [Running jobs with SLURM](learn/talapas.qmd#slurm) | [Who and where](Config.qmd#cfg-where) | [Debugging a SLURM job](Troubleshooting.qmd#debug-slurm) |
-| [00 · Stage check](guides/00_stage_check.qmd) | [From "your FASTQs are ready" to step 00](learn/gc3f.qmd#delivery) | [Raw data](Config.qmd#cfg-rawdata) | [Find your error](Troubleshooting.qmd#symptoms) |
+| [▶ submit_all.sh](guides/submit_all.qmd) | [The jobs the submit scripts launch](learn/first_run.qmd#slurm) | [Who and where](Config.qmd#cfg-where) | [Debugging a SLURM job](Troubleshooting.qmd#debug-slurm) |
+| [00 · Stage check](guides/00_stage_check.qmd) | [The delivery record](learn/registry.qmd#delivery) | [Raw data](Config.qmd#cfg-rawdata) | [Find your error](Troubleshooting.qmd#symptoms) |
 | [01 · Reference](guides/01_build_reference.qmd) | [Reference inputs (FASTA, GTF)](learn/file_formats.qmd#reference) | [Species and reference](Config.qmd#cfg-reference) | [Rerun recipes: scRNA-seq](Troubleshooting.qmd#rerun-rna) |
 | [02 · Cell Ranger count](guides/02_cellranger_count.qmd) | [Count matrices: what Cell Ranger writes](learn/file_formats.qmd#counts) | [Software](Config.qmd#cfg-software) | [Rerun recipes: scRNA-seq](Troubleshooting.qmd#rerun-rna) |
 | [02m · Multiplexed samples](guides/02m_cellranger_multi.qmd) | [Tagged samples on one well](learn/sample_sheet.qmd#multiplex) | [Raw data](Config.qmd#cfg-rawdata) | [Rerun recipes: scRNA-seq](Troubleshooting.qmd#rerun-rna) |

@@ -20,7 +20,7 @@ subtitle: "scripts/00_stage_check.sh"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [From "your FASTQs are ready" to step 00](../learn/gc3f.qmd#delivery) · **Config:** [Raw data](../Config.qmd#cfg-rawdata) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../sc_steps.qmd#crosswalk)
+**Learn:** [The delivery record](../learn/registry.qmd#delivery) · **Config:** [Raw data](../Config.qmd#cfg-rawdata) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

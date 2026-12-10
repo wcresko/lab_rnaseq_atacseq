@@ -36,7 +36,7 @@ the enrichment step and the reference of the single-cell track, so a bulk
 result and a pseudobulk result are directly comparable. Run it when the
 project has bulk libraries next to the 10x samples, or to revisit older bulk
 data with the current annotation. When to prefer nf-core/rnaseq instead:
-[Other toolchains](learn/other_toolchains.qmd#nfcore).
+[nf-core pipelines](learn/nfcore.qmd).
 
 ### Launching a bulk RNA-seq run
 

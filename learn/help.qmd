@@ -12,16 +12,12 @@ subtitle: "Where to ask, and where to look things up"
    the last 20 lines of the `.err` log and the output of `seff <jobid>`.
    Someone has probably hit it before.
 3. **Talapas problems** (accounts, storage, modules, nodes, a shared
-   environment or module tree for the lab): RACS, through the
-   [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/)
-   or a ticket to the RACS Service Desk (the "Submit a ticket" link on the
-   knowledge base, or e-mail from your UO address). A ticket that gets
-   answered in one round names the job ID, the partition, the command
-   you ran, the full error text and whether it worked before. They cannot
-   help with the analysis itself.
+   environment): RACS, as the computing handbook's
+   [Getting help]({{< var core >}}/reference/help.html) describes, with
+   the job ID, the partition, the command and the full error text.
 4. **Sequencing questions** (library prep, a strange delivery, a missing
    file, the barcode map): GC3F, genomics@uoregon.edu, with the GC3F job
-   id from the delivery e-mail ([GC3F](gc3f.qmd)).
+   id from the delivery e-mail ([GC3F]({{< var core >}}/learn/gc3f.html)).
 5. **Tool problems**: the tool's own forum (below). Search first; when you
    post, include `sessionInfo()` (R) or `pip list`/`conda list` (Python), a
    minimal example and the full error.
@@ -45,7 +41,7 @@ subtitle: "Where to ask, and where to look things up"
 | WGCNA | [WGCNA tutorials](https://horvath.genetics.ucla.edu/html/CoexpressionNetwork/Rpackages/WGCNA/Tutorials/) |
 | velocyto, scVelo | [velocyto.py](https://velocyto.org/velocyto.py/), [scVelo](https://scvelo.readthedocs.io/) |
 | eggNOG-mapper | [eggNOG-mapper wiki](https://github.com/eggnogdb/eggnog-mapper/wiki) |
-| SLURM | [SLURM docs](https://slurm.schedmd.com/documentation.html) and the [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/) |
+| SLURM, conda, Positron, Git | the computing handbook's [documentation table]({{< var core >}}/reference/help.html#documentation) |
 
 ## Courses and books for learning more
 

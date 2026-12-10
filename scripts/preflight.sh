@@ -18,13 +18,15 @@
 #    in Troubleshooting.qmd can remove (pattern covers the step number)
 # 5. every #SBATCH --account line matches (submit scripts override it anyway)
 # 6. every tool / script linked from the site exists
-# 7. the Config Reference tables are current (tools/config_doc.py --check)
-# 8. the Steps/Learn/Reference crosswalk is current (tools/crosswalk.py --check)
+# 7. the Config Reference and symptom tables (per site) are current (tools/config_doc.py --check)
+# 8. the Steps/Learn/Reference crosswalk and the per-site glossaries are current (crosswalk.py, glossary_build.py --check)
 # 9. bash blocks on the site have a blank line between commands (tools/format_code_blocks.py --check)
 # 10. shellcheck (warning level, .shellcheckrc) on every shell file, when shellcheck is installed
 # 11. the unit tests in tests/testthat (design helpers, DE engine pieces), when testthat is installed
 # 12. VERSION, _variables.yml, references.bib and CHANGELOG.md agree on the version; env lock files
 #     are not older than their yml (a warning, not a failure)
+# 13. the three Quarto profiles agree with tools/crosslink.lua on which page belongs to which site,
+#     every redirect target in _redirects.tsv is a page some profile renders, and no source links a moved page
 # Exit 1 on any failure. This is the check CONTRIBUTING.md item 5 asks for.
 # =============================================================================
 set -uo pipefail
@@ -93,12 +95,13 @@ done
 echo
 echo "== 7. Config Reference tables generated from config.sh are current"
 if command -v python3 >/dev/null 2>&1; then
-  if python3 tools/config_doc.py --check; then ok "_config_tables.md matches config.sh and config_doc_notes.tsv"; else bad "run: python3 tools/config_doc.py (and add notes rows for new variables)"; fi
+  if python3 tools/config_doc.py --check; then ok "_config_tables_{sc,bulk}.md and _symptoms_{sc,bulk}.md match config.sh, config_doc_notes.tsv and symptoms.tsv"; else bad "run: python3 tools/config_doc.py (and add notes rows for new variables)"; fi
 else echo "  (python3 not on PATH: skipped)"; fi
 
 echo "== 8. Steps / Learn / Reference crosswalk is current"
 if command -v python3 >/dev/null 2>&1; then
   if python3 tools/crosswalk.py --check >/tmp/crosswalk_check.txt 2>&1; then ok "every step page has a row in config/crosswalk.tsv and its Connections box is current"; else cat /tmp/crosswalk_check.txt | sed 's/^/  /'; bad "run: python3 tools/crosswalk.py (and add a row for any new step page)"; fi
+  if python3 tools/glossary_build.py --check >/tmp/glossary_check.txt 2>&1; then ok "learn/_glossary_{sc,bulk}.md match config/glossary.tsv"; else cat /tmp/glossary_check.txt | sed 's/^/  /'; bad "run: python3 tools/glossary_build.py --site sc; --site bulk"; fi
 fi
 
 echo "== 9. bash code blocks on the site are formatted (one blank line between commands)"
@@ -128,5 +131,10 @@ for y in envs/environment_*.yml; do
   if [ -e "$l" ]; then [ "$y" -nt "$l" ] && echo "  WARN  $y is newer than $l: rebuild the env and run envs/make_lockfiles.sh" || ok "$l current"
   else echo "  WARN  $l missing (envs/make_lockfiles.sh after building the env)"; fi
 done
+
+echo "== 13. the two sites: profiles, crosslink filter, redirects, moved pages"
+if command -v python3 >/dev/null 2>&1; then
+  if python3 tools/site_check.py >/tmp/site_check.txt 2>&1; then ok "$(tail -1 /tmp/site_check.txt)"; else sed 's/^/  /' /tmp/site_check.txt; bad "site layout (tools/site_check.py)"; fi
+fi
 
 [ $fail -eq 0 ] && echo "PREFLIGHT OK" || { echo "PREFLIGHT FAILED (see FAIL lines)"; exit 1; }

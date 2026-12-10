@@ -1,0 +1,174 @@
+---
+title: "The pipeline's environments and containers"
+subtitle: "Which environment each step uses, how to build them, the lab's shared set, and the container option"
+aliases:
+  - /learn/conda.html
+  - /learn/containers.html
+---
+
+The pipeline's software lives in **conda environments**, each built from
+a recipe file in `envs/`, with an Apptainer image as the frozen
+alternative. This page is what is specific to the pipeline; the general
+skill (why environments, conda commands, where to keep them, lock files,
+Apptainer) is on the computing handbook:
+[Environments and containers]({{< var core >}}/skills/environments.html).
+
+::: {.content-visible when-profile="sc"}
+| Environment (name in `config.sh`) | Recipe | Used by |
+|---|---|---|
+| R: `R_ENV` | `envs/environment_r.yml` | [run_R_steps](../guides/submit_all.qmd#r-job) (03–10, 14, 17), [report](../guides/render_report.qmd), the R [tools](../guides/tools.qmd) |
+| Python: `PY_ENV` | `envs/environment_python.yml` | [11 velocyto](../guides/11_velocyto.qmd), [12 scVelo](../guides/12_velocity.qmd), [15 LIANA](../guides/15_cell_communication.qmd); also step 10's `.h5ad` export |
+| eggNOG: `EGGNOG_ENV` | `envs/environment_eggnog.yml` | [13 eggNOG-mapper](../guides/13_eggnog_mapper.qmd) |
+| ATAC: `ATAC_ENV` | `envs/environment_atac.yml` | [run_ATAC_steps](../guides/submit_atac.qmd#r-job) (A03–A09), [J01 join](../guides/J01_join_rna_atac.qmd), [J02 Multiome](../guides/J02_multiome_wnn.qmd) |
+| SAMap: `SAMAP_ENV` | `envs/environment_samap.yml` | [16 SAMap](../guides/16_samap.qmd) only (pins an older scanpy) |
+| CellBender: `CELLBENDER_ENV` | `envs/environment_cellbender.yml` | [03a CellBender](../guides/03a_cellbender.qmd) (GPU) |
+| GRN: `GRN_ENV` | `envs/environment_grn.yml` | [18 gene regulatory networks](../guides/18_grn.qmd) |
+| Bulk: `BULK_ENV` | `envs/environment_bulk.yml` | [02b STARsolo](../guides/02b_starsolo.qmd), the contamination screen, MultiQC; the bulk tracks on the [bulk site]({{< var bulk >}}/) |
+:::
+
+::: {.content-visible when-profile="bulk"}
+| Environment (name in `config.sh`) | Recipe | Used by |
+|---|---|---|
+| Bulk: `BULK_ENV` | `envs/environment_bulk.yml` | [B01–B03](../guides/submit_bulk.qmd) (fastp, salmon, STAR), [BA01–BA03](../guides/submit_bulk_atac.qmd) (bowtie2, Picard, MACS3, Genrich, featureCounts), MultiQC, the contamination screen |
+| R: `R_ENV` | `envs/environment_r.yml` | [run_bulk_steps](../guides/submit_bulk.qmd#r-job) (B04–B07) and [run_bulk_atac_steps](../guides/submit_bulk_atac.qmd#r-job) (BA04–BA06): DESeq2, edgeR, limma, tximport, the enrichment step |
+| ATAC: `ATAC_ENV` | `envs/environment_atac.yml` | BA05 motifs (chromVAR, JASPAR) and BA06's overlap with the scATAC peaks |
+| eggNOG: `EGGNOG_ENV` | `envs/environment_eggnog.yml` | the functional annotation the enrichment step reads (built once per species on the [single-cell site]({{< var sc >}}/guides/13_eggnog_mapper.html)) |
+:::
+
+GitHub-only R packages (`sceasy`, `presto`, and the optional `hdWGCNA`,
+`lisi`, `ShinyCell`) are installed after the env is built; the commands are
+in the header of `environment_r.yml`.
+
+## Build them, once {#build}
+
+One command builds whichever environments you name, with the GitHub-only
+R packages installed afterwards and the lock files refreshed:
+
+```bash
+cd envs
+
+bash build_envs.sh all             # or: r py atac bulk eggnog samap cellbender grn
+
+bash build_envs.sh r py --lock     # the two most people need, then freeze them
+```
+
+`--prefix DIR` puts them under a directory instead of `~/.conda/envs`;
+`--shared` puts them under the lab's shared area (next section). Run it on
+a login node inside `tmux` (the R one takes 15 to 25 minutes), or as a job:
+`tools/run_tool.sh "bash envs/build_envs.sh r"`. Then check that the names
+in `config.sh` (`R_ENV`, `PY_ENV`, `EGGNOG_ENV`, `ATAC_ENV`, `BULK_ENV`)
+match the `name:` lines in the recipes, and that `PY_ENV_PATH` points at
+the Python env's folder (`~/.conda/envs/<name>` unless you built with
+`--prefix`).
+
+## The lab's shared set {#shared}
+
+Built once by whoever maintains the pipeline, used by everyone; the
+version pins mean everyone gets the same numbers:
+
+```bash
+umask 002                                   # group-writable from now on
+
+bash envs/build_envs.sh all --shared        # = --prefix /projects/nereus/shared/envs
+
+chmod -R g+s /projects/nereus/shared/envs   # new files inherit the group
+```
+
+Then in every user's `config.sh`, one line:
+`ENV_PREFIX_DIR=/projects/nereus/shared/envs`, and `R_ENV`, `PY_ENV` and
+the rest resolve to paths under it (the "env prefix" block at the end of
+`config.sh` does this). Rebuild the shared set when the pipeline's yml
+files change (the [release checklist](contributing.qmd#release) says
+when); users who need their own variant build it under `~/.conda/envs`
+and leave `ENV_PREFIX_DIR` empty. The conda settings that make shared
+environments smooth (`envs_dirs`, a shared package cache, a lab Lmod
+tree) are on the handbook: [shared environments]({{< var core >}}/skills/environments.html#shared).
+
+## How the scripts use them {#scripts}
+
+Each batch script rebuilds its environment from scratch, because a job
+starts on a fresh machine with nothing loaded:
+
+```bash
+module purge
+
+module load "${CONDA_MODULE}"
+
+eval "$(conda shell.bash hook)"
+
+conda activate "${R_ENV}"
+
+export R_LIBS_USER=""        # stop a personal ~/R library shadowing the env
+```
+
+Every run also records its exact environment in
+`${ANALYSIS}/provenance/` (`environment_r_snapshot.yml` and
+`environment_r_lock.txt`); `conda create -n <name> --file environment_r_lock.txt`
+rebuilds that exact env. `envs/make_lockfiles.sh` refreshes the lock
+files committed next to the recipes.
+
+## Containers (Apptainer) {#containers}
+
+By default every job activates the conda env; set `R_CONTAINER`,
+`ATAC_CONTAINER`, `PY_CONTAINER` or `BULK_CONTAINER` in `config.sh` to a
+`.sif` file and the `run_*` scripts run `Rscript`/`python` inside it
+instead, binding `${WORK}` and `${WF}`.
+
+### Building the images {#containers-build}
+
+`containers/` holds one Apptainer definition per environment (`r.def`,
+`atac.def`, `python.def`, `bulk.def`), each built from the matching
+`envs/environment_*.yml`:
+
+```bash
+cd containers
+
+bash build_containers.sh /projects/nereus/shared/containers
+```
+
+Building needs `--fakeroot` (ask RACS to enable it for your account) or a
+machine where you have root. Each image is 2 to 4 GB. `CHECKSUMS` records
+the sha256 of each image; the run provenance writes the same checksum, so
+a run is tied to an exact image.
+
+### Using them {#containers-use}
+
+```bash
+# config.sh
+export R_CONTAINER=/projects/nereus/shared/containers/scrnaseq-r.sif
+
+export ATAC_CONTAINER=/projects/nereus/shared/containers/scrnaseq-atac.sif
+
+export PY_CONTAINER=/projects/nereus/shared/containers/scrnaseq-py.sif
+
+export BULK_CONTAINER=/projects/nereus/shared/containers/scrnaseq-bulk.sif
+```
+
+Nothing else changes. The command-line jobs (B01 to B03, BA01 to BA03,
+02b, the contamination screen) re-run themselves inside `BULK_CONTAINER`
+through `scripts/wf_env.sh`. Cell Ranger, velocyto's `samtools` and
+eggNOG-mapper are not containerised (Cell Ranger is a single binary;
+eggNOG needs the 50 GB database folder, which is bound anyway).
+
+### Lock files versus containers {#lockfiles}
+
+Lock files (`envs/environment_*.lock.txt`) are the lightweight
+alternative: commit them with every version. Containers are what you
+upload with the paper (Zenodo takes a `.sif`) and what guarantees the
+methods section.
+
+### Caveats {#containers-caveats}
+
+- The Python env is used from R through `reticulate` in step 10; inside the R container, `RETICULATE_PYTHON` must point at a Python with `anndata`. Add `anndata` to `r.def` if the hand-off fails inside the container.
+- GitHub packages (sceasy, presto, hdWGCNA, lisi) are installed in `r.def` at build time; rebuild the image to update them.
+- `quarto render` for the run report runs inside the R container too.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `conda activate` fails in a batch job ("run conda init") | Add `eval "$(conda shell.bash hook)"` after the module load (the pipeline does). |
+| `which R` is not inside the env | `R_LIBS_USER` or `PATH` from your `~/.bash_profile`; the scripts `module purge` first. |
+| `PY_ENV_PATH` does not exist | Built with `--prefix` or `--shared`: point `ENV_PREFIX_DIR` at the folder. |
+| A GitHub package is missing after a rebuild | Run the `install_github()` lines from the header of `environment_r.yml`, or `bash envs/build_envs.sh r` which does. |
+| Everything else (solver conflicts, quota, wrong R, Apptainer binds) | [Handbook: environments, troubleshooting]({{< var core >}}/skills/environments.html#troubleshooting). |

@@ -17,7 +17,7 @@
 #
 # Also snapshots config + samples.tsv + pipeline VERSION into ${WORK}/logs/.
 # =============================================================================
-# preflight: builtin SKIP_REF SKIP_SLURM_ARGS STAGE_MD5_HERE STAGE_NO_SUBMIT WF_NO_SEURAT ENSEMBL_MIRROR
+# preflight: builtin SKIP_REF SKIP_SLURM_ARGS STAGE_MD5_HERE STAGE_NO_SUBMIT WF_NO_SEURAT ENSEMBL_MIRROR CORE_ANCHORS
 set -euo pipefail
 cd "$(dirname "$0")"
 export SLURM_SUBMIT_DIR="$PWD"      # so config sourcing works outside sbatch

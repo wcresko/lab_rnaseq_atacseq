@@ -13,6 +13,56 @@ results. v1.0.0 is reserved for the first validated run (see Validated runs).
 
 Nothing yet.
 
+## [0.13.0] - 2026-12-10
+
+The one site became three. The computing pages (Talapas, SLURM, conda and
+containers, Positron and Jupyter, Git, onboarding and offboarding, lab
+rules for computing, data management, GC3F, the general cheat sheets,
+file formats and glossary terms) moved to the lab's new computing
+handbook, github.com/wcresko/lab_computing. This repository now renders two
+sites with Quarto profiles: the single-cell site (`docs/sc/`) and the bulk
+site (`docs/bulk/`), with a one-page landing at the root and a redirect at
+every old URL. No script or setting changed; results are identical to
+0.12.0.
+
+- `_quarto.yml` is the shared part; `_quarto-sc.yml`, `_quarto-bulk.yml`
+  and `_quarto-root.yml` hold each site's title, navbar, page list and
+  output folder. `bash tools/render_all.sh` renders everything (use it
+  instead of `quarto render`).
+- `tools/crosslink.lua` rewrites a link to a page the current site does
+  not render into an absolute URL on the site that does, so shared pages
+  (design, methods, Troubleshooting) keep their cross-track links.
+  `_variables.yml` gained `core`, `sc` and `bulk`; links to the handbook
+  are written `{{< var core >}}/…`.
+- Per-site content with `when-profile` blocks: the home page, Setting up
+  and running, the Config Reference, Troubleshooting (symptoms and rerun
+  tables), the Learn and Reference hubs, cheat sheets, file formats, the
+  glossary, Your first run.
+- Generated sources: `config/glossary.tsv` (term, tags, definition;
+  `tools/glossary_build.py` writes `learn/_glossary_{sc,bulk}.md`),
+  `config/symptoms.tsv` (the error table, with a `tracks` column) and a
+  `tracks` column in `config/config_doc_sections.tsv`
+  (`tools/config_doc.py` writes `_config_tables_{sc,bulk}.md` and
+  `_symptoms_{sc,bulk}.md`).
+- New short pages that keep the pipeline-specific half of what moved:
+  `learn/first_run.qmd` (replaces onboarding; the interactive-session
+  objects table lives here), `learn/environments.qmd` (replaces conda; the
+  env table, build, shared set and container settings),
+  `learn/registry.qmd` (the delivery record and the run registry),
+  `learn/nfcore.qmd` (split from other_toolchains; bulk site). Lab rules,
+  help, cheat sheets, file formats and the glossary stay, shortened to the
+  analysis part. The depth calculator moved from the GC3F page to
+  `learn/design.qmd#depth`.
+- Removed: `learn/{talapas,conda,interactive,git,onboarding,offboarding,data_management,gc3f}.qmd`
+  (their content, generalised, is on the handbook).
+- `tools/redirects.py` + `_redirects.tsv`: 110 redirect pages for the old
+  one-site URLs (meta refresh plus a script that carries the `#anchor`).
+- `tools/check_links.py` checks links to the other two sites too, locally
+  or against the `anchors.txt` each site publishes (`tools/anchors.py`);
+  `tools/site_check.py` is preflight step 13 (profiles, filter, redirects
+  and moved pages agree).
+- `.github/workflows/checks.yml` renders all three sites.
+
 ## [0.12.0] - 2026-12-10
 
 Deep audit 5: statistics the lab's bulk papers used, ENCODE QC for bulk

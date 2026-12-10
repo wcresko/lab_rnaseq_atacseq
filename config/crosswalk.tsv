@@ -1,6 +1,6 @@
 track	step	step_page	learn	learn_label	figures	config	troubleshoot
-sc	▶ submit_all.sh	guides/submit_all.qmd	learn/talapas.qmd#slurm	Running jobs with SLURM		cfg-where	debug-slurm
-sc	00 · Stage check	guides/00_stage_check.qmd	learn/gc3f.qmd#delivery	"From ""your FASTQs are ready"" to step 00"		cfg-rawdata	symptoms
+sc	▶ submit_all.sh	guides/submit_all.qmd	learn/first_run.qmd#slurm	The jobs the submit scripts launch		cfg-where	debug-slurm
+sc	00 · Stage check	guides/00_stage_check.qmd	learn/registry.qmd#delivery	The delivery record		cfg-rawdata	symptoms
 sc	01 · Reference	guides/01_build_reference.qmd	learn/file_formats.qmd#reference	Reference inputs (FASTA, GTF)		cfg-reference	rerun-rna
 sc	02 · Cell Ranger count	guides/02_cellranger_count.qmd	learn/file_formats.qmd#counts	Count matrices: what Cell Ranger writes		cfg-software	rerun-rna
 sc	02m · Multiplexed samples	guides/02m_cellranger_multi.qmd	learn/sample_sheet.qmd#multiplex	Tagged samples on one well		cfg-rawdata	rerun-rna

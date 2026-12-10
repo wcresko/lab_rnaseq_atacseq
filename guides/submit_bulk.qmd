@@ -49,7 +49,7 @@ without reconciling two pipelines.
 1. Build the env: `conda env create --solver=libmamba -f envs/environment_bulk.yml` (fastp, salmon, STAR, bowtie2, Picard, MACS3, Genrich, featureCounts, MultiQC).
 2. Install the GitHub R packages your options need (MuSiC for `BULK_DECONV=1`; commands in `envs/environment_r.yml`).
 3. Fill in `config/samples_bulk.tsv` (`sc_sample` = the matching 10x `sample_id`, when there is one) and the `BULK_*` block of `config.sh`.
-4. Put `delivery_record.txt` in the FASTQ folder, as for every delivery ([GC3F](../learn/gc3f.qmd)).
+4. Put `delivery_record.txt` in the FASTQ folder, as for every delivery ([GC3F]({{< var core >}}/learn/gc3f.html)).
 
 ## How to use it
 
@@ -119,4 +119,4 @@ By hand: `sbatch ${SB_OPTS} run_bulk_steps.sbatch` from `scripts/`.
 
 - Next: [B01 · Build the salmon/STAR index](B01_build_bulk_index.qmd); [Bulk RNA-seq and ATAC-seq: how they work](../learn/bulk_concepts.qmd).
 - The design shared with the single-cell track: [07 · Pseudobulk DE](07_pseudobulk_de.qmd#design).
-- When to use nf-core/rnaseq instead: [Other toolchains](../learn/other_toolchains.qmd#nfcore).
+- When to use nf-core/rnaseq instead: [nf-core pipelines](../learn/nfcore.qmd).

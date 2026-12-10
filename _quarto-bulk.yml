@@ -1,0 +1,177 @@
+# Quarto profile "bulk": the Cresko Lab bulk analysis site, rendered into docs/bulk/.
+#   quarto render --profile bulk        (or: bash tools/render_all.sh for all three sites)
+# Everything shared by the sites (format, footer, resources, bibliography) is in _quarto.yml.
+project:
+  output-dir: docs/bulk
+  render:
+    - "*.qmd"
+    - "guides/B*.qmd"
+    - "guides/submit_bulk*.qmd"
+    - "guides/00_stage_check.qmd"
+    - "guides/render_report.qmd"
+    - "guides/tools.qmd"
+    - "learn/*.qmd"
+    - "learn/species/*.qmd"
+    - "!report.qmd"
+    - "!index_root.qmd"
+    - "!sc_steps.qmd"
+    - "!guides/0[1-9]*.qmd"
+    - "!guides/1*.qmd"
+    - "!guides/A*.qmd"
+    - "!guides/J*.qmd"
+    - "!guides/submit_all.qmd"
+    - "!guides/submit_atac.qmd"
+    - "!learn/concepts.qmd"
+    - "!learn/atac_concepts.qmd"
+    - "!learn/worked_example.qmd"
+    - "!learn/beyond.qmd"
+    - "!learn/annotation_isoseq.qmd"
+    - "!learn/conserved_elements.qmd"
+    - "!learn/other_toolchains.qmd"
+    - "!docs/**"
+    - "!To_parasitize/**"
+
+site_profile: bulk
+site_title: "Cresko Lab bulk analysis"
+website:
+  title: "Cresko Lab bulk analysis"
+  description: "Bulk RNA-seq and bulk ATAC-seq on Talapas2, for non-model species: Daphnia, stickleback and pipefish"
+  site-url: https://wcresko.github.io/scrnaseq_pipeline/bulk
+  navbar:
+    background: primary
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Bulk Steps
+        menu:
+          - href: bulk_steps.qmd
+            text: "Bulk Steps: bulk RNA-seq, bulk ATAC-seq"
+          - href: Steps.qmd
+            text: "Setting up and running"
+          - text: "---"
+          - text: "Bulk RNA-seq"
+          - href: guides/submit_bulk.qmd
+            text: "▶ submit_bulk.sh · launching a bulk run"
+          - href: guides/B01_build_bulk_index.qmd
+            text: "B01 · salmon / STAR index"
+          - href: guides/B02_bulk_trim_qc.qmd
+            text: "B02 · fastp trimming and QC"
+          - href: guides/B03_bulk_quant.qmd
+            text: "B03 · Quantify (salmon / STAR)"
+          - href: guides/submit_bulk.qmd#r-job
+            text: "B04–B07 · run_bulk_steps.sbatch"
+          - href: guides/B04_bulk_de.qmd
+            text: "B04 · Bulk differential expression"
+          - href: guides/B05_bulk_enrichment.qmd
+            text: "B05 · Enrichment (14 --bulk)"
+          - href: guides/B06_bulk_vs_pseudobulk.qmd
+            text: "B06 · Bulk vs summed single-cell"
+          - href: guides/B07_bulk_deconvolution.qmd
+            text: "B07 · Deconvolution"
+          - text: "---"
+          - text: "Bulk ATAC-seq"
+          - href: guides/submit_bulk_atac.qmd
+            text: "▶ submit_bulk_atac.sh · launching a bulk ATAC run"
+          - href: guides/BA01_build_bowtie2_index.qmd
+            text: "BA01 · bowtie2 index"
+          - href: guides/BA02_bulk_atac_align.qmd
+            text: "BA02 · Align, filter, QC"
+          - href: guides/BA03_bulk_atac_peaks.qmd
+            text: "BA03 · Peaks (MACS3 / Genrich) and counts"
+          - href: guides/submit_bulk_atac.qmd#r-job
+            text: "BA04–BA06 · run_bulk_atac_steps.sbatch"
+          - href: guides/BA04_bulk_atac_da.qmd
+            text: "BA04 · Differential accessibility"
+          - href: guides/BA05_bulk_atac_motifs.qmd
+            text: "BA05 · Motifs in changed peaks"
+          - href: guides/BA06_bulk_vs_scatac.qmd
+            text: "BA06 · Bulk vs single-cell ATAC"
+      - text: Learn
+        menu:
+          - href: learn/index.qmd
+            text: "Learn: the map and reading order"
+          - text: "---"
+          - text: "Start here"
+          - href: learn/first_run.qmd
+            text: "Your first run"
+          - href: learn/practice.qmd
+            text: "Practice on a small dataset"
+          - href: learn/environments.qmd
+            text: "The pipeline's environments and containers"
+          - href: learn/registry.qmd
+            text: "The delivery record and the run registry"
+          - href: learn/lab_rules.qmd
+            text: "Lab rules for an analysis"
+          - text: "---"
+          - text: "Plan"
+          - href: learn/design.qmd
+            text: "Designing an experiment"
+          - href: learn/which_analysis.qmd
+            text: "Which analysis answers my question?"
+          - href: learn/sample_sheet.qmd
+            text: "The lab sample sheet"
+          - text: "---"
+          - text: "Understand"
+          - href: learn/bulk_concepts.qmd
+            text: "Bulk RNA-seq and ATAC-seq: how they work"
+          - href: learn/reading_figures.qmd
+            text: "Reading the figures"
+          - href: learn/species/pipefish.qmd
+            text: "Species: Gulf pipefish"
+          - href: learn/species/stickleback.qmd
+            text: "Species: threespine stickleback"
+          - href: learn/species/daphnia.qmd
+            text: "Species: Daphnia lumholtzi"
+          - text: "---"
+          - text: "Publish"
+          - href: learn/methods.qmd
+            text: "Writing the methods and citing"
+          - href: learn/review.qmd
+            text: "Reviewing an analysis and the decision log"
+          - href: learn/geo.qmd
+            text: "Depositing data in GEO"
+          - text: "---"
+          - text: "Beyond the pipeline"
+          - href: learn/nfcore.qmd
+            text: "nf-core pipelines: when to use them instead"
+          - text: "---"
+          - text: "The project"
+          - href: learn/validated_runs.qmd
+            text: "Validated runs"
+          - href: learn/contributing.qmd
+            text: "Contributing"
+          - href: learn/help.qmd
+            text: "Getting help"
+      - text: Reference
+        menu:
+          - href: Reference.qmd
+            text: "Reference: the map"
+          - text: "---"
+          - href: Config.qmd
+            text: "Config Reference: every setting"
+          - href: Troubleshooting.qmd
+            text: "Troubleshooting: errors, reruns, gotchas"
+          - text: "---"
+          - href: learn/file_formats.qmd
+            text: "File formats"
+          - href: learn/glossary.qmd
+            text: "Glossary"
+          - href: learn/reading.qmd
+            text: "Reading list"
+          - href: learn/cheatsheets.qmd
+            text: "Cheat sheets"
+          - href: learn/changelog.qmd
+            text: "Changelog and versions"
+      - text: "Other sites"
+        menu:
+          - href: https://wcresko.github.io/lab_computing/
+            text: "Computing handbook: Talapas, SLURM, environments, Positron, Git"
+          - href: https://wcresko.github.io/scrnaseq_pipeline/sc/
+            text: "Single-cell analysis: scRNA-seq and scATAC-seq"
+    right:
+      - icon: github
+        href: https://github.com/wcresko/scrnaseq_pipeline
+        aria-label: GitHub
+# the other site, for tools/crosslink.lua (same values as _variables.yml)
+sc_url: https://wcresko.github.io/scrnaseq_pipeline/sc
+bulk_url: https://wcresko.github.io/scrnaseq_pipeline/bulk

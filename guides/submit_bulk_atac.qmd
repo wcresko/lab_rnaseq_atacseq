@@ -46,7 +46,7 @@ from this chain can be compared directly with the scATAC peaks
 
 1. Build the bulk env (`envs/environment_bulk.yml`) and the ATAC env (`envs/environment_atac.yml`, for the R steps).
 2. Fill in `config/samples_bulk_atac.tsv` and the `BATAC_*` block of `config.sh`; check `ATAC_NON_NUCLEAR` names the mitochondrial contig exactly as the FASTA does.
-3. Put `delivery_record.txt` in the FASTQ folder ([GC3F](../learn/gc3f.qmd)).
+3. Put `delivery_record.txt` in the FASTQ folder ([GC3F]({{< var core >}}/learn/gc3f.html)).
 
 ## How to use it
 
@@ -108,4 +108,4 @@ By hand: `sbatch ${SB_OPTS} run_bulk_atac_steps.sbatch` from `scripts/`.
 
 - Next: [BA01 · bowtie2 index](BA01_build_bowtie2_index.qmd).
 - Background: [Bulk RNA-seq and ATAC-seq: how they work](../learn/bulk_concepts.qmd) and [scATAC-seq: how it works](../learn/atac_concepts.qmd).
-- When to use nf-core/atacseq instead: [Other toolchains](../learn/other_toolchains.qmd#nfcore).
+- When to use nf-core/atacseq instead: [nf-core pipelines](../learn/nfcore.qmd).

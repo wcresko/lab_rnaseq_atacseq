@@ -7,9 +7,9 @@ SLURM_MAIL	[submit_all](guides/submit_all.qmd), [submit_atac](guides/submit_atac
 SPECIES_PRESET	end of config.sh	01	Name of a file in `config/presets/` (`daphnia_lumholtzi`, `stickleback`, `pipefish`). Sourced **last**, so it overrides the species, mito, cell-cycle, ortholog and motif values. See [Presets](guides/tools.qmd#presets).
 LAB_SHARED	presets, 13, 14, tools		The lab's shared area: `refs/<species>/`, `eggnog_data/`, `orthologs/`, `markers/`, `motifs/`, `contamination/`, `envs/`, `registry/` (layout in `config/shared_layout.md`; made by [tools/make_shared_area.sh](guides/tools.qmd#shared-area)). Presets point `REF_DIR` and the gene lists here when the folder exists.
 SCRATCH	derived		Talapas scratch (20 TB per PIRG, purged after 90 days, group `is.racs.pirg.<PIRG>`).
-COUNTS_ON_SCRATCH	derived	02	`1` puts `COUNTS` (the Cell Ranger BAMs) on `${SCRATCH}/<run>/counts`; see [Data management](learn/data_management.qmd#lifecycle).
+COUNTS_ON_SCRATCH	derived	02	`1` puts `COUNTS` (the Cell Ranger BAMs) on `${SCRATCH}/<run>/counts`; see [Data management]({{< var core >}}/learn/data_management.html#lifecycle).
 KEEP_BAM	[11](guides/11_velocyto.qmd), BA02		`0` deletes `possorted_genome_bam.bam` once the velocyto loom exists (20 to 60 GB per sample).
-SLURM_PARTITION	all submit scripts (`wf_slurm.sh`)		Default partition. Talapas2: `compute` (1 day), `computelong` (14 days), `memory`, `gpu`, `interactive`, `preempt` ([Talapas](learn/talapas.qmd#partitions)).
+SLURM_PARTITION	all submit scripts (`wf_slurm.sh`)		Default partition. Talapas2: `compute` (1 day), `computelong` (14 days), `memory`, `gpu`, `interactive`, `preempt` ([Talapas]({{< var core >}}/skills/slurm.html#partitions)).
 PART_01	submit scripts		Per-step override, e.g. `PART_01=computelong` for a huge genome, `PART_R=memory` for a 500k-cell run.
 PART_02	submit scripts		Per-step override, e.g. `PART_01=computelong` for a huge genome, `PART_R=memory` for a 500k-cell run.
 PART_R	submit scripts		Per-step override, e.g. `PART_01=computelong` for a huge genome, `PART_R=memory` for a 500k-cell run.
@@ -139,7 +139,7 @@ EGGNOG_ANNOTATIONS	[run_R_steps](guides/submit_all.qmd#r-job), [14](guides/14_en
 REPEATS_GTF	[11](guides/11_velocyto.qmd)	11, then 12	Optional repeat mask for velocyto; worth it for stickleback.
 TEST_MODE	[03](guides/03_qc_merge.qmd), [run_R_steps](guides/submit_all.qmd#r-job)	03	`1` subsamples each sample to `TEST_CELLS` after QC to wire-check the chain. Turning it off means redoing everything from 03.
 TEST_CELLS	[03](guides/03_qc_merge.qmd), A03	03	Cells kept per sample after QC when `TEST_MODE=1`.
-R_CONTAINER	[run_R_steps](guides/submit_all.qmd#r-job)		Path to an Apptainer `.sif`; when set and present, R steps run inside it instead of `R_ENV`. See [Containers](learn/conda.qmd#containers).
+R_CONTAINER	[run_R_steps](guides/submit_all.qmd#r-job)		Path to an Apptainer `.sif`; when set and present, R steps run inside it instead of `R_ENV`. See [Containers](learn/environments.qmd#containers).
 ATAC_CONTAINER	[run_ATAC_steps](guides/submit_atac.qmd#r-job), [J02](guides/J02_multiome_wnn.qmd)		Same for the ATAC track.
 PY_CONTAINER	[12](guides/12_velocity.qmd), [15](guides/15_cell_communication.qmd)		Same for the Python steps.
 BULK_CONTAINER	B01–B03, BA01–BA03, 02b, contamination screen, MultiQC in the bulk R jobs		Path to an Apptainer `.sif` built from `containers/bulk.def`; when set and present, those jobs re-run themselves inside it (`scripts/wf_env.sh`).

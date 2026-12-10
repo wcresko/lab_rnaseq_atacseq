@@ -20,7 +20,7 @@ aliases:
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Running jobs with SLURM](../learn/talapas.qmd#slurm) · **Config:** [Who and where](../Config.qmd#cfg-where) · **Troubleshooting:** [Debugging a SLURM job](../Troubleshooting.qmd#debug-slurm) · [every step lined up](../sc_steps.qmd#crosswalk)
+**Learn:** [The jobs the submit scripts launch](../learn/first_run.qmd#slurm) · **Config:** [Who and where](../Config.qmd#cfg-where) · **Troubleshooting:** [Debugging a SLURM job](../Troubleshooting.qmd#debug-slurm) · [every step lined up](../sc_steps.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -138,7 +138,7 @@ most of its reruns happen.
 | [17](17_cross_species_de.qmd) | `17_cross_species_de.rds` | `CROSS_SPECIES_DE=1` and the joint object exists |
 
 With `R_CONTAINER` set to an Apptainer image, every `Rscript` runs inside it
-instead of the conda env ([Containers](../learn/conda.qmd#containers)). The
+instead of the conda env ([Containers](../learn/environments.qmd#containers)). The
 job sets `RETICULATE_PYTHON` from `PY_ENV_PATH` so step 10 can write the
 `.h5ad` file.
 
@@ -193,7 +193,7 @@ scVelo and the report always rerun (they are quick). See
 | Jobs fail instantly with no log | The `logs/` folder is missing; the launcher creates it. If you submit by hand, `mkdir -p ${WF}/logs` first. |
 | You changed settings but results didn't change | Checkpoints were reused. Delete the right ones first: [rerun recipes](../Troubleshooting.qmd#rerun-recipes). |
 | `Error: object 'WORK' not found` or `stopifnot(nzchar(WORK))` fails | `config.sh` wasn't sourced: submit from `scripts/`. |
-| `there is no package called …` | The R env is incomplete; rebuild it or install the missing package ([Conda on Talapas](../learn/conda.qmd)). `sceasy` and `presto` are installed separately from GitHub. |
+| `there is no package called …` | The R env is incomplete; rebuild it or install the missing package ([Conda on Talapas](../learn/environments.qmd)). `sceasy` and `presto` are installed separately from GitHub. |
 | `OUT_OF_MEMORY` on the R job | Memory scales with cell number. Raise `--mem` or set `PART_R=memory` above about 100k cells ([resources](../Steps.qmd#resources)). |
 
 ## Exactly what it reads, writes and checks {#details}
@@ -205,5 +205,5 @@ scVelo and the report always rerun (they are quick). See
 ## Go deeper
 
 - Workshop: [Chapter 9, SLURM basics]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html), [Chapter 10, the Talapas pipeline]({{< var workshop >}}/Resources_Folder/Chapter_10_Talapas_Pipeline.html) (§10.3 the chain of hand-offs, §10.4 why `.rds` checkpoints, §10.5b one allocation vs per-step jobs) and [Tutorial 10]({{< var workshop >}}/Exercise_Folder/Tutorial_10_Talapas_Pipeline.html).
-- This site: [Getting started on Talapas](../learn/talapas.qmd), [Troubleshooting](../Troubleshooting.qmd).
+- This site: [Getting started on Talapas]({{< var core >}}/skills/talapas.html), [Troubleshooting](../Troubleshooting.qmd).
 - Glossary: [Job dependency](../learn/glossary.qmd#j), [SLURM](../learn/glossary.qmd#s), [Array job](../learn/glossary.qmd#a), [Checkpoint](../learn/glossary.qmd#c), [Provenance](../learn/glossary.qmd#p).

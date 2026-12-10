@@ -1,6 +1,10 @@
-# Cresko Lab bulk and single cell analysis: the pipeline site.
-# Render the whole site (docs/ is what GitHub Pages serves):
-#   quarto render
+# Cresko Lab analysis sites: the shared part of the Quarto configuration.
+# Two sites are rendered from this repository with Quarto profiles, plus a
+# one-page landing site at the root, into docs/ (what GitHub Pages serves):
+#   bash tools/render_all.sh            # root landing, sc, bulk, redirects, link check
+#   quarto render --profile sc          # one site: docs/sc/   (_quarto-sc.yml)
+#   quarto render --profile bulk        # one site: docs/bulk/ (_quarto-bulk.yml)
+# Title, navbar, site-url and the page list are per profile; everything here is shared.
 # report.qmd is deliberately NOT rendered — it is the runtime run-report
 # template that renders ON TALAPAS against a run's outputs; here it is only
 # served as a download (see resources).
@@ -8,15 +12,11 @@
 project:
   type: website
   output-dir: docs
-  render:
-    - "*.qmd"
-    - "guides/*.qmd"
-    - "learn/*.qmd"
-    - "learn/species/*.qmd"
-    - "!report.qmd"
-    - "!To_parasitize/**"
-    - "!guides/_template.qmd"
+  # the page list is per profile (project.render in _quarto-sc.yml / -bulk.yml / -root.yml):
+  # Quarto applies every "!" exclusion after the inclusions, whatever the order, so each
+  # profile lists what it renders and excludes the other site's pages by name.
   resources:
+    - "!docs/**"
     - ".nojekyll"
     - "report.qmd"
     - "config/*"
@@ -35,11 +35,9 @@ project:
     - "VERSION"
     - "CHANGELOG.md"
     - "CONTRIBUTING.md"
+    - "_redirects.tsv"
 
 website:
-  title: "Cresko Lab bulk and single cell analysis"
-  description: "Single-cell RNA-seq, single-cell ATAC-seq, bulk RNA-seq and bulk ATAC-seq on Talapas2, for non-model species: Daphnia, stickleback and pipefish"
-  site-url: https://wcresko.github.io/scrnaseq_pipeline
   repo-url: https://github.com/wcresko/scrnaseq_pipeline
   repo-branch: main
   repo-actions: [edit, issue]
@@ -49,245 +47,6 @@ website:
     type: overlay
   page-navigation: true
   back-to-top-navigation: true
-  navbar:
-    background: primary
-    left:
-      - href: index.qmd
-        text: Home
-      - text: SC Steps
-        menu:
-          - href: sc_steps.qmd
-            text: "SC Steps: scRNA-seq, scATAC-seq, joining them"
-          - href: Steps.qmd
-            text: "Setting up and running (all tracks)"
-          - text: "---"
-          - text: "scRNA-seq"
-          - href: guides/submit_all.qmd
-            text: "▶ submit_all.sh · launching a run"
-          - href: guides/00_stage_check.qmd
-            text: "00 · Checking the FASTQ delivery"
-          - href: guides/01_build_reference.qmd
-            text: "01 · Building the reference"
-          - href: guides/02_cellranger_count.qmd
-            text: "02 · Cell Ranger count"
-          - href: guides/02m_cellranger_multi.qmd
-            text: "02m · Multiplexed samples"
-          - href: guides/02b_starsolo.qmd
-            text: "01b/02b · STARsolo alternative"
-          - href: guides/submit_all.qmd#r-job
-            text: "03–14 · run_R_steps.sbatch, the R job"
-          - href: guides/03_qc_merge.qmd
-            text: "03 · QC and merging"
-          - href: guides/03a_cellbender.qmd
-            text: "03a · CellBender ambient RNA"
-          - href: guides/04_doublets.qmd
-            text: "04 · Doublets"
-          - href: guides/05_integrate_cluster.qmd
-            text: "05 · Integration and clustering"
-          - href: guides/06_markers_annotate.qmd
-            text: "06 · Markers and annotation"
-          - href: guides/07_pseudobulk_de.qmd
-            text: "07 · Pseudobulk DE"
-          - href: guides/08_diff_abundance.qmd
-            text: "08 · Differential abundance"
-          - href: guides/09_wgcna.qmd
-            text: "09 · WGCNA (+ hdWGCNA option)"
-          - href: guides/10_trajectory_export.qmd
-            text: "10 · Trajectories (+ tradeSeq option)"
-          - href: guides/11_velocyto.qmd
-            text: "11 · velocyto"
-          - href: guides/12_velocity.qmd
-            text: "12 · scVelo"
-          - href: guides/13_eggnog_mapper.qmd
-            text: "13 · eggNOG-mapper"
-          - href: guides/14_enrichment.qmd
-            text: "14 · GO enrichment and GSEA"
-          - href: guides/15_cell_communication.qmd
-            text: "15 · LIANA (optional)"
-          - href: guides/16_samap.qmd
-            text: "16 · SAMap (optional)"
-          - href: guides/17_cross_species_de.qmd
-            text: "17 · Cross-species DE (optional)"
-          - href: guides/18_grn.qmd
-            text: "18 · Gene regulatory networks"
-          - href: guides/render_report.qmd
-            text: "■ The run report"
-          - href: guides/tools.qmd
-            text: "⚙ Tools you run by hand"
-          - text: "---"
-          - text: "scATAC-seq"
-          - href: guides/submit_atac.qmd
-            text: "▶ submit_atac.sh · launching an scATAC run"
-          - href: guides/A01_build_reference_atac.qmd
-            text: "A01 · ATAC reference"
-          - href: guides/A02_cellranger_atac_count.qmd
-            text: "A02 · cellranger-atac count"
-          - href: guides/submit_atac.qmd#r-job
-            text: "A03–A09 · run_ATAC_steps.sbatch, the ATAC R job"
-          - href: guides/A03_atac_qc_merge.qmd
-            text: "A03 · ATAC QC and merging"
-          - href: guides/A04_atac_doublets.qmd
-            text: "A04 · ATAC doublets"
-          - href: guides/A05_atac_integrate_cluster.qmd
-            text: "A05 · LSI and clustering"
-          - href: guides/A06_atac_gene_activity.qmd
-            text: "A06 · Gene activity and annotation"
-          - href: guides/A07_atac_pseudobulk_da.qmd
-            text: "A07 · Differential accessibility"
-          - href: guides/A08_atac_motifs.qmd
-            text: "A08 · Motifs and chromVAR"
-          - href: guides/A09_links_footprints.qmd
-            text: "A09 · Peak-gene links and footprints"
-          - href: guides/J01_join_rna_atac.qmd
-            text: "J01 · Joining RNA and ATAC"
-          - href: guides/J02_multiome_wnn.qmd
-            text: "J02 · 10x Multiome (WNN)"
-      - text: Bulk Steps
-        menu:
-          - href: bulk_steps.qmd
-            text: "Bulk Steps: bulk RNA-seq, bulk ATAC-seq"
-          - href: Steps.qmd
-            text: "Setting up and running (all tracks)"
-          - text: "---"
-          - text: "Bulk RNA-seq"
-          - href: guides/submit_bulk.qmd
-            text: "▶ submit_bulk.sh · launching a bulk run"
-          - href: guides/B01_build_bulk_index.qmd
-            text: "B01 · salmon / STAR index"
-          - href: guides/B02_bulk_trim_qc.qmd
-            text: "B02 · fastp trimming and QC"
-          - href: guides/B03_bulk_quant.qmd
-            text: "B03 · Quantify (salmon / STAR)"
-          - href: guides/submit_bulk.qmd#r-job
-            text: "B04–B07 · run_bulk_steps.sbatch"
-          - href: guides/B04_bulk_de.qmd
-            text: "B04 · Bulk differential expression"
-          - href: guides/B05_bulk_enrichment.qmd
-            text: "B05 · Enrichment (14 --bulk)"
-          - href: guides/B06_bulk_vs_pseudobulk.qmd
-            text: "B06 · Bulk vs summed single-cell"
-          - href: guides/B07_bulk_deconvolution.qmd
-            text: "B07 · Deconvolution"
-          - text: "---"
-          - text: "Bulk ATAC-seq"
-          - href: guides/submit_bulk_atac.qmd
-            text: "▶ submit_bulk_atac.sh · launching a bulk ATAC run"
-          - href: guides/BA01_build_bowtie2_index.qmd
-            text: "BA01 · bowtie2 index"
-          - href: guides/BA02_bulk_atac_align.qmd
-            text: "BA02 · Align, filter, QC"
-          - href: guides/BA03_bulk_atac_peaks.qmd
-            text: "BA03 · Peaks (MACS3 / Genrich) and counts"
-          - href: guides/submit_bulk_atac.qmd#r-job
-            text: "BA04–BA06 · run_bulk_atac_steps.sbatch"
-          - href: guides/BA04_bulk_atac_da.qmd
-            text: "BA04 · Differential accessibility"
-          - href: guides/BA05_bulk_atac_motifs.qmd
-            text: "BA05 · Motifs in changed peaks"
-          - href: guides/BA06_bulk_vs_scatac.qmd
-            text: "BA06 · Bulk vs single-cell ATAC"
-      - text: Learn
-        menu:
-          - href: learn/index.qmd
-            text: "Learn: the map and reading order"
-          - text: "---"
-          - text: "Start here"
-          - href: learn/onboarding.qmd
-            text: "Onboarding: your first two weeks"
-          - href: learn/talapas.qmd
-            text: "Getting started on Talapas"
-          - href: learn/conda.qmd
-            text: "Conda environments and containers"
-          - href: learn/git.qmd
-            text: "Git for the lab pipeline"
-          - href: learn/practice.qmd
-            text: "Practice on a small dataset"
-          - href: learn/interactive.qmd
-            text: "Positron and Jupyter: working interactively"
-          - href: learn/lab_rules.qmd
-            text: "Lab rules"
-          - href: learn/offboarding.qmd
-            text: "Offboarding: leaving a project in order"
-          - text: "---"
-          - text: "Plan"
-          - href: learn/design.qmd
-            text: "Designing an experiment"
-          - href: learn/which_analysis.qmd
-            text: "Which analysis answers my question?"
-          - href: learn/gc3f.qmd
-            text: "GC3F and the lab's data rule"
-          - href: learn/sample_sheet.qmd
-            text: "The lab sample sheet"
-          - href: learn/data_management.qmd
-            text: "Data management and the run registry"
-          - text: "---"
-          - text: "Understand"
-          - href: learn/concepts.qmd
-            text: "Core concepts, biology and statistics"
-          - href: learn/atac_concepts.qmd
-            text: "scATAC-seq: how it works"
-          - href: learn/bulk_concepts.qmd
-            text: "Bulk RNA-seq and ATAC-seq: how they work"
-          - href: learn/reading_figures.qmd
-            text: "Reading the figures"
-          - href: learn/worked_example.qmd
-            text: "A worked example"
-          - href: learn/species/pipefish.qmd
-            text: "Species: Gulf pipefish"
-          - href: learn/species/stickleback.qmd
-            text: "Species: threespine stickleback"
-          - href: learn/species/daphnia.qmd
-            text: "Species: Daphnia lumholtzi"
-          - text: "---"
-          - text: "Publish"
-          - href: learn/methods.qmd
-            text: "Writing the methods and citing"
-          - href: learn/review.qmd
-            text: "Reviewing an analysis and the decision log"
-          - href: learn/geo.qmd
-            text: "Depositing data in GEO"
-          - text: "---"
-          - text: "Beyond the pipeline"
-          - href: learn/beyond.qmd
-            text: "What remains by hand"
-          - href: learn/annotation_isoseq.qmd
-            text: "Extending an annotation (Iso-Seq)"
-          - href: learn/conserved_elements.qmd
-            text: "Conserved regulatory elements"
-          - href: learn/other_toolchains.qmd
-            text: "Other toolchains: nf-core, scATAC alternatives"
-          - text: "---"
-          - text: "The project"
-          - href: learn/validated_runs.qmd
-            text: "Validated runs"
-          - href: learn/contributing.qmd
-            text: "Contributing"
-          - href: learn/help.qmd
-            text: "Getting help"
-      - text: Reference
-        menu:
-          - href: Reference.qmd
-            text: "Reference: the map"
-          - text: "---"
-          - href: Config.qmd
-            text: "Config Reference: every setting"
-          - href: Troubleshooting.qmd
-            text: "Troubleshooting: errors, reruns, gotchas"
-          - text: "---"
-          - href: learn/file_formats.qmd
-            text: "File formats"
-          - href: learn/glossary.qmd
-            text: "Glossary"
-          - href: learn/reading.qmd
-            text: "Reading list"
-          - href: learn/cheatsheets.qmd
-            text: "Cheat sheets"
-          - href: learn/changelog.qmd
-            text: "Changelog and versions"
-    right:
-      - icon: github
-        href: https://github.com/wcresko/scrnaseq_pipeline
-        aria-label: GitHub
   page-footer:
     left: "© Cresko Laboratory · University of Oregon · pipeline v{{< var version >}} · code [MIT](https://github.com/wcresko/scrnaseq_pipeline/blob/main/LICENSE), text [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
     right: "Built with [Quarto](https://quarto.org)"
@@ -295,6 +54,12 @@ website:
 # Citations: every page can cite workshop/pipeline papers with [@key].
 bibliography: references.bib
 link-citations: true
+
+# Links to pages the current profile does not render become absolute URLs on
+# the site that does (tools/crosslink.lua); links to the computing handbook
+# are written as {{< var core >}}/... in the sources (_variables.yml).
+filters:
+  - tools/crosslink.lua
 
 format:
   html:

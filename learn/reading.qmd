@@ -116,7 +116,7 @@ Background: [scATAC-seq: how it works](atac_concepts.qmd).
 **Working on the cluster.** The [Positron documentation](https://positron.posit.co/)
 (Remote SSH, the R and Python consoles) for the lab's editor, and
 [Open OnDemand on Talapas](https://ondemand.talapas.uoregon.edu/) for a
-browser session; see [Positron and Jupyter](interactive.qmd).
+browser session; see [Positron and Jupyter](first_run.qmd#interactive).
 
 **Data sharing.** FAIR principles [@wilkinson2016fair]; GEO
 [@barrett2013geo]. See also [Depositing data in GEO](geo.qmd).

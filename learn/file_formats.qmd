@@ -5,17 +5,21 @@ subtitle: "Every kind of file the pipeline reads or writes, and how to look insi
 
 A run touches about a dozen file types. This page says what each one is,
 which step makes or uses it, and the one command that lets you check it.
-For the full field-by-field walk-throughs, see the workshop's
-[Appendix F, bioinformatics file formats]({{< var workshop >}}/Resources_Folder/Appendix_F_Bioinformatics_File_Formats.html)
-and [Appendix E, databases and file formats]({{< var workshop >}}/Resources_Folder/Appendix_E_Databases_FileFormats.html).
+The general formats (FASTA, FASTQ, SAM/BAM, GTF, BED, VCF, HDF5, bgzip and
+tabix, coordinate conventions) are on the computing handbook's
+[File formats]({{< var core >}}/reference/file_formats.html); here is what
+the pipeline adds to them.
 
 ## At a glance
 
+::: {.content-visible when-profile="sc"}
 | Format | What it holds | Made by | Used by |
 |---|---|---|---|
 | FASTA (`.fa`) | Genome or protein sequences | Genome project | 01 (genome), 13 (proteome) |
 | GTF (`.gtf`) | Gene models: where exons and genes are | Genome project | 01, 11 |
 | FASTQ (`.fastq.gz`) | Raw reads with quality scores | Sequencing core (GC3F) | 00, 02 |
+| `.tsv` / `.csv` | Sample sheets and result tables | You; most steps | Everything |
+| `.pdf` | Plots | 03–14 | You |
 | Cell Ranger reference | Indexed genome + gene models | 01 (`mkref`) | 02 |
 | BAM (`.bam`, `.bai`) | Reads aligned to the genome, tagged with barcode and UMI | 02 | 11 |
 | MTX folder or `.h5` | The cell × gene UMI count matrix | 02 | 03 |
@@ -24,6 +28,14 @@ and [Appendix E, databases and file formats]({{< var workshop >}}/Resources_Fold
 | `.loom` | Spliced / unspliced counts per cell | 11 | 12 |
 | `.h5ad` (AnnData) | Python single-cell object | 10, 12 | 12, and anyone using Scanpy |
 | `.emapper.annotations` | Orthologs and GO terms per protein | 13 | 14 |
+:::
+
+::: {.content-visible when-profile="bulk"}
+| Format | What it holds | Made by | Used by |
+|---|---|---|---|
+| FASTA (`.fa`) | Genome or protein sequences | Genome project | B01, BA01 |
+| GTF (`.gtf`) | Gene models: where exons and genes are | Genome project | B01, B03 |
+| FASTQ (`.fastq.gz`) | Raw reads with quality scores | Sequencing core (GC3F) | 00, B02, BA02 |
 | `.tsv` / `.csv` | Sample sheets and result tables | You; most steps | Everything |
 | `.pdf` | Plots | 03–14 | You |
 | `quant.sf` | salmon transcript estimates per sample | B03 | B04 (tximport) |
@@ -31,6 +43,7 @@ and [Appendix E, databases and file formats]({{< var workshop >}}/Resources_Fold
 | `.narrowPeak`, `consensus_peaks.bed`, `peaks.saf` | Bulk ATAC peaks per sample, the consensus set, and its featureCounts form | BA03 | BA03, BA04 |
 | `counts_peaks.tsv` | Peaks × samples fragment counts | BA03 | BA04 |
 | `fastp.json`, `multiqc_report.html` | Per-sample read QC and the run's one-page summary | B02, BA02; the bulk R jobs | You |
+:::
 
 ## Reference inputs {#reference}
 
@@ -61,6 +74,7 @@ GFF3 looks similar but uses `ID=…;Parent=…` in column 9. Cell Ranger needs
 GTF; convert GFF3 with `gffread -T` first (see
 [01 · Building the reference](../guides/01_build_reference.qmd)).
 
+::: {.content-visible when-profile="sc"}
 ## Reads {#reads}
 
 **FASTQ** stores each read in four lines: `@name`, the sequence, `+`, and
@@ -147,7 +161,7 @@ head(obj[[]])       # per-cell metadata
 ```
 
 An `.rds` written by a newer Seurat may not load in an older one. Use the
-pipeline's R environment ([Conda environments](conda.qmd)).
+pipeline's R environment ([Conda environments](environments.qmd)).
 
 **`.h5ad`** is AnnData, the Python standard: a counts matrix plus per-cell
 (`obs`) and per-gene (`var`) tables and embeddings. Step 10 exports
@@ -157,6 +171,8 @@ Python with `scanpy.read_h5ad()`; in R, `zellkonverter::readH5AD()`.
 **`.loom`** is another HDF5 format. velocyto writes one per sample with
 separate `spliced`, `unspliced` and `ambiguous` layers; step 12 merges them
 into the AnnData object.
+
+:::
 
 ## Tables and annotation {#annotation}
 
@@ -169,6 +185,17 @@ eggNOG-mapper's **`.emapper.annotations`** is a TSV with comment lines
 starting `##`. The columns step 14 uses are the query protein, the
 preferred name and the GO terms.
 
+::: {.content-visible when-profile="bulk"}
+## Count matrices
+
+[]{#counts}The bulk tracks count at the sample level: salmon's `quant.sf` per sample
+(transcripts, summed to genes by tximport in B04), STAR's
+`ReadsPerGene.out.tab`, and featureCounts' `counts_peaks.tsv` for peaks,
+all described below. The 10x cell × gene matrices (MTX folders, `.h5`)
+are on the single-cell site: [count matrices]({{< var sc >}}/learn/file_formats.html#counts).
+:::
+
+::: {.content-visible when-profile="bulk"}
 ## Bulk files {#bulk}
 
 **`quant.sf`** (salmon, one per sample in `${COUNTS_BULK}/<sample>/salmon/`)
@@ -208,12 +235,11 @@ pairs, pairs after MAPQ, after mito removal, after deduplication, TSS
 enrichment, mitochondrial and duplication fractions. The matching
 `fragment_sizes.txt` per sample is a two-column histogram.
 
+:::
+
 ## Coordinate conventions
 
-GTF, GFF3, SAM and VCF count from **1** and include both ends. BED and BAM
-(internally) count from **0** with the end excluded. A feature on bases
-1–100 is `1 100` in a GTF and `0 100` in a BED. Mixing them shifts
-everything by one base.
+GTF, GFF3, SAM and VCF count from **1**; BED and BAM from **0**. The full note is on the handbook: [coordinate conventions]({{< var core >}}/reference/file_formats.html#intervals).
 
 <!-- crosswalk:start (generated by tools/crosswalk.py; do not edit) -->
 ## Connections {#connections}

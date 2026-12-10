@@ -7,3 +7,11 @@ To_parasitize/
 .DS_Store
 __pycache__/
 *.pyc
+
+# per-site copies made by tools/select_profile.py (the *_sc.md and *_bulk.md sources are tracked)
+_config_tables.md
+_symptoms.md
+_crosswalk.md
+learn/_crosswalk.md
+learn/_glossary.md
+.site_profile

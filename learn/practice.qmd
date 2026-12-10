@@ -25,10 +25,10 @@ stickleback contrast will be subtler.
 ## Setup
 
 Follow [Tutorial 00]({{< var workshop >}}/Exercise_Folder/Tutorial_00_Setup_RStudio_Packages.html)
-(written for RStudio; the lab now uses [Positron](interactive.qmd), and the R side is the same)
+(written for RStudio; the lab now uses [Positron](first_run.qmd#interactive), and the R side is the same)
 to install packages, or use the pipeline's R environment on Talapas
-([Conda environments](conda.qmd)) in an interactive session
-([Getting started on Talapas](talapas.qmd)). If the data package won't
+([Conda environments](environments.qmd)) in an interactive session
+([Getting started on Talapas]({{< var core >}}/skills/talapas.html)). If the data package won't
 install, load the ready-made object described on the workshop's
 [Datasets page]({{< var workshop >}}/Datasets.html).
 

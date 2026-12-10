@@ -43,6 +43,27 @@ whenever the question is a comparison.
   reads to unannotated 3' ends ([GeneExt](../guides/tools.qmd#geneext));
   budget depth with that in mind.
 
+### Depth calculator {#depth}
+
+Reads needed = cells per sample × reads per cell × samples. A NovaSeq X 10B
+lane yields roughly 1 to 1.2 billion read pairs; a 25B lane two to three
+times that. Book sequencing with GC3F from this table
+([GC3F and the lab's data rule]({{< var core >}}/learn/gc3f.html)).
+
+| Experiment | Cells × reads per cell | Per sample | Samples per 10B lane |
+|---|---|---|---|
+| 10x 3' expression, standard | 8 000 × 30 000 | 240 M | 4 |
+| 10x 3' expression, deep (velocity, rare types) | 8 000 × 60 000 | 480 M | 2 |
+| 10x nuclei, shallow survey | 5 000 × 20 000 | 100 M | 10 |
+| scATAC | 8 000 × 25 000 | 200 M | 5 |
+| Multiome (both libraries) | 8 000 × (25 000 + 25 000) | 400 M | 2 to 3 |
+| Bulk RNA-seq, DE | 20 to 30 M read pairs | 30 M | 30 |
+| Bulk ATAC-seq | 50 M read pairs | 50 M | 20 |
+
+Sequencing saturation in the first-pass QC (`metrics_summary.csv` for 10x,
+the salmon mapping summary for bulk) tells you whether more depth would
+have helped: above ~70 % it would not.
+
 ## Cells or nuclei {#cells-nuclei}
 
 Nuclei avoid the dissociation stress response (immediate-early genes,

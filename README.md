@@ -19,11 +19,16 @@ mitochondrial QC by pattern or list, marker-based annotation through
 orthologs, eggNOG GO enrichment. Every step is checkpointed, every run ends
 with a provenance folder and a citable version.
 
-**Documentation site:** rendered from this repository (`docs/`, served by
-GitHub Pages). Start at the home page, then **SC Steps** or **Bulk Steps**
-(every step; setup, the commands of every track, outputs and resources on
-the shared Setting up and running page), the **Config Reference**
-and **Troubleshooting**.
+**Documentation:** two sites rendered from this repository (`docs/`, served
+by GitHub Pages): the [single-cell site](https://wcresko.github.io/scrnaseq_pipeline/sc/)
+(scRNA-seq, scATAC-seq) and the [bulk site](https://wcresko.github.io/scrnaseq_pipeline/bulk/)
+(bulk RNA-seq, bulk ATAC-seq), with a landing page at the root. The
+computing they rest on (Talapas, SLURM, environments, Positron, Git, data
+management) is the lab's [computing handbook](https://wcresko.github.io/lab_computing/)
+(github.com/wcresko/lab_computing). On either site start at the home page,
+then the **Steps** menu (every step; setup, the commands of every track,
+outputs and resources on the shared Setting up and running page), the
+**Config Reference** and **Troubleshooting**.
 
 ## Using the pipeline
 
@@ -44,18 +49,25 @@ contributing: `CONTRIBUTING.md`. Cite the pipeline with the
 `cresko2026pipeline` entry in `references.bib` (site: Methods → How to
 cite), giving the version from your run's `provenance/pipeline_version.txt`.
 
-## Building the website
+## Building the websites
 
-The site is a plain Quarto website; `docs/` is the publish directory.
+Two Quarto websites from one source tree, through Quarto profiles
+(`_quarto.yml` is shared; `_quarto-sc.yml`, `_quarto-bulk.yml` and
+`_quarto-root.yml` hold each site's title, navbar, page list and output
+folder); `docs/` is the publish directory.
 
 ```bash
-python3 tools/config_doc.py   # regenerate the Config Reference tables if config.sh changed
-python3 tools/crosswalk.py    # regenerate the Connections boxes if config/crosswalk.tsv changed
-python3 tools/format_code_blocks.py   # one blank line between commands in every bash block
-bash scripts/preflight.sh     # static checks: syntax, shellcheck, unit tests, generated tables, versions
-quarto render                 # builds docs/
-git add -A && git commit -m "render site" && git push
+bash scripts/preflight.sh     # static checks: syntax, shellcheck, unit tests, generated tables, versions, site layout
+bash tools/render_all.sh      # regenerates the includes, renders root + sc + bulk into docs/, writes the redirects, checks links
+git add -A && git commit -m "render sites" && git push
 ```
+
+`render_all.sh` runs `tools/config_doc.py` (Config and symptom tables per
+site), `tools/crosswalk.py` (Connections boxes), `tools/glossary_build.py`
+(per-site glossaries from `config/glossary.tsv`) and
+`tools/format_code_blocks.py` first; `bash tools/render_all.sh sc` renders
+one site. A link to a page the other site owns is rewritten by
+`tools/crosslink.lua`; links to the handbook are `{{< var core >}}/…`.
 
 The same checks run on every pull request (`.github/workflows/checks.yml`:
 preflight with R, then a render and a link check), and a monthly action

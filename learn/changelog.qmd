@@ -5,7 +5,7 @@ subtitle: "Current version {{< var version >}}"
 
 The pipeline version lives in `VERSION` at the repo root and is copied into
 every run's `analysis/provenance/pipeline_version.txt` together with the git
-commit. Cite it in methods as "Cresko Lab bulk and single cell analysis workflow v{{< var version >}}".
+commit. Cite it in methods as "Cresko Lab bulk and single cell analysis workflow v{{< var version >}}" (one pipeline, two sites).
 How versions are chosen: [Contributing → Versioning](contributing.qmd#versioning).
 
 {{< include ../CHANGELOG.md >}}

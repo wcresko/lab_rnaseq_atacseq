@@ -2,9 +2,9 @@
 #
 # In plain words: GitHub runs the same checks preflight.sh runs on a laptop
 # (shell syntax, shellcheck, R parse, Python compile, config tables, crosswalk,
-# unit tests, a site render and a link check) so a broken script or a dead link
-# cannot land on main unnoticed. The site itself is still rendered and pushed
-# from a laptop (docs/), as before.
+# unit tests, the three site renders, the redirects and a link check) so a broken
+# script or a dead link cannot land on main unnoticed. The sites themselves are
+# still rendered and pushed from a laptop (docs/), as before.
 name: checks
 on:
   push:
@@ -34,9 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: quarto-dev/quarto-actions/setup@v2
-      - name: render the site to a scratch folder
-        run: quarto render --to html --output-dir _site_check 2>&1 | tee render.log
+      - name: render the three sites (root, sc, bulk) and the redirects
+        run: bash tools/render_all.sh 2>&1 | tee render.log
       - name: no render warnings
-        run: '! grep -iE "WARN|ERROR" render.log'
-      - name: internal links resolve
-        run: python3 tools/check_links.py _site_check
+        run: '! grep -iE "^!! warnings|WARN:|ERROR" render.log'
+      - name: internal links resolve (links to the computing handbook checked against its anchors.txt)
+        run: python3 tools/check_links.py docs

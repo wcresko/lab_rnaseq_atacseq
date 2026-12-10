@@ -1,0 +1,31 @@
+# Quarto profile "root": the one-page landing site at docs/index.html that points
+# at the two analysis sites and the computing handbook. tools/render_all.sh renders
+# it into docs/_root/ and moves the page to docs/index.html.
+project:
+  output-dir: docs/_root
+  render:
+    - "index_root.qmd"
+  resources:
+    - "!**"
+    - "images/hero_cells.svg"
+site_profile: root
+website:
+  title: "Cresko Lab analysis"
+  description: "The Cresko Laboratory's analysis sites: single-cell, bulk, and the computing handbook"
+  site-url: https://wcresko.github.io/scrnaseq_pipeline
+  search: false
+  navbar:
+    background: primary
+    left:
+      - href: https://wcresko.github.io/scrnaseq_pipeline/
+        text: Home
+      - href: https://wcresko.github.io/scrnaseq_pipeline/sc/
+        text: "Single-cell analysis"
+      - href: https://wcresko.github.io/scrnaseq_pipeline/bulk/
+        text: "Bulk analysis"
+      - href: https://wcresko.github.io/lab_computing/
+        text: "Computing handbook"
+    right:
+      - icon: github
+        href: https://github.com/wcresko/scrnaseq_pipeline
+        aria-label: GitHub

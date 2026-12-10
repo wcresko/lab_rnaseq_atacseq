@@ -1,0 +1,116 @@
+---
+title: "The delivery record and the run registry"
+subtitle: "The two files that tie a run to its raw data and to the lab's list of runs"
+aliases:
+  - /learn/registry.html
+---
+
+Two small files connect a run to everything outside it. The **delivery
+record** sits in the FASTQ folder and says where the raw data came from
+and who holds the second copy; the **run registry** is one row per run
+in the lab's shared area and says where the run lives, which version made
+it and what state it is in. The lab's data rule behind both, the full
+delivery procedure and the data lifecycle are on the computing handbook:
+[GC3F and the lab's data rule]({{< var core >}}/learn/gc3f.html),
+[Data management]({{< var core >}}/learn/data_management.html).
+
+## The delivery record {#delivery}
+
+Every raw delivery is downloaded twice: by you to
+`/projects/nereus/<you>/raw/<GC3F_run_id>/`, and by the lab manager, Mark
+Currey, who stores it in UO long-term storage. Mark needs the
+barcode-to-sample mapping before he archives (send him the
+[sample sheet](sample_sheet.qmd)). Then fill `delivery_record.txt` in the
+delivery folder from the template
+(<a href="../config/delivery_record_template.txt" download>`delivery_record_template.txt`</a>):
+GC3F job id, e-mail date, who downloaded it, Mark's confirmation and
+where he put it, the barcode map file, the date the metadata went to Mark.
+
+**Step 00 refuses to pass** until the record says Mark has his copy and
+names the barcode map ([00 · stage check](../guides/00_stage_check.qmd));
+it verifies the checksums as a job and fills `md5_verified` for you.
+`STAGE_SKIP_RECORD=1` skips the check for test data only.
+
+## The run registry {#registry}
+
+Every run of this pipeline gets one row in the lab's run registry. The
+registry is a tab-separated file, `registry/runs.tsv`, in the lab's shared
+area on Talapas (`${LAB_SHARED}/registry/`), with a copy in each project
+(`runs/registry.tsv` in the workflow checkout). It answers the questions
+that come up when a student leaves or a reviewer asks: which species and
+tissue, which delivery, where the raw data and the results are, which
+pipeline version, and whether the run is a test, in progress, published or
+archived.
+
+### The columns
+
+| Column | Example | Notes |
+|---|---|---|
+| `run_id` | `pipefish_embryo_2026_cmh` | The naming rule: `<species>_<tissue>_<year>_<initials>`. `tools/new_project.sh` makes the folder with this name. |
+| `species`, `tissue` | `pipefish`, `embryo` | |
+| `track` | `rna`, `atac`, `multiome`, `bulk`, `bulk_atac` | |
+| `owner` | Duck ID | Who ran it. |
+| `gc3f_job` | GC3F run id | From the delivery e-mail. |
+| `delivery_date` | 2026-03-14 | |
+| `raw_path` | `/projects/nereus/<user>/raw/<run>` | Talapas copy; Mark's copy is in `delivery_record.txt`. |
+| `work_path` | `/projects/nereus/<user>/<run_id>` | `WORK` of the run. |
+| `n_samples` | 6 | |
+| `pipeline_version` | 0.13.0 | From `VERSION`. |
+| `status` | `test`, `running`, `qc_pass`, `analysed`, `published`, `archived` | Update it; the registry is only useful when current. |
+| `geo_accession` | GSE… | When deposited. |
+| `notes` | free text | |
+
+### Adding and updating rows
+
+```bash
+bash tools/registry_add.sh                      # interactive: asks for each field, appends a row
+
+bash tools/registry_add.sh --status analysed    # update the status of this run (WORK from config.sh)
+```
+
+`tools/new_project.sh` appends a row with `status=test` when it creates a
+project. The script writes to both copies (shared and project) and never
+deletes a row.
+
+### Why a file and not a database
+
+A TSV lives next to the data, is readable in a terminal, diffs in git, and
+needs no server. If the lab outgrows it, the columns above map onto a
+spreadsheet or a Notion database one-to-one.
+
+## The run folder {#layout}
+
+`tools/new_project.sh` creates the run folder, clones the workflow into it
+and registers the run ([Tools](../guides/tools.qmd#new-project)); the
+shared area is made once by `tools/make_shared_area.sh` (layout:
+<a href="../config/shared_layout.md" download>`shared_layout.md`</a>).
+What goes where inside a run, what to keep and for how long, and the
+archive bundle (`tools/package_results.sh --archive`) follow the lab's
+general layout on the handbook ([Data management]({{< var core >}}/learn/data_management.html#layout)),
+with the pipeline's own folders:
+
+```
+<run>/
+  workflow/            this repo at the version used
+  fastq -> ../raw/…    symlink to the delivery
+  ref/                 this run's reference build (regenerable)
+  counts/              Cell Ranger / salmon / bowtie2 output (large; BAMs regenerable)
+  analysis/data/       checkpoints *.rds, *.h5ad (regenerable; keep the final objects)
+  analysis/output/     tables and figures per step (keep)
+  analysis/provenance/ config, versions, lock files, commit (keep, small)
+  analysis/run_report.html
+  logs/                SLURM logs
+```
+
+See also [Tools: registry](../guides/tools.qmd#registry) and
+[storage_report.sh](../guides/tools.qmd#storage) for what is large and
+regenerable in a run.
+
+<!-- crosswalk:start (generated by tools/crosswalk.py; do not edit) -->
+## Connections {#connections}
+
+- **Steps that use this page:** [00 · Stage check](../guides/00_stage_check.qmd)
+- **Config sections:** [Raw data](../Config.qmd#cfg-rawdata)
+- **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms)
+- [Every step lined up with its Learn and Reference pages](index.qmd#crosswalk)
+<!-- crosswalk:end -->

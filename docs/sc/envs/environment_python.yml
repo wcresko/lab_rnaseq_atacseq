@@ -1,0 +1,34 @@
+# environment_python.yml - Python environment for the own-data workflow
+# scVelo RNA velocity + velocyto (generates the spliced/unspliced loom files
+# from Cell Ranger output that velocity requires) + LIANA (15).
+#
+# Build (one-time, login node):
+#   module load miniconda3/20260319
+#   conda env create --solver=libmamba -f environment_python.yml
+#   conda activate scrnaseq-wf-py-20261207
+#   bash make_lockfiles.sh      # freeze exact versions
+#
+# Not included on purpose: scvi-tools (GPU-oriented; see learn/integration
+# notes), SAMap (pins old scanpy: environment_samap.yml).
+
+name: scrnaseq-wf-py-20261207
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - scanpy>=1.10,<2
+  - scvelo>=0.3,<0.4
+  - anndata>=0.10
+  - velocyto.py        # spliced/unspliced counting from cellranger BAMs
+  - samtools           # velocyto dependency
+  - python-igraph
+  - leidenalg
+  - matplotlib
+  - scrublet           # DOUBLET_METHOD=scrublet|both (04, through reticulate)
+  - ipykernel
+  - pip
+  - pip:
+      - liana>=1.4     # 15 cell-cell communication (LIANA=1)
+      - cellrank>=2.0  # 12 TRAJECTORY_METHOD=cellrank (fate probabilities)
+      - celltypist     # 06 ANNOTATION_METHOD=celltypist (through reticulate)

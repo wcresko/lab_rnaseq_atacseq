@@ -1,0 +1,5 @@
+sample_id	fastq_sample	condition	replicate
+multi_ctrl_1	Multi_Ctrl_1	control	1
+multi_ctrl_2	Multi_Ctrl_2	control	2
+multi_trt_1	Multi_Trt_1	treatment	1
+multi_trt_2	Multi_Trt_2	treatment	2

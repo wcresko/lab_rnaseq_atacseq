@@ -1,0 +1,142 @@
+---
+title: "Your first run"
+subtitle: "From a working Talapas login to a run of this pipeline on test data, read with someone who has done it before"
+aliases:
+  - /learn/onboarding.html
+---
+
+This page assumes the computing handbook's
+[first two weeks]({{< var core >}}/skills/first_two_weeks.html): you can
+log in to Talapas, Positron is connected to it, you have submitted a
+SLURM job and built an environment from a recipe. If any of those is
+new, start there. What follows is the pipeline part, in order; most
+items are an hour or less.
+
+## The path {#path}
+
+::: {.content-visible when-profile="sc"}
+
+1. **Read the overview.** [Home](../index.qmd) and [SC Steps](../sc_steps.qmd) once, without trying to remember details; then [Setting up and running](../Steps.qmd) for the files you edit and the three commands.
+2. **The biology and statistics you need.** [Core concepts](concepts.qmd), with the [glossary](glossary.qmd) open. Skim the [reading list](reading.qmd) and pick the two review papers.
+3. **Environments.** Point `ENV_PREFIX_DIR` at the lab's shared set, or build the R and Python environments yourself ([Environments](environments.qmd#build)); building the R one takes most of an hour of waiting.
+4. **Run the practice data.** [Practice on a small dataset](practice.qmd) (the workshop's human PBMC data) following [How to run](../Steps.qmd#run). Expect to hit the two-pass QC loop; that is the design, not a failure.
+5. **Read your outputs with a lab member.** Bring `run_report.html` and the `05_cluster/` and `06_markers/` folders.
+6. **Our species, our questions.** [Designing an experiment](design.qmd); [the lab sample sheet](sample_sheet.qmd) and [the delivery record and registry](registry.qmd); the species notes in [SC Steps](../sc_steps.qmd#species-design-notes); mito genes, ortholog tables and GeneExt in [Tools](../guides/tools.qmd).
+7. **Annotation.** Fill an annotation log for the practice run ([06 · markers and annotation](../guides/06_markers_annotate.qmd)) and have it reviewed.
+8. **Which analysis for which question.** [Which analysis](which_analysis.qmd).
+9. **Contributing.** [Contributing](contributing.qmd); make one small documentation pull request.
+10. **For scATAC-seq:** the ATAC guides, starting at [submit_atac.sh](../guides/submit_atac.qmd), after the RNA track makes sense; [how scATAC works](atac_concepts.qmd) first.
+:::
+
+::: {.content-visible when-profile="bulk"}
+
+1. **Read the overview.** [Home](../index.qmd) and [Bulk Steps](../bulk_steps.qmd) once, without trying to remember details; then [Setting up and running](../Steps.qmd) for the files you edit and the three commands.
+2. **How bulk RNA-seq and ATAC-seq work.** [Bulk concepts](bulk_concepts.qmd), with the [glossary](glossary.qmd) open; [reading the figures](reading_figures.qmd#bulk).
+3. **Environments.** Point `ENV_PREFIX_DIR` at the lab's shared set, or build the bulk and R environments yourself ([Environments](environments.qmd#build)).
+4. **Run the test data.** The nf-core yeast test sets in `validate/` run the whole bulk track in under an hour ([Practice: the bulk route](practice.qmd#bulk), [Validated runs](validated_runs.qmd)).
+5. **Read your outputs with a lab member.** Bring `multiqc_report.html`, the `B04_de/` tables and the run report.
+6. **Our species, our questions.** [Designing an experiment](design.qmd) (replicates, depth, batch); [the lab sample sheet](sample_sheet.qmd); [the delivery record and registry](registry.qmd); [which analysis](which_analysis.qmd).
+7. **Contributing.** [Contributing](contributing.qmd); make one small documentation pull request.
+8. **Bulk and single-cell of the same tissue:** B06 and B07 on the single-cell objects, once the [single-cell site]({{< var sc >}}/) makes sense.
+:::
+
+## Working interactively on a run {#interactive}
+
+The pipeline makes the figures and tables; the questions that come after
+them are answered by hand, in a Positron session on a compute node that
+loads a checkpoint and pokes at it. How to hold a node and connect
+Positron to it, Jupyter through OnDemand, and the three rules (never
+save into `analysis/data/`, load rather than recompute, record what you
+found) are on the handbook: [Positron and Jupyter]({{< var core >}}/skills/positron_jupyter.html#node).
+What is specific to this pipeline:
+
+**Load the run.** In the R console of a session on `talapas-node`, with
+the lab R environment as interpreter:
+
+```r
+setwd("/projects/nereus/<duckid>/<run>/workflow/scripts")   # the run's scripts/ folder
+load_config <- function(cfg = "../config/config.sh") {       # read config.sh into the session
+  kv <- system(paste0("bash -c 'set -a; source ", cfg, " >/dev/null 2>&1; env'"), intern = TRUE)
+  kv <- kv[grepl("^[A-Z_0-9]+=", kv)]
+  vals <- sub("^[^=]+=", "", kv); names(vals) <- sub("=.*$", "", kv)
+  do.call(Sys.setenv, as.list(vals)); invisible(vals)
+}
+load_config(); source("wf_common.R")       # now DATA, OUT, ev(), save_plot() exist
+```
+
+Save figures with the pipeline's own helper so they match the report:
+`save_plot(p, file.path(OUT, "interactive", "cluster7_markers"))` writes
+PDF and PNG. The objects you will open most:
+
+::: {.content-visible when-profile="sc"}
+| File | What it is | Open with |
+|---|---|---|
+| `${DATA}/06_annotated.rds` | The Seurat object after clustering and annotation; the one to explore | `readRDS()`, then `DimPlot`, `FeaturePlot`, `DotPlot`, `subset` |
+| `${DATA}/07_dds.rds` | A list: `dds_all` (DESeq2 dataset of every pseudobulk sample), `vst_all`, `per_celltype` (one result set per cell type), `coldata`, `design` | `res <- readRDS(...)$per_celltype[["<celltype>"]]` |
+| `${DATA}/08_milo.rds` | The Milo object with neighbourhoods and results | `miloR::plotNhoodGraphDA` |
+| `${DATA}/09_wgcna.rds` | Modules, eigengenes, kME tables | `names(readRDS(...))` |
+| `${DATA}/10_trajectory.rds` | Slingshot lineages and pseudotime | `slingshot::slingPseudotime` |
+| `${ATAC_DATA}/A06_annotated.rds` | The Signac object | `CoveragePlot`, `FeaturePlot` on `ACTIVITY` |
+| `${OUT}/12_velocity/adata_velocity.h5ad` | The AnnData object with velocities (Python) | `scanpy.read_h5ad()`, scVelo's plotting functions |
+| `${OUT}/**/*.tsv` | Every table the steps wrote | `read.delim()` |
+
+In a Jupyter Python kernel, `scanpy.read_h5ad()` opens
+`${DATA}/10_for_velocity.h5ad` or the velocity object; the AnnData carries
+the clusters, labels and UMAP from the R side. The workshop's
+[Tutorial 02]({{< var workshop >}}/Exercise_Folder/Tutorial_02_DimReduction_Clustering.html)
+and [Tutorial 03]({{< var workshop >}}/Exercise_Folder/Tutorial_03_Markers_Annotation.html)
+are interactive sessions on a Seurat object; [Reading the figures](reading_figures.qmd)
+says what to look at once the object is open.
+:::
+
+::: {.content-visible when-profile="bulk"}
+| File | What it is | Open with |
+|---|---|---|
+| `${BULK_DATA}/B04_dds.rds` | A list with `results` per contrast, `vst`, `counts`, `coldata` | `readRDS(...)$results`, `DESeq2::plotPCA(vst)` |
+| `${BATAC_DATA}/BA04_dds.rds` | The same for peaks | `readRDS(...)$results` |
+| `${OUT}/B04_de/*.tsv`, `${OUT}/BA04_da/*.tsv` | The DE and DA tables per contrast | `read.delim()` |
+| `${OUT}/B05_enrichment/*.tsv` | Enrichment results | `read.delim()`, `clusterProfiler::dotplot` on the saved object |
+| `${COUNTS_BULK}/multiqc/multiqc_report.html` | Every sample's QC in one page | a browser |
+
+[Reading the figures: bulk](reading_figures.qmd#bulk) says what to look
+at once the tables are open.
+:::
+
+**Two questions.** *Can I change the labels here and have the pipeline
+use them?* Write them to the annotation log (`cluster<TAB>celltype`,
+header row), point `CELLTYPE_MAP` at it, delete 06 onwards and resubmit
+([rerun recipes](../Troubleshooting.qmd#rerun-recipes)). Never
+`saveRDS()` over a checkpoint. *Sharing an object with someone without
+Talapas:* `tools/export_shinycell.R` makes a browser app from the
+annotated object ([Tools](../guides/tools.qmd#shinycell)).
+
+## The jobs the submit scripts launch {#slurm}
+
+Every track is launched by one submit script that chains its jobs with
+SLURM dependencies (`--dependency=afterok`), per-sample steps as array
+jobs, and the R steps as one checkpointed job. You never write a batch
+script: `config.sh` chooses the account (`PIRG`), the default partition
+(`SLURM_PARTITION`) and per-step overrides (`PART_<step>`), and every
+submit script applies them through `wf_slurm.sh` and prints the choice.
+What each job asks for is in the [resources table](../Steps.qmd#resources);
+watching, cancelling and reading a failed job is the handbook's
+[SLURM page]({{< var core >}}/skills/slurm.html), with the pipeline's own
+rerun recipes on [Troubleshooting](../Troubleshooting.qmd#rerun-recipes).
+One-off commands (an index build, a big checksum) go through
+[`tools/run_tool.sh`](../guides/tools.qmd#run-tool).
+
+## Then
+
+- The [cheat sheets](cheatsheets.qmd) are what you keep open while running.
+- [Getting help](help.qmd) says who to ask and what to include.
+- When something breaks: [Troubleshooting](../Troubleshooting.qmd).
+- The [lab rules](lab_rules.qmd) for an analysis, and the handbook's [computing rules]({{< var core >}}/learn/lab_rules.html).
+
+<!-- crosswalk:start (generated by tools/crosswalk.py; do not edit) -->
+## Connections {#connections}
+
+- **Steps that use this page:** [▶ submit_all.sh](../guides/submit_all.qmd)
+- **Config sections:** [Who and where](../Config.qmd#cfg-where)
+- **Troubleshooting:** [Debugging a SLURM job](../Troubleshooting.qmd#debug-slurm)
+- [Every step lined up with its Learn and Reference pages](index.qmd#crosswalk)
+<!-- crosswalk:end -->

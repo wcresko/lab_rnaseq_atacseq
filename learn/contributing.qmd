@@ -20,7 +20,7 @@ page explains the why and shows the templates.
 
 Never commit to `main` directly. `git checkout -b bc/mad-qc`, commit,
 push, open a pull request; one other lab member reads it before merge.
-See [Git for the lab pipeline](git.qmd). A pull request that changes results
+See [Git for the lab pipeline]({{< var core >}}/skills/git.html). A pull request that changes results
 says so in its description and bumps the version.
 
 ## Versioning {#versioning}
@@ -48,7 +48,7 @@ the preflight checks the agreement at step 5.
 2. Decide the bump (PATCH, MINOR or MAJOR, above). Run the [validation set](validated_runs.qmd) for a MINOR or MAJOR.
 3. Rename `[Unreleased]` to `[x.y.z] - YYYY-MM-DD` in `CHANGELOG.md` and open a fresh `[Unreleased]` above it.
 4. Set the number in `VERSION`, in `_variables.yml` (`version:`) and in the `cresko2026pipeline` entry of `references.bib`.
-5. `bash scripts/preflight.sh` (step 12 checks the four agree and that the env lock files are not older than their yml) and `quarto render`.
+5. `bash scripts/preflight.sh` (step 12 checks the four agree and that the env lock files are not older than their yml) and `bash tools/render_all.sh` (the three renders, the redirects and the link check).
 6. Merge to `main`, then from `main`:
 
 ```bash
@@ -95,7 +95,7 @@ The monthly [version watch](https://github.com/wcresko/scrnaseq_pipeline/actions
 | Shell or sbatch | `bash -n file`; a `TEST_MODE=1` submission |
 | R | `Rscript -e 'invisible(parse("file.R"))'`; a `TEST_MODE=1` run of that step |
 | Python | `python -m py_compile file.py`; a run |
-| Site | `quarto render` with no warnings; click the new links |
+| Site | `bash tools/render_all.sh` with no warnings (both sites and the redirects); click the new links |
 | Anything that changes results | the [validation run](validated_runs.qmd) and `validate/validate_run.sh` |
 
 ## Style {#style}
@@ -122,6 +122,6 @@ from `references.bib`.
 - [ ] Runs in `TEST_MODE=1` on Talapas, log attached or linked.
 - [ ] Config variable documented in config.sh and Config.qmd.
 - [ ] Step page, hub table (SC Steps or Bulk Steps), menu updated.
-- [ ] `quarto render` clean.
+- [ ] `bash tools/render_all.sh` clean (sc, bulk, root, redirects, link check).
 - [ ] VERSION and CHANGELOG.
 - [ ] No data files, logs or `.DS_Store` in the diff.

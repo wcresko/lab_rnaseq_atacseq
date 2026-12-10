@@ -1,0 +1,22 @@
+match	anchor	title	intro	tracks
+# a config.sh comment line containing `match` starts the section; later lines without a match stay in the current section The tracks column says which site shows the section: sc, bulk or both.
+---- who/where	cfg-where	Who and where		both
+---- SLURM partitions	cfg-where	Who and where		both
+---- species / reference	cfg-reference	Species and reference	For a new species change `SPECIES` and the `GENOME_*` lines (or write a [preset](guides/tools.qmd#presets)) and rerun 01; every index the pipeline builds (Cell Ranger, STAR, salmon, bowtie2, cellranger-atac) comes from the same FASTA and GTF through `wf_ref.sh`.	both
+---- raw data	cfg-rawdata	Raw data		both
+---- software	cfg-software	Software	The `#SBATCH --account=nereus` line in every script header is only a fallback: the submit scripts pass `--account=${PIRG}` (and the mail options when `SLURM_MAIL` is set) on the command line through the derived variable `SB_OPTS`, which overrides the header. To submit a script by hand with the same options: `source ../config/config.sh && sbatch ${SB_OPTS} join_rna_atac.sbatch`.	both
+---- QC parameters	cfg-qc	QC	Loose defaults on purpose: inspect `03_qc/` after the first pass, then tighten ([the two-pass loop](Steps.qmd#two-pass)).	sc
+---- ambient RNA + doublets	cfg-ambient	Ambient RNA and doublets		sc
+---- analysis parameters	cfg-analysis	Analysis		sc
+---- differential testing design	cfg-design	Design and statistics	Used by [07](guides/07_pseudobulk_de.qmd), [08](guides/08_diff_abundance.qmd), [A07](guides/A07_atac_pseudobulk_da.qmd), [B04](guides/B04_bulk_de.qmd) and [BA04](guides/BA04_bulk_atac_da.qmd) through `design_spec()` and `run_de()` in `wf_common.R`. With the defaults the behaviour is the original: `~ condition`, every level against the alphabetically first. `check_design()` prints a loud warning when any level has fewer than three replicates and skips the test below two.	both
+---- optional downstream steps	cfg-optional	Optional downstream steps	Each option needs its own packages (see `envs/`) and its checkpoint; the [rerun recipes](Troubleshooting.qmd#rerun-recipes) say what to delete.	sc
+---- functional annotation	cfg-function	Functional annotation		both
+---- velocity	cfg-velocity	Velocity		sc
+---- testing	cfg-testing	Testing		both
+---- containers	cfg-containers	Containers (optional)	When a `*_CONTAINER` path is set and the image exists, the matching jobs run inside it instead of the conda env ([Containers](learn/environments.qmd#containers)); the run's provenance then records the image checksum.	both
+---- derived paths	cfg-derived	Derived paths (do not edit)	Set from the values above when `config.sh` is sourced, which also creates the folders. `SB_OPTS` (the sbatch options built from `PIRG` and `SLURM_MAIL`) is derived here too.	both
+scATAC-seq track (scripts	cfg-atac	scATAC-seq track	These live in their own block at the end of `config.sh` and are ignored by the RNA scripts. The ATAC track also uses `WORK`, `SPECIES`, `GENOME_FASTA`, `GENOME_GTF`, `CONDA_MODULE`, `TEST_MODE` and `TEST_CELLS` from above.	sc
+Bulk RNA-seq track (B01	cfg-bulk	Bulk RNA-seq track	Own block in `config.sh`. Shares `SPECIES`, `REF_DIR`, `MITO_FASTA`, the `DE_*` design, `EGGNOG_ANNOTATIONS`, `KEGG*`, `GENE_SETS_GMT` and `CONDA_MODULE` with the single-cell track.	bulk
+Bulk ATAC-seq track (BA01	cfg-bulk-atac	Bulk ATAC-seq track	Shares `GENOME_FASTA`, `ATAC_NON_NUCLEAR`, `ATAC_GENOME_SIZE`, the motif settings (`ATAC_MOTIF_SOURCE`, `ATAC_JASPAR_TAXGROUP`, `ATAC_CISBP_DIR`), the `DE_*` design and `ATAC_ENV` with the scATAC track, `BULK_ENV` with the bulk RNA track.	bulk
+---- publishing	cfg-publishing	Publishing		both
+---- env prefix	cfg-derived	Derived paths (do not edit)		both

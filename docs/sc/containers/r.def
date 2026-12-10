@@ -1,0 +1,20 @@
+Bootstrap: docker
+From: condaforge/miniforge3:latest
+# containers/r.def - Apptainer image of the R environment (envs/environment_r.yml)
+# Build on a machine with root or --fakeroot:  apptainer build scrnaseq-r.sif r.def
+# Then set R_CONTAINER=/path/scrnaseq-r.sif in config.sh. See containers.qmd.
+%files
+    ../envs/environment_r.yml /opt/environment_r.yml
+%post
+    conda env create --solver=libmamba -f /opt/environment_r.yml -n wf
+    . /opt/conda/etc/profile.d/conda.sh && conda activate wf
+    Rscript -e 'remotes::install_github(c("cellgeni/sceasy","immunogenomics/presto","smorabit/hdWGCNA","immunogenomics/lisi"))'
+    conda clean -afy
+%environment
+    export PATH=/opt/conda/envs/wf/bin:$PATH
+    export R_LIBS_USER=""
+%runscript
+    exec Rscript "$@"
+%labels
+    Maintainer Cresko Lab
+    Workflow lab_scRNAseq_workflow

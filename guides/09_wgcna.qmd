@@ -162,7 +162,7 @@ a pseudobulk trait you can test with the usual replicate-aware statistics.
 
 - **Package not installed:** hdWGCNA is a GitHub package;
   `remotes::install_github("smorabit/hdWGCNA")` in the R env (see
-  [Conda environments](../learn/conda.qmd)).
+  [Conda environments](../learn/environments.qmd)).
 - **Too few metacells:** the step skips a cell type and says so; lower
   `HDWGCNA_MIN_CELLS` or merge related labels in the annotation log.
 

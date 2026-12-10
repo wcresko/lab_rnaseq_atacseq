@@ -1,0 +1,52 @@
+# environment_atac.yml - R environment for the scATAC-seq track (A03-A09, J01, J02).
+# Separate from environment_r.yml so the RNA environment stays lean; Signac,
+# chromVAR and the motif stack are only needed here.
+#
+# Build (one-time, login node):
+#   module load miniconda3/20260319
+#   conda env create --solver=libmamba -f environment_atac.yml
+#   conda activate scrnaseq-wf-atac-20261207
+#   bash make_lockfiles.sh
+#
+# Non-model note: no BSgenome or EnsDb packages are needed. The ATAC scripts
+# read the genome FASTA (Rsamtools::FaFile) and build gene annotation from the
+# GTF (rtracklayer), so the same recipe works for all three species.
+
+name: scrnaseq-wf-atac-20261207
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.5
+  - r-seurat>=5.2,<6
+  - r-signac>=1.14,<2
+  - r-tidyverse
+  - r-patchwork
+  - r-harmony>=1.2
+  - r-hdf5r
+  - r-matrix
+  - bioconductor-genomicranges
+  - bioconductor-rtracklayer
+  - bioconductor-rsamtools
+  - bioconductor-biostrings
+  - bioconductor-singlecellexperiment
+  - bioconductor-scdblfinder      # A04 (scDblFinder ATAC mode + AMULET)
+  - bioconductor-deseq2           # A07 pseudobulk differential accessibility
+  - bioconductor-edger            # BA04 with DE_METHOD=edger (shared DE engine)
+  - bioconductor-limma            # BA04 with DE_METHOD=limma
+  - bioconductor-apeglm
+  - r-vegan                       # DE_PERMANOVA=1 (BA04)
+  - bioconductor-sva              # DE_SVA>0 (BA04)
+  - bioconductor-chromvar         # A08 motif activity
+  - bioconductor-motifmatchr
+  - bioconductor-tfbstools
+  - bioconductor-jaspar2020       # A08 motif database (ATAC_MOTIF_SOURCE=jaspar)
+  - bioconductor-universalmotif   # tools/cisbp_to_pfm.R (ATAC_MOTIF_SOURCE=cisbp)
+  - r-ggseqlogo
+  - macs3                         # ATAC_PEAKS=macs3 per-cluster peak calling (A05)
+  - idr                           # BATAC_IDR=1: replicate reproducibility of MACS3 peaks (BA03)
+  - samtools
+  - r-remotes
+  - c-compiler
+  - cxx-compiler
+  - make

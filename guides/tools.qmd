@@ -270,7 +270,7 @@ its own history and records the pipeline version it started from:
 bash tools/new_project.sh scrnaseq_pipefish_2027 /projects/nereus/$USER/
 ```
 
-See [Data management](../learn/data_management.qmd) for where runs, raw
+See [Data management]({{< var core >}}/learn/data_management.html) for where runs, raw
 data and references live.
 
 ## The lab's shared area {#shared-area}
@@ -293,7 +293,7 @@ bash tools/make_shared_area.sh
 <a href="../tools/registry_add.sh" download>`registry_add.sh`</a> appends a
 run to `runs/registry.tsv` and to `${LAB_SHARED}/registry/runs.tsv`, or
 updates its status. `new_project.sh` registers a new run with
-`status=test`. Columns and the naming rule: [The run registry](../learn/data_management.qmd#registry).
+`status=test`. Columns and the naming rule: [The run registry](../learn/registry.qmd#registry).
 
 ```bash
 bash tools/registry_add.sh                     # interactive, fields prefilled from config.sh
@@ -477,7 +477,7 @@ at. Setting up the database once for the lab:
 
 <a href="../tools/positron_setup.sh" download>`positron_setup.sh`</a> runs
 on **your own computer**, not on Talapas. It prints the two `~/.ssh/config`
-entries that [Positron](../learn/interactive.qmd#positron) needs:
+entries that [Positron]({{< var core >}}/skills/positron_jupyter.html#node) needs:
 `talapas` (a login node, for editing and submitting) and `talapas-node`
 (the compute node your `salloc` job holds, found through `squeue` on the
 login node, for R and Python sessions). `--write` appends them when they
@@ -490,7 +490,7 @@ bash tools/positron_setup.sh <duckid> --write    # append them to ~/.ssh/config
 ```
 
 The walkthrough, with the SSH key and the first connection, is
-[Onboarding: connect Positron to Talapas](../learn/onboarding.qmd#positron).
+[Onboarding: connect Positron to Talapas]({{< var core >}}/skills/positron_jupyter.html#connect).
 
 ## Bash blocks on the site {#codeblocks}
 
@@ -572,7 +572,7 @@ Builds the named environments (`r py atac bulk eggnog samap cellbender
 grn`, or `all`), installs the GitHub-only R packages afterwards, and with
 `--lock` refreshes `envs/*.lock.yml`. `--with-optional` adds the heavy
 optional packages (hdWGCNA, CytoTRACE2, MuSiC). Details on
-[Conda environments](../learn/conda.qmd#build).
+[Conda environments](../learn/environments.qmd#build).
 
 ## Running one command as a job {#run-tool}
 
@@ -585,7 +585,7 @@ bash tools/run_tool.sh --cpus 8 --mem 32G --time 2:00:00 "salmon index -t tx.fa 
 Wraps the command in `sbatch --wrap` on `PART_TOOLS` (falls back to
 `SLURM_PARTITION`) with the environment of `WF_TOOL_ENV` activated when
 set, and prints the job id and the log path. The habit that keeps the
-login nodes usable ([Talapas](../learn/talapas.qmd)).
+login nodes usable ([Talapas]({{< var core >}}/skills/talapas.html)).
 
 ## Comparing with a published analysis {#compare-published}
 

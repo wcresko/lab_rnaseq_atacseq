@@ -5,10 +5,10 @@ In plain words:
   config/crosswalk.tsv has one row per step page: which Learn section explains
   it, which figures page shows its plots, which Config section holds its
   settings and which Troubleshooting section fixes it, and which hub it sits
-  on (track = sc or bulk). This script writes the table into the hub pages
-  (sc_steps.qmd and bulk_steps.qmd get their half via _crosswalk_sc.md and
-  _crosswalk_bulk.md; learn/index.qmd and Reference.qmd get all of it via
-  learn/_crosswalk.md and _crosswalk.md), puts a
+  on (track = sc or bulk, which is also which site shows it). This script
+  writes the table into the hub pages (sc_steps.qmd and bulk_steps.qmd get
+  their half via _crosswalk_sc.md and _crosswalk_bulk.md; learn/index.qmd and
+  Reference.qmd include the same two per profile), puts a
   "Connections" box on every step page, and a "Connections" section on every
   Learn page that a step maps to. tools/config_doc.py reads the same file to
   name the steps under each Config section.
@@ -101,10 +101,13 @@ def put(path, new):
         if not CHECK:
             open(path, "w", encoding="utf-8").write(new)
 
-put("_crosswalk.md", table("Reference.qmd"))
-put("_crosswalk_sc.md", table("sc_steps.qmd", "sc"))
+# one table per site: sc_steps.qmd / bulk_steps.qmd and (per profile) Reference.qmd and learn/index.qmd
+put("_crosswalk_sc.md", table("sc_steps.qmd", "sc"))          # also included by Reference.qmd (same folder)
 put("_crosswalk_bulk.md", table("bulk_steps.qmd", "bulk"))
-put("learn/_crosswalk.md", table("learn/index.qmd"))
+put("learn/_crosswalk_sc.md", table("learn/index.qmd", "sc"))
+put("learn/_crosswalk_bulk.md", table("learn/index.qmd", "bulk"))
+for f in ("_crosswalk.md", "learn/_crosswalk.md"):       # the one-site includes, no longer used
+    if os.path.exists(f) and not CHECK: os.remove(f)
 
 for r in rows:
     p = r["step_page"]; t = open(p, encoding="utf-8").read()
@@ -132,7 +135,7 @@ def anchors(path):
     ids = set(re.findall(r"\{#([A-Za-z0-9_-]+)\}", t)) | set(re.findall(r"\[\]\{#([A-Za-z0-9_-]+)\}", t))
     ids |= {re.sub(r"[^a-z0-9-]+", "-", h.lower()).strip("-") for h in re.findall(r"^#+\s+(.+?)\s*(?:\{#.*\})?\s*$", t, flags=re.M)}
     return ids
-cfg_ids = anchors("_config_tables.md"); ts_ids = anchors("Troubleshooting.qmd")
+cfg_ids = anchors("_config_tables_sc.md") | anchors("_config_tables_bulk.md"); ts_ids = anchors("Troubleshooting.qmd")
 for r in rows:
     lp, _, la = r["learn"].partition("#")
     if not os.path.exists(lp) or (la and la not in anchors(lp)): dead.append(f"{r['step']}: learn {r['learn']}")

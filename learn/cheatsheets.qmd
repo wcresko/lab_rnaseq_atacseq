@@ -4,40 +4,9 @@ subtitle: "One- or two-page references to keep open while you work"
 ---
 
 Collected from the [lab scRNA-seq workshop]({{< var workshop >}}/Cheat_Sheets.html),
-with a section added for the tools this pipeline uses.
-
-## HPC, SLURM & the cluster (Talapas track)
-
--   [SLURM command & flag cheat sheet (official two-page summary)](https://slurm.schedmd.com/pdfs/summary.pdf) — `sbatch`/`srun`/`squeue`/`sacct` and the `#SBATCH` directives used in the pipeline's sbatch scripts.
--   [UO Talapas Quick Start Guide](https://uoracs.github.io/talapas2-knowledge-base/docs/quickstart_guide.html) — the UO-specific account, partition, and module reference.
--   [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/) — how-to articles, FAQs, and partition details for UO's cluster.
--   [`module` / Lmod quick reference](https://lmod.readthedocs.io/en/latest/010_user.html) — `module avail` / `load` / `spider` for the software-module system.
--   See also [Chapter 09 — VS Code & SLURM Basics on Talapas]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html) (connecting with VS Code Remote-SSH, interactive sessions, SLURM job submission).
-
-## R language & the command line
-
--   [Base R Cheat Sheet](https://iqss.github.io/dss-workshops/R/Rintro/base-r-cheat-sheet.pdf) — the core language: vectors, indexing, control flow, apply.
--   [RStudio Collection of Cheat Sheets](https://rstudio.github.io/cheatsheets/) — the canonical index; the tidyverse family (dplyr, tidyr, purrr, stringr…) all live here.
--   [Advanced R reference (functions, environments)](https://github.com/rstudio/cheatsheets/blob/main/advanced-r.pdf) — scoping, the apply family, and S3/S4, which Seurat and Bioconductor objects use heavily.
--   [Common shell commands — Software Carpentry Unix reference](https://swcarpentry.github.io/shell-novice/reference.html) — `pwd`/`ls`/`cd`, wildcards, pipes & redirection, `grep`/`head`/`cut` for inspecting data files.
--   [ss64 Bash command reference](https://ss64.com/bash/) — a searchable A–Z of every shell command and its flags.
--   See also the [P2 — R & RStudio]({{< var workshop >}}/Resources_Folder/Chapter_P2_R_and_CommandLine.html) reading, [Appendix H — Core R Commands]({{< var workshop >}}/Resources_Folder/Appendix_H_Core_R_Commands.html), and [Appendix C — grep/regex/shell]({{< var workshop >}}/Resources_Folder/Appendix_C_GREP_Regex_Shell.html).
-
-## Plotting & rendering
-
--   [`ggplot2` Cheat Sheet](https://rstudio.github.io/cheatsheets/data-visualization.pdf) — the grammar of graphics behind every figure in the tutorials.
--   [`dplyr` Data Transformation Cheat Sheet](https://rstudio.github.io/cheatsheets/data-transformation.pdf) — `filter`/`mutate`/`group_by`/`summarise`, used throughout the marker and DE steps.
--   [`tidyr` Data Tidying Cheat Sheet](https://rstudio.github.io/cheatsheets/tidyr.pdf) — `pivot_longer`/`pivot_wider` for reshaping result tables.
--   [`patchwork` quick reference](https://patchwork.data-imaginist.com/articles/patchwork.html) — composing multi-panel figures (`p1 | p2`, `+ plot_layout()`).
--   [Color palettes — `RColorBrewer` & `viridis`](https://rstudio.github.io/cheatsheets/data-visualization.pdf) — colorblind-safe palettes for cluster and expression plots.
-
-## Authoring, reproducibility & version control
-
--   [Quarto / Markdown Basics](https://quarto.org/docs/authoring/markdown-basics.html) — the markup the tutorials and this site are written in.
--   [RStudio Quarto Cheat Sheet (PDF)](https://rstudio.github.io/cheatsheets/quarto.pdf) — chunk options, YAML headers, output formats.
--   [Git Cheat Sheet](https://education.github.com/git-cheat-sheet-education.pdf) — clone/commit/branch/push, the daily workflow.
--   [LaTeX Math Cheat Sheet](https://wch.github.io/latexsheet/) — for equations in chapters and methods sections.
--   See also [Appendix I — Quarto & Markdown Syntax]({{< var workshop >}}/Resources_Folder/Appendix_I_Quarto_Markdown.html), [Appendix D — Git & GitHub]({{< var workshop >}}/Resources_Folder/Appendix_D_Git_GitHub.html), and [Appendix G — Methods-Section Template]({{< var workshop >}}/Resources_Folder/Appendix_G_Methods_Template.html).
+with sections for the tools this pipeline uses. The general sheets (the
+shell, SLURM and Talapas, environments, R, plotting, Quarto and Git) are on
+the computing handbook: [Cheat sheets]({{< var core >}}/reference/cheatsheets.html).
 
 ## Differential expression & enrichment
 
@@ -47,6 +16,8 @@ with a section added for the tools this pipeline uses.
 -   [`fgsea` quick reference](https://bioconductor.org/packages/release/bioc/vignettes/fgsea/inst/doc/fgsea-tutorial.html) — fast pre-ranked GSEA and the enrichment-score plot.
 -   [Harmony quick start](https://portals.broadinstitute.org/harmony/articles/quickstart.html) — the integration method used in step 05 (`RunHarmony`, theta, convergence).
 
+
+::: {.content-visible when-profile="sc"}
 ## Single-cell frameworks
 
 -   [Seurat command list](https://satijalab.org/seurat/articles/essential_commands.html) — function-by-function quick reference for Seurat, which steps 03–10 use.
@@ -66,6 +37,9 @@ with a section added for the tools this pipeline uses.
 -   [scVelo documentation](https://scvelo.readthedocs.io/) — RNA velocity (step 12).
 -   [eggNOG-mapper wiki](https://github.com/eggnogdb/eggnog-mapper/wiki) — options and output columns (step 13).
 
+:::
+
+::: {.content-visible when-profile="bulk"}
 ## Bulk RNA-seq and ATAC-seq tools
 
 -   [salmon documentation](https://salmon.readthedocs.io/) — `index` with decoys, `quant`, library types (`ISR`, `IU`), `quant.sf` columns (B01, B03).
@@ -80,3 +54,5 @@ with a section added for the tools this pipeline uses.
 -   [featureCounts in Subread](https://subread.sourceforge.net/featureCounts.html) — SAF input, `-p --countReadPairs` (BA03).
 -   [DESeq2 vignette](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html), [edgeR user guide](https://bioconductor.org/packages/release/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf), [limma user guide](https://bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf) — the three `DE_METHOD` engines (07, B04, BA04).
 -   [ENCODE ATAC-seq standards](https://www.encodeproject.org/atac-seq/) — the TSS enrichment and FRiP thresholds the QC tables are judged against.
+
+:::

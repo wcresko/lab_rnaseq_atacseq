@@ -50,6 +50,8 @@ lists the settings that reproduce the lab's papers.
 
 {{< include _config_tables.md >}}
 
+<!-- _config_tables.md is the copy of _config_tables_sc.md or _config_tables_bulk.md that tools/select_profile.py puts in place for the site being rendered (tools/render_all.sh does this). -->
+
 ------------------------------------------------------------------------
 
 The tables above are generated from `config/config.sh` by

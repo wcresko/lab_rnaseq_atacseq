@@ -21,49 +21,11 @@ The message you saw, where it comes from, and what to do. Messages in
 `code` are verbatim from the scripts or the tools; search this page for a
 few words of yours. The step pages have longer "Common problems" tables.
 
-| You see | Where | Cause | Fix |
-|---|---|---|---|
-| `!! batch confounding: <column> holds one level of <factor>` | 00 | A batch column in the sheet has only one level of the factor you test, so batch and effect cannot be separated. | A warning, not a stop. Read [design](learn/design.qmd#batch); if the samples are what they are, fit the batch (`DE_BLOCK` or in `DE_DESIGN`) and say so in the methods. |
-| `samples.tsv needs multiplex_library and cmo_id columns` | 00, 02m | `MULTIPLEX` is set but the sheet lacks the tag columns. | Add them ([sample sheet](learn/sample_sheet.qmd#multiplex)), or `MULTIPLEX=none`. |
-| `env not found: <path>` | 00 | An environment named in `config.sh` (with `ENV_PREFIX_DIR`) does not exist. | `bash envs/build_envs.sh <name>`, or fix `ENV_PREFIX_DIR` ([shared envs](learn/conda.qmd#shared)). |
-| `AMBIENT=cellbender but <sample>/cellbender/cellbender_filtered_seurat.h5 is missing` | 03 | 03a did not finish for that sample. | Read `logs/03a_*.err`; resubmit 03a ([03a](guides/03a_cellbender.qmd)). |
-| `strandedness: <sample> detected <type>, BULK_LIBTYPE says <type>` and a stop | B04 | salmon or RSeQC found a library type other than the one configured, or the compatible fraction is under `BULK_MIN_COMPATIBLE`. | Fix `BULK_LIBTYPE` to what `strandedness.tsv` reports; `BULK_STRAND_CHECK=0` only for a deliberately mixed set. |
-| `surrogate variable <k> tracks <factor> (R2 = …)` | 07, B04, BA04 | An SVA component is the effect itself. | Lower `DE_SVA`, or drop it: the structure it found is your factor. |
-| `DE_BLOCK <col> is nested in <factor>` | 07, B04, BA04 | Every block sits inside one level of the factor, so the block absorbs the effect. | Use a block that crosses the factor, or none. |
-| `BATAC_MIN_REPLICATES: <level> has <n> replicates` | submit_bulk_atac | A level of the design has fewer replicates than the track requires. | Sequence more, or `BATAC_MIN_REPLICATES=1` for a pilot you will not publish. |
-| `QC flags` column in `qc_all_samples.tsv` names a threshold | BA04 | The sample missed one of the ENCODE standards (TSS, mito, duplicates, NRF, PBC1, PBC2, FRiP). | [Thresholds](learn/bulk_concepts.qmd#atac); drop the sample from the sheet and rerun BA03 onward, or keep it and say so. |
-| `conda: command not found` in a job | any sbatch | The script sources `config.sh` and loads `${CONDA_MODULE}`; the module name is wrong or `config.sh` did not reach Talapas unedited. | Check `CONDA_MODULE` against `module avail miniconda3`. |
-| `sbatch: error: Batch job submission failed: Invalid account` or `Invalid account or account/partition combination` | submit scripts, `srun` | `PIRG` is not yours, or a hand submission without `${SB_OPTS}` used the header's fallback account. | Fix `PIRG`; submit with `sbatch ${SB_OPTS} …`; add `--account=${PIRG}` to `srun`. |
-| `!! delivery_record.txt is missing` or `fill retrieved_by_lab_manager and barcode_map` | 00 | The lab's data rule: every delivery has a record with the lab manager's copy and the barcode map. | Copy `config/delivery_record_template.txt` into the FASTQ folder and fill it ([GC3F](learn/gc3f.qmd)); `STAGE_SKIP_RECORD=1` for your own test data only. |
-| `no FASTQ found for prefix` / `!! no R1 files for prefix` / `need paired R1/R2 for` | 00, 02, B02, BA02 | `fastq_sample` in the sample sheet does not match the file-name prefix before `_S`. | Fix the sheet or `FASTQ_DIR`; `ls ${FASTQ_DIR} \| head`. |
-| cellranger: "no reads for sample" | 02 | Same prefix mismatch, seen from Cell Ranger. | As above. |
-| mkref dies parsing the GTF | 01 / A01 | Attributes Cell Ranger cannot read, or chromosome names that differ from the FASTA. | `grep -c '	gene	' genes.gtf`; compare `grep '>' genome.fa` with GTF column 1; 01's `mkgtf` filter. |
-| `STARSOLO_WHITELIST` not found | 00 | `COUNTER=starsolo` needs the 10x barcode whitelist file. | Point `STARSOLO_WHITELIST` at the file inside the Cell Ranger install ([02b](guides/02b_starsolo.qmd)). |
-| `Error: object 'WORK' not found` / `stopifnot(nzchar(WORK))` | any R step | `config.sh` was not sourced: the job was not submitted from `scripts/`, or you ran `Rscript` by hand without `source ../config/config.sh`. | Submit from `scripts/`; in a session, `source ../config/config.sh` first. |
-| `there is no package called 'X'` | R steps | The env is incomplete or the wrong one was activated. | Rebuild from `envs/`; GitHub-only packages (`sceasy`, `presto`, `hdWGCNA`, `lisi`, `CytoTRACE2`, `MuSiC`) are installed separately ([Conda](learn/conda.qmd)). |
-| `QC_MODE must be fixed, mad or both` and similar `… must be …` messages | 03, 04, 05, 07, 09 | A config value outside the allowed set (`DOUBLET_METHOD`, `INTEGRATION_METHOD`, `DE_METHOD`, `WGCNA_MODE`). | Use one of the values the message lists ([Config](Config.qmd)). |
-| `raw_feature_bc_matrix missing` | 03 | `SOUPX=1` or `CELL_CALLING=emptydrops` needs Cell Ranger's raw matrix, which `--create-bam`-less or STARsolo runs may not write. | Keep the raw matrix, or set `SOUPX=0` / `CELL_CALLING=cellranger`. |
-| `autoEstCont failed and SOUPX_CONTAMINATION is unset` / `SoupX FAILED for <sample>` | 03 | SoupX could not estimate the ambient fraction (too few clusters or markers). | Set `SOUPX_CONTAMINATION=0.1` (or so) or `SOUPX=0`. A `FAILED for` line continues uncorrected. |
-| 03 keeps ~0 cells, or thousands fewer than Cell Ranger called | 03 | QC thresholds set for another species, or the mito pattern matches nothing and `QC_MAX_MT` is doing nothing. | Loosen, inspect `03_qc/` plots, use `QC_MODE=mad`; check the log line reporting how many mito genes were found. |
-| `INTEGRATION_GROUP=… equals DE_FACTOR` | 05 | Integrating over the factor you test would erase the effect. | Integrate over `sample` or `batch` ([design](learn/design.qmd#integration)). |
-| `DE_DESIGN uses columns missing from samples.tsv` / `DE_FACTOR '…' …` / `DE_REFERENCE '…' …` / `bad DE_CONTRASTS entry` / `need >= 2 levels of …` | 07, 08, A07, B04, BA04 | The design names a column or level the sample sheet does not have, or a level has one sample. | Fix `DE_*` or the sheet ([Config: design](Config.qmd#cfg-design)). |
-| `DE skipped: not enough replicates per level` | 07, B04, BA04 | `check_design()` refuses below two replicates per level. | Nothing to fix in the code; the design cannot be tested. |
-| `KEGG=1 needs KEGG_ORG or an ORTHOLOG_TABLE` / `set ORTHOLOG_TABLE first` / `ORTHOLOG_TABLE has no column` | 14, 15, A08, tools | An option that works through orthologs has no table, or the table lacks the needed species column. | Build it ([Tools: orthologs](guides/tools.qmd#orthologs)). |
-| `CYTOTRACE=1 but CytoTRACE2 is not installed` / `ShinyCell not installed` / `BULK_DECONV_METHOD=… needs …` | 10, tools, B07 | An optional GitHub package is missing. | Install with the command in the message or in `envs/environment_r.yml`. |
-| sceasy / `.h5ad` export fails in 10 | 10 | `RETICULATE_PYTHON` must point at the Python env (the R job sets it from `PY_ENV_PATH`). | Fix `PY_ENV_PATH` if the env was built with `--prefix` or renamed. |
-| `scv.utils.merge` keeps 0 cells | 12 | Loom barcode names do not match the `.h5ad` cell names. | Check a few `adata.obs_names` against the loom; the conventions are at the top of `12_velocity.py`. |
-| Very few annotated genes in 14 | 14 | Protein IDs in the proteome do not match gene IDs in the GTF. | Add `${WORK}/ref/eggnog/protein2gene.tsv` (header row; protein, gene). |
-| `ATAC_PEAKS=macs3 but neither macs3 nor macs2 is on PATH` | A05 | The ATAC env lacks MACS3. | Rebuild `envs/environment_atac.yml`. |
-| `ATAC_MOTIF_SOURCE=cisbp but …` | A08, BA05 | The converted CIS-BP motif file does not exist. | `tools/cisbp_to_pfm.R` ([Tools](guides/tools.qmd#cisbp)). |
-| `no ACTIVITY assay - run A06 first` / `JOIN_RNA_OBJECT not found` / `fewer than 200 shared genes` | J01 | J01 needs an A06 object and the annotated RNA object with the same gene names. | Run A06; point `JOIN_RNA_OBJECT` at `06_annotated.rds`; both tracks must use the same GTF. |
-| `fewer than 500 shared genes - rename through orthologs first` | cross-species tools | Two species with different gene ids. | `tools/rename_matrix.R`, or SAMap ([16](guides/16_samap.qmd)). |
-| `consensus (>= N samples): 0 peaks` | BA03 | `BATAC_CONSENSUS_MIN` exceeds the samples with peaks. | Lower it, or check per-sample peak counts in the same log. |
-| `multiqc failed (non-fatal)` | bulk R jobs | MultiQC is missing from the bulk env; the statistics still run. | Rebuild `envs/environment_bulk.yml`. |
-| `Cannot allocate vector of size … Gb` | any R, interactive | Out of memory. | `seff`; raise `--mem` or `PART_R=memory`; in a session, load one object and downsample ([FAQ](#faq)). |
-| `OUT_OF_MEMORY`, `TIMEOUT`, `DependencyNeverSatisfied`, `NODE_FAIL` | SLURM | The job's state, not the program's error. | [Debugging a failed SLURM job](#debug-slurm). |
-| `quarto: command not found` | report | The R env was built without Quarto, or did not activate. | Check `R_ENV`; `quarto` ships in `environment_r.yml`. |
-| `!! SPECIES_PRESET=… not found` | sourcing config.sh | No such file in `config/presets/`. | `ls config/presets/`. |
-| Old results keep coming back after a fix | any R job | A checkpoint was reused. | [Rerun recipes](#rerun-recipes). |
+The table is generated from `config/symptoms.tsv` (one `tracks` column says which site shows a row; edit the TSV).
+
+{{< include _symptoms.md >}}
+
+<!-- _symptoms.md is the per-site copy that tools/select_profile.py puts in place (tools/render_all.sh). -->
 
 []{#checkpoints}
 
@@ -84,6 +46,7 @@ Why the long deletions: 07, 08, 09b, 10 and 17 all read 06's output; 09
 reads 07; 14 reads 07, 09's `gene_modules.tsv` and 09b's modules; 12 reads
 10 and 11. The table follows that chain.
 
+::: {.content-visible when-profile="sc"}
 ### scRNA-seq track {#rerun-rna}
 
 Steps [00 to 17](sc_steps.qmd#rna) · settings in [Config](Config.qmd#cfg-analysis) · background in [Core concepts](learn/concepts.qmd) and [Reading the figures](learn/reading_figures.qmd).
@@ -129,6 +92,18 @@ Same rule, with checkpoints in `${ATAC_DATA}` and `sbatch ${SB_OPTS} run_ATAC_st
 | [J01](guides/J01_join_rna_atac.qmd) | `${ATAC_DATA}/J01_joined.rds` | `JOIN_RNA_OBJECT` or a new RNA annotation | `rm -f ${ATAC_DATA}/J01_*`, then `sbatch ${SB_OPTS} join_rna_atac.sbatch` |
 | [J02](guides/J02_multiome_wnn.qmd) | `${ATAC_DATA}/J02_multiome.rds` | Multiome inputs or `samples_multiome.tsv` | `rm -f ${ATAC_DATA}/J02_*`, then `sbatch ${SB_OPTS} join_multiome.sbatch` |
 
+### Bulk tracks
+
+[]{#rerun-bulk}The bulk RNA-seq and bulk ATAC-seq rerun tables are on the bulk site: [rerun recipes]({{< var bulk >}}/Troubleshooting.html#rerun-bulk).
+
+:::
+
+::: {.content-visible when-profile="bulk"}
+### Single-cell tracks
+
+[]{#rerun-rna}[]{#rerun-atac}
+The scRNA-seq and scATAC-seq rerun tables are on the single-cell site: [rerun recipes]({{< var sc >}}/Troubleshooting.html#rerun-rna).
+
 ### Bulk tracks {#rerun-bulk}
 
 Steps [B01 to B07](bulk_steps.qmd#bulk) and [BA01 to BA06](bulk_steps.qmd#bulk-atac) · settings in [Config: bulk RNA-seq](Config.qmd#cfg-bulk) and [bulk ATAC-seq](Config.qmd#cfg-bulk-atac) · background in [Bulk RNA-seq and ATAC-seq](learn/bulk_concepts.qmd).
@@ -155,6 +130,8 @@ per-sample folders.
 | [BA06](guides/BA06_bulk_vs_scatac.qmd) | `${BATAC_DATA}/BA06_compare.rds` | a new scATAC A05/A06 object | `rm -f ${BATAC_DATA}/BA06_*` |
 
 ::: callout-tip
+:::
+
 ## Old output files are not cleared
 
 - Rerunning a step overwrites figures and tables in `${OUT}/<step>/` but does not delete the ones it no longer writes.
@@ -190,60 +167,18 @@ per-sample folders.
 
 ## Debugging a failed SLURM job {#debug-slurm}
 
-![A job's life: submit, pending, running, then completed or killed. *Diagram from the lab's scRNA-seq workshop.*](images/diagrams/appendix_F_S10_slurm_workflow.svg){fig-alt="SLURM job workflow from sbatch to completion" width="100%"}
+The method (find the job that actually failed, read its state, read the
+end of the error log, check `seff`, distrust partial output, reproduce
+small) is on the computing handbook:
+[SLURM: debugging a failed job]({{< var core >}}/skills/slurm.html#debug).
+What is specific to this pipeline:
 
-Work through these in order. Most failures are found by step 3.
-
-**1. Find the job that actually failed.** With `submit_all.sh`, one failure
-cancels everything downstream, so most cancelled jobs are innocent. List
-today's jobs and look for the first state that isn't `COMPLETED`:
-
-```bash
-sacct -u $USER -S today --format=JobID%20,JobName%18,State,ExitCode,Elapsed,MaxRSS
-```
-
-Array jobs (02, 11) show one line per task as `<jobid>_<task>`; one bad
-sample fails only its own task, but `afterok` still blocks everything that
-waits on the array.
-
-**2. Read the state.**
-
-| State | What happened | Fix |
-|---|---|---|
-| `OUT_OF_MEMORY` | Used more than `--mem`. | Raise `--mem` in the `.sbatch` header (or move the R job to `memory`; see the [resources table](Steps.qmd#resources)). |
-| `TIMEOUT` | Hit `--time`. | Raise `--time`, or `computelong` for very deep Cell Ranger samples. Checkpoints mean the R job resumes where it stopped. |
-| `FAILED` (non-zero `ExitCode`) | The program itself errored. | Read the `.err` log (step 3). |
-| `CANCELLED` | You, or a failed dependency, cancelled it. | Fix the upstream job, then resubmit from there. |
-| `PENDING (DependencyNeverSatisfied)` | An upstream job failed; this one will never start. | `scancel` it and resubmit after the fix ([resuming a failed chain](#resuming-a-failed-chain)). |
-| `NODE_FAIL` | Hardware problem. | Resubmit; it's not your fault. |
-
-**3. Read the end of the error log.** The real error is usually in the last
-lines, not the first:
-
-```bash
-ls -t ${WF}/logs/ | head          # newest logs first
-
-tail -40 ${WF}/logs/<job>_<jobid>.err
-```
-
-For the R job, the last `==== RUNNING <step> ====` line in the `.out` log says which step
-it was in. For Cell Ranger, also check
-`${COUNTS}/<sample_id>/_log`.
-
-**4. Check the resources it really used.** `seff <jobid>` reports memory and
-CPU efficiency. A job that used 95% of its memory before failing ran out,
-even if the error message doesn't say so (R sometimes reports
-"cannot allocate vector of size …" instead).
-
-**5. Don't trust partial output.** A job killed for memory or time can leave
-a file that looks complete. If a later step fails with a confusing error
-(a corrupt `.rds`, an empty `.loom`), check the upstream job's state first,
-then delete its output and rerun it ([rerun recipes](#rerun-recipes)).
-
-**6. Reproduce small.** For an error you can't read, rerun with
-`TEST_MODE=true`, or open an interactive session
-([Talapas guide](learn/talapas.qmd)), load the last good checkpoint and run
-the failing step's code line by line.
+- **One failure cancels the chain.** The submit scripts chain jobs with `afterok`, so after one failure most cancelled jobs are innocent. `sacct -u $USER -S today --format=JobID%20,JobName%18,State,ExitCode,Elapsed,MaxRSS` and look for the first state that is not `COMPLETED`. Array jobs (02, 11, B02, B03, BA02) show one line per task; one bad sample fails only its own task, but everything that waits on the array stays blocked ([resuming a failed chain](#resuming-a-failed-chain)).
+- **Which step of the R job.** The last `==== RUNNING <step> ====` line in the `.out` log says which step it was in; `==== SKIP` lines say which were reused from checkpoints. For Cell Ranger, also check `${COUNTS}/<sample_id>/_log`.
+- **Memory.** `OUT_OF_MEMORY` on the R job: `PART_R=memory`, or `SKETCH_N` for integration ([resources table](Steps.qmd#resources)); R often reports it as "cannot allocate vector of size …".
+- **Time.** `TIMEOUT` on 02: `PART_02=computelong`. The R jobs resume from their checkpoints.
+- **Partial output.** A job killed mid-write can leave a checkpoint that looks complete; delete it and rerun ([rerun recipes](#rerun-recipes)).
+- **Reproduce small.** `TEST_MODE=true`, or an interactive session that loads the last good checkpoint and runs the failing script's lines one by one ([working interactively](learn/first_run.qmd#interactive)).
 
 Still stuck? See [Getting help](learn/help.qmd) for what to include when
 you ask.

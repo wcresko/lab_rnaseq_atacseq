@@ -10,10 +10,13 @@ This page is what the four tracks share: how to set the pipeline up once,
 how to launch any track, how the two-pass loop works, what a run writes and
 what each job asks of Talapas. The steps themselves, one table row per
 script with its own page, are on two hub pages: **[SC Steps](sc_steps.qmd)**
-for scRNA-seq, scATAC-seq and joining them, and **[Bulk Steps](bulk_steps.qmd)**
-for bulk RNA-seq and bulk ATAC-seq. Deploying the pipeline? Clone the
-repository rather than downloading files one by one; `scripts/`, `envs/`,
-`tools/` and `config/` are exactly what you copy to Talapas.
+for scRNA-seq, scATAC-seq and joining them (the single-cell site), and
+**[Bulk Steps](bulk_steps.qmd)** for bulk RNA-seq and bulk ATAC-seq (the
+bulk site); both sites are rendered from the same repository. Deploying
+the pipeline? Clone the repository rather than downloading files one by
+one; `scripts/`, `envs/`, `tools/` and `config/` are exactly what you copy
+to Talapas. The computing underneath (Talapas, SLURM, environments,
+Positron, Git) is on the [computing handbook]({{< var core >}}/).
 
 ## The four tracks {#tracks}
 
@@ -64,9 +67,9 @@ flowchart LR
 
 Everything below is done once per Talapas account, or once per species. The
 same steps, as a two-week path with reading, are in
-[Onboarding](learn/onboarding.qmd).
+[Onboarding](learn/first_run.qmd).
 
-1. **Stage this folder on Talapas** (for example into `/projects/nereus/<duckid>/`, or from `bash tools/new_project.sh <name>` for a fresh, versioned run folder; [Data management](learn/data_management.qmd)).
+1. **Stage this folder on Talapas** (for example into `/projects/nereus/<duckid>/`, or from `bash tools/new_project.sh <name>` for a fresh, versioned run folder; [Data management]({{< var core >}}/learn/data_management.html)).
 2. **Edit `config/config.sh`** top to bottom: PIRG, run directory, species FASTA and GTF paths, FASTQ location, or set `SPECIES_PRESET` to one of the lab's species ([Tools: presets](guides/tools.qmd#presets)). The [Config Reference](Config.qmd) explains every line; the settings that matter most are at its top.
 3. **Fill `config/samples.tsv`**: one row per sample with `sample_id` (your name for it), `fastq_sample` (the sample prefix GC3F used in the FASTQ file names, the `S` in `S_S1_L001_R1_001.fastq.gz`), `condition`, `replicate` ([The lab sample sheet](learn/sample_sheet.qmd)).
 4. **Build the environments** on a login node (`tmux` recommended; the R one takes 15 to 25 minutes). One command does it, GitHub-only R packages and lock files included; name only the tracks you run:
@@ -79,9 +82,9 @@ same steps, as a two-week path with reading, are in
    bash build_envs.sh r py atac bulk --shared     # the lab's shared copy under /projects/nereus/shared/envs
    ```
 
-   If the lab already has a shared set, skip the build and set `ENV_PREFIX_DIR=/projects/nereus/shared/envs` in `config.sh`. Details, the commands by hand, checks and fixes: [Conda environments](learn/conda.qmd#build). Images instead of environments: [Containers](learn/conda.qmd#containers).
+   If the lab already has a shared set, skip the build and set `ENV_PREFIX_DIR=/projects/nereus/shared/envs` in `config.sh`. Details, the commands by hand, checks and fixes: [Conda environments](learn/environments.qmd#build). Images instead of environments: [Containers](learn/environments.qmd#containers).
 5. **Install Cell Ranger** (and cellranger-atac for the ATAC track) by hand; Talapas's module is from 2019. Get the current tarball from the 10x download page (it needs a fresh signed URL), untar under `/projects/<pirg>/<duckid>/software/`, and point `CELLRANGER` (`CELLRANGER_ATAC`) in `config.sh` at the binary. Walkthrough: workshop Module 12.
-6. **Stage the raw data**: copy the GC3F delivery into `${FASTQ_DIR}` (`ATAC_FASTQ_DIR`, `BULK_FASTQ_DIR`, `BATAC_FASTQ_DIR` for the other tracks) with its `delivery_record.txt` ([GC3F and the lab's data rule](learn/gc3f.qmd)). GC3F delivers demultiplexed `*_S*_L00*_R[12]_001.fastq.gz`, exactly what `cellranger count --fastqs` expects; no `mkfastq` step. Every `fastq_sample` prefix in the sample sheet must match file names in the folder; step 00 checks.
+6. **Stage the raw data**: copy the GC3F delivery into `${FASTQ_DIR}` (`ATAC_FASTQ_DIR`, `BULK_FASTQ_DIR`, `BATAC_FASTQ_DIR` for the other tracks) with its `delivery_record.txt` ([GC3F and the lab's data rule]({{< var core >}}/learn/gc3f.html)). GC3F delivers demultiplexed `*_S*_L00*_R[12]_001.fastq.gz`, exactly what `cellranger count --fastqs` expects; no `mkfastq` step. Every `fastq_sample` prefix in the sample sheet must match file names in the folder; step 00 checks.
 7. **Stage the genome**: FASTA and GTF for the species into `${REF_DIR}` (see the [species notes](sc_steps.qmd#species-design-notes) for sources). Two checks that save hours: `grep -c '	gene	' genes.gtf` is nonzero, and chromosome names match between FASTA headers and GTF column 1. The mito genome can be appended at build time (`MITO_FASTA`, `MITO_GTF`).
 8. **Once per species, after the first run**: the eggNOG annotation ([13](guides/13_eggnog_mapper.qmd)), the ortholog table, the cell-cycle, stress and mito gene lists ([Tools](guides/tools.qmd)).
 
@@ -92,12 +95,12 @@ same steps, as a two-week path with reading, are in
 | <a href="config/config.sh" download>`config.sh`</a> | **Edit first.** The one file that defines a run: your PIRG, the work directory, the species FASTA and GTF, the FASTQ path, QC thresholds, and every on/off switch. | [Config Reference](Config.qmd) |
 | <a href="config/samples.tsv" download>`samples.tsv`</a> | The sample sheet: one row per sample with `sample_id`, the GC3F FASTQ prefix, condition and replicate. | [The lab sample sheet](learn/sample_sheet.qmd) |
 | <a href="config/samples_bulk.tsv" download>`samples_bulk.tsv`</a> · <a href="config/samples_bulk_atac.tsv" download>`samples_bulk_atac.tsv`</a> | Sample sheets of the bulk tracks (`sc_sample` links a bulk library to its 10x sample). | [Bulk Steps](bulk_steps.qmd) |
-| <a href="config/delivery_record_template.txt" download>`delivery_record_template.txt`</a> | The delivery record: GC3F job, who downloaded it, the lab manager's copy and the barcode map. Step 00 refuses to pass without it. | [GC3F and the lab's data rule](learn/gc3f.qmd) |
+| <a href="config/delivery_record_template.txt" download>`delivery_record_template.txt`</a> | The delivery record: GC3F job, who downloaded it, the lab manager's copy and the barcode map. Step 00 refuses to pass without it. | [GC3F and the lab's data rule]({{< var core >}}/learn/gc3f.html) |
 | `config/presets/*.sh` | Species presets (`SPECIES_PRESET`): Daphnia, stickleback, pipefish. Values marked `VERIFY` still need checking. | [Tools: presets](guides/tools.qmd#presets) |
-| <a href="envs/environment_r.yml" download>`environment_r.yml`</a> | Conda recipe for the R environment: Seurat, DESeq2, miloR, WGCNA, slingshot, scDblFinder, SoupX, clusterProfiler, Quarto. | [Conda environments](learn/conda.qmd) |
-| <a href="envs/environment_python.yml" download>`environment_python.yml`</a> | Conda recipe for the Python environment: scanpy, scVelo, anndata, velocyto. | [Conda environments](learn/conda.qmd) |
-| <a href="envs/environment_eggnog.yml" download>`environment_eggnog.yml`</a> · <a href="envs/environment_samap.yml" download>`environment_samap.yml`</a> · <a href="envs/environment_atac.yml" download>`environment_atac.yml`</a> · <a href="envs/environment_bulk.yml" download>`environment_bulk.yml`</a> | Recipes for the eggNOG-mapper, SAMap, scATAC and bulk (fastp, salmon, STAR, bowtie2, MACS3, Genrich, MultiQC) environments, each needed by one part of the pipeline only. | [Conda environments](learn/conda.qmd) |
-| <a href="envs/make_lockfiles.sh" download>`make_lockfiles.sh`</a> | Freezes every built environment to a `*.lock.txt` file so a run can be rebuilt exactly. | [Containers](learn/conda.qmd#containers) |
+| <a href="envs/environment_r.yml" download>`environment_r.yml`</a> | Conda recipe for the R environment: Seurat, DESeq2, miloR, WGCNA, slingshot, scDblFinder, SoupX, clusterProfiler, Quarto. | [Conda environments](learn/environments.qmd) |
+| <a href="envs/environment_python.yml" download>`environment_python.yml`</a> | Conda recipe for the Python environment: scanpy, scVelo, anndata, velocyto. | [Conda environments](learn/environments.qmd) |
+| <a href="envs/environment_eggnog.yml" download>`environment_eggnog.yml`</a> · <a href="envs/environment_samap.yml" download>`environment_samap.yml`</a> · <a href="envs/environment_atac.yml" download>`environment_atac.yml`</a> · <a href="envs/environment_bulk.yml" download>`environment_bulk.yml`</a> | Recipes for the eggNOG-mapper, SAMap, scATAC and bulk (fastp, salmon, STAR, bowtie2, MACS3, Genrich, MultiQC) environments, each needed by one part of the pipeline only. | [Conda environments](learn/environments.qmd) |
+| <a href="envs/make_lockfiles.sh" download>`make_lockfiles.sh`</a> | Freezes every built environment to a `*.lock.txt` file so a run can be rebuilt exactly. | [Containers](learn/environments.qmd#containers) |
 | <a href="config/annotation_log_template.tsv" download>`annotation_log_template.tsv`</a> | The annotation log: cluster, cell type, evidence, who, when. Step 06 prefills one; the filled file becomes `CELLTYPE_MAP`. | [06 · Markers and annotation](guides/06_markers_annotate.qmd) |
 | <a href="VERSION" download>`VERSION`</a> | Pipeline version {{< var version >}}, written into every run's provenance folder. | [Changelog](learn/changelog.qmd) |
 
@@ -107,6 +110,7 @@ All submissions happen **from the `scripts/` directory** on a login node
 (the scripts locate `config.sh` relative to the submit directory). Every
 track follows the same three commands:
 
+::: {.content-visible when-profile="sc"}
 ```bash
 cd ${WF}/scripts
 
@@ -118,8 +122,23 @@ SKIP_REF=1 ./submit_all.sh     # reruns and second passes, once the reference ex
 ```
 
 - scATAC-seq: `./00_stage_check.sh atac` then `./submit_atac.sh` ([details](guides/submit_atac.qmd)).
-- Bulk RNA-seq: `./00_stage_check.sh bulk` then `./submit_bulk.sh` ([details](guides/submit_bulk.qmd)).
+- The bulk tracks (`./submit_bulk.sh`, `./submit_bulk_atac.sh`) are launched the same way: [bulk site]({{< var bulk >}}/Steps.html#run).
+:::
+
+::: {.content-visible when-profile="bulk"}
+```bash
+cd ${WF}/scripts
+
+./00_stage_check.sh bulk       # md5 verification, sample-sheet prefixes, delivery record, config, envs
+
+./submit_bulk.sh               # the whole chain, dependency-ordered: B01 → B02 → B03 → [B04 to B07, one R job] → report
+
+SKIP_REF=1 ./submit_bulk.sh    # reruns, once the index exists
+```
+
 - Bulk ATAC-seq: `./00_stage_check.sh bulk_atac` then `./submit_bulk_atac.sh` ([details](guides/submit_bulk_atac.qmd)).
+- The single-cell tracks (`./submit_all.sh`, `./submit_atac.sh`) are launched the same way: [single-cell site]({{< var sc >}}/Steps.html#run).
+:::
 
 A failed stage cancels its dependents (`DependencyNeverSatisfied` in
 `squeue`); fix the problem and rerun the launcher with `SKIP_REF=1`.
@@ -127,11 +146,19 @@ Checkpoints make finished R steps, finished Cell Ranger samples and finished
 velocyto samples a no-op; mkref (unless skipped), scVelo and the report
 always run again ([Troubleshooting](Troubleshooting.qmd#rerun-recipes)).
 
+::: {.content-visible when-profile="sc"}
 **First time with real data?** Set `TEST_MODE=1` in `config.sh` and run the
 chain once with `SKIP_REF=1` after 02 has finished: every R and Python step
 runs on about 500 cells per sample in minutes, proving the wiring before you
 spend a day of compute. Then `TEST_MODE=0`, `rm ${DATA}/*`, rerun. The same
 switch works for the scATAC track (`A03` onwards).
+:::
+
+::: {.content-visible when-profile="bulk"}
+**First time with real data?** Run the bulk track on the yeast test sets in
+`validate/` first (under an hour: [Validated runs](learn/validated_runs.qmd)),
+then on one lane of your own samples before the whole delivery.
+:::
 
 **Watching a run.** `squeue -u $USER` while it runs; `seff <jobid>` after
 each job confirms `COMPLETED` and shows the memory it really used. Job logs
@@ -144,6 +171,8 @@ three replicates per condition is the floor for any comparison, and the
 integration grouping must never be the factor you test.
 
 ## The two-pass loop {#two-pass}
+
+::: {.content-visible when-profile="sc"}
 
 For a new species you cannot set QC thresholds or cell-type names before
 seeing the data, so the config defaults are deliberately loose. The intended
@@ -162,6 +191,20 @@ The same pattern applies to annotation: after reviewing
 resubmit. Everything downstream (DE, DA, trajectories, velocity) then
 reports per cell type instead of per cluster number. The ATAC track has the
 same two passes (`ATAC_MIN_*`/`ATAC_MAX_*`, then `ATAC_CELLTYPE_MAP`).
+
+:::
+
+::: {.content-visible when-profile="bulk"}
+Bulk runs have two short passes of their own; both are expected, not
+failures.
+
+1. **Strandedness and QC flags.** B04 stops when salmon or RSeQC finds a library type other than `BULK_LIBTYPE`, and BA04 marks samples that miss the ENCODE standards in `qc_all_samples.tsv`. Read `multiqc_report.html` and the QC tables, fix `BULK_LIBTYPE` or drop a sample in the sheet, delete the B04 (or BA04) checkpoint and resubmit the R job ([rerun recipes](Troubleshooting.qmd#rerun-bulk)).
+2. **The design.** The first DE tables show whether a batch column is confounded (`!! batch confounding`), whether `DE_BLOCK` helps, and which contrasts matter. Change the `DE_*` lines, delete from B04 onwards, resubmit: minutes, not hours.
+
+The single-cell tracks have a longer loop (QC thresholds, then annotation):
+[the single-cell site]({{< var sc >}}/Steps.html#two-pass).
+
+:::
 
 ## What comes out {#outputs}
 
@@ -189,10 +232,10 @@ ${WORK}/analysis/
 
 Each table is the raw material for figures ([Reading the figures](learn/reading_figures.qmd)
 explains every plot); each `.rds`/`.h5ad` reloads into an interactive
-session for deeper digging ([Positron and Jupyter](learn/interactive.qmd)).
+session for deeper digging ([Positron and Jupyter](learn/first_run.qmd#interactive)).
 Nothing on Talapas is backed up by RACS: after a milestone run, pull
 `analysis/` somewhere safe and package it for deposit
-([Tools: package_results](guides/tools.qmd#package), [Data management](learn/data_management.qmd)).
+([Tools: package_results](guides/tools.qmd#package), [Data management]({{< var core >}}/learn/data_management.html)).
 
 ## Resources: what each job asks for {#resources}
 
@@ -225,11 +268,11 @@ tighten next time.
 
 Storage on Talapas: `/projects` is 2 TB per PIRG and `/scratch` 20 TB with a
 90-day purge; a lane of six 10x samples takes roughly 300 GB through Cell
-Ranger ([Data management](learn/data_management.qmd#space),
-[Talapas](learn/talapas.qmd#storage)). For debugging any step by hand:
+Ranger ([Data management]({{< var core >}}/learn/data_management.html#space),
+[Talapas]({{< var core >}}/skills/talapas.html#storage)). For debugging any step by hand:
 `srun --account=${PIRG} --partition=interactive --cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash`,
 then load the module, activate the env and run the script
-([Positron and Jupyter](learn/interactive.qmd)).
+([Positron and Jupyter](learn/first_run.qmd#interactive)).
 
 ## Checkpoints: what a rerun skips {#checkpoints}
 

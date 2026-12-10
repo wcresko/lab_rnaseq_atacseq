@@ -48,4 +48,4 @@ if [ -d "/scratch/${PIRG:-nereus}/${USER}" ]; then
   [ "${bad}" -gt 0 ] && echo "   scratch: ${bad} file(s) not in group is.racs.pirg.${PIRG:-nereus} (chgrp -R is.racs.pirg.${PIRG:-nereus} <folder>)"
 fi
 command -v quota >/dev/null 2>&1 && { echo; quota -s 2>/dev/null | head -5; }
-echo; echo "Lifecycle rules: learn/data_management.qmd#lifecycle"
+echo; echo "Lifecycle rules: the computing handbook, Data management: lifecycle"

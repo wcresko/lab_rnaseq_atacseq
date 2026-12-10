@@ -12,7 +12,7 @@ preset: <a href="../../config/presets/pipefish.sh" download>`config/presets/pipe
 
 - **Assembly and annotation:** NCBI RefSeq `GCF_024217435.1` (the Healey et al. 2024 and 2026 reference). NCBI GTFs carry pseudogenes and odd biotypes; step 01 applies the `mkgtf` filter through `wf_ref.sh`.
 - **The assembly has no mitochondrial genome.** Without it, `percent.mt` is zero for every cell and damaged cells pass QC. The preset sets `MITO_FASTA` to the RefSeq Gulf pipefish mitogenome `NC_065499.1` (download the FASTA and GFF, convert the GFF to GTF with `gffread -T`); `wf_ref.sh` appends it before every index is built (Cell Ranger, STAR, salmon, bowtie2) and `ATAC_NON_NUCLEAR` names the same contig so bulk and single-cell ATAC remove mitochondrial reads by name. This is what the 2024 atlas did.
-- **Shared copy:** `${LAB_SHARED}/refs/pipefish/` ([shared area](../data_management.qmd#layout)); the preset points there when it exists.
+- **Shared copy:** `${LAB_SHARED}/refs/pipefish/` ([shared area]({{< var core >}}/learn/data_management.html#layout)); the preset points there when it exists.
 
 ## QC thresholds the lab used {#qc}
 

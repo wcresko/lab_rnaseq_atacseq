@@ -1,34 +1,50 @@
 ---
-title: "Cresko Lab bulk and single cell analysis"
-subtitle: "Single-cell RNA-seq, single-cell ATAC-seq, bulk RNA-seq and bulk ATAC-seq on Talapas2, built for non-model species"
+title: "{{< meta site_title >}}"
 toc: false
 ---
 
-This site documents the Cresko Laboratory's analysis pipeline for our own
-sequencing data on the University of Oregon's Talapas2 cluster, from the
-FASTQs that [GC3F](https://gc3f.uoregon.edu/) delivers to the tables and
-figures a paper is built on. It descends from the lab's
+::: {.content-visible when-profile="sc"}
+**Single-cell RNA-seq and single-cell ATAC-seq on Talapas2, built for
+non-model species.** This site documents the Cresko Laboratory's
+single-cell pipeline for our own sequencing data, from the FASTQs that
+[GC3F](https://gc3f.uoregon.edu/) delivers to the tables and figures a
+paper is built on. It descends from the lab's
 [scRNA-seq workshop](https://github.com/wcresko/scRNAseq_tutorial): the
 same analytical backbone, re-engineered for species without a reference
 atlas (*Daphnia lumholtzi*, threespine stickleback, Gulf pipefish) and
 wrapped in what a real pipeline needs: one configuration file, one
-reference and one experimental design shared by four tracks, checkpointed
-steps, dependency-chained submission, provenance capture and a per-run
-report.
+reference and one experimental design shared with the
+[bulk tracks]({{< var bulk >}}/), checkpointed steps, dependency-chained
+submission, provenance capture and a per-run report. The computing it
+rests on (Talapas, SLURM, environments, Positron, Git) is on the
+[computing handbook]({{< var core >}}/).
+:::
+
+::: {.content-visible when-profile="bulk"}
+**Bulk RNA-seq and bulk ATAC-seq on Talapas2, built for non-model
+species.** This site documents the Cresko Laboratory's bulk pipeline for
+our own sequencing data, from the FASTQs that
+[GC3F](https://gc3f.uoregon.edu/) delivers to the tables and figures a
+paper is built on. The bulk tracks share one configuration file, one
+reference, one experimental design and one enrichment step with the
+[single-cell tracks]({{< var sc >}}/), so a bulk result can sit next to
+a single-cell result from the same tissue (B06, B07). The computing it
+rests on (Talapas, SLURM, environments, Positron, Git) is on the
+[computing handbook]({{< var core >}}/).
+:::
 
 ![](images/hero_cells.svg){fig-alt="Clusters of cells coloured by type above a chromatin accessibility track" .hero-img}
 
 ## Which track? {#chooser}
 
+::: {.content-visible when-profile="sc"}
 | You have | Track | Start |
 |---|---|---|
-| 10x single-cell or single-nucleus RNA libraries (one well per sample, or tagged samples on one well) | **scRNA-seq**, steps 00 to 17 | [SC Steps](sc_steps.qmd#rna) |
+| 10x single-cell or single-nucleus RNA libraries (one well per sample, or tagged samples on one well) | **scRNA-seq**, steps 00 to 18 | [SC Steps](sc_steps.qmd#rna) |
 | 10x single-cell ATAC libraries | **scATAC-seq**, steps A01 to A09 | [SC Steps: ATAC](sc_steps.qmd#atac) |
-| 10x Multiome (RNA and ATAC from the same nuclei) | both single-cell tracks, then **J02** | [J02](guides/J02_multiome_wnn.qmd) |
-| scRNA and scATAC from separate cells of the same tissue | both single-cell tracks, then **J01** | [J01](guides/J01_join_rna_atac.qmd) |
-| Bulk RNA libraries (whole tissue, several replicates per condition) | **bulk RNA-seq**, steps B01 to B07 | [Bulk Steps](bulk_steps.qmd#bulk) |
-| Bulk ATAC libraries | **bulk ATAC-seq**, steps BA01 to BA06 | [Bulk Steps](bulk_steps.qmd#bulk-atac) |
-| Bulk and single-cell RNA of the same tissue | bulk track, then **B06** (bulk versus pseudobulk) and **B07** (deconvolution) | [B06](guides/B06_bulk_vs_pseudobulk.qmd) |
+| 10x Multiome (RNA and ATAC from the same nuclei) | both tracks, then **J02** | [J02](guides/J02_multiome_wnn.qmd) |
+| scRNA and scATAC from separate cells of the same tissue | both tracks, then **J01** | [J01](guides/J01_join_rna_atac.qmd) |
+| Bulk RNA or ATAC libraries | the bulk tracks | [Bulk analysis site]({{< var bulk >}}/) |
 | Not sure what the question needs | | [Which analysis?](learn/which_analysis.qmd) |
 
 ::: {.grid}
@@ -39,13 +55,14 @@ report.
 
 QC, doublets, integration and clustering, markers and annotation,
 pseudobulk DE, differential abundance, co-expression networks,
-trajectories, RNA velocity, GO enrichment; cross-species options.
+trajectories, RNA velocity, GO enrichment, gene regulatory networks;
+cross-species options.
 
 ```bash
 cd scripts && ./00_stage_check.sh && ./submit_all.sh
 ```
 
-[Steps 00 to 17](sc_steps.qmd#rna) · [Launching a run](guides/submit_all.qmd) · [Core concepts](learn/concepts.qmd)
+[Steps 00 to 18](sc_steps.qmd#rna) · [Launching a run](guides/submit_all.qmd) · [Core concepts](learn/concepts.qmd)
 :::
 :::
 
@@ -64,6 +81,20 @@ cd scripts && ./00_stage_check.sh atac && ./submit_atac.sh
 [Steps A01 to A09](sc_steps.qmd#atac) · [Launching an ATAC run](guides/submit_atac.qmd) · [How scATAC works](learn/atac_concepts.qmd)
 :::
 :::
+
+:::
+:::
+
+::: {.content-visible when-profile="bulk"}
+| You have | Track | Start |
+|---|---|---|
+| Bulk RNA libraries (whole tissue, several replicates per condition) | **bulk RNA-seq**, steps B01 to B07 | [Bulk Steps](bulk_steps.qmd#bulk) |
+| Bulk ATAC libraries | **bulk ATAC-seq**, steps BA01 to BA06 | [Bulk Steps](bulk_steps.qmd#bulk-atac) |
+| Bulk and single-cell RNA of the same tissue | bulk track, then **B06** (bulk versus pseudobulk) and **B07** (deconvolution) | [B06](guides/B06_bulk_vs_pseudobulk.qmd) |
+| 10x single-cell or single-nucleus libraries | the single-cell tracks | [Single-cell analysis site]({{< var sc >}}/) |
+| Not sure what the question needs | | [Which analysis?](learn/which_analysis.qmd) |
+
+::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6}
 ::: {.callout-note}
@@ -96,43 +127,50 @@ cd scripts && ./00_stage_check.sh bulk_atac && ./submit_bulk_atac.sh
 :::
 
 :::
+:::
 
 ## Where to start
 
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6}
-**New here?** Follow [Onboarding: your first two weeks](learn/onboarding.qmd),
-or the shorter [path for your role](learn/onboarding.qmd#roles). It goes
-through [Core concepts](learn/concepts.qmd), [Practice on a small dataset](learn/practice.qmd),
-[Getting started on Talapas](learn/talapas.qmd) and the [lab rules](learn/lab_rules.qmd)
-before the first real run.
+**New here?** The [computing handbook's first two weeks]({{< var core >}}/skills/first_two_weeks.html)
+gets you a Talapas login, Positron and a first SLURM job; then
+[Your first run](learn/first_run.qmd) takes you through this pipeline on
+test data, with the [lab rules](learn/lab_rules.qmd) before the first
+real run.
 
-[Start onboarding](learn/onboarding.qmd){.btn .btn-primary}
+[Your first run](learn/first_run.qmd){.btn .btn-primary}
 :::
 
 ::: {.g-col-12 .g-col-md-6}
 **Ready to run?** [Setting up and running](Steps.qmd) has the one-time
 setup, the three commands of every track, what comes out and what each job
-asks of the cluster. [SC Steps](sc_steps.qmd) and [Bulk Steps](bulk_steps.qmd)
-list every step with its own page. The [Config Reference](Config.qmd)
-starts with the dozen settings that matter; [Troubleshooting](Troubleshooting.qmd)
-starts with a table of error messages.
+asks of the cluster. The steps hub lists every step with its own page.
+The [Config Reference](Config.qmd) starts with the dozen settings that
+matter; [Troubleshooting](Troubleshooting.qmd) starts with a table of
+error messages.
 
-[SC Steps](sc_steps.qmd){.btn .btn-primary} [Bulk Steps](bulk_steps.qmd){.btn .btn-primary}
+::: {.content-visible when-profile="sc"}
+[SC Steps](sc_steps.qmd){.btn .btn-primary}
+:::
+::: {.content-visible when-profile="bulk"}
+[Bulk Steps](bulk_steps.qmd){.btn .btn-primary}
+:::
 :::
 
 :::
 
-The site has four menus beyond Home. **SC Steps** and **Bulk Steps** each
-hold a hub page and one page per step, all with the same shape; both open
-with [Setting up and running](Steps.qmd), which every track shares.
-**Learn** holds the background, in order: start here, plan, understand,
-publish, beyond the pipeline, and the project itself. **Reference** holds
-the Config Reference, Troubleshooting, file formats, the glossary, the
-reading list, cheat sheets and the changelog. Every run ends with a provenance folder and a citable version
-([How to cite](learn/methods.qmd#cite)); the design principles behind the
-pipeline are in [Contributing](learn/contributing.qmd#principles).
+The site has three menus beyond Home. The **Steps** menu holds a hub page
+and one page per step, all with the same shape, opening with
+[Setting up and running](Steps.qmd). **Learn** holds the background, in
+order: start here, plan, understand, publish, beyond the pipeline, and
+the project itself. **Reference** holds the Config Reference,
+Troubleshooting, file formats, the glossary, the reading list, cheat
+sheets and the changelog. Every run ends with a provenance folder and a
+citable version ([How to cite](learn/methods.qmd#cite)); the design
+principles behind the pipeline are in
+[Contributing](learn/contributing.qmd#principles).
 
 ------------------------------------------------------------------------
 

@@ -16,7 +16,7 @@ them. Record the outcome in the run's [decision log](#decisions).
 
 - **The question is written down** and the design in `config.sh` (`DESIGN`, `DE_FACTOR`) answers it. A factor with one sample per level cannot be tested ([design](design.qmd)).
 - **Batch and condition are not the same thing.** If every treated sample was dissociated on a different day from every control, say so in the methods and do not claim the effect is treatment ([integration can erase your effect](design.qmd#integration)).
-- **The sample sheet matches the delivery record** from the core (barcode-to-sample map) and the lab manager has the duplicate copy ([GC3F](gc3f.qmd)).
+- **The sample sheet matches the delivery record** from the core (barcode-to-sample map) and the lab manager has the duplicate copy ([GC3F]({{< var core >}}/learn/gc3f.html)).
 
 ## The run itself {#run}
 

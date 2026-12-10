@@ -1,0 +1,20 @@
+# environment_eggnog.yml — eggNOG-mapper for functional annotation of a
+# non-model proteome (script 13). Separate env: emapper's dependencies are
+# heavy and shared with nothing else.
+#
+# Build (one-time):
+#   module load miniconda3/20260319
+#   conda env create --solver=libmamba -f environment_eggnog.yml
+#
+# One-time database download (~50 GB — put it in shared PIRG space so the
+# whole lab reuses it; set EGGNOG_DATA in config.sh to the same path):
+#   conda activate scrnaseq-wf-eggnog
+#   download_eggnog_data.py -y --data_dir /projects/<pirg>/shared/eggnog_data
+
+name: scrnaseq-wf-eggnog
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - eggnog-mapper
+  - diamond

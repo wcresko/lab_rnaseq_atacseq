@@ -1,6 +1,9 @@
-# Shared values for shortcodes: {{< var workshop >}}, {{< var version >}}
+# Shared values for shortcodes: {{< var core >}}, {{< var sc >}}, {{< var bulk >}}, {{< var workshop >}}, {{< var version >}}
+# The lab's three sites. If one moves, change it here and every link follows.
+core: "https://wcresko.github.io/lab_computing"
+sc: "https://wcresko.github.io/scrnaseq_pipeline/sc"
+bulk: "https://wcresko.github.io/scrnaseq_pipeline/bulk"
 # Base URL of the lab's scRNA-seq workshop site (github.com/wcresko/scRNAseq_tutorial).
-# If the workshop site moves, change it here and every guide link follows.
 workshop: "https://wcresko.github.io/scRNAseq_tutorial"
 # Pipeline version: keep equal to the VERSION file (bump both; see CHANGELOG.md).
-version: "0.12.0"
+version: "0.13.0"

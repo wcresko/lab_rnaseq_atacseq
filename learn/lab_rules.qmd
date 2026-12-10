@@ -5,20 +5,22 @@ subtitle: "The dozen conventions every run in the Cresko Lab follows, and why ea
 
 These are the rules the pipeline enforces or assumes. Most of them exist
 because someone once lost a week to the alternative. Each links to the
-page that explains the details.
+page that explains the details. The computing rules behind them (login
+nodes, environments from recipes, Git, scratch, backups) are on the
+computing handbook: [Lab rules for computing]({{< var core >}}/learn/lab_rules.html).
 
-1. **Every delivery has a record.** Before anything is analysed, `delivery_record.txt` sits in the FASTQ folder: the GC3F job, who downloaded it, the lab manager's duplicate copy, and the barcode-to-sample map. Step 00 refuses to pass without it. [GC3F and the lab's data rule](gc3f.qmd).
-2. **One run, one folder, one config.** A run lives in its own `WORK` directory with its own copy of the workflow (`tools/new_project.sh`), its own `config.sh` and sample sheet, and a row in the run registry. Two experiments never share a `WORK`. [Data management](data_management.qmd), [the registry](data_management.qmd#registry).
+1. **Every delivery has a record.** Before anything is analysed, `delivery_record.txt` sits in the FASTQ folder: the GC3F job, who downloaded it, the lab manager's duplicate copy, and the barcode-to-sample map. Step 00 refuses to pass without it. [GC3F and the lab's data rule]({{< var core >}}/learn/gc3f.html).
+2. **One run, one folder, one config.** A run lives in its own `WORK` directory with its own copy of the workflow (`tools/new_project.sh`), its own `config.sh` and sample sheet, and a row in the run registry. Two experiments never share a `WORK`. [Data management]({{< var core >}}/learn/data_management.html), [the registry](registry.qmd#registry).
 3. **The sample sheet is the standard one.** `sample_id`, `fastq_sample`, `condition`, `replicate`, in that order, tab-separated, with the lab's naming for ids; extra columns are allowed, missing ones are not. [The lab sample sheet](sample_sheet.qmd).
 4. **Settings live in `config.sh`, not in scripts and not in your head.** A changed setting is a rerun from its checkpoint, never an edited script. The run's provenance folder is the proof of what was used. [Config](../Config.qmd), [rerun recipes](../Troubleshooting.qmd#rerun-recipes).
-5. **Nothing is run by hand outside the pipeline, or if it is, it is written down.** Interactive sessions explore; they do not produce the numbers in a figure. When a session changes a label or a threshold, the change goes into the config or the annotation log and the run is resubmitted, and the reason goes in the decision log. [Working interactively](interactive.qmd), [the decision log](review.qmd#decisions).
+5. **Nothing is run by hand outside the pipeline, or if it is, it is written down.** Interactive sessions explore; they do not produce the numbers in a figure. When a session changes a label or a threshold, the change goes into the config or the annotation log and the run is resubmitted, and the reason goes in the decision log. [Working interactively](first_run.qmd#interactive), [the decision log](review.qmd#decisions).
 6. **Three replicates per condition** for anything that will be published; two is a pilot. Cells are never replicates. The integration grouping is never the factor being tested. [Designing an experiment](design.qmd).
 7. **Thresholds come from the data.** QC caps, resolution and the trajectory root are chosen from the first-pass plots and the sweeps, and the choice is recorded with its evidence. [The two-pass loop](../Steps.qmd#two-pass), [sweeps](../guides/tools.qmd#sweep).
 8. **Annotations carry evidence.** Every cell-type label in the annotation log has a marker, a reference and a person behind it; "cluster 7" is not a label. [06 · Markers and annotation](../guides/06_markers_annotate.qmd).
-9. **Milestone runs are backed up and packaged.** Talapas is not backed up. After a run that will be in a talk or a paper: copy `analysis/` off the cluster, `tools/package_results.sh` for the deposit bundle, and update the registry status. [Data management](data_management.qmd#keep), [Tools: package](../guides/tools.qmd#package).
+9. **Milestone runs are backed up and packaged.** Talapas is not backed up. After a run that will be in a talk or a paper: copy `analysis/` off the cluster, `tools/package_results.sh` for the deposit bundle, and update the registry status. [Data management]({{< var core >}}/learn/data_management.html#keep), [Tools: package](../guides/tools.qmd#package).
 10. **A result is reviewed before it leaves the lab.** A second person goes through the review checklist with the run report open, and the outcome is in the decision log. [Reviewing an analysis](review.qmd).
 11. **The version is cited.** Methods sections name the pipeline version (and commit) from the run's provenance, built with `tools/methods_text.R`, and the deposit (GEO, Dryad) happens before submission. [Writing the methods](methods.qmd), [GEO](geo.qmd).
-12. **Changes to the pipeline go through a pull request** with the preflight passing, a changelog entry and, for anything that changes numbers, a version bump. The rendered site is rebuilt by whoever merges. [Contributing](contributing.qmd), [Git for the lab pipeline](git.qmd).
+12. **Changes to the pipeline go through a pull request** with the preflight passing, a changelog entry and, for anything that changes numbers, a version bump. The rendered site is rebuilt by whoever merges. [Contributing](contributing.qmd), [Git for the lab pipeline]({{< var core >}}/skills/git.html).
 
 Raw data and unpublished results do not leave the lab without the PI's
 say-so, and scratch is purged after 90 days: nothing that matters lives
