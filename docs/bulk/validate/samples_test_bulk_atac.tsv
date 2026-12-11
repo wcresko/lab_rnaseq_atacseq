@@ -1,5 +1,0 @@
-sample_id	fastq_sample	condition	replicate
-t0_1	OST0A	osmotic_t0	1
-t0_2	OST0B	osmotic_t0	2
-t15_1	OST15A	osmotic_t15	1
-t15_2	OST15B	osmotic_t15	2

@@ -1,1 +1,0 @@
-Sitemap: https://wcresko.github.io/lab_rnaseq_atacseq/bulk/sitemap.xml

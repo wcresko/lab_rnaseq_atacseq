@@ -1,7 +1,0 @@
-metric	min	max	note
-cells_after_qc	1200	1700	two copies of PBMC 1k after TEST_CELLS=800 subsample and QC
-n_clusters	6	14	PBMC at CLUSTER_RES=0.5 gives ~8-10 clusters
-atac_n_clusters	3	10	500-nucleus ATAC set, few clusters
-bulk_n_genes	50	7000	yeast sub-genome test set: genes with >= BULK_MIN_COUNTS; tighten after the first accepted bulk run
-bulk_n_contrasts	1	1	one contrast (rap1_iaa_30m vs wt)
-bulk_atac_n_peaks	100	30000	consensus MACS3 peaks on the yeast test set; tighten after the first accepted run

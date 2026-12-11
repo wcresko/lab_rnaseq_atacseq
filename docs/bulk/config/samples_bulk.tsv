@@ -1,5 +1,0 @@
-sample_id	fastq_sample	condition	replicate	sc_sample
-Dlum_ctrl_1_bulk	Dlum-ctrl-1-bulk	control	1	Dlum_ctrl_1
-Dlum_ctrl_2_bulk	Dlum-ctrl-2-bulk	control	2	Dlum_ctrl_2
-Dlum_trt_1_bulk	Dlum-trt-1-bulk	treatment	1	Dlum_trt_1
-Dlum_trt_2_bulk	Dlum-trt-2-bulk	treatment	2	Dlum_trt_2
