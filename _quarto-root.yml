@@ -8,11 +8,21 @@ project:
   resources:
     - "!**"
     - "images/hero_cells.svg"
+    - "images/mark.svg"
+    - "images/og_root.png"
 site_profile: root
+# the landing page is moved from docs/_root/ to docs/index.html, so it carries its own CSS/JS
+format:
+  html:
+    embed-resources: true
+    include-after-body: []
+# the card, not the page's first picture
+image: /images/og_root.png
 website:
   title: "Cresko Lab analysis"
   description: "The Cresko Laboratory's analysis sites: single-cell, bulk, and the computing handbook"
   site-url: https://wcresko.github.io/lab_rnaseq_atacseq
+  image: images/og_root.png
   search: false
   navbar:
     background: primary

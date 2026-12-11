@@ -13,7 +13,7 @@ aliases:
 - **Submits:** [B01 · index](B01_build_bulk_index.qmd) → [B02 · fastp](B02_bulk_trim_qc.qmd) (array) → [B03 · quantify](B03_bulk_quant.qmd) (array) → the [bulk R job](#r-job) (B04 to B07)
 - **Input:** `config/samples_bulk.tsv`, [`BULK_*`](../Config.qmd#cfg-bulk) in `config.sh`
 - **Settings:** `SKIP_REF=1` skips the index build; [`PART_BULK`](../Config.qmd#cfg-where) picks the partition
-- **Expected:** four job ids (three with `SKIP_REF=1`); an hour or two later for a typical lane, `${BULK_OUT}/B02_qc/multiqc_report.html` and `B04_de/de_summary.tsv`.
+- **Expected:** five job ids (four with `SKIP_REF=1`; the last is the [run report](render_report.qmd)); an hour or two later for a typical lane, `${BULK_OUT}/B02_qc/multiqc_report.html` and `B04_de/de_summary.tsv`.
 - **Snapshot:** `${WORK}/logs/submitted_bulk_<timestamp>/` keeps the config and sample sheet used
 - **To rerun:** delete the checkpoint of the step to redo and every later one ([bulk recipes](../Troubleshooting.qmd#rerun-bulk))
 - **Exact inputs, outputs and options:** [below](#details)

@@ -1,0 +1,43 @@
+# .github/workflows/external_links.yml - once a month, do the outside links still work? (item 15)
+#
+# In plain words: renders both sites and asks every link that leaves them (papers'
+# DOIs, tool documentation, the workshop, GC3F, NCBI) whether it still answers.
+# Links between the lab's own sites are left to tools/check_links.py. When any
+# outside link is dead, the list lands in the Action's log and as an issue
+# labelled "links". Fixing is by hand: replace the link or point at an archive.
+name: external-links
+on:
+  schedule:
+    - cron: "0 10 2 * *"          # the 2nd of each month, a day after version_watch
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: render the sites
+        run: bash tools/render_all.sh
+      - name: check the outside links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 30 --max-retries 2
+            --accept 200,203,206,429
+            --exclude '^https://wcresko\.github\.io/(lab_rnaseq_atacseq|lab_computing)/'
+            --exclude '^https://github\.com/wcresko/lab_rnaseq_atacseq/(edit|issues/new)'
+            --exclude-path docs/sc/site_libs --exclude-path docs/bulk/site_libs
+            'docs/sc/**/*.html' 'docs/bulk/**/*.html'
+          output: lychee/out.md
+          fail: false
+      - name: open an issue when a link is dead
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "Dead outside links (monthly check)"
+          content-filepath: lychee/out.md
+          labels: links

@@ -83,6 +83,10 @@ In `${OUT}/14_enrichment/`:
 - Expect redundancy: GO is a hierarchy, so parent and child terms are often
   both enriched. Read clusters of related terms as one theme.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig 14_gsea.png >}}
+
 ## Settings you might change (in the script)
 
 | Setting | Our default | When to change |

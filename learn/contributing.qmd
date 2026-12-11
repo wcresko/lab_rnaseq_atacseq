@@ -48,17 +48,21 @@ the preflight checks the agreement at step 5.
 2. Decide the bump (PATCH, MINOR or MAJOR, above). Run the [validation set](validated_runs.qmd) for a MINOR or MAJOR.
 3. Rename `[Unreleased]` to `[x.y.z] - YYYY-MM-DD` in `CHANGELOG.md` and open a fresh `[Unreleased]` above it.
 4. Set the number in `VERSION`, in `_variables.yml` (`version:`) and in the `cresko2026pipeline` entry of `references.bib`.
-5. `bash scripts/preflight.sh` (step 12 checks the four agree and that the env lock files are not older than their yml) and `bash tools/render_all.sh` (the three renders, the redirects and the link check).
-6. Merge to `main`, then from `main`:
+5. `bash scripts/preflight.sh` (step 12 checks the four agree and that the env lock files are not older than their yml) and `bash tools/render_all.sh` (the three renders, the redirects and the link check) to preview.
+6. Merge to `main` and push; GitHub renders and publishes both sites (`publish.yml`). Then from `main`:
 
 ```bash
-git tag -a vx.y.z -m "x.y.z: one line from the changelog"
-
-git push --tags
+bash tools/release.sh
 ```
+
+   It tags `vx.y.z`, pushes the tag and publishes the GitHub Release with the changelog section as its notes (`bash tools/release.sh 0.12.0 0.13.0` back-fills older tags).
 
 7. If a tool was updated in `envs/`, rebuild the env, run `envs/make_lockfiles.sh`, and commit the lock files with the release.
 8. Post the changelog entry to the lab channel; a run started after this date records the new version in its `provenance/`.
+9. After rebuilding any environment, rerun the validation sets and compare with `validate/expected/ranges.tsv`.
+10. At 1.0.0, `tools/redirects.py` stops writing the old one-site redirect pages; old links keep working through the `lab_scRNAseq_workflow` stub (`python3 tools/make_redirect_stub.py`, then push its files to that repository).
+
+What remains before 1.0 is tracked as GitHub issues in the [v1.0 milestone](https://github.com/wcresko/lab_rnaseq_atacseq/milestones).
 
 The monthly [version watch](https://github.com/wcresko/lab_rnaseq_atacseq/actions) opens an issue when a pinned tool in `config/software_inventory.tsv` is behind its latest release; updating is a release decision, never automatic.
 
@@ -77,7 +81,9 @@ The monthly [version watch](https://github.com/wcresko/lab_rnaseq_atacseq/action
    reads, writes and checks* section replaces the old Step Reference), a row
    in the step table of its hub (`sc_steps.qmd` or `bulk_steps.qmd`) and
    the checkpoint table of `Troubleshooting.qmd`, an entry in the SC Steps
-   or Bulk Steps menu of `_quarto.yml`, and one row in `config/crosswalk.tsv`
+   or Bulk Steps menu (`_quarto-sc.yml` or `_quarto-bulk.yml`; a page named
+   `B…`/`BA…` belongs to the bulk site, any other step page to the
+   single-cell site), and one row in `config/crosswalk.tsv`
    naming its track, Learn section, Config section and Troubleshooting section;
    then `python3 tools/crosswalk.py` writes the page's "Connections" box
    (preflight fails while a step page has no row).
@@ -92,6 +98,7 @@ The monthly [version watch](https://github.com/wcresko/lab_rnaseq_atacseq/action
 |---|---|
 | Anything | `bash scripts/preflight.sh` ([what it checks](../guides/tools.qmd#preflight)); GitHub runs the same on every pull request (`.github/workflows/checks.yml`) |
 | `wf_common.R` helpers (design, filters, engine) | `Rscript tests/run_tests.R` (testthat; preflight step 11 runs it when testthat is installed) |
+| B04, B05 or the DE engine | `python3 tools/make_test_bulk.py /tmp/bulktest`, then `source /tmp/bulktest/env.sh`, `(cd scripts && Rscript B04_bulk_de.R)` and `Rscript tests/bulk_smoke.R` (the `bulk` job of `checks.yml` does this for all three engines) |
 | Shell or sbatch | `bash -n file`; a `TEST_MODE=1` submission |
 | R | `Rscript -e 'invisible(parse("file.R"))'`; a `TEST_MODE=1` run of that step |
 | Python | `python -m py_compile file.py`; a run |

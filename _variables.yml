@@ -6,4 +6,4 @@ bulk: "https://wcresko.github.io/lab_rnaseq_atacseq/bulk"
 # Base URL of the lab's scRNA-seq workshop site (github.com/wcresko/scRNAseq_tutorial).
 workshop: "https://wcresko.github.io/scRNAseq_tutorial"
 # Pipeline version: keep equal to the VERSION file (bump both; see CHANGELOG.md).
-version: "0.13.1"
+version: "0.14.0"

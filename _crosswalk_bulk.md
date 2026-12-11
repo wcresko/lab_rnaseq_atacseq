@@ -1,5 +1,8 @@
 | Steps | Learn | Reference: Config | Reference: Troubleshooting |
 |---|---|---|---|
+| [00 · Stage check](guides/00_stage_check.qmd) | [The delivery record](learn/registry.qmd#delivery) | [Raw data](Config.qmd#cfg-rawdata) | [Find your error](Troubleshooting.qmd#symptoms) |
+| [■ The run report](guides/render_report.qmd) | [Reviewing an analysis: the run itself](learn/review.qmd#run) | [Publishing](Config.qmd#cfg-publishing) | [FAQ](Troubleshooting.qmd#faq) |
+| [⚙ Tools you run by hand](guides/tools.qmd) | [Beyond the pipeline](learn/beyond.qmd#handoff) | [Optional downstream steps](Config.qmd#cfg-optional) | [Find your error](Troubleshooting.qmd#symptoms) |
 | [▶ submit_bulk.sh](guides/submit_bulk.qmd) | [Bulk: what you need](learn/bulk_concepts.qmd#plan) | [Bulk RNA-seq track](Config.qmd#cfg-bulk) | [Debugging a SLURM job](Troubleshooting.qmd#debug-slurm) |
 | [B01 · salmon / STAR index](guides/B01_build_bulk_index.qmd) | [From reads to counts](learn/bulk_concepts.qmd#quant) | [Bulk RNA-seq track](Config.qmd#cfg-bulk) | [Rerun recipes: bulk tracks](Troubleshooting.qmd#rerun-bulk) |
 | [B02 · fastp and QC](guides/B02_bulk_trim_qc.qmd) | [What a bulk RNA-seq library measures](learn/bulk_concepts.qmd#rna) · [Bulk plots](learn/reading_figures.qmd#bulk) | [Bulk RNA-seq track](Config.qmd#cfg-bulk) | [Rerun recipes: bulk tracks](Troubleshooting.qmd#rerun-bulk) |

@@ -13,6 +13,95 @@ results. v1.0.0 is reserved for the first validated run (see Validated runs).
 
 Nothing yet.
 
+## [0.14.0] - 2026-12-11
+
+Publishing, testing and release tooling (upgrades 1, 2 and 4 to 18 of the
+0.13.2 review). Analysis results are unchanged; the run report now shows
+only the tracks that ran.
+
+- **Lighter pages.** `embed-resources` is off for the two sites (pages
+  share one copy of the theme, scripts and fonts); only the root landing
+  page stays a single file.
+- **Published by GitHub Actions.** `.github/workflows/publish.yml` renders
+  with `tools/render_all.sh` and deploys to Pages on every push to main;
+  `docs/` is no longer committed (`.gitignore`). Pages source must be
+  set to "GitHub Actions" once.
+- **Bulk CI test.** `tools/make_test_bulk.py` simulates a six-sample salmon
+  run with 30 planted genes; the new `bulk` job in `checks.yml` runs B04
+  with deseq2, edger and limma and then B05, and `tests/bulk_smoke.R`
+  checks the planted genes and their GO term are found.
+- **Old URLs.** `tools/make_redirect_stub.py` writes `redirect_stub/`, a
+  tiny site for the old `lab_scRNAseq_workflow` Pages address that forwards
+  every old page to its new home. `tools/redirects.py` stops writing the
+  in-site redirect pages from v1.0.0 (`KEEP_REDIRECTS=1` keeps them).
+- **Run report.** `report.qmd` shows only the sections of the tracks that
+  have results, lists them in the Run table, and no longer uses the
+  undefined `WORK` in the bulk section.
+- **Page dates from git.** `tools/git_mtimes.py` sets each source file's
+  time to its last commit, so "Modified" dates on the sites are true after
+  a fresh clone.
+- **Dark mode** (`custom-dark.scss`, toggle in the navbar), **link preview
+  cards** (`images/og_{sc,bulk,root}.png` from `tools/make_og_cards.sh`),
+  and a **search hint** that offers the same search on the other site
+  (`_xsearch.html`).
+- **Validation figures.** `{{< valfig … >}}` on 13 step pages shows the
+  figure from a validated run once `tools/collect_validation_figures.sh`
+  has copied it into `images/validation/` (list: `config/validation_figures.tsv`);
+  nothing shows until then.
+- **v1.0 to-do list moved to GitHub issues.** `TODO_v1.0.md` is gone;
+  `tools/make_v1_issues.py` creates its 18 items as issues under a "v1.0"
+  milestone (`tools/v1_issues.json`).
+- **Releases.** `tools/release.sh` tags a version if needed and publishes
+  a GitHub Release with that version's CHANGELOG section.
+- **Pre-commit hook** (`tools/install_hooks.sh`) runs the generated-file
+  checks before each commit; **monthly outside-link check**
+  (`.github/workflows/external_links.yml`, lychee) opens an issue on a dead link.
+
+## [0.13.2] - 2026-12-10
+
+An audit of the repository and both sites after the split and the rename.
+Single-cell results are identical to 0.13.1; the bulk chains now also
+render the run report, and `DE_BLOCK` with limma no longer stops on a
+within-level contrast.
+
+- **GitHub checks fixed.** `checks.yml` installs only the hard dependencies
+  of the R packages it needs (the default also pulled the suggested BPCells,
+  which is not on CRAN, so the dependency solve failed before preflight
+  ran), and the site job looks for Quarto warnings in the render logs
+  instead of any line containing "error" (a note from the link check about
+  the handbook's missing `anchors.txt` failed it). `check_links.py` words
+  that case as a note.
+- **The unit tests run, and pass.** They had never run in CI. Fixed on the
+  way: `run_de()` with `DE_METHOD=limma` and `DE_BLOCK` stopped with
+  "missing value where TRUE/FALSE needed" when a within-level contrast left
+  too few samples per block to estimate the correlation; it now fits that
+  contrast without the block and says so in the log. The planted-gene test
+  allows one of ten genes below a log2 fold change of 1 (count noise).
+- **Run report.** `submit_bulk.sh` and `submit_bulk_atac.sh` submit
+  `render_report.sbatch` as the last job (the report already had a bulk
+  section). `submit_all.sh` with both `GRN_METHOD` and `LIANA=1` no longer
+  drops the GRN job from the report's dependencies.
+- **Bulk site.** 00 (stage check), the run report and Tools you run by hand
+  are in the Bulk Steps menu and on the hub; their Connections boxes link to
+  this site's crosswalk (`track = both` in `config/crosswalk.tsv`). The 00
+  page names the first step of every track. The GEO page covers bulk RNA
+  and ATAC deposits.
+- **Text after the split.** The home page's menu paragraph, Reference and
+  Learn hubs name this site's Steps menu only; scRNA-seq is steps 00 to 18
+  everywhere (was 00 to 17 in four places); README layout, CONTRIBUTING,
+  the pull-request template, `learn/contributing.qmd`,
+  `scripts/templates/step_template.R` and `TODO_v1.0.md` describe the
+  profile files, hubs and `render_all.sh` instead of the one-site layout.
+  Comments and one stage-check message that named moved pages
+  (`learn/talapas`, `learn/gc3f`, `learn/conda`, ...) name the handbook page.
+- **Look.** Cards in a row have equal heights with their buttons aligned;
+  banner images on the SC Steps, Bulk Steps, Learn and Reference hubs; a
+  bulk hero image on the bulk home page; a navbar mark and favicon
+  (`images/mark.svg`); headings in the site teal; a palette stripe above the
+  footer; links that leave for the other analysis site carry ↗
+  (`tools/crosslink.lua` adds class `xsite`). The images are drawn by
+  `tools/make_banners.py`.
+
 ## [0.13.1] - 2026-12-10
 
 The repository was renamed from `lab_scRNAseq_workflow` to

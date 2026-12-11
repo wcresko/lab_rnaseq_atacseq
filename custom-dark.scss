@@ -1,0 +1,20 @@
+/*-- scss:defaults --*/
+
+// Dark-mode layer over darkly (item 9): the same teal identity as custom.scss,
+// lightened where it is text on a dark background.
+$primary:    #1b6e63;          // navbar, buttons
+$secondary:  #4a7c59;
+$link-color: #6fcfbf;          // links must read on #222
+$headings-color: #8fd8cb;
+$code-color: #8fd8cb;
+$navbar-bg: $primary;
+
+/*-- scss:rules --*/
+
+table code { white-space: nowrap; }
+a[download] { font-weight: 600; }
+.stage-badge { display: inline-block; padding: 0.1em 0.55em; border-radius: 0.6em; font-size: 0.8em; font-weight: 600; color: #fff; background: $secondary; vertical-align: middle; }
+
+// the light banner images: soften them so they do not glare on a dark page
+img.page-banner, img.hero-img { filter: brightness(0.82) saturate(1.05); box-shadow: none; }
+.xsearch-hint { border-top-color: #444; }

@@ -49,7 +49,7 @@ reads 07; 14 reads 07, 09's `gene_modules.tsv` and 09b's modules; 12 reads
 ::: {.content-visible when-profile="sc"}
 ### scRNA-seq track {#rerun-rna}
 
-Steps [00 to 17](sc_steps.qmd#rna) · settings in [Config](Config.qmd#cfg-analysis) · background in [Core concepts](learn/concepts.qmd) and [Reading the figures](learn/reading_figures.qmd).
+Steps [00 to 18](sc_steps.qmd#rna) · settings in [Config](Config.qmd#cfg-analysis) · background in [Core concepts](learn/concepts.qmd) and [Reading the figures](learn/reading_figures.qmd).
 
 | Step | Checkpoint (skips when present) | Settings that send you back here | Delete, then resubmit |
 |---|---|---|---|

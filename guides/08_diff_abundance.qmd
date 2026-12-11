@@ -60,6 +60,10 @@ In `${OUT}/08_da/`:
   neighbourhoods all lean one way has changed in abundance.
 - `da_results.tsv`: all neighbourhoods, sorted by SpatialFDR.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig 08_da_beeswarm.png >}}
+
 ## Settings you might change
 
 | Setting | Our default | When to change |

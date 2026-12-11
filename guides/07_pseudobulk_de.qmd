@@ -74,6 +74,10 @@ In `${OUT}/07_de/`:
 - `pseudobulk_vst_by_sample.tsv`: a quick PCA of this matrix (in R) shows
   whether samples separate by condition or by something else.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig 07_pseudobulk_pca.png >}}
+
 ## Settings you might change
 
 | Setting | Our default | When to change |

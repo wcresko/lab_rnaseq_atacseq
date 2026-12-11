@@ -4,8 +4,10 @@
 #
 # Checklist for a new step (CONTRIBUTING.md):
 #   [ ] add to run_R_steps.sbatch: checkpoint map + steps list
-#   [ ] Steps.qmd row, Reference.qmd (table + ### section), guides/NN_*.qmd,
-#       guides/index.qmd row, _quarto.yml nav, Config.qmd for new variables
+#   [ ] guides/NN_*.qmd from guides/_template.qmd, a row in the hub (sc_steps.qmd
+#       or bulk_steps.qmd) and the checkpoint table of Troubleshooting.qmd, the
+#       menu in _quarto-sc.yml or _quarto-bulk.yml, a row in config/crosswalk.tsv,
+#       new variables in config.sh + config/config_doc_notes.tsv
 #   [ ] VERSION bump + CHANGELOG entry
 
 source("wf_common.R")

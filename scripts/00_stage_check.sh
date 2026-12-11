@@ -21,9 +21,9 @@
 #    sample sheet, and the environment names (the commonest first-run failures).
 # 5. Check the lab's delivery record (delivery_record.txt in the FASTQ folder):
 #    the lab manager must hold a second copy of the raw data and must have the
-#    barcode-to-sample map before anything is computed (learn/gc3f).
+#    barcode-to-sample map before anything is computed (handbook learn/gc3f).
 # 6. On /scratch, check the files carry the PIRG group, or the purge rule
-#    will not find them and quota accounting breaks (learn/talapas).
+#    will not find them and quota accounting breaks (handbook skills/talapas).
 # =============================================================================
 # preflight: builtin STAGE_SKIP_RECORD
 set -euo pipefail
@@ -118,7 +118,7 @@ case "${FASTQ_DIR}" in /scratch/*|/projects/*)
   want="is.racs.pirg.${PIRG}"
   bad=$(find "${FASTQ_DIR}" -maxdepth 1 -name '*.fastq.gz' ! -group "${want}" 2>/dev/null | wc -l)
   if getent group "${want}" >/dev/null 2>&1 && [ "${bad}" -gt 0 ]; then
-    echo "   ??  ${bad} FASTQ file(s) are not in group ${want}; fix with: chgrp -R ${want} ${FASTQ_DIR}  (learn/talapas#storage)"
+    echo "   ??  ${bad} FASTQ file(s) are not in group ${want}; fix with: chgrp -R ${want} ${FASTQ_DIR}  (handbook skills/talapas#storage)"
   fi ;;
 esac
 

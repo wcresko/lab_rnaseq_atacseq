@@ -18,7 +18,7 @@ subtitle: "scripts/render_report.sbatch · report.qmd"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Reviewing an analysis: the run itself](../learn/review.qmd#run) · **Config:** [Publishing](../Config.qmd#cfg-publishing) · **Troubleshooting:** [FAQ](../Troubleshooting.qmd#faq) · [every step lined up](../sc_steps.qmd#crosswalk)
+**Learn:** [Reviewing an analysis: the run itself](../learn/review.qmd#run) · **Config:** [Publishing](../Config.qmd#cfg-publishing) · **Troubleshooting:** [FAQ](../Troubleshooting.qmd#faq) · [every step lined up](../learn/index.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 
@@ -27,7 +27,10 @@ subtitle: "scripts/render_report.sbatch · report.qmd"
 It builds one self-contained web page, `${ANALYSIS}/run_report.html`, from
 the outputs of the run: Cell Ranger metrics, QC and doublet tables, UMAPs,
 DE, differential abundance and WGCNA summaries, trajectory and velocity
-figures. Because everything is embedded, it can be emailed or posted in
+figures, and the bulk RNA-seq and bulk ATAC-seq summaries when those tracks
+ran. `submit_all.sh`, `submit_bulk.sh` and `submit_bulk_atac.sh` all submit
+it as the last job of their chain; sections of a track that did not run say
+so. Because everything is embedded, it can be emailed or posted in
 Slack and opened anywhere.
 
 `report.qmd` is a template, not a page of this website; it only works

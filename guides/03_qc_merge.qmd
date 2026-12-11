@@ -72,6 +72,11 @@ In `${OUT}/03_qc/`:
   a third of cells to QC means the thresholds are too strict for this tissue,
   or the sample had problems.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig 03_knee.png >}}
+{{< valfig 03_qc_violin.png >}}
+
 ## Settings you might change
 
 | Setting | Our default | When to change |

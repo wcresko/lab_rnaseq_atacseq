@@ -1,6 +1,6 @@
 ---
 title: "Depositing data in GEO"
-subtitle: "What to submit for a single-cell study, and the metadata to collect from day one"
+subtitle: "What to submit for a single-cell or bulk study, and the metadata to collect from day one"
 ---
 
 Journals require raw and processed data in a public archive before
@@ -34,6 +34,8 @@ Submissions can be kept private until publication, with a reviewer token.
 
 ## What to deposit from a pipeline run
 
+### Single cell {#sc}
+
 | What | Where it is | Notes |
 |---|---|---|
 | Raw FASTQs (I1, R1, R2 for every lane) | `${FASTQ_DIR}` | Exactly as delivered by GC3F; `fastq_manifest.md5` from step 00 gives the checksums GEO asks for. |
@@ -42,7 +44,7 @@ Submissions can be kept private until publication, with a reviewer token.
 | Optional: analysed object | `${DATA}/10_for_velocity.h5ad` | AnnData is what single-cell portals (e.g. CELLxGENE) accept. |
 | Reference used | Assembly and annotation accessions and versions | Put in the metadata sheet; don't upload NCBI's own files. |
 
-Exporting the cell metadata in an interactive R session:
+Exporting the cell metadata in an interactive R session (single cell):
 
 ```r
 obj <- readRDS(file.path(Sys.getenv("DATA"), "06_annotated.rds"))
@@ -50,6 +52,23 @@ md  <- cbind(barcode = colnames(obj), obj@meta.data,
              Seurat::Embeddings(obj, "umap"))
 write.csv(md, "cell_metadata.csv", row.names = FALSE)
 ```
+
+### Bulk RNA-seq and bulk ATAC-seq {#bulk}
+
+GEO takes bulk data the same way: raw reads plus a processed table per
+study.
+
+| What | Where it is | Notes |
+|---|---|---|
+| Raw FASTQs (R1, R2) | `${BULK_FASTQ_DIR}`, `${BATAC_FASTQ_DIR}` | As delivered or as sequenced; checksums from step 00. |
+| Bulk RNA-seq: per-sample quantification | `${COUNTS_BULK}/<sample_id>/salmon/quant.sf` (STAR: `star/ReadsPerGene.out.tab`) | GEO accepts these as the per-sample processed files. |
+| Bulk RNA-seq: the gene-by-sample counts | `${BULK_OUT}/B04_de/counts_by_sample.tsv` | The one table most reusers want; name the annotation version in the README. |
+| Bulk ATAC-seq: peaks and counts | `${COUNTS_BATAC}/peaks/consensus_peaks.bed` (or the Genrich peaks) and `counts_peaks.tsv` | Plus the per-sample narrowPeak files if MACS3 ran per sample. |
+| Optional: filtered alignments | `${COUNTS_BATAC}/<sample_id>/filtered.bam` | Usually not needed; SRA has the reads. |
+
+Metadata for bulk libraries uses the same fields as below, with the library
+kit and strandedness (RNA) or the transposition protocol (ATAC) in place of
+the 10x chemistry.
 
 ## Metadata for non-model species
 

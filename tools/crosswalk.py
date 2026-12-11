@@ -5,7 +5,8 @@ In plain words:
   config/crosswalk.tsv has one row per step page: which Learn section explains
   it, which figures page shows its plots, which Config section holds its
   settings and which Troubleshooting section fixes it, and which hub it sits
-  on (track = sc or bulk, which is also which site shows it). This script
+  on (track = sc or bulk, which is also which site shows it; "both" for the
+  step pages both sites render: 00, the run report, the tools). This script
   writes the table into the hub pages (sc_steps.qmd and bulk_steps.qmd get
   their half via _crosswalk_sc.md and _crosswalk_bulk.md; learn/index.qmd and
   Reference.qmd include the same two per profile), puts a
@@ -60,7 +61,7 @@ HUB = {"sc": "sc_steps.qmd", "bulk": "bulk_steps.qmd"}
 def table(from_file, track=None):
     out = ["| Steps | Learn | Reference: Config | Reference: Troubleshooting |", "|---|---|---|---|"]
     for r in rows:
-        if track and r["track"] != track:
+        if track and r["track"] not in (track, "both"):
             continue
         out.append(f"| {link(r['step'], r['step_page'], from_file)} | {learn_cell(r, from_file)} | {cfg_cell(r, from_file)} | {ts_cell(r, from_file)} |")
     return "\n".join(out) + "\n"
@@ -69,7 +70,7 @@ def table(from_file, track=None):
 def step_box(r, f):
     return (f"{START}\n::: {{.callout-tip .crosswalk}}\n## Connections\n\n"
             f"**Learn:** {learn_cell(r, f)} · **Config:** {cfg_cell(r, f)} · **Troubleshooting:** {ts_cell(r, f)} · "
-            f"{link('every step lined up', HUB[r['track']] + '#crosswalk', f)}\n:::\n{END}\n")
+            f"{link('every step lined up', HUB[r['track']] + '#crosswalk' if r['track'] in HUB else 'learn/index.qmd#crosswalk', f)}\n:::\n{END}\n")
 
 def splice(text, block, where):
     """replace an existing generated block, or insert `block` at index `where`"""

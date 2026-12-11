@@ -1,0 +1,21 @@
+# Figures from the validation runs shown on the step pages (item 11).
+# tools/collect_validation_figures.sh copies each 'source' (a glob under that track's output folder) to images/validation/<file>;
+# a step page shows it where it calls {{< valfig <file> >}}. Columns: track (sc | atac | bulk | bulk_atac), source, file, caption.
+track	source	file	caption
+sc	03_qc/barcode_rank_knee_by_sample.png	03_knee.png	Barcode-rank (knee) plot per sample from the PBMC 1k validation run: the drop separates cells from empty droplets.
+sc	03_qc/qc_violin_by_sample.png	03_qc_violin.png	QC metrics per sample after filtering (validation run): genes, UMIs and mitochondrial fraction per cell.
+sc	04_doublets/doublet_scores.png	04_doublets.png	Doublet scores per sample (validation run).
+sc	05_cluster/umap_clusters.png	05_umap_clusters.png	Clusters on the UMAP (validation run).
+sc	05_cluster/resolution_sweep_silhouette.png	05_resolution_sweep.png	Resolution sweep: clusters and silhouette per resolution (validation run).
+sc	06_markers/umap_celltype.png	06_umap_celltype.png	Cell types after annotation (validation run).
+sc	07_de/pseudobulk_pca_all_cells.png	07_pseudobulk_pca.png	Pseudobulk samples on the first two principal components (validation run).
+sc	08_da/da_beeswarm_by_celltype.png	08_da_beeswarm.png	Differential abundance of neighbourhoods by cell type (validation run).
+sc	10_trajectory/slingshot_umap.png	10_slingshot.png	Slingshot lineages on the UMAP (validation run).
+sc	12_velocity/velocity_stream*.png	12_velocity_stream.png	RNA velocity streams (validation run).
+sc	14_enrichment/gsea_*.png	14_gsea.png	GSEA of one contrast (validation run).
+atac	A03_qc/qc_frags_vs_tss_by_sample.png	A03_frags_vs_tss.png	Fragments against TSS enrichment per cell, with the QC cut-offs (scATAC validation run).
+atac	A03_qc/fragment_length_by_sample.png	A03_fragment_length.png	Fragment lengths: the nucleosome ladder (scATAC validation run).
+atac	A05_cluster/umap_clusters.png	A05_umap_clusters.png	scATAC clusters on the LSI UMAP (validation run).
+bulk	B04_de/pca_samples.png	B04_pca_samples.png	Bulk RNA-seq samples on the first two principal components (yeast validation run).
+bulk_atac	BA04_da/fragment_sizes.png	BA04_fragment_sizes.png	Bulk ATAC fragment sizes per sample (validation run).
+bulk_atac	BA04_da/tss_profiles.png	BA04_tss_profiles.png	Cut sites around TSSs per sample (validation run).

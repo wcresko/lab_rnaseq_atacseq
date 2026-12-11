@@ -3,6 +3,8 @@ title: "SC Steps"
 subtitle: "Single-cell RNA-seq, single-cell ATAC-seq and joining the two: every step, in the order it runs"
 ---
 
+![](images/banner_steps.svg){.page-banner fig-alt="A chain of pipeline steps"}
+
 Every row below is one step. The **Step page** link opens that step's own
 page, which always has the same parts: what the step does and why, what to
 check in its output, the settings you might change, common problems, the

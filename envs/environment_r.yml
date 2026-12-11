@@ -35,7 +35,7 @@ dependencies:
   # core single-cell
   - r-seurat>=5.2,<6
   - r-tidyverse
-  - r-irkernel          # Jupyter kernel for the lab R env (learn/interactive.qmd#jupyter)
+  - r-irkernel          # Jupyter kernel for the lab R env (handbook skills/positron_jupyter#jupyter)
   - r-patchwork
   - r-harmony>=1.2
   - r-hdf5r

@@ -33,7 +33,13 @@ rests on (Talapas, SLURM, environments, Positron, Git) is on the
 [computing handbook]({{< var core >}}/).
 :::
 
+::: {.content-visible when-profile="sc"}
 ![](images/hero_cells.svg){fig-alt="Clusters of cells coloured by type above a chromatin accessibility track" .hero-img}
+:::
+
+::: {.content-visible when-profile="bulk"}
+![](images/hero_bulk.svg){fig-alt="A bulk RNA-seq result: a clustered heatmap of differentially expressed genes across control and treatment samples, a sample PCA and an MA plot" .hero-img}
+:::
 
 ## Which track? {#chooser}
 
@@ -83,6 +89,40 @@ cd scripts && ./00_stage_check.sh atac && ./submit_atac.sh
 :::
 
 :::
+
+### On the sister site: bulk
+
+These two tracks live on the [bulk analysis site]({{< var bulk >}}/),
+the sister of this one: the same configuration file, reference, design
+and DE engine, so a bulk result and a pseudobulk result from the same
+tissue line up gene for gene. The cards link there (↗).
+
+::: {.grid .sister-cards}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note appearance="simple"}
+## Bulk RNA-seq ↗
+
+fastp, salmon or STAR, the shared DE engine, enrichment, bulk versus
+summed single cells (B06) and deconvolution with your single-cell
+atlas (B07).
+
+[Steps B01 to B07](bulk_steps.qmd#bulk) · [How bulk works](learn/bulk_concepts.qmd)
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note appearance="simple"}
+## Bulk ATAC-seq ↗
+
+bowtie2, MACS3 or Genrich peaks, differential accessibility, motifs in
+changed peaks, and overlap with the scATAC peaks (BA06).
+
+[Steps BA01 to BA06](bulk_steps.qmd#bulk-atac) · [How bulk works](learn/bulk_concepts.qmd#atac)
+:::
+:::
+
+:::
 :::
 
 ::: {.content-visible when-profile="bulk"}
@@ -127,6 +167,41 @@ cd scripts && ./00_stage_check.sh bulk_atac && ./submit_bulk_atac.sh
 :::
 
 :::
+
+### On the sister site: single cell
+
+These two tracks live on the [single-cell analysis site]({{< var sc >}}/),
+the sister of this one: the same configuration file, reference, design
+and DE engine, so its pseudobulk results compare directly with yours
+(B06) and its atlas feeds deconvolution (B07). The cards link there (↗).
+
+::: {.grid .sister-cards}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note appearance="simple"}
+## scRNA-seq ↗
+
+QC, doublets, integration and clustering, markers and annotation,
+pseudobulk DE, differential abundance, networks, trajectories, velocity
+and gene regulatory networks.
+
+[Steps 00 to 18](sc_steps.qmd#rna) · [Core concepts](learn/concepts.qmd)
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note appearance="simple"}
+## scATAC-seq ↗
+
+Fragments to peaks, QC, clustering, gene activity, differential
+accessibility, motifs, peak-gene links, and joins with RNA and 10x
+Multiome.
+
+[Steps A01 to A09](sc_steps.qmd#atac) · [How scATAC works](learn/atac_concepts.qmd)
+:::
+:::
+
+:::
 :::
 
 ## Where to start
@@ -134,7 +209,10 @@ cd scripts && ./00_stage_check.sh bulk_atac && ./submit_bulk_atac.sh
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6}
-**New here?** The [computing handbook's first two weeks]({{< var core >}}/skills/first_two_weeks.html)
+::: {.callout-tip}
+## New here?
+
+The [computing handbook's first two weeks]({{< var core >}}/skills/first_two_weeks.html)
 gets you a Talapas login, Positron and a first SLURM job; then
 [Your first run](learn/first_run.qmd) takes you through this pipeline on
 test data, with the [lab rules](learn/lab_rules.qmd) before the first
@@ -142,12 +220,16 @@ real run.
 
 [Your first run](learn/first_run.qmd){.btn .btn-primary}
 :::
+:::
 
 ::: {.g-col-12 .g-col-md-6}
-**Ready to run?** [Setting up and running](Steps.qmd) has the one-time
-setup, the three commands of every track, what comes out and what each job
-asks of the cluster. The steps hub lists every step with its own page.
-The [Config Reference](Config.qmd) starts with the dozen settings that
+::: {.callout-tip}
+## Ready to run?
+
+[Setting up and running](Steps.qmd) has the one-time setup, the three
+commands of every track, what comes out and what each job asks of the
+cluster. The steps hub lists every step with its own page. The
+[Config Reference](Config.qmd) starts with the dozen settings that
 matter; [Troubleshooting](Troubleshooting.qmd) starts with a table of
 error messages.
 
@@ -158,16 +240,20 @@ error messages.
 [Bulk Steps](bulk_steps.qmd){.btn .btn-primary}
 :::
 :::
+:::
 
 :::
 
-The site has three menus beyond Home. The **Steps** menu holds a hub page
-and one page per step, all with the same shape, opening with
+The navbar has four menus beyond Home.
+[**SC Steps**]{.content-visible when-profile="sc"}[**Bulk Steps**]{.content-visible when-profile="bulk"}
+holds a hub page and one page per step, all with the same shape, opening with
 [Setting up and running](Steps.qmd). **Learn** holds the background, in
 order: start here, plan, understand, publish, beyond the pipeline, and
 the project itself. **Reference** holds the Config Reference,
 Troubleshooting, file formats, the glossary, the reading list, cheat
-sheets and the changelog. Every run ends with a provenance folder and a
+sheets and the changelog. **Other sites** leads to the computing handbook
+and the [bulk site]{.content-visible when-profile="sc"}[single-cell site]{.content-visible when-profile="bulk"};
+a link marked ↗ in the text goes there too. Every run ends with a provenance folder and a
 citable version ([How to cite](learn/methods.qmd#cite)); the design
 principles behind the pipeline are in
 [Contributing](learn/contributing.qmd#principles).

@@ -1,4 +1,4 @@
-# Contributing to the lab scRNA-seq workflow
+# Contributing to the lab RNA-seq and ATAC-seq pipeline
 
 Full version with examples: the site's **Learn → Contributing** page
 (`learn/contributing.qmd`). The short form:
@@ -9,16 +9,23 @@ Full version with examples: the site's **Learn → Contributing** page
    `scripts/templates/step_template.R`, add it to `run_R_steps.sbatch`
    (checkpoint map + steps list), write `guides/<step>.qmd` from
    `guides/_template.qmd` (including its *Exactly what it reads, writes and
-   checks* section), add a row to the step table and the checkpoint table in
-   `Steps.qmd`, and an entry in the Steps menu of `_quarto.yml`.
+   checks* section), add a row to the step table of its hub (`sc_steps.qmd`
+   or `bulk_steps.qmd`) and the checkpoint table in `Troubleshooting.qmd`, an
+   entry in the SC Steps or Bulk Steps menu (`_quarto-sc.yml` or
+   `_quarto-bulk.yml`), and a row in `config/crosswalk.tsv`. A page name
+   starting with `B` or `BA` belongs to the bulk site, any other step page to
+   the single-cell site (the render lists and `tools/crosslink.lua` follow
+   that rule).
 3. **Every new config variable** goes in `config/config.sh` with a comment
-   AND in `Config.qmd` (default, read by, rerun from).
+   AND a row in `config/config_doc_notes.tsv`; `python3 tools/config_doc.py`
+   writes the Config Reference tables.
 4. **Results change → bump VERSION (MINOR), `_variables.yml`, the
    `cresko2026pipeline` version in `references.bib`, and add a CHANGELOG entry.**
    Docs/bug fixes → PATCH.
 5. **Test before merging:** `bash scripts/preflight.sh` (syntax of every
    shell/R/Python file, config variables, rerun recipes, download links),
-   `quarto render` for the site, and a `TEST_MODE=1` run on Talapas for
+   `bash tools/render_all.sh` for the sites (never a plain `quarto render`),
+   and a `TEST_MODE=1` run on Talapas for
    anything touching a step. Re-run `validate/validate_run.sh` on the test
    data for changes that alter results.
 6. **Style:** 2-space indent, `snake_case`, `msg()` for log lines, every

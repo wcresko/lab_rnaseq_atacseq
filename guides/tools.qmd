@@ -7,7 +7,7 @@ subtitle: "tools/ · ortholog tables, cell-cycle genes, mito genes, sub-clusteri
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [Beyond the pipeline](../learn/beyond.qmd#handoff) · **Config:** [Optional downstream steps](../Config.qmd#cfg-optional) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../sc_steps.qmd#crosswalk)
+**Learn:** [Beyond the pipeline](../learn/beyond.qmd#handoff) · **Config:** [Optional downstream steps](../Config.qmd#cfg-optional) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../learn/index.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

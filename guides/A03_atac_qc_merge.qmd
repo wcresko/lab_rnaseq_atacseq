@@ -73,6 +73,11 @@ start; our species shift them. The reasoning behind each metric is on
 - `qc_summary.tsv`: cells before and after filtering per sample. Losing more
   than half usually means a threshold is too strict for this species.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig A03_frags_vs_tss.png >}}
+{{< valfig A03_fragment_length.png >}}
+
 ## Settings you might change
 
 | Setting | Default | When to change |

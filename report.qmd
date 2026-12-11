@@ -31,6 +31,16 @@ cfgv <- function(k) { x <- grep(paste0("^export ", k, "="), cfg, value = TRUE)
   if (!length(x)) return(NA); sub("\\s*#.*$", "", sub(paste0("^export ", k, "="), "", x[1])) }
 ver <- readl(file.path(PROV, "pipeline_version.txt")); if (!length(ver)) ver <- "unknown"
 commit <- readl(file.path(PROV, "pipeline_git_commit.txt")); if (!length(commit)) commit <- ""
+# which tracks this run has outputs for: a section of a track that did not run is left out
+ATAC_OUT  <- Sys.getenv("ATAC_OUT",  file.path(W, "analysis", "atac", "output"))
+BULK_OUT  <- Sys.getenv("BULK_OUT",  file.path(W, "analysis", "bulk", "output"))
+BATAC_OUT <- Sys.getenv("BATAC_OUT", file.path(W, "analysis", "bulk_atac", "output"))
+has_sc    <- length(list.files(CTS, pattern = "metrics_summary.csv", recursive = TRUE)) > 0 || dir.exists(file.path(OUT, "03_qc"))
+has_atac  <- dir.exists(file.path(ATAC_OUT, "A03_qc"))
+has_bulk  <- dir.exists(file.path(BULK_OUT, "B04_de")) || dir.exists(file.path(BULK_OUT, "B02_qc"))
+has_batac <- dir.exists(file.path(BATAC_OUT, "BA02_qc"))
+tracks <- c("scRNA-seq", "scATAC-seq", "bulk RNA-seq", "bulk ATAC-seq")[c(has_sc, has_atac, has_bulk, has_batac)]
+section <- function(title, show) if (show) cat("\n## ", title, "\n\n", sep = "")
 ```
 
 ## Run
@@ -38,6 +48,7 @@ commit <- readl(file.path(PROV, "pipeline_git_commit.txt")); if (!length(commit)
 | | |
 |---|---|
 | Run directory | `` `r W` `` |
+| Tracks with results | `r if (length(tracks)) paste(tracks, collapse = ", ") else "none yet"` |
 | Pipeline version | `r ver` `r if (nzchar(commit)) paste0("(commit ", substr(commit, 1, 8), ")")` |
 | Species | `r cfgv("SPECIES")` |
 | Sample type | `r cfgv("SAMPLE_TYPE")` (introns: `r cfgv("CR_INCLUDE_INTRONS")`, chemistry: `r cfgv("CR_CHEMISTRY")`) |
@@ -53,9 +64,11 @@ sheet, `sessionInfo.txt`, conda lock file, pipeline version).
 s <- tsv(file.path(PROV, "samples_used.tsv")); if (!is.null(s)) kable(s, caption = "Sample sheet")
 ```
 
-## Cell Ranger metrics
+```{r, results="asis"}
+section("Cell Ranger metrics", has_sc)
+```
 
-```{r cellranger}
+```{r cellranger, eval=has_sc}
 ms <- list.files(CTS, pattern = "metrics_summary.csv", recursive = TRUE,
                  full.names = TRUE)
 if (length(ms)) {
@@ -71,81 +84,91 @@ if (length(ms)) {
 } else cat("no metrics_summary.csv found - has script 02 (cellranger count) finished?")
 ```
 
-## Cell calling and QC
+```{r, results="asis"}
+section("Cell calling and QC", has_sc)
+```
 
-```{r knee, out.width="100%"}
+```{r knee, out.width="100%", eval=has_sc}
 k <- tsv(file.path(OUT, "03_qc", "knee_summary.tsv")); if (!is.null(k)) kable(k, caption = "Barcode-rank (knee) summary per sample")
 img(file.path(OUT, "03_qc", "barcode_rank_knee_by_sample.png"))
 ```
 
-```{r qc}
+```{r qc, eval=has_sc}
 q <- tsv(file.path(OUT, "03_qc", "qc_summary.tsv")); if (!is.null(q)) kable(q, caption = "QC summary")
 th <- tsv(file.path(OUT, "03_qc", "qc_thresholds.tsv")); if (!is.null(th)) kable(th, caption = "Thresholds applied (fixed and/or MAD)")
 d <- tsv(file.path(OUT, "04_doublets", "doublet_summary.tsv")); if (!is.null(d)) kable(d, caption = "Doublets")
 ```
 
-```{r qcfig, out.width="100%"}
+```{r qcfig, out.width="100%", eval=has_sc}
 img(file.path(OUT, "03_qc", "qc_violin_by_sample.png"))
 ```
 
-## Integration and clustering
+```{r, results="asis"}
+section("Integration and clustering", has_sc)
+```
 
-```{r integ}
+```{r integ, eval=has_sc}
 im <- tsv(file.path(OUT, "05_cluster", "integration_metrics.tsv"))
 if (!is.null(im)) kable(im, caption = "Sample mixing after Harmony (entropy near 1 = well mixed; LISI near number of samples)")
 rs <- tsv(file.path(OUT, "05_cluster", "resolution_sweep.tsv"))
 if (!is.null(rs)) kable(rs, caption = "Resolution sweep (clusters and silhouette per resolution)")
 ```
 
-```{r sweepfig, out.width="70%"}
+```{r sweepfig, out.width="70%", eval=has_sc}
 img(file.path(OUT, "05_cluster", "resolution_sweep_silhouette.png"))
 ```
 
-```{r cluster, out.width="49%", fig.show="hold"}
+```{r cluster, out.width="49%", fig.show="hold", eval=has_sc}
 img(file.path(OUT, "05_cluster", "umap_clusters.png"))
 img(file.path(OUT, "05_cluster", "umap_by_condition.png"))
 ```
 
-```{r cc, out.width="49%", fig.show="hold"}
+```{r cc, out.width="49%", fig.show="hold", eval=has_sc}
 img(file.path(OUT, "05_cluster", "umap_by_sample.png"))
 img(file.path(OUT, "05_cluster", "umap_cell_cycle_phase.png"))
 ```
 
-```{r celltype, out.width="60%"}
+```{r celltype, out.width="60%", eval=has_sc}
 img(file.path(OUT, "06_markers", "umap_celltype.png"))
 ```
 
-```{r annot}
+```{r annot, eval=has_sc}
 cs <- tsv(file.path(OUT, "05_cluster", "cluster_by_sample_counts.tsv")); if (!is.null(cs)) kable(cs, caption = "Cells per cluster and sample")
 a <- tsv(file.path(OUT, "06_markers", "annotation_used.tsv"))
 if (!is.null(a)) kable(a, caption = "Cell-type annotation used") else
   cat("No annotation log used (clusters labelled C0..Cn). Fill output/06_markers/annotation_log_prefilled.tsv and set CELLTYPE_MAP.")
 ```
 
-Marker tables: `output/06_markers/markers_top20_per_cluster.tsv`
-(+ `markerset_scores_by_cluster.tsv` when marker sets were supplied).
+```{r, results="asis", eval=has_sc}
+cat("Marker tables: `output/06_markers/markers_top20_per_cluster.tsv`",
+    "(+ `markerset_scores_by_cluster.tsv` when marker sets were supplied).\n")
+```
 
-## Pseudobulk differential expression
+```{r, results="asis"}
+section("Pseudobulk differential expression", has_sc)
+```
 
-```{r de}
+```{r de, eval=has_sc}
 de <- tsv(file.path(OUT, "07_de", "de_summary.tsv"))
 if (!is.null(de)) kable(de) else cat("per-celltype DE skipped (design) - see the script 07 log")
 dr <- tsv(file.path(OUT, "07_de", "pseudobulk_dropped_small_samples.tsv"))
 if (!is.null(dr)) kable(dr, caption = "Cell type x sample aggregates dropped (fewer than PB_MIN_CELLS cells)")
 ```
 
-```{r depca, out.width="60%"}
+```{r depca, out.width="60%", eval=has_sc}
 img(file.path(OUT, "07_de", "pseudobulk_pca_all_cells.png"))
 ```
 
-## Cell-type composition and differential abundance
+```{r, results="asis"}
+section("Cell-type composition and differential abundance", has_sc)
+```
 
-```{r prop}
+```{r prop, eval=has_sc}
 pr <- tsv(file.path(OUT, "08_da", "propeller_celltype_composition.tsv"))
 if (!is.null(pr)) kable(pr, caption = "propeller: cell-type proportions by condition") else cat("propeller not run (PROPELLER=0 or design)\n")
 ```
 
-```{r da, out.width="60%"}
+```{r da, out.width="60%", eval=has_sc}
 da <- tsv(file.path(OUT, "08_da", "da_results.tsv"))
 if (!is.null(da)) cat(sum(da$SpatialFDR < 0.1, na.rm = TRUE),
                       "miloR neighborhoods at SpatialFDR < 0.1\n")
@@ -153,48 +176,55 @@ img(file.path(OUT, "08_da", "celltype_proportions_boxplot.png"))
 img(file.path(OUT, "08_da", "da_beeswarm_by_celltype.png"))
 ```
 
-## Co-expression (WGCNA / hdWGCNA)
+```{r, results="asis"}
+section("Co-expression (WGCNA / hdWGCNA)", has_sc)
+```
 
-```{r wgcna}
+```{r wgcna, eval=has_sc}
 mt <- tsv(file.path(OUT, "09_wgcna", "module_trait.tsv"))
 if (!is.null(mt)) kable(head(mt[order(mt$p), ], 10), caption = "WGCNA modules most related to condition")
 hf <- list.files(file.path(OUT, "09b_hdwgcna"), pattern = "^hub_genes_.*tsv$", full.names = TRUE)
 if (length(hf)) { h <- read.delim(hf[1]); kable(head(h, 20), caption = paste("hdWGCNA hub genes:", basename(hf[1]))) }
 ```
 
-## Trajectory, pseudotime genes and RNA velocity
+```{r, results="asis"}
+section("Trajectory, pseudotime genes and RNA velocity", has_sc)
+```
 
-```{r traj, out.width="49%", fig.show="hold"}
+```{r traj, out.width="49%", fig.show="hold", eval=has_sc}
 img(file.path(OUT, "10_trajectory", "slingshot_umap.png"))
 first_img(file.path(OUT, "12_velocity"), "velocity_stream.*png$")
 ```
 
-```{r tradeseq}
+```{r tradeseq, eval=has_sc}
 ts <- tsv(file.path(OUT, "10b_tradeseq", "association_test.tsv"))
 if (!is.null(ts)) kable(head(ts, 20), caption = "tradeSeq: genes most associated with pseudotime (top 20)")
 vs <- tsv(file.path(OUT, "12_velocity", "velocity_summary_by_celltype.tsv"))
 if (!is.null(vs)) kable(vs, caption = paste("scVelo summary (mode:", cfgv("VELOCITY_MODE"), ")"))
 ```
 
-## Enrichment (eggNOG GO)
+```{r, results="asis"}
+section("Enrichment (eggNOG GO)", has_sc)
+```
 
-```{r enrich}
+```{r enrich, eval=has_sc}
 ef <- list.files(file.path(OUT, "14_enrichment"), pattern = "^enrich_.*tsv$")
 gf <- list.files(file.path(OUT, "14_enrichment"), pattern = "^gsea_.*tsv$")
 if (length(ef) || length(gf)) kable(data.frame(table = c(ef, gf))) else
   cat("enrichment (script 14) not run - EGGNOG_ANNOTATIONS unset")
 ```
 
-```{r gsea, out.width="70%"}
+```{r gsea, out.width="70%", eval=has_sc}
 first_img(file.path(OUT, "14_enrichment"), "^gsea_.*png$")
 ```
 
-## scATAC-seq track (when run)
+```{r, results="asis"}
+section("scATAC-seq track", has_atac)
+```
 
-```{r atac}
-ATAC_OUT <- Sys.getenv("ATAC_OUT", file.path(W, "analysis", "atac", "output"))
+```{r atac, eval=has_atac}
 aq <- tsv(file.path(ATAC_OUT, "A03_qc", "qc_summary.tsv"))
-if (!is.null(aq)) kable(aq, caption = "scATAC QC per sample: cells before and after the fragment, TSS, FRiP, nucleosome and blacklist filters (A03)") else cat("scATAC track not run\n")
+if (!is.null(aq)) kable(aq, caption = "scATAC QC per sample: cells before and after the fragment, TSS, FRiP, nucleosome and blacklist filters (A03)")
 ad <- tsv(file.path(ATAC_OUT, "A04_doublets", "doublet_summary.tsv"))
 if (!is.null(ad)) kable(ad, caption = "scATAC doublets per sample (A04)")
 al <- tsv(file.path(ATAC_OUT, "A05_cluster", "lsi_depth_correlation.tsv"))
@@ -203,12 +233,12 @@ ac <- tsv(file.path(ATAC_OUT, "A05_cluster", "cluster_by_sample_counts.tsv"))
 if (!is.null(ac)) kable(ac, caption = "scATAC clusters by sample (A05)")
 ```
 
-```{r atacumap, out.width="49%", fig.show="hold"}
+```{r atacumap, out.width="49%", fig.show="hold", eval=has_atac}
 img(file.path(ATAC_OUT, "A05_cluster", "umap_clusters.png"))
 img(file.path(ATAC_OUT, "A06_markers", "umap_celltype.png"))
 ```
 
-```{r atacda}
+```{r atacda, eval=has_atac}
 as7 <- tsv(file.path(ATAC_OUT, "A07_da", "da_summary.tsv"))
 if (!is.null(as7)) kable(as7, caption = paste0("Differentially accessible peaks per cell type and contrast at padj < ", Sys.getenv("DE_ALPHA", "0.05"), " (A07)")) else cat("per-celltype DA not run\n")
 am <- tsv(file.path(ATAC_OUT, "A08_motifs", "motif_enrichment_by_cluster.tsv"))
@@ -217,30 +247,33 @@ aj <- tsv(file.path(ATAC_OUT, "J01_join", "atac_cluster_vs_rna_label.tsv"))
 if (!is.null(aj)) kable(aj, caption = "RNA -> ATAC label transfer: ATAC clusters by transferred RNA label (J01)")
 ```
 
-```{r atacmotif, out.width="60%"}
+```{r atacmotif, out.width="60%", eval=has_atac}
 first_img(file.path(ATAC_OUT, "A08_motifs"), "^motif.*png$")
 ```
 
-## Bulk RNA-seq and bulk ATAC-seq (when run)
+```{r, results="asis"}
+section("Bulk RNA-seq and bulk ATAC-seq", has_bulk || has_batac)
+```
 
-```{r bulk}
-BULK_OUT  <- Sys.getenv("BULK_OUT",  file.path(WORK, "analysis", "bulk", "output"))
-BATAC_OUT <- Sys.getenv("BATAC_OUT", file.path(WORK, "analysis", "bulk_atac", "output"))
+```{r bulk, eval=has_bulk || has_batac}
+# (BULK_OUT and BATAC_OUT are set in the setup chunk; this used WORK, which the report never defines)
 bs <- tsv(file.path(BULK_OUT, "B04_de", "de_summary.tsv"))
-if (!is.null(bs)) kable(bs, caption = paste0("Bulk RNA-seq: genes at padj < ", Sys.getenv("DE_ALPHA", "0.05"), " per contrast (B04)")) else cat("bulk RNA-seq track not run\n")
+if (!is.null(bs)) kable(bs, caption = paste0("Bulk RNA-seq: genes at padj < ", Sys.getenv("DE_ALPHA", "0.05"), " per contrast (B04)")) else if (has_bulk) cat("bulk RNA-seq: no B04 summary yet\n")
 bc <- tsv(file.path(BULK_OUT, "B06_compare", "bulk_vs_pseudobulk.tsv"))
 if (!is.null(bc)) kable(bc, caption = "Bulk vs summed single-cell, per pair (B06)")
 bp <- tsv(file.path(BULK_OUT, "B07_deconv", "proportions.tsv"))
 if (!is.null(bp)) kable(head(bp, 20), caption = "Estimated cell-type proportions in bulk samples (B07)")
 aq <- tsv(file.path(BATAC_OUT, "BA02_qc", "qc_all_samples.tsv"))
-if (!is.null(aq)) kable(aq, caption = "Bulk ATAC QC per sample (BA02)") else cat("bulk ATAC-seq track not run\n")
+if (!is.null(aq)) kable(aq, caption = "Bulk ATAC QC per sample (BA02)") else if (has_batac) cat("bulk ATAC-seq: no BA02 QC table yet\n")
 as <- tsv(file.path(BATAC_OUT, "BA04_da", "da_summary.tsv"))
 if (!is.null(as)) kable(as, caption = paste0("Bulk ATAC: peaks at padj < ", Sys.getenv("DE_ALPHA", "0.05"), " per contrast (BA04)"))
 ```
 
-## Cell-cell communication (LIANA)
+```{r, results="asis"}
+section("Cell-cell communication (LIANA)", has_sc)
+```
 
-```{r liana}
+```{r liana, eval=has_sc}
 li <- tsv(file.path(OUT, "15_communication", "interactions_per_pair.tsv"))
 if (!is.null(li)) kable(head(li, 15), caption = "Sender-receiver pairs with most significant interactions") else cat("LIANA not run (LIANA=0)")
 ```

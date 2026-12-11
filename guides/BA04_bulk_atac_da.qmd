@@ -49,6 +49,11 @@ candidate enhancers, promoter changes usually track expression directly.
 - `BA02_qc/qc_all_samples.tsv`: every ENCODE number per sample (TSS, mito, duplicates, NRF, PBC1, PBC2, FRiP) and a `flags` column naming the thresholds a sample missed ([thresholds](../learn/bulk_concepts.qmd#atac)). A flagged sample is kept; decide whether to drop it and rerun.
 - The engine's extras, as in [07](07_pseudobulk_de.qmd#advanced) with the `da_` prefix: `da_interaction_*.tsv`, `variance_partition.tsv` when `DE_PERMANOVA=1`.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig BA04_fragment_sizes.png >}}
+{{< valfig BA04_tss_profiles.png >}}
+
 ## Common problems
 
 - **`DA skipped`:** fewer than two replicates per level.

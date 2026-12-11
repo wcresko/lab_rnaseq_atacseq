@@ -5,7 +5,10 @@
 # In plain words:
 #   docs/ holds the root landing page (index.html), the single-cell site (sc/),
 #   the bulk site (bulk/) and a redirect page at every URL of the old one-site
-#   layout. This script regenerates the generated includes, renders the three
+#   layout (until v1.0). docs/ is not committed: .github/workflows/publish.yml
+#   runs this script on every push to main and deploys docs/ to GitHub Pages;
+#   run it locally to preview (open docs/index.html, or
+#   `python3 -m http.server -d docs` and http://localhost:8000/). This script regenerates the generated includes, renders the three
 #   Quarto profiles, writes the redirects and checks every internal link, in
 #   that order. Run it instead of `quarto render`.
 #
@@ -25,7 +28,9 @@ if [ -z "${only}" ]; then
   python3 tools/glossary_build.py --site sc
   python3 tools/glossary_build.py --site bulk
   python3 tools/format_code_blocks.py
+  python3 tools/git_mtimes.py          # "Modified" dates from git, not from the checkout time
   echo "== clearing docs/"
+  mkdir -p docs
   find docs -mindepth 1 -maxdepth 1 ! -name .nojekyll -exec rm -rf {} +
 fi
 

@@ -16,7 +16,7 @@
 #   envs/build_envs.sh r --lock              # from the explicit lock file instead of the yml (exact rebuild)
 # After a shared build: set ENV_PREFIX_DIR=${LAB_SHARED}/envs in config.sh, and
 # `conda config --add envs_dirs ${LAB_SHARED}/envs` so `conda env list` shows them.
-# Shared area rules (learn/conda#shared): umask 002 and setgid so the group can update them;
+# Shared area rules (handbook skills/environments#shared): umask 002 and setgid so the group can update them;
 # CONDA_PKGS_DIRS on /projects (not $HOME, which is small) while building.
 set -euo pipefail
 cd "$(dirname "$0")"

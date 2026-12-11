@@ -3,6 +3,8 @@ title: "Bulk Steps"
 subtitle: "Bulk RNA-seq and bulk ATAC-seq: every step, in the order it runs"
 ---
 
+![](images/banner_bulk.svg){.page-banner fig-alt="Read coverage tracks of three samples"}
+
 Every row below is one step. The **Step page** link opens that step's own
 page, which always has the same parts: what the step does and why, what to
 check in its output, the settings you might change, common problems, the
@@ -43,6 +45,12 @@ data with the current annotation. When to prefer nf-core/rnaseq instead:
 | Step | What it does | Read more | Script |
 |:--:|---|---|---|
 | ▶ | **Submit the bulk chain.** B01 → B02 (array) → B03 (array) → the bulk R job, with dependencies and a config snapshot. `SKIP_REF=1` skips the index. Run `./00_stage_check.sh bulk` first. | [Step page](guides/submit_bulk.qmd) | <a href="scripts/submit_bulk.sh" download>`submit_bulk.sh`</a> · <a href="config/samples_bulk.tsv" download>`samples_bulk.tsv`</a> |
+
+Before every run, `./00_stage_check.sh bulk` checks the delivery and the
+sample sheet ([00 · Checking the FASTQ delivery](guides/00_stage_check.qmd));
+every chain ends with the [run report](guides/render_report.qmd); helpers
+you run by hand (packaging results, the run registry, version checks) are on
+[Tools you run by hand](guides/tools.qmd).
 
 ### Index, trimming, quantification (B01 to B03)
 

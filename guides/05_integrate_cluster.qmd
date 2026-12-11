@@ -70,6 +70,11 @@ In `${OUT}/05_cluster/`:
 - `umap_split_condition.pdf`: the same clusters should appear in both
   conditions unless you expect a condition-specific population.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig 05_umap_clusters.png >}}
+{{< valfig 05_resolution_sweep.png >}}
+
 ## Settings you might change
 
 | Setting | Our default | When to change |

@@ -39,7 +39,7 @@ flowchart LR
     D[DE_* design, run_de]
     E[eggNOG GO, 14 enrichment]
   end
-  R1 --> T1[scRNA-seq 00 to 17<br/>submit_all.sh]
+  R1 --> T1[scRNA-seq 00 to 18<br/>submit_all.sh]
   R2 --> T2[scATAC-seq A01 to A09<br/>submit_atac.sh]
   R3 --> T3[bulk RNA-seq B01 to B07<br/>submit_bulk.sh]
   R4 --> T4[bulk ATAC-seq BA01 to BA06<br/>submit_bulk_atac.sh]
@@ -58,7 +58,7 @@ flowchart LR
 
 | Track | Launch | Steps | Start reading |
 |---|---|---|---|
-| scRNA-seq | `./submit_all.sh` | [SC Steps: 00 to 17](sc_steps.qmd#rna) | [Core concepts](learn/concepts.qmd) |
+| scRNA-seq | `./submit_all.sh` | [SC Steps: 00 to 18](sc_steps.qmd#rna) | [Core concepts](learn/concepts.qmd) |
 | scATAC-seq | `./submit_atac.sh` | [SC Steps: A01 to A09, J01, J02](sc_steps.qmd#atac) | [scATAC-seq: how it works](learn/atac_concepts.qmd) |
 | Bulk RNA-seq | `./submit_bulk.sh` | [Bulk Steps: B01 to B07](bulk_steps.qmd#bulk) | [Bulk RNA-seq and ATAC-seq](learn/bulk_concepts.qmd) |
 | Bulk ATAC-seq | `./submit_bulk_atac.sh` | [Bulk Steps: BA01 to BA06](bulk_steps.qmd#bulk-atac) | [Bulk RNA-seq and ATAC-seq](learn/bulk_concepts.qmd) |

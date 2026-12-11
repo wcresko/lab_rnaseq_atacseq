@@ -71,7 +71,12 @@ After a lab member reviews the outputs:
 2. Add a row to the table below and an entry under "Validated runs" in
    `CHANGELOG.md`, with the pipeline version, Cell Ranger version and the
    env lock files (`envs/make_lockfiles.sh`).
-3. Commit and tag the version.
+3. Put the run's figures on the step pages:
+   `bash tools/collect_validation_figures.sh <WORK>` copies the plots listed
+   in `config/validation_figures.tsv` into `images/validation/`, and each
+   step page's *What to check* section shows them from the next render.
+4. Commit (with `images/validation/`) and release the version
+   (`bash tools/release.sh`).
 
 | Date | Pipeline | Track | Cell Ranger | Who | Result |
 |---|---|---|---|---|---|

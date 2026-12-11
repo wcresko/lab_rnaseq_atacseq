@@ -69,6 +69,10 @@ In `${OUT}/10_trajectory/`:
 - `pseudotime.tsv`: one column per lineage. The log reports how many
   lineages were found.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig 10_slingshot.png >}}
+
 ## Settings you might change
 
 | Setting | Our default | When to change |

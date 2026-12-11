@@ -53,6 +53,10 @@ create fake bridges that trajectory methods happily follow.
   cell types and sits between them on the UMAP is a doublet suspect even
   after this step.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig 04_doublets.png >}}
+
 ## Settings you might change
 
 | Setting | Our default | When to change |

@@ -331,16 +331,22 @@ run_de_engine <- function(counts, coldata, design, factor_name, contrasts, metho
     y <- calcNormFactors(DGEList(counts, samples = coldata))
     fit_one <- function(cd) {
       mm <- model.matrix(design, data = cd); v <- voom(y, mm)
-      if (!is.null(block)) {               # random effect: the consensus correlation within blocks
-        cor1 <- duplicateCorrelation(v, mm, block = block)$consensus
+      cor1 <- if (!is.null(block)) duplicateCorrelation(v, mm, block = block)$consensus else NA
+      if (!is.null(block) && is.finite(cor1) && abs(cor1) < 0.99) {   # random effect: the consensus correlation within blocks
         v <- voom(y, mm, block = block, correlation = cor1)
-        cor1 <- duplicateCorrelation(v, mm, block = block)$consensus
+        cor2 <- duplicateCorrelation(v, mm, block = block)$consensus
+        if (is.finite(cor2) && abs(cor2) < 0.99) cor1 <- cor2
         fit <- eBayes(lmFit(v, mm, block = block, correlation = cor1))
         attr(fit, "block_correlation") <- cor1
-      } else fit <- eBayes(lmFit(v, mm))
+      } else {
+        # too few samples per block (often inside a within-level contrast) to estimate the
+        # correlation: fit without the random effect rather than stop
+        if (!is.null(block)) msg("DE_BLOCK: the within-block correlation cannot be estimated here (", format(cor1), "); fitted without the block")
+        fit <- eBayes(lmFit(v, mm)); attr(fit, "block_correlation") <- NA_real_
+      }
       list(fit = fit, v = v, mm = mm) }
     base <- fit_one(coldata)
-    if (!is.null(block)) msg(sprintf("limma duplicateCorrelation within DE_BLOCK: consensus correlation %.3f", attr(base$fit, "block_correlation")))
+    if (!is.null(block) && is.finite(attr(base$fit, "block_correlation"))) msg(sprintf("limma duplicateCorrelation within DE_BLOCK: consensus correlation %.3f", attr(base$fit, "block_correlation")))
     for (con in contrasts) {
       alt <- con[1]; ref <- con[2]
       cd2 <- coldata; cd2[[factor_name]] <- relevel(factor(cd2[[factor_name]]), ref = ref)

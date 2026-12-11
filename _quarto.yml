@@ -23,12 +23,12 @@ project:
     - "config/mito_genes/*"
     - "config/presets/*"
     - "LICENSE"
-    - "TODO_v1.0.md"
     - "envs/*"
     - "scripts/*"
     - "scripts/templates/*"
     - "tools/*"
     - "runs/*"
+    - "images/validation/*"
     - "validate/*"
     - "validate/expected/*"
     - "containers/*"
@@ -38,10 +38,15 @@ project:
     - "_redirects.tsv"
 
 website:
+  favicon: images/mark.svg
+  navbar:
+    logo: images/mark.svg
+    logo-alt: "Cresko Lab analysis"
   repo-url: https://github.com/wcresko/lab_rnaseq_atacseq
   repo-branch: main
   repo-actions: [edit, issue]
   open-graph: true
+  twitter-card: true
   search:
     location: navbar
     type: overlay
@@ -60,6 +65,9 @@ link-citations: true
 # are written as {{< var core >}}/... in the sources (_variables.yml).
 filters:
   - tools/crosslink.lua
+# {{< valfig <file> >}}: a validation-run figure on a step page, once images/validation/<file> exists
+shortcodes:
+  - tools/valfig.lua
 
 format:
   html:
@@ -67,12 +75,19 @@ format:
     citations-hover: true
     theme:
       light: [cerulean, custom.scss]
-      dark: darkly
+      dark: [darkly, custom-dark.scss]
     css: styles.css
-    toc: true
-    toc-location: left
-    toc-depth: 3
-    embed-resources: true
+    # cross-site search hint (item 16): a link under the search box to the same query on the other site
+    include-after-body: _xsearch.html
+    # wide pages without the per-page table of contents (Bill, 2026-12-11): the body
+    # uses the width the table of contents and the empty right margin used to take;
+    # styles.css caps it at a readable maximum on very wide screens
+    toc: false
+    page-layout: full
+    # pages share docs/<site>/site_libs/ (Bootstrap, search, Mermaid) instead of
+    # inlining them: a page is tens of kB instead of ~3 MB. The root landing page
+    # (_quarto-root.yml) and the run report (report.qmd) stay self-contained.
+    embed-resources: false
     code-copy: true
     code-overflow: wrap
     smooth-scroll: true

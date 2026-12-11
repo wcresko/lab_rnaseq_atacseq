@@ -62,6 +62,10 @@ picture depends on the embedding and on genes whose kinetics break the
 model's assumptions. Use velocity to support a direction you have other
 evidence for (markers, known biology), not as the sole evidence.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig 12_velocity_stream.png >}}
+
 ## Settings you might change (in `12_velocity.py`)
 
 | Setting | Our default | When to change |

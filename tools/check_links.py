@@ -45,7 +45,7 @@ def remote_anchors(url):
         elif not offline:
             with urllib.request.urlopen(url + "/anchors.txt", timeout=15) as r: text = r.read().decode("utf-8")
     except Exception as e:
-        print(f"  (could not read anchors for {url}: {e})")
+        print(f"  note: no anchors.txt for {url} ({e}); its links are skipped, not failed")
     remote[url] = set(text.split()) if text else None
     return remote[url]
 

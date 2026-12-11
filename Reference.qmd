@@ -3,8 +3,10 @@ title: "Reference"
 subtitle: "Look things up: every setting, every error and rerun, every file format and term, and how each maps to a step and its background"
 ---
 
-The **Reference** menu is for looking things up while you work. **SC Steps**
-and **Bulk Steps** are the how and **Learn** is the why; the three are kept in step by the
+![](images/banner_reference.svg){.page-banner fig-alt="A heatmap of genes by cell type"}
+
+The **Reference** menu is for looking things up while you work.
+[**SC Steps**]{.content-visible when-profile="sc"}[**Bulk Steps**]{.content-visible when-profile="bulk"} is the how and **Learn** is the why; the three are kept in step by the
 table at the bottom of this page and the "Connections" boxes on every step
 and Learn page.
 

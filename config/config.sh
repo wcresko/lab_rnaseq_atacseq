@@ -22,7 +22,7 @@ export LAB_SHARED=/projects/${PIRG}/shared # the lab's shared area (references, 
                                            # ${LAB_SHARED}/refs/<species>/ when it exists.
 export SCRATCH=/scratch/${PIRG}/${USER}    # Talapas scratch (20 TB per PIRG, purged after
                                            # 90 days without access; files must be group-owned
-                                           # by is.racs.pirg.${PIRG}, see learn/data_management)
+                                           # by is.racs.pirg.${PIRG}, see handbook learn/data_management)
 export COUNTS_ON_SCRATCH=0                 # 1 = put Cell Ranger output (the BAMs) on
                                            # ${SCRATCH}/<run>/counts instead of ${WORK}/counts
 export KEEP_BAM=1                          # 0 = delete each sample's possorted_genome_bam.bam

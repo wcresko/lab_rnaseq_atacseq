@@ -32,11 +32,14 @@ project:
     - "!To_parasitize/**"
 
 site_profile: bulk
+# the card on every page, not each page's first picture (a banner SVG, which link previews cannot show)
+image: /images/og_bulk.png
 site_title: "Cresko Lab bulk analysis"
 website:
   title: "Cresko Lab bulk analysis"
   description: "Bulk RNA-seq and bulk ATAC-seq on Talapas2, for non-model species: Daphnia, stickleback and pipefish"
   site-url: https://wcresko.github.io/lab_rnaseq_atacseq/bulk
+  image: images/og_bulk.png   # social preview card (tools/make_og_cards.sh)
   navbar:
     background: primary
     left:
@@ -48,6 +51,12 @@ website:
             text: "Bulk Steps: bulk RNA-seq, bulk ATAC-seq"
           - href: Steps.qmd
             text: "Setting up and running"
+          - href: guides/00_stage_check.qmd
+            text: "00 · Checking the FASTQ delivery"
+          - href: guides/render_report.qmd
+            text: "■ The run report"
+          - href: guides/tools.qmd
+            text: "⚙ Tools you run by hand"
           - text: "---"
           - text: "Bulk RNA-seq"
           - href: guides/submit_bulk.qmd

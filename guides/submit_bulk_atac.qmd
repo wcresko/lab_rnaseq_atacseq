@@ -13,7 +13,7 @@ aliases:
 - **Submits:** [BA01 · bowtie2 index](BA01_build_bowtie2_index.qmd) → [BA02 · align and filter](BA02_bulk_atac_align.qmd) (array) → [BA03 · peaks and counts](BA03_bulk_atac_peaks.qmd) → the [bulk ATAC R job](#r-job) (BA04 to BA06)
 - **Input:** `config/samples_bulk_atac.tsv`, [`BATAC_*`](../Config.qmd#cfg-bulk-atac) in `config.sh`
 - **Settings:** `SKIP_REF=1` skips the index; [`PART_BULK`](../Config.qmd#cfg-where) picks the partition
-- **Expected:** four job ids (three with `SKIP_REF=1`); `${BATAC_OUT}/BA02_qc/qc_all_samples.tsv` with TSS enrichment above 5 for a good library, and tens of thousands of consensus peaks for a vertebrate genome.
+- **Expected:** five job ids (four with `SKIP_REF=1`; the last is the [run report](render_report.qmd)); `${BATAC_OUT}/BA02_qc/qc_all_samples.tsv` with TSS enrichment above 5 for a good library, and tens of thousands of consensus peaks for a vertebrate genome.
 - **To rerun:** delete the checkpoint and every later one ([bulk recipes](../Troubleshooting.qmd#rerun-bulk))
 - **Exact inputs, outputs and options:** [below](#details)
 :::

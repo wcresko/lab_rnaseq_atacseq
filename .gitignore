@@ -15,3 +15,6 @@ _crosswalk.md
 learn/_crosswalk.md
 learn/_glossary.md
 .site_profile
+
+# the rendered sites: built and deployed by .github/workflows/publish.yml, previewed locally with tools/render_all.sh
+docs/

@@ -51,6 +51,10 @@ and lets one methods paragraph cover both ([methods text](../learn/methods.qmd))
 - `de_summary.tsv`: genes at padj < 0.05 per contrast. Zero everywhere with a clean PCA usually means the design is wrong (`DE_FACTOR` typo, wrong reference level).
 - `mapping_rates.tsv` (salmon): consistent across samples.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig B04_pca_samples.png >}}
+
 ## Settings you might change
 
 | Setting | Default | When to change |

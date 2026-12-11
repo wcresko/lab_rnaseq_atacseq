@@ -13,7 +13,7 @@
 # Usage, from scripts/:   ../tools/package_results.sh [out_dir] [--tar] [--archive]
 #   out_dir default: ${WORK}/deposit      --tar also writes <bundle>.tar (no compression; .rds are already compressed)
 #   --archive: the .tar plus its sha256 go to ${ARCHIVE_DIR} (config.sh; default ${LAB_SHARED}/archive)
-#              for long-term keeping, and the LSRS request line is printed (learn/data_management#archive)
+#              for long-term keeping, and the LSRS request line is printed (handbook learn/data_management#archive)
 # preflight: builtin PACKAGE_GTF
 set -euo pipefail
 cd "$(dirname "$0")/../scripts"; source ../config/config.sh

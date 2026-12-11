@@ -60,6 +60,10 @@ partitions on large sparse graphs. More on
 - `umap_by_sample.pdf`: samples mixed within clusters.
 - `umap_qc.pdf`: no cluster defined only by low fragments or low TSS.
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig A05_umap_clusters.png >}}
+
 ## Settings you might change
 
 | Setting | Default | When to change |

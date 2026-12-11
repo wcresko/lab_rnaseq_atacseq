@@ -1,0 +1,44 @@
+# .github/workflows/publish.yml - render the sites and publish them to GitHub Pages (item 2)
+#
+# In plain words: every push to main renders the root landing page, the
+# single-cell site and the bulk site (tools/render_all.sh, the same script a
+# laptop runs) and deploys docs/ to GitHub Pages. docs/ is no longer committed:
+# push the sources, and the sites follow within a few minutes. The render
+# fails, and nothing is published, if any internal link is broken.
+#
+# One-time setting: Settings -> Pages -> Build and deployment -> Source:
+# "GitHub Actions" (instead of "Deploy from a branch").
+name: publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }          # full history: tools/git_mtimes.py dates each page by its last commit
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: render the three sites, the redirects and the link check
+        run: bash tools/render_all.sh
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: docs }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

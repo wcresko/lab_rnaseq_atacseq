@@ -1,7 +1,7 @@
 #!/bin/bash
 # =============================================================================
 # submit_bulk_atac.sh - the bulk ATAC-seq track in one command (BA01 -> BA02 -> BA03 -> R steps).
-#   BA01 (bowtie2 index) --> BA02 (align+filter, array) --> BA03 (peaks+counts) --> run_bulk_atac_steps
+#   BA01 (bowtie2 index) --> BA02 (align+filter, array) --> BA03 (peaks+counts) --> run_bulk_atac_steps --> report
 #
 # In plain words:
 #   Starts the whole bulk ATAC-seq chain with the right job order. Run it after
@@ -41,4 +41,5 @@ else echo "BA01 index:       skipped (SKIP_REF=1)"; fi
 trim=$(sbatch --parsable ${SB_OPTS} "$(part_for ATAC)" ${dep} --array=1-${n} BA02_bulk_atac_align.sbatch); echo "BA02 align (array): job ${trim}"
 quant=$(sbatch --parsable ${SB_OPTS} "$(part_for ATAC)" --dependency=afterok:${trim} BA03_bulk_atac_peaks.sbatch); echo "BA03 peaks+counts: job ${quant}"
 rs=$(sbatch --parsable ${SB_OPTS} "$(part_for ATAC)" --dependency=afterok:${quant} run_bulk_atac_steps.sbatch); echo "bulk ATAC R steps: job ${rs}"
+rep=$(sbatch --parsable ${SB_OPTS} "$(part_for R)" --dependency=afterok:${rs} render_report.sbatch); echo "run report:        job ${rep}"   # its bulk section reads BA04/BA06
 echo; echo "Chain submitted. Watch with: squeue -u \$USER. Results: ${BATAC_OUT}"

@@ -59,6 +59,7 @@ return {
       local base = vars[site]
       if not base then return nil end
       el.target = base .. "/" .. full:gsub("%.qmd$", ".html") .. anchor
+      el.classes:insert("xsite")   -- styles.css marks it with an arrow: the reader leaves for the other site
       return el
     end }
 }

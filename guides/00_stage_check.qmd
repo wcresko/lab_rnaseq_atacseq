@@ -9,7 +9,7 @@ subtitle: "scripts/00_stage_check.sh"
 - **Script:** <a href="../scripts/00_stage_check.sh" download>`00_stage_check.sh`</a>
 - **How it runs:** by hand on a login node, from `scripts/`, in seconds to minutes
 - **Comes after:** —
-- **Feeds:** [01 · Build the reference](01_build_reference.qmd)
+- **Feeds:** the first step of every track: [01](01_build_reference.qmd) (scRNA-seq), [A01](A01_build_reference_atac.qmd) (scATAC-seq), [B01](B01_build_bulk_index.qmd) (bulk RNA-seq), [BA01](BA01_build_bowtie2_index.qmd) (bulk ATAC-seq)
 - **Settings:** [`FASTQ_DIR`, `SAMPLES_TSV`](../Config.qmd#cfg-rawdata)
 - **Expected:** `== stage check complete` in seconds; every checksum `OK`, one line per sample prefix matched, `fastq_manifest.md5` written.
 - **To rerun:** runs again on every submission (no checkpoint)
@@ -20,7 +20,7 @@ subtitle: "scripts/00_stage_check.sh"
 ::: {.callout-tip .crosswalk}
 ## Connections
 
-**Learn:** [The delivery record](../learn/registry.qmd#delivery) · **Config:** [Raw data](../Config.qmd#cfg-rawdata) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../sc_steps.qmd#crosswalk)
+**Learn:** [The delivery record](../learn/registry.qmd#delivery) · **Config:** [Raw data](../Config.qmd#cfg-rawdata) · **Troubleshooting:** [Find your error](../Troubleshooting.qmd#symptoms) · [every step lined up](../learn/index.qmd#crosswalk)
 :::
 <!-- crosswalk:end -->
 

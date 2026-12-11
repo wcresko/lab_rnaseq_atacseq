@@ -3,7 +3,9 @@ title: "Learn"
 subtitle: "The background behind the pipeline, in the order a new member needs it, and how every page lines up with a step and its reference"
 ---
 
-The **Learn** menu is the why. **SC Steps** and **Bulk Steps** are the how:
+![](../images/banner_learn.svg){.page-banner fig-alt="Clusters of cells in an embedding"}
+
+The **Learn** menu is the why. [**SC Steps**]{.content-visible when-profile="sc"}[**Bulk Steps**]{.content-visible when-profile="bulk"} is the how:
 one page per script, all the same shape, behind one shared
 [Setting up and running](../Steps.qmd) page. **Reference** is the lookup: every setting, every error,
 every file format. The three are kept in step: each step page names the

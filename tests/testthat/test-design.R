@@ -37,7 +37,7 @@ test_that("check_batches warns when a level sits in one batch", {
 })
 test_that("species_col answers from a metadata column", {
   skip_if_not_installed("SeuratObject")
-  obj <- SeuratObject::CreateSeuratObject(matrix(1:8, 4, 2, dimnames = list(paste0("g", 1:4), c("c1", "c2"))))
+  obj <- SeuratObject::CreateSeuratObject(Matrix::Matrix(matrix(1:8, 4, 2, dimnames = list(paste0("g", 1:4), c("c1", "c2"))), sparse = TRUE))
   obj$species <- c("a", "b"); expect_equal(species_col(obj, "species"), "species")
   obj$species <- c("a", "a"); expect_null(species_col(obj, "species"))
 })

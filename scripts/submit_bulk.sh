@@ -1,7 +1,7 @@
 #!/bin/bash
 # =============================================================================
 # submit_bulk.sh - the bulk RNA-seq track in one command (B01 -> B02 -> B03 -> R steps).
-#   B01 (index) --> B02 (fastp, array) --> B03 (salmon/STAR, array) --> run_bulk_steps
+#   B01 (index) --> B02 (fastp, array) --> B03 (salmon/STAR, array) --> run_bulk_steps --> report
 #
 # In plain words:
 #   Starts the whole bulk RNA-seq chain with the right job order. Run it after
@@ -35,4 +35,5 @@ else echo "B01 index:        skipped (SKIP_REF=1)"; fi
 trim=$(sbatch --parsable ${SB_OPTS} "$(part_for BULK)" ${dep} --array=1-${n} B02_bulk_trim_qc.sbatch); echo "B02 fastp (array): job ${trim}"
 quant=$(sbatch --parsable ${SB_OPTS} "$(part_for BULK)" --dependency=afterok:${trim} --array=1-${n} B03_bulk_quant.sbatch); echo "B03 quant (array): job ${quant}"
 rs=$(sbatch --parsable ${SB_OPTS} "$(part_for BULK)" --dependency=afterok:${quant} run_bulk_steps.sbatch); echo "bulk R steps:      job ${rs}"
+rep=$(sbatch --parsable ${SB_OPTS} "$(part_for R)" --dependency=afterok:${rs} render_report.sbatch); echo "run report:        job ${rep}"   # its bulk section reads B04/B06/B07
 echo; echo "Chain submitted. Watch with: squeue -u \$USER. Results: ${BULK_OUT}"

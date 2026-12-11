@@ -96,7 +96,7 @@ fi
 if [ "${LIANA:-0}" = "1" ]; then
   li=$(sbatch --parsable ${SB_OPTS} "$(part_for R)" --dependency=afterok:${rsteps} 15_cell_communication.sbatch)
   echo "15 LIANA:          job ${li}"
-  report_dep="${scv}:${li}"
+  report_dep="${report_dep}:${li}"   # keep the GRN job (18) in the list when both are on
 fi
 
 rep=$(sbatch --parsable ${SB_OPTS} "$(part_for R)" --dependency=afterok:${report_dep} render_report.sbatch)

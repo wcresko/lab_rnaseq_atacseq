@@ -1,0 +1,31 @@
+<!-- _xsearch.html (included after every page body of the sc and bulk sites; item 16):
+     while the search panel is open, a line under the results offers the same query on the
+     other analysis site. The other site is found from this page's URL (/sc/ <-> /bulk/);
+     Quarto opens its search with ?q=<query>&show-results=1. -->
+<script>
+(function () {
+  var m = window.location.pathname.match(/^(.*\/)(sc|bulk)\//);
+  if (!m) return;
+  var other = m[2] === "sc" ? "bulk" : "sc";
+  var label = other === "sc" ? "single-cell site" : "bulk site";
+  var base = window.location.origin + m[1] + other + "/index.html";
+  function hint() {
+    var panel = document.querySelector(".aa-Panel, .aa-DetachedContainer");
+    var input = document.querySelector(".aa-Input");
+    if (!panel || !input) return;
+    var q = input.value.trim();
+    var el = panel.querySelector(".xsearch-hint");
+    if (!q) { if (el) el.remove(); return; }
+    // change the DOM only when the query changed: the observer below sees our own edits too
+    if (el && el.getAttribute("data-q") === q && el === panel.lastElementChild) return;
+    if (!el) { el = document.createElement("div"); el.className = "xsearch-hint"; }
+    if (el !== panel.lastElementChild) panel.appendChild(el);
+    el.setAttribute("data-q", q);
+    var url = base + "?q=" + encodeURIComponent(q) + "&show-results=1";
+    el.innerHTML = 'Not here? <a href="' + url + '">Search the ' + label + ' for “' +
+      q.replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }) + '” ↗</a>';
+  }
+  new MutationObserver(hint).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener("input", function (e) { if (e.target.classList && e.target.classList.contains("aa-Input")) hint(); });
+})();
+</script>

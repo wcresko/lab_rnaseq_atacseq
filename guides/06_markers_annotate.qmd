@@ -41,6 +41,10 @@ orthology mapping first. Annotation is a judgement you make from the markers.
 
 ![Manual (marker-based) and reference-based annotation. For our species, the manual path is the main one. *Diagram from the lab's scRNA-seq workshop.*](../images/diagrams/lec01_annotation_workflow.svg){fig-alt="Manual (marker-based) and reference-based annotation. For our species, the manual path is the main one." width="100%"}
 
+
+<!-- the validation run's figure, once tools/collect_validation_figures.sh has copied it (config/validation_figures.tsv) -->
+{{< valfig 06_umap_celltype.png >}}
+
 ## Why it matters
 
 Every downstream result is reported per cell type. A label is a biological

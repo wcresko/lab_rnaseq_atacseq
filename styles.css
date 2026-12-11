@@ -1,7 +1,6 @@
 /* css styles */
 
-/* Keep the floating "back to top" button above the site footer so the
-   centered CBDS logo sits under it rather than overlapping it. */
+/* Keep the floating "back to top" button above the site footer. */
 #quarto-back-to-top {
   z-index: 1055;
 }
@@ -50,3 +49,36 @@ div.callout.key-parameter > .callout-header .callout-icon-container {
 /* Connections boxes written by tools/crosswalk.py */
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
+
+/* ------------------------------------------------------------------ */
+/* Cards in a row (.grid columns) take the same height, and the last   */
+/* line of each card (its button or links) sits on the same baseline.  */
+/* ------------------------------------------------------------------ */
+.grid > [class*="g-col-"] { display: flex; flex-direction: column; }
+.grid > [class*="g-col-"] > .callout { flex: 1 1 auto; display: flex; flex-direction: column; margin-top: 0.5rem; margin-bottom: 0.5rem; }
+.grid > [class*="g-col-"] > .callout > .callout-body-container { flex: 1 1 auto; display: flex; flex-direction: column; }
+.grid > [class*="g-col-"] > .callout > .callout-body-container > :last-child:not(:first-child),
+.grid > [class*="g-col-"] > :last-child:not(:first-child) { margin-top: auto; }
+.grid .btn { margin-top: 0.25rem; }
+.grid { margin-bottom: 1.25rem; }
+
+/* thin banner image under a hub page's title (images/banner_*.svg) */
+img.page-banner { width: 100%; border-radius: 14px; margin: 0 0 1.25rem 0; box-shadow: 0 4px 16px rgba(27,110,99,0.10); }
+
+/* navbar mark */
+.navbar-logo { max-height: 30px; margin-right: 0.35rem; }
+
+/* footer: a slim stripe in the palette of the banner images */
+.nav-footer { border-top: none !important; }
+.nav-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, #1b6e63, #2a9d8f, #8ab17d, #e9c46a, #f4a261, #e76f51, #c77dff, #5e60ce, #4ea8de, #48cae4); opacity: 0.75; }
+
+/* a link that leaves for the other analysis site (tools/crosslink.lua adds .xsite) */
+a.xsite::after { content: " \2197"; font-size: 0.8em; opacity: 0.7; }
+
+/* the cross-site search hint under the search results (_xsearch.html) */
+.xsearch-hint { padding: 0.6rem 1rem; border-top: 1px solid #e3ebe9; font-size: 0.9rem; }
+
+/* wide pages (page-layout: full, no table of contents): use the width, but keep lines
+   readable on very wide screens */
+#quarto-content > main.content { max-width: 1400px; margin-left: auto; margin-right: auto; padding-left: 2rem; padding-right: 2rem; }

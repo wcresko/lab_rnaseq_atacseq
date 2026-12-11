@@ -20,11 +20,14 @@ project:
     - "!To_parasitize/**"
 
 site_profile: sc
+# the card on every page, not each page's first picture (a banner SVG, which link previews cannot show)
+image: /images/og_sc.png
 site_title: "Cresko Lab single-cell analysis"
 website:
   title: "Cresko Lab single-cell analysis"
   description: "Single-cell RNA-seq and single-cell ATAC-seq on Talapas2, for non-model species: Daphnia, stickleback and pipefish"
   site-url: https://wcresko.github.io/lab_rnaseq_atacseq/sc
+  image: images/og_sc.png   # social preview card (tools/make_og_cards.sh)
   navbar:
     background: primary
     left:

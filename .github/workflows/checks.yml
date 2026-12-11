@@ -4,12 +4,13 @@
 # (shell syntax, shellcheck, R parse, Python compile, config tables, crosswalk,
 # unit tests, the three site renders, the redirects and a link check) so a broken
 # script or a dead link cannot land on main unnoticed. The sites themselves are
-# still rendered and pushed from a laptop (docs/), as before.
+# published by publish.yml from main; docs/ is not committed.
 name: checks
 on:
   push:
     branches: [main]
   pull_request:
+# (publish.yml renders and deploys the sites on main; the site job here checks pull requests too)
 permissions:
   contents: read
 jobs:
@@ -22,6 +23,10 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: testthat, withr, bioc::edgeR, bioc::limma, bioc::DESeq2, dplyr, ggplot2, tidyr, jsonlite, SeuratObject
+          # hard dependencies only: "all" also pulls the packages' Suggests, and
+          # SeuratObject suggests BPCells (GitHub only), DESeq2 suggests pasilla -> DEXSeq,
+          # which makes the dependency solve fail before preflight starts
+          dependencies: '"hard"'
           cache: true
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
@@ -33,10 +38,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: quarto-dev/quarto-actions/setup@v2
       - name: render the three sites (root, sc, bulk) and the redirects
         run: bash tools/render_all.sh 2>&1 | tee render.log
       - name: no render warnings
-        run: '! grep -iE "^!! warnings|WARN:|ERROR" render.log'
+        # render_all.sh prints "!! warnings in logs/render_<profile>.log" when Quarto warned;
+        # the Quarto logs themselves are checked so a link-check note is not mistaken for an error
+        run: '! grep -E "^!! warnings" render.log && ! grep -E "^(WARN|ERROR)|\\[WARNING\\]|\\[ERROR\\]" logs/render_*.log'
       - name: internal links resolve (links to the computing handbook checked against its anchors.txt)
         run: python3 tools/check_links.py docs
+  bulk:
+    # B04 (bulk DE, all three engines) and B05 (enrichment) on a simulated salmon run:
+    # tools/make_test_bulk.py writes six samples with 30 planted genes, tests/bulk_smoke.R
+    # checks they are found and that their shared GO term comes out on top
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with: { r-version: "4.4" }
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: bioc::tximport, bioc::DESeq2, bioc::edgeR, bioc::limma, bioc::clusterProfiler, bioc::fgsea, dplyr, ggplot2, tidyr, jsonlite
+          dependencies: '"hard"'
+          cache: true
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: simulate a salmon run
+        run: python3 tools/make_test_bulk.py "$RUNNER_TEMP/bulktest"
+      - name: B04 with deseq2, edger and limma, then B05
+        run: |
+          source "$RUNNER_TEMP/bulktest/env.sh"
+          for m in deseq2 edger limma; do
+            export DE_METHOD=$m
+            rm -rf "$RUNNER_TEMP/bulktest/analysis"
+            (cd scripts && Rscript B04_bulk_de.R)
+            Rscript tests/bulk_smoke.R
+          done
+          (cd scripts && Rscript 14_enrichment.R --bulk)
+          Rscript tests/bulk_smoke.R

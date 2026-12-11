@@ -6,7 +6,7 @@
 # Values marked VERIFY were filled from the annotation's conventions or from
 # the lab's papers, not from a run of this pipeline.
 export SPECIES=pipefish
-# shared reference when the lab area has it (learn/data_management), else this run's ref/
+# shared reference when the lab area has it (handbook learn/data_management), else this run's ref/
 [ -d "${LAB_SHARED}/refs/${SPECIES}" ] && export REF_DIR=${LAB_SHARED}/refs/${SPECIES}
 export GENOME_FASTA=${REF_DIR}/${SPECIES}.genome.fa
 export GENOME_GTF=${REF_DIR}/${SPECIES}.genes.gtf
