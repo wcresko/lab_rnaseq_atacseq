@@ -45,6 +45,8 @@ website:
     left:
       - href: index.qmd
         text: Home
+      - href: which_track.qmd
+        text: Which track
       - text: Bulk Steps
         menu:
           - href: bulk_steps.qmd

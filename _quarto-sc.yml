@@ -33,6 +33,8 @@ website:
     left:
       - href: index.qmd
         text: Home
+      - href: which_track.qmd
+        text: Which track
       - text: SC Steps
         menu:
           - href: sc_steps.qmd

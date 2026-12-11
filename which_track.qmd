@@ -1,0 +1,25 @@
+---
+title: "Which track?"
+subtitle: "Match what you have to a track on the single-cell or the bulk site"
+---
+
+Each track is a numbered series of steps with one page per step. The four
+tracks share one configuration file, one reference, one experimental design
+and one DE engine, so results from any two of them line up gene for gene.
+Links marked ↗ go to the sister site.
+
+| You have | Track | Start |
+|---|---|---|
+| 10x single-cell or single-nucleus RNA libraries (one well per sample, or tagged samples on one well) | **scRNA-seq**, steps 00 to 18 | [SC Steps](sc_steps.qmd#rna) |
+| 10x single-cell ATAC libraries | **scATAC-seq**, steps A01 to A09 | [SC Steps: ATAC](sc_steps.qmd#atac) |
+| 10x Multiome (RNA and ATAC from the same nuclei) | both single-cell tracks, then **J02** | [J02](guides/J02_multiome_wnn.qmd) |
+| scRNA and scATAC from separate cells of the same tissue | both single-cell tracks, then **J01** | [J01](guides/J01_join_rna_atac.qmd) |
+| Bulk RNA libraries (whole tissue, several replicates per condition) | **bulk RNA-seq**, steps B01 to B07 | [Bulk Steps](bulk_steps.qmd#bulk) |
+| Bulk ATAC libraries | **bulk ATAC-seq**, steps BA01 to BA06 | [Bulk Steps: ATAC](bulk_steps.qmd#bulk-atac) |
+| Bulk and single-cell RNA of the same tissue | bulk track, then **B06** (bulk versus pseudobulk) and **B07** (deconvolution) | [B06](guides/B06_bulk_vs_pseudobulk.qmd) |
+| Bulk and single-cell ATAC of the same tissue | bulk ATAC track, then **BA06** (overlap with the scATAC peaks) | [BA06](guides/BA06_bulk_vs_scatac.qmd) |
+| Not sure what the question needs | | [Which analysis?](learn/which_analysis.qmd) |
+
+Every track starts the same way: fill in `config/config.sh` and the sample
+sheet, run the stage check, and submit
+([Setting up and running](Steps.qmd)).

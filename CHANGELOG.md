@@ -11,7 +11,9 @@ results. v1.0.0 is reserved for the first validated run (see Validated runs).
 
 ## [Unreleased]
 
-Nothing yet.
+- Landing pages tightened: track cards are a description and a button, the
+  sister site is a one-line pointer, and the "which track" table moved to its
+  own page (`which_track.qmd`, navbar "Which track" on both sites).
 
 ## [0.14.0] - 2026-12-11
 

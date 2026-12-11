@@ -41,166 +41,85 @@ rests on (Talapas, SLURM, environments, Positron, Git) is on the
 ![](images/hero_bulk.svg){fig-alt="A bulk RNA-seq result: a clustered heatmap of differentially expressed genes across control and treatment samples, a sample PCA and an MA plot" .hero-img}
 :::
 
-## Which track? {#chooser}
+## The tracks {#chooser}
+
+Each track is a numbered series of steps with one page per step
+([Which track?](which_track.qmd) matches what you have to a track).
 
 ::: {.content-visible when-profile="sc"}
-| You have | Track | Start |
-|---|---|---|
-| 10x single-cell or single-nucleus RNA libraries (one well per sample, or tagged samples on one well) | **scRNA-seq**, steps 00 to 18 | [SC Steps](sc_steps.qmd#rna) |
-| 10x single-cell ATAC libraries | **scATAC-seq**, steps A01 to A09 | [SC Steps: ATAC](sc_steps.qmd#atac) |
-| 10x Multiome (RNA and ATAC from the same nuclei) | both tracks, then **J02** | [J02](guides/J02_multiome_wnn.qmd) |
-| scRNA and scATAC from separate cells of the same tissue | both tracks, then **J01** | [J01](guides/J01_join_rna_atac.qmd) |
-| Bulk RNA or ATAC libraries | the bulk tracks | [Bulk analysis site]({{< var bulk >}}/) |
-| Not sure what the question needs | | [Which analysis?](learn/which_analysis.qmd) |
-
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6}
 ::: {.callout-note}
-## scRNA-seq
+## scRNA-seq · steps 00 to 18
 
 QC, doublets, integration and clustering, markers and annotation,
 pseudobulk DE, differential abundance, co-expression networks,
-trajectories, RNA velocity, GO enrichment, gene regulatory networks;
-cross-species options.
+trajectories, RNA velocity, GO enrichment and gene regulatory networks,
+with cross-species options.
 
-```bash
-cd scripts && ./00_stage_check.sh && ./submit_all.sh
-```
-
-[Steps 00 to 18](sc_steps.qmd#rna) · [Launching a run](guides/submit_all.qmd) · [Core concepts](learn/concepts.qmd)
+[scRNA-seq steps](sc_steps.qmd#rna){.btn .btn-primary}
 :::
 :::
 
 ::: {.g-col-12 .g-col-md-6}
 ::: {.callout-note}
-## scATAC-seq
+## scATAC-seq · steps A01 to A09
 
 Fragments to peaks, QC, doublets, LSI and clustering, gene activity and
 labels, differential accessibility, motifs, peak-gene links and
-footprints; joins with RNA and 10x Multiome.
+footprints; joins with RNA (J01) and 10x Multiome (J02).
 
-```bash
-cd scripts && ./00_stage_check.sh atac && ./submit_atac.sh
-```
-
-[Steps A01 to A09](sc_steps.qmd#atac) · [Launching an ATAC run](guides/submit_atac.qmd) · [How scATAC works](learn/atac_concepts.qmd)
+[scATAC-seq steps](sc_steps.qmd#atac){.btn .btn-primary}
 :::
 :::
 
 :::
 
-### On the sister site: bulk
-
-These two tracks live on the [bulk analysis site]({{< var bulk >}}/),
-the sister of this one: the same configuration file, reference, design
-and DE engine, so a bulk result and a pseudobulk result from the same
-tissue line up gene for gene. The cards link there (↗).
-
-::: {.grid .sister-cards}
-
-::: {.g-col-12 .g-col-md-6}
 ::: {.callout-note appearance="simple"}
-## Bulk RNA-seq ↗
+## Bulk RNA-seq or bulk ATAC-seq?
 
-fastp, salmon or STAR, the shared DE engine, enrichment, bulk versus
-summed single cells (B06) and deconvolution with your single-cell
-atlas (B07).
-
-[Steps B01 to B07](bulk_steps.qmd#bulk) · [How bulk works](learn/bulk_concepts.qmd)
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.callout-note appearance="simple"}
-## Bulk ATAC-seq ↗
-
-bowtie2, MACS3 or Genrich peaks, differential accessibility, motifs in
-changed peaks, and overlap with the scATAC peaks (BA06).
-
-[Steps BA01 to BA06](bulk_steps.qmd#bulk-atac) · [How bulk works](learn/bulk_concepts.qmd#atac)
-:::
-:::
-
+Those tracks (B01 to B07, BA01 to BA06) live on the sister
+[bulk analysis site]({{< var bulk >}}/) ↗, which shares this
+site's configuration, reference, design and DE engine.
 :::
 :::
 
 ::: {.content-visible when-profile="bulk"}
-| You have | Track | Start |
-|---|---|---|
-| Bulk RNA libraries (whole tissue, several replicates per condition) | **bulk RNA-seq**, steps B01 to B07 | [Bulk Steps](bulk_steps.qmd#bulk) |
-| Bulk ATAC libraries | **bulk ATAC-seq**, steps BA01 to BA06 | [Bulk Steps](bulk_steps.qmd#bulk-atac) |
-| Bulk and single-cell RNA of the same tissue | bulk track, then **B06** (bulk versus pseudobulk) and **B07** (deconvolution) | [B06](guides/B06_bulk_vs_pseudobulk.qmd) |
-| 10x single-cell or single-nucleus libraries | the single-cell tracks | [Single-cell analysis site]({{< var sc >}}/) |
-| Not sure what the question needs | | [Which analysis?](learn/which_analysis.qmd) |
-
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6}
 ::: {.callout-note}
-## Bulk RNA-seq
+## Bulk RNA-seq · steps B01 to B07
 
 fastp, salmon or STAR, the shared DE engine on the shared design,
-enrichment, bulk versus summed single cells, deconvolution.
+enrichment, bulk versus summed single cells (B06) and deconvolution
+with a single-cell atlas (B07).
 
-```bash
-cd scripts && ./00_stage_check.sh bulk && ./submit_bulk.sh
-```
-
-[Steps B01 to B07](bulk_steps.qmd#bulk) · [Launching a bulk run](guides/submit_bulk.qmd) · [How bulk works](learn/bulk_concepts.qmd)
+[Bulk RNA-seq steps](bulk_steps.qmd#bulk){.btn .btn-primary}
 :::
 :::
 
 ::: {.g-col-12 .g-col-md-6}
 ::: {.callout-note}
-## Bulk ATAC-seq
+## Bulk ATAC-seq · steps BA01 to BA06
 
 bowtie2, filtering and QC, MACS3 or Genrich peaks, differential
-accessibility, motifs in changed peaks, overlap with the scATAC peaks.
+accessibility, motifs in changed peaks, and overlap with the scATAC
+peaks (BA06).
 
-```bash
-cd scripts && ./00_stage_check.sh bulk_atac && ./submit_bulk_atac.sh
-```
-
-[Steps BA01 to BA06](bulk_steps.qmd#bulk-atac) · [Launching a bulk ATAC run](guides/submit_bulk_atac.qmd) · [How bulk works](learn/bulk_concepts.qmd#atac)
+[Bulk ATAC-seq steps](bulk_steps.qmd#bulk-atac){.btn .btn-primary}
 :::
 :::
 
 :::
 
-### On the sister site: single cell
-
-These two tracks live on the [single-cell analysis site]({{< var sc >}}/),
-the sister of this one: the same configuration file, reference, design
-and DE engine, so its pseudobulk results compare directly with yours
-(B06) and its atlas feeds deconvolution (B07). The cards link there (↗).
-
-::: {.grid .sister-cards}
-
-::: {.g-col-12 .g-col-md-6}
 ::: {.callout-note appearance="simple"}
-## scRNA-seq ↗
+## scRNA-seq or scATAC-seq?
 
-QC, doublets, integration and clustering, markers and annotation,
-pseudobulk DE, differential abundance, networks, trajectories, velocity
-and gene regulatory networks.
-
-[Steps 00 to 18](sc_steps.qmd#rna) · [Core concepts](learn/concepts.qmd)
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6}
-::: {.callout-note appearance="simple"}
-## scATAC-seq ↗
-
-Fragments to peaks, QC, clustering, gene activity, differential
-accessibility, motifs, peak-gene links, and joins with RNA and 10x
-Multiome.
-
-[Steps A01 to A09](sc_steps.qmd#atac) · [How scATAC works](learn/atac_concepts.qmd)
-:::
-:::
-
+Those tracks (00 to 18, A01 to A09) live on the sister
+[single-cell analysis site]({{< var sc >}}/) ↗, which shares this
+site's configuration, reference, design and DE engine.
 :::
 :::
 
@@ -244,7 +163,7 @@ error messages.
 
 :::
 
-The navbar has four menus beyond Home.
+Beyond Home and [Which track?](which_track.qmd), the navbar has four menus.
 [**SC Steps**]{.content-visible when-profile="sc"}[**Bulk Steps**]{.content-visible when-profile="bulk"}
 holds a hub page and one page per step, all with the same shape, opening with
 [Setting up and running](Steps.qmd). **Learn** holds the background, in
