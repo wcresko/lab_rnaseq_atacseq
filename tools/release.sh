@@ -15,6 +15,8 @@
 #   bash tools/release.sh 0.12.0 0.13.0         # back-fill releases for existing tags
 # =============================================================================
 set -euo pipefail
+# never open a pager or an editor: gh pages its output on a terminal, git would ask for a tag message
+export GH_PAGER=cat GIT_EDITOR=true GH_PROMPT_DISABLED=1
 cd "$(dirname "$0")/.."
 command -v gh >/dev/null || { echo "needs the GitHub CLI: https://cli.github.com (brew install gh), then gh auth login"; exit 1; }
 [ $# -gt 0 ] || set -- "$(tr -d '[:space:]' < VERSION)"

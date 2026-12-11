@@ -12,6 +12,7 @@ run skips issues whose title already exists.
 Usage, from the repository root:  python3 tools/make_v1_issues.py [--dry-run]
 """
 import json, os, subprocess, sys
+os.environ.update(GH_PAGER="cat", GH_PROMPT_DISABLED="1")   # gh must never page or prompt here
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPO = "repos/wcresko/lab_rnaseq_atacseq"
 DRY = "--dry-run" in sys.argv
